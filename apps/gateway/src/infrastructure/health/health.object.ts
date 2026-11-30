@@ -1,6 +1,6 @@
 import { Field, ObjectType } from "@nestjs/graphql";
 
-@ObjectType()
+@ObjectType("Health")
 export class HealthObject {
   @Field()
   status: string;
