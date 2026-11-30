@@ -8,7 +8,7 @@ The gateway provides the hosted entry point to the agent application and its con
 
 The primary client is a hybrid application targeting iPhone. Its design should allow Android builds and a desktop application packaged with Electron without rebuilding the product experience separately for each platform. iPhone is the initial target; Android and desktop delivery are portability goals rather than an initial release commitment.
 
-The hybrid framework, native integrations, and packaging workflow require separate technical decisions.
+Technical choices for the hybrid client are maintained in the [application stack](../technical/application-stack.md).
 
 ## Deployment flexibility
 

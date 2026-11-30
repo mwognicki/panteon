@@ -10,8 +10,9 @@ These are the initial maintainer-selected technologies.
 | Vector memory | Qdrant | Vector storage and retrieval for agent memory |
 | Inference providers | OpenAI-compatible endpoints | Initial provider integration scope |
 | Frontend | TanStack ecosystem, starting with TanStack Router | Client application navigation and related frontend capabilities as specified |
+| Hybrid application | Capacitor JS | Native mobile integration and packaging for the hybrid client |
 
-Chakra UI remains a candidate for the component library. Additional TanStack libraries and hybrid application packaging require further decisions.
+Chakra UI remains a candidate for the component library. Additional TanStack libraries, individual native integrations, and packaging workflows require further decisions.
 
 These choices support the [agent experience](../functional/agent-experience.md) and [application access](../functional/application-access.md) specifications. Detailed schemas and integration contracts belong in focused technical specifications as they are defined.
 
