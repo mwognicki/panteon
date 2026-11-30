@@ -1,0 +1,23 @@
+# Agent experience
+
+## Conversations
+
+The user works with an AI agent through chat conversations. Conversation history lets the user revisit previous exchanges and continue earlier conversations.
+
+## Tools and MCP
+
+The agent can use a configurable set of tools relevant to the user's work. MCP support includes an internal MCP integration through which tools can be plugged in or removed. Some connected services are available only within the private VPN.
+
+The specific tool catalog and the user flows for managing connections require further specification.
+
+## Configuration
+
+The user can configure inference providers and system prompts to tailor the agent's behavior. Provider-specific settings and the scope of prompt configuration require further specification.
+
+## Memory
+
+The agent supports persistent memory backed by vector database retrieval, so relevant information can inform later interactions. Memory is a distinct capability from conversation history. What is remembered, how it is retrieved, and how the user manages it require further specification.
+
+## Additional communication channels
+
+The user can interact with the agent through communication channels beyond the application, such as Telegram. The channel list, account connection flows, and relationship between channel conversations and application history require further specification.
