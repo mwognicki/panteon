@@ -20,6 +20,14 @@ Before implementation, load git-policies and inspect the working tree, current b
 
 Preserve unrelated work and existing branches. Do not reset, discard, stash, rebase, or overwrite changes merely to satisfy this preflight. If main diverges, the working tree prevents a safe switch, or the branch belongs to ongoing work, report the concrete conflict and get maintainer direction. Explicit instructions to work on an existing branch override new-branch creation; still inspect and report its base relationship without rewriting it. If fetching fails, do not claim main is current.
 
+## Branch naming
+
+When work originates from a tracker issue, the branch name must include the issue identifier so the association is unambiguous. Combine `git-policies` naming (`feature/<topic>`, `fix/<topic>`) with the identifier in the topic segment.
+
+Examples:
+- `feature/PT-1-monorepo-scaffold`
+- `fix/PT-42-auth-token-validation`
+
 ## Task references and infrastructure privacy
 
 Whenever supported, PRs and MRs identify affected tasks. Use safe identifiers, with native closing syntax only when closure is intended and supported.
