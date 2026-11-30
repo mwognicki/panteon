@@ -1,0 +1,21 @@
+{
+  "extends": "@panteon/typescript-config/node.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "verbatimModuleSyntax": false,
+    "noEmit": false,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "declaration": false,
+    "removeComments": true,
+    "sourceMap": true,
+    "incremental": true,
+    "paths": {
+      "@panteon/gateway/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
