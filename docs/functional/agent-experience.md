@@ -8,7 +8,11 @@ The user works with an AI agent through chat conversations. Conversation history
 
 The agent can use a configurable set of tools relevant to the user's work. MCP support includes an internal MCP integration through which tools can be plugged in or removed. Some connected services are available only within the private VPN.
 
-The specific tool catalog and the user flows for managing connections require further specification.
+### MCP management
+
+The application must provide comprehensive management of MCP integrations as a first-class user capability. Users need to manage connected MCP services and control which of their tools are available to agents, beyond simply plugging individual tools in or out.
+
+The specific tool catalog, connection configuration, lifecycle controls, access settings, and management workflows require further specification.
 
 ## Configuration
 
