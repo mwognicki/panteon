@@ -1,0 +1,9 @@
+{
+  "name": "@panteon/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["base.json", "node.json", "react.json"],
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

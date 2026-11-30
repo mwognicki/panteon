@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@panteon/eslint-config": "workspace:*",
+    "@panteon/prettier-config": "workspace:*",
+    "@panteon/typescript-config": "workspace:*",
     "turbo": "^2.11.9"
   },
   "packageManager": "pnpm@12.19.0"
