@@ -2,6 +2,12 @@
 
 Entry point for agentic work in `apps/gateway/`.
 
+Start at the root [AGENTS.md](../../AGENTS.md) for workspace boundaries, architecture ownership, and documentation scope.
+
+## Local Purpose
+
+NestJS gateway exposing a GraphQL API over HTTP. Serves as the hosted entry point to Panteon's agent application. Non-domain machinery (health, config, GraphQL wiring) lives in `infrastructure/`; domain-specific modules live in `app/`.
+
 ## Module Structure
 
 - **`AppModule`** — domain-specific modules. Each module owns both application logic and GraphQL resolvers for that domain.
@@ -24,11 +30,17 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 - **Test only remarkable changes.** Scaffold, boilerplate, and framework wiring do not need tests.
 - **Tests protect project-authored behavior, not framework behavior.** Do not test that NestJS dependency injection works or that Apollo Server starts.
 - **A test is warranted when:** domain logic changes, a contract changes, or a bug fix needs regression coverage.
-- **No manual linting.** The pre-push hook runs `lint --fix` automatically. Do not run lint by hand.
+- **No manual linting.** Lint runs automatically on push via the pre-push hook. Do not run lint by hand.
 
-## Pre-Push Hook
+## Commands
 
-`.git/hooks/pre-push` runs `pnpm lint --fix` for the gateway workspace. If lint fails after auto-fix, the push is rejected. Fix the code and retry.
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start in watch mode |
+| `pnpm build` | Production build via `nest build` |
+| `pnpm test` | Run Vitest suite |
+| `pnpm typecheck` | TypeScript check without emit |
+| `pnpm lint` | ESLint check (auto-fix on pre-push) |
 
 ## Entry Points
 
@@ -36,5 +48,11 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 |---|---|
 | `src/main.ts` | Bootstrap with env-based port configuration |
 | `src/main.module.ts` | Root module importing AppModule + InfrastructureModule |
-| `src/app/app.module.ts` | Domain module container (currently empty) |
+| `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure container with GraphQL wiring |
+
+## Config
+
+Environment variables loaded via `@nestjs/config`:
+
+- `PORT` — HTTP server port (default: 3000)
