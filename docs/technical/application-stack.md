@@ -24,3 +24,7 @@ These choices support the [agent experience](../functional/agent-experience.md) 
 ## Extension support
 
 The application must support plugins for additional functionality. The plugin interface, discovery, loading, lifecycle, and integration boundaries are deferred technical decisions; no mechanism or SDK is selected here. Product intent lives in the [agent experience](../functional/agent-experience.md#plugins).
+
+## Documentation site
+
+Use Docusaurus to publish the project documentation. Update documentation regularly as the product and its technical contracts evolve, and deploy the site to a static hosting service such as GitHub Pages. The hosting destination and publication workflow remain to be selected.
