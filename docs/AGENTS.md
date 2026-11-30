@@ -8,6 +8,10 @@
 | Dependency references | [references/README.md](references/README.md) | Non-obvious version-specific integration findings |
 | Operations | [operations/README.md](operations/README.md) | Setup, deployment, acceptance, and recovery procedures |
 
+## ADR selection
+
+Follow the documentation scope in the root guidance. Initial stack choices belong in technical specifications; feature requirements belong in functional specifications. An ADR is for architectural reasoning with context, rationale, alternatives, or trade-offs, not a mandatory receipt for every maintainer choice. Avoid duplicating the same decision across documents.
+
 ## ADR contract
 
 Keep ADRs and letter-suffixed companion notes in one flat directory with stable filenames: `NNNN-short-title.md` and `NNNNA-short-title.md`. Continue numbering without reuse. A companion note names its parent in `related`; it does not implicitly amend or supersede it.

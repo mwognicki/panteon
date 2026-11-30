@@ -15,7 +15,7 @@ Panteon supports its maintainer's personal and professional work through AI agen
 
 | Specification | Scope |
 |---|---|
-| [Agent experience](agent-experience.md) | Chat, history, tools and MCP, provider and prompt configuration, memory, and additional communication channels |
+| [Agent experience](agent-experience.md) | Chat, history, plugins, tools and MCP, provider and prompt configuration, memory, and additional communication channels |
 | [Application access](application-access.md) | Gateway, hybrid iPhone client, Android and desktop portability, and deployment flexibility |
 
 The experience is deliberately scoped to the maintainer's needs. Additional user flows and capabilities require explicit product decisions.

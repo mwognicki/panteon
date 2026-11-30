@@ -21,3 +21,7 @@ The agent supports persistent memory backed by vector database retrieval, so rel
 ## Additional communication channels
 
 The user can interact with the agent through communication channels beyond the application, such as Telegram. The channel list, account connection flows, and relationship between channel conversations and application history require further specification.
+
+## Plugins
+
+The user can extend Panteon by writing plugins when additional functionality is needed. Plugin support provides room for future capabilities without specifying a fixed catalog. The implementation model will be decided later.

@@ -1,6 +1,6 @@
 # Application stack
 
-The approved stack is recorded in [ADR 0003](../adr/0003-gateway-persistence-providers-and-client-stack.md).
+These are the initial maintainer-selected technologies.
 
 | Area | Choice | Responsibility |
 |---|---|---|
@@ -14,3 +14,7 @@ The approved stack is recorded in [ADR 0003](../adr/0003-gateway-persistence-pro
 Chakra UI remains a candidate for the component library. Additional TanStack libraries and hybrid application packaging require further decisions.
 
 These choices support the [agent experience](../functional/agent-experience.md) and [application access](../functional/application-access.md) specifications. Detailed schemas and integration contracts belong in focused technical specifications as they are defined.
+
+## Extension support
+
+The application must support plugins for additional functionality. The plugin interface, discovery, loading, lifecycle, and integration boundaries are deferred technical decisions; no mechanism or SDK is selected here. Product intent lives in the [agent experience](../functional/agent-experience.md#plugins).
