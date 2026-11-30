@@ -8,6 +8,8 @@ import { GraphQLModule } from "@nestjs/graphql";
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
+      graphiql: true,
+      introspection: true,
     }),
     HealthModule,
   ],
