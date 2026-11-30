@@ -53,6 +53,4 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 
 ## Config
 
-Environment variables loaded via `@nestjs/config`:
-
-- `PORT` — HTTP server port (default: 3000)
+Environment variables loaded via `@nestjs/config`. See `.env.example` for the current set; extend the sample when adding new configuration options.

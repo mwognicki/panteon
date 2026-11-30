@@ -4,6 +4,7 @@
     "module": "commonjs",
     "target": "ES2022",
     "verbatimModuleSyntax": false,
+    "strictPropertyInitialization": false,
     "noEmit": false,
     "outDir": "./dist",
     "rootDir": "./src",

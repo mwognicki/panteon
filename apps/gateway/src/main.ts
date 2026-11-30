@@ -13,7 +13,7 @@ async function bootstrap(): Promise<void> {
   );
   app.enableShutdownHooks();
   const config = app.get(ConfigService);
-  const port = config.get<number>("app.port", 3000);
+  const port = config.getOrThrow<number>("app.port");
   await app.listen(port);
 }
 
