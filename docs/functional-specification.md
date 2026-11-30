@@ -1,0 +1,23 @@
+# Functional specification
+
+## Purpose and actor
+
+Panteon supports its maintainer's personal and professional work through AI agents. The primary user interacts with agents from an iPhone and gives them tasks using services available in a private environment.
+
+## Core capabilities
+
+- A gateway provides access to the agent application.
+- Agents carry out work using connected tools and MCP services.
+- An iPhone application provides the mobile interaction surface.
+- Private connectivity includes services accessible only through the Tailscale VPN.
+
+The experience is deliberately scoped to the maintainer's needs. Additional user flows and capabilities require explicit product decisions.
+
+## Vocabulary
+
+| Term | Meaning |
+|---|---|
+| Gateway | Hosted entry point to the agent application |
+| Agent workload | Execution environment in which an agent performs work |
+| Mobile application | The user's iPhone interface to Panteon |
+| MCP service | A connected service exposing capabilities to agents through MCP |

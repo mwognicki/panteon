@@ -1,0 +1,28 @@
+# Agent entry point
+
+Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and agent workloads, with an iPhone application and private access through Tailscale. Product intent lives in [README.md](README.md) and the [functional specification](docs/functional-specification.md).
+
+## Working agreement
+
+- Follow `maintainer-interaction` for every interaction. The maintainer owns architecture; execute named work and stop at the instruction boundary. An instruction-driven run uses one instruction per commit.
+- Start research here, then follow relevant area guidance. Skills live in `.agents/skills/`; `.codex/skills` and `.opencode/skills` are relative symlinks to that shared directory.
+- Record essential architectural decisions in `docs/adr/` with maintainer approval before implementation. Explicitly dictated decisions constitute approval; proposals remain pending until approved.
+- Keep stack choices in repository guidance and ADRs, outside reusable skills.
+
+## Workspace boundaries
+
+Product code is primarily TypeScript. Use `apps/` for runnable applications, `packages/` for reusable libraries and shared tooling, and `infra/` for infrastructure. Do not add language-first directories or scaffold future members. The workspace convention is recorded in [ADR 0002](docs/adr/0002-workspace-and-documentation-conventions.md).
+
+| Entry point | Purpose |
+|---|---|
+| [docs/AGENTS.md](docs/AGENTS.md) | Specifications, decisions, references, and operational documentation |
+| [Functional specification](docs/functional-specification.md) | Product capabilities and vocabulary |
+| [Technical specification index](docs/technical/README.md) | Technical contracts and architectural boundaries |
+
+## Guidance boundaries
+
+This file is a research entry point and high-level map. Area and application guidance owns local purpose, commands, contracts, and conventions. Add an `AGENTS.md` when an area or member lands; leaf and utility directories need none. Update affected guidance in the same change when ownership, paths, or durable conventions change.
+
+Document existing structure rather than proposed applications. Keep deployment status, acceptance evidence, outstanding operational work, versions, and progress reports out of guidance; use source configuration, technical specifications, and operations documents as appropriate. Link to detailed material rather than copying it here.
+
+This repository is public. Guidance and documentation must be self-contained and must not name private source projects, link to their paths, or expose their internal details.
