@@ -447,9 +447,9 @@ taxonomy produces long names without adding information.
 - Inside the platform realm, prefer `support` over `platform_support`.
 - Inside a tenant-owned support module, prefer `handler` over
   `tenant_support_handler` when no other handler category shares that scope.
-- Inside the `lockster` namespace, prefer the `backend` workload over
-  `lockster-backend`; prefer its `backend-db` dependency over
-  `lockster-backend-postgres` when the resource kind already establishes that
+- Inside the `example` namespace, prefer the `backend` workload over
+  `example-backend`; prefer its `backend-db` dependency over
+  `example-backend-postgres` when the resource kind already establishes that
   the dependency is a database.
 - Inside the `users` package, prefer `ProfilePicture` over
   `UserProfilePicture` unless the shorter name collides with another profile

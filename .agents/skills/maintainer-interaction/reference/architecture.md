@@ -52,7 +52,7 @@ Heuristic: if a change would be hard to reverse cheaply, it's architectural.
 
 An agent may draft an ADR or contract and send it for review — but does not self-approve it.
 
-### Eventer override: dictated decisions are signed off
+### Maintainer override: dictated decisions are signed off
 
 The maintainer dictates decisions in this project. Two flows, two ADR statuses:
 

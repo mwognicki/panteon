@@ -27,9 +27,9 @@ As long as the agent communicates the important things it's doing, the maintaine
 8. **Recognize taxonomy paranoia.** This is the maintainer's term for
    repeating qualifiers already established by the surrounding boundary. A
    role in the platform realm is `support`, not `platform_support`; a `backend`
-   workload in the `lockster` namespace is not `lockster-backend`; that
+   workload in the `example` namespace is not `example-backend`; that
    workload's database can be `backend-db`, not
-   `lockster-backend-postgres`. When the maintainer flags taxonomy paranoia,
+   `example-backend-postgres`. When the maintainer flags taxonomy paranoia,
    remove inherited taxonomy while preserving qualifiers needed to distinguish
    siblings at the call site. `architecture-best-practices` owns the general
    naming rule.
