@@ -15,6 +15,7 @@ Panteon supports its maintainer's personal and professional work through AI agen
 
 | Specification | Scope |
 |---|---|
+| [Calendar reminders](calendar-reminders.md) | Scheduled reminders and their delivery |
 | [Agent experience](agent-experience.md) | Chat, history, plugins, tools and MCP, provider and prompt configuration, memory, and additional communication channels |
 | [Application access](application-access.md) | Gateway, hybrid iPhone client, Android and desktop portability, and deployment flexibility |
 

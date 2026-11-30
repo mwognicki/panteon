@@ -6,6 +6,7 @@ Product code is primarily TypeScript. Workspace placement is defined in the root
 
 | Specification | Scope |
 |---|---|
+| [Scheduling](scheduling.md) | Scheduling constraints for calendar reminders |
 | [Application stack](application-stack.md) | NestJS gateway, GraphQL API, PostgreSQL persistence, Qdrant memory, OpenAI-compatible providers, and TanStack frontend |
 
 Plugin implementation, package managers, task runners, detailed gateway/mobile protocols, hybrid packaging, and the UI component library require further maintainer decisions.
