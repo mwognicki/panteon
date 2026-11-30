@@ -14,6 +14,12 @@ The specific tool catalog and the user flows for managing connections require fu
 
 The user can configure inference providers and system prompts to tailor the agent's behavior. Provider-specific settings and the scope of prompt configuration require further specification.
 
+### Model configurations and task selection
+
+The user can define multiple model configurations with their own model names, rather than being restricted to an application-defined catalog. These configurations associate the chosen model with a configured inference provider.
+
+For each task, the user can select a model from their configured options. This applies to coding, support, personal assistance, and other agent tasks, allowing different work to use different models.
+
 ## Memory
 
 The agent supports persistent memory backed by vector database retrieval, so relevant information can inform later interactions. Memory is a distinct capability from conversation history. What is remembered, how it is retrieved, and how the user manages it require further specification.
