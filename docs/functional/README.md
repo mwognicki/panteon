@@ -1,4 +1,4 @@
-# Functional specification
+# Functional specification entry point
 
 ## Purpose and actor
 
@@ -21,3 +21,5 @@ The experience is deliberately scoped to the maintainer's needs. Additional user
 | Agent workload | Execution environment in which an agent performs work |
 | Mobile application | The user's iPhone interface to Panteon |
 | MCP service | A connected service exposing capabilities to agents through MCP |
+
+Add links here when focused functional specifications are written. Keep technical contracts in the [technical specifications](../technical/README.md), decision rationale in ADRs, and deployment procedures in operations.

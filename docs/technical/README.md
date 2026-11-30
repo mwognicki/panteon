@@ -4,4 +4,4 @@ The gateway is hosted on Kubernetes and agents execute inside Kubernetes workloa
 
 Product code is primarily TypeScript, with workspace boundaries recorded in [ADR 0002](../adr/0002-workspace-and-documentation-conventions.md). Frameworks, package managers, task runners, storage, and gateway/mobile protocols require separate maintainer decisions.
 
-Add links here when technical contracts are specified. Keep product behavior in the [functional specification](../functional-specification.md), decision rationale in ADRs, and deployment procedures in operations.
+Add links here when technical contracts are specified. Keep product behavior in the [functional specification](../functional/README.md), decision rationale in ADRs, and deployment procedures in operations.

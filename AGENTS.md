@@ -1,6 +1,6 @@
 # Agent entry point
 
-Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and agent workloads, with an iPhone application and private access through Tailscale. Product intent lives in [README.md](README.md) and the [functional specification](docs/functional-specification.md).
+Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and agent workloads, with an iPhone application and private access through Tailscale. Product intent lives in [README.md](README.md) and the [functional specification](docs/functional/README.md).
 
 ## Working agreement
 
@@ -16,7 +16,7 @@ Product code is primarily TypeScript. Use `apps/` for runnable applications, `pa
 | Entry point | Purpose |
 |---|---|
 | [docs/AGENTS.md](docs/AGENTS.md) | Specifications, decisions, references, and operational documentation |
-| [Functional specification](docs/functional-specification.md) | Product capabilities and vocabulary |
+| [Functional specification](docs/functional/README.md) | Product capabilities and vocabulary |
 | [Technical specification index](docs/technical/README.md) | Technical contracts and architectural boundaries |
 
 ## Guidance boundaries
