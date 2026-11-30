@@ -1,0 +1,47 @@
+# Web Application Guidance
+
+Entry point for agentic work in `apps/web/`.
+
+Start at the root [AGENTS.md](../../AGENTS.md) for workspace boundaries, architecture ownership, and documentation scope.
+
+## Local Purpose
+
+React web frontend for Panteon. Built with Vite and TanStack Start (file-based routing), styled with Chakra UI v3.
+
+## Module Structure
+
+- **`routes/`** — Page-level route components. File names map to URL paths via TanStack Router conventions.
+- **`components/`** — Reusable UI components.
+- **`hooks/`** — Custom React hooks.
+- **`lib/`** — Utility functions and helpers.
+
+## Naming Conventions
+
+Follow TypeScript best practices. Use kebab-case for directories and PascalCase for React component files.
+
+## Testing Philosophy
+
+- **Test only remarkable changes.** Scaffold and boilerplate do not need tests.
+- **Tests protect project-authored behavior, not framework behavior.**
+- **A test is warranted when:** domain logic changes, a contract changes, or a bug fix needs regression coverage.
+- **No manual linting.** Lint runs automatically on push via the pre-push hook.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start Vite dev server |
+| `pnpm build` | Production build |
+| `pnpm preview` | Preview production build |
+| `pnpm test` | Run Vitest suite |
+| `pnpm typecheck` | TypeScript check without emit |
+| `pnpm lint` | ESLint check (auto-fix on pre-push) |
+
+## Entry Points
+
+| File | Purpose |
+|---|---|
+| `vite.config.ts` | Vite + TanStack Start plugin configuration |
+| `src/router.tsx` | TanStack Router bootstrap with generated route tree |
+| `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
+| `src/routes/index.tsx` | Landing page (`/`) |
