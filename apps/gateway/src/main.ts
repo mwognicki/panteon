@@ -1,7 +1,7 @@
-import { MainModule } from "@panteon/gateway/main.module";
 import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
+import { MainModule } from "@panteon/gateway/main.module";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(MainModule);
@@ -17,4 +17,4 @@ async function bootstrap(): Promise<void> {
   await app.listen(port);
 }
 
-bootstrap();
+void bootstrap();

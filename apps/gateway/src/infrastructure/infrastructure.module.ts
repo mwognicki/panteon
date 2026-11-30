@@ -1,7 +1,7 @@
-import { HealthModule } from "@panteon/gateway/infrastructure/health/health.module";
 import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { Module } from "@nestjs/common";
 import { GraphQLModule } from "@nestjs/graphql";
+import { HealthModule } from "@panteon/gateway/infrastructure/health/health.module";
 
 @Module({
   imports: [
