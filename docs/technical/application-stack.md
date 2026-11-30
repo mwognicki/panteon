@@ -15,6 +15,12 @@ Chakra UI remains a candidate for the component library. Additional TanStack lib
 
 These choices support the [agent experience](../functional/agent-experience.md) and [application access](../functional/application-access.md) specifications. Detailed schemas and integration contracts belong in focused technical specifications as they are defined.
 
+## Workspace tooling and tests
+
+- Use pnpm for package management.
+- Use Turborepo for workspace task orchestration.
+- Use Vitest for every application that has tests and is supported by Vitest, including NestJS applications.
+
 ## Extension support
 
 The application must support plugins for additional functionality. The plugin interface, discovery, loading, lifecycle, and integration boundaries are deferred technical decisions; no mechanism or SDK is selected here. Product intent lives in the [agent experience](../functional/agent-experience.md#plugins).
