@@ -9,7 +9,7 @@ ARG PANTEON_BUILD_NUMBER
 ARG PANTEON_SOURCE_SHA
 RUN PANTEON_BUILD_NUMBER=$PANTEON_BUILD_NUMBER \
     PANTEON_SOURCE_SHA=$PANTEON_SOURCE_SHA \
-    pnpm --filter @panteon/gateway build
+    pnpm turbo run build --filter=@panteon/gateway
 RUN pnpm --filter @panteon/gateway exec tsc --project tsconfig.migrations.json
 RUN pnpm --filter @panteon/gateway deploy --prod /runtime
 

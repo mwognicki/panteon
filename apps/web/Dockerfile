@@ -9,7 +9,7 @@ ARG PANTEON_BUILD_NUMBER
 ARG PANTEON_SOURCE_SHA
 RUN PANTEON_BUILD_NUMBER=$PANTEON_BUILD_NUMBER \
     PANTEON_SOURCE_SHA=$PANTEON_SOURCE_SHA \
-    pnpm --filter @panteon/web build
+    pnpm turbo run build --filter=@panteon/web
 
 FROM node:22-bookworm-slim AS runtime
 ENV NODE_ENV=production

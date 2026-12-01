@@ -28,11 +28,20 @@ const METADATA =
     null,
     2,
   ) + "\n";
-const OUTPUT = process.argv[2];
+const OUTPUTS =
+  process.argv[2] === "--apps"
+    ? [
+        "apps/gateway/src/build-metadata.json",
+        "apps/web/public/build-metadata.json",
+        "apps/mobile/public/build-metadata.json",
+      ]
+    : process.argv.slice(2);
 
-if (OUTPUT) {
-  mkdirSync(dirname(OUTPUT), { recursive: true });
-  writeFileSync(OUTPUT, METADATA);
+if (OUTPUTS.length) {
+  for (const output of OUTPUTS) {
+    mkdirSync(dirname(output), { recursive: true });
+    writeFileSync(output, METADATA);
+  }
 } else {
   process.stdout.write(METADATA);
 }

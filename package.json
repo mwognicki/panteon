@@ -11,6 +11,7 @@
     "turbo": "^2.11.9"
   },
   "scripts": {
+    "build-metadata": "node scripts/build-metadata.ts --apps",
     "build:metadata": "node scripts/build-metadata.ts",
     "docs:start": "pnpm --filter @panteon/docs start",
     "docs:build": "pnpm --filter @panteon/docs build",
