@@ -57,4 +57,4 @@ Environment variables loaded via `@nestjs/config`. See `.env.example` for the cu
 
 ## Container runtime
 
-The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [container operations](../../docs/operations/containers.md) for build inputs and runtime commands.
+The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.

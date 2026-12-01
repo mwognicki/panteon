@@ -46,4 +46,4 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 
 ## Container runtime
 
-Nitro packages the SSR server and public assets into `.output/`. See [ADR 0006](../../docs/adr/0006-web-node-runtime.md) for the runtime decision and [container operations](../../docs/operations/containers.md) for image commands.
+Nitro packages the SSR server and public assets into `.output/`. See [ADR 0006](../../docs/adr/0006-web-node-runtime.md) for the runtime decision and [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
