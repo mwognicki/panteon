@@ -12,6 +12,8 @@ A fresh Panteon deployment has no users. On first start the gateway creates one 
 - If a primary administrator already exists, nothing happens.
 - Otherwise one is created from `USERS_DEFAULT_EMAIL` and `USERS_DEFAULT_PASSWORD`.
 
-Set those variables before the first start. If `USERS_DEFAULT_PASSWORD` is unset, a random password is generated and printed to the log once; it cannot be recovered, only reset.
+Set those variables before the first start. If `USERS_DEFAULT_PASSWORD` is unset, a random password is generated and printed to the log once; it cannot be recovered.
 
-After first sign-in, change the password and remove `USERS_DEFAULT_PASSWORD` from the environment.
+## Passwords
+
+Passwords are stored as Argon2 hashes, never in plain text.
