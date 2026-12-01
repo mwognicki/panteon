@@ -13,12 +13,6 @@ Panteon deliberately keeps a hard split between the backend (this gateway) and t
 
 The gateway is built with [NestJS](https://nestjs.com/). It exposes an HTTP and GraphQL API and owns all application logic and persistence. Frontends render UI and call the API; they do not contain business logic.
 
-## What it provides
-
-- An HTTP and GraphQL API for the Panteon clients
-- A health endpoint for uptime checks
-- A PostgreSQL-backed data store for application data
-
 ## Running it
 
 The gateway is a single service. You point it at a PostgreSQL database with environment variables and start it. See [Configuration](./configuration) for every variable and [Bootstrap](./users) for how the first administrator account is created.
