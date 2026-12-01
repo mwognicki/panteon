@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_panteon_docs=self.webpackChunk_panteon_docs||[]).push([["747"],{7093(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"default"}')}}]);
