@@ -15,6 +15,18 @@ export class UserEntity extends BaseEntity {
   password: string;
 
   @Property({
+    nullable: true,
+    length: 128,
+  })
+  firstname?: string;
+
+  @Property({
+    nullable: true,
+    length: 128,
+  })
+  lastname?: string;
+
+  @Property({
     type: "boolean",
     default: false,
   })
