@@ -1,0 +1,66 @@
+---
+sidebar_position: 3
+title: Persistence
+---
+
+# Persistence
+
+Panteon stores application data in PostgreSQL.
+
+## Requirements
+
+- PostgreSQL 18, with the `pgvector` extension available. Vector search is used for agent memory, so a plain PostgreSQL instance without `pgvector` is not sufficient for full functionality.
+
+:::note Development on Neon
+The gateway is currently developed against [Neon](https://neon.tech/)'s managed PostgreSQL. Neon works, but without the `pgvector` extension. A self-hosted PostgreSQL 18 with `pgvector` remains the reference setup.
+:::
+
+## Running Postgres with Docker Compose
+
+A minimal local setup with the `pgvector` extension installed:
+
+```yaml
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: panteon
+      POSTGRES_USER: panteon
+      POSTGRES_PASSWORD: panteon
+    ports:
+      - "5432:5432"
+    volumes:
+      - panteon-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panteon"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  panteon-pgdata:
+```
+
+Then point the gateway at it:
+
+```
+PG_HOST=localhost
+PG_PORT=5432
+PG_DATABASE=panteon
+PG_USERNAME=panteon
+PG_PASSWORD=panteon
+```
+
+See [Configuration](./configuration) for the full variable list, including TLS settings.
+
+## What you provide
+
+- A database and a role the gateway can connect with.
+- Connection details and TLS settings, via the variables listed in [Configuration](./configuration).
+- A schema managed by the application's migrations, applied at deploy time.
+
+Schema migrations ship with the release and are applied with the bundled migration command as part of deployment. Do not edit the schema by hand.
+
+## Backups
+
+The gateway holds all durable state in this database. Include it in your regular backup schedule; there is no separate state store to back up.

@@ -8,6 +8,11 @@ on:
       - 'apps/docs/**'
       - 'pnpm-lock.yaml'
       - 'package.json'
+      - 'pnpm-workspace.yaml'
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write

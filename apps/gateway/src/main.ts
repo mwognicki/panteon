@@ -1,6 +1,7 @@
 import { Logger, ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
+import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import { MainModule } from "@panteon/gateway/main.module";
 
 async function bootstrap(): Promise<void> {
@@ -12,6 +13,8 @@ async function bootstrap(): Promise<void> {
     }),
   );
   app.enableShutdownHooks();
+  const users = app.get(UsersService);
+  await users.createPrimaryUser();
   const config = app.get(ConfigService);
   const port = config.getOrThrow<number>("app.port");
   await app.listen(port);

@@ -1,0 +1,15 @@
+---
+sidebar_position: 2
+title: Request context
+---
+
+# Request context
+
+Each request carries a context object for the duration of the request, provided by `@medibloc/nestjs-request-context` and extended by the gateway.
+
+It carries:
+
+- **`id`** — a per-request identifier. Useful for correlating logs.
+- **`postTransactionActions`** — the queue drained after commit by the [unit of work](./unit-of-work).
+
+Code anywhere in the request call stack can read the current context without it being passed through every function signature. Outside a request, there is no context — accessing it throws, which is why bootstrap code cannot use these helpers.

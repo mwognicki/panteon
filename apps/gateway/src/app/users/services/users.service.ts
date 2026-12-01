@@ -1,0 +1,110 @@
+import { EntityRepository } from "@mikro-orm/core";
+import { InjectRepository } from "@mikro-orm/nestjs";
+import { Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
+import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
+
+@Injectable()
+export class UsersService {
+  private readonly logger = new Logger(UsersService.name);
+
+  constructor(
+    private readonly configService: ConfigService,
+    @InjectRepository(UserEntity)
+    private readonly usersRepository: EntityRepository<UserEntity>,
+  ) {}
+
+  // @llm This runs outside any request context at application bootstrap, so it cannot
+  // rely on the global unit-of-work interceptor and manages its own forked transaction instead.
+  async createPrimaryUser() {
+    const fork = this.usersRepository.getEntityManager().fork();
+
+    await fork.begin();
+
+    try {
+      const aggregatedByPrimary = await this.aggregateByIsPrimary(
+        fork.getRepository(UserEntity),
+      );
+      if (aggregatedByPrimary.true >= 1) {
+        this.logger.log(`🧑‍🦲Primary user exists, skipping...`);
+        await fork.rollback();
+        return;
+      }
+
+      const password = this.configService.get<string>(
+        "users.defaultPassword",
+        StringUtils.random(
+          this.configService.getOrThrow<number>("users.defaultPasswordLength"),
+          true,
+          true,
+          true,
+          true,
+        ),
+      );
+      if (!password) {
+        this.logger.warn("Password password resolved to undefined");
+        await fork.rollback();
+        return;
+      }
+      const email = this.configService.getOrThrow<string>("users.defaultEmail");
+      const created = await this.create(
+        email,
+        password,
+        true,
+        true,
+        fork.getRepository(UserEntity),
+      );
+      await fork.commit();
+      this.logger.log(
+        `🧑‍🦲New primary user created! Email: ${email}, id: ${created.id}, password: ${password}`,
+      );
+    } catch (error) {
+      await fork.rollback();
+      this.logger.error(error);
+    }
+  }
+
+  async create(
+    email: string,
+    password: string,
+    isPrimary = false,
+    force = false,
+    repository?: EntityRepository<UserEntity>,
+  ) {
+    repository = repository ?? this.usersRepository;
+    const passwordHash = await StringUtils.hash(password);
+
+    if (!force) {
+      // check the counts for primary and non-primary
+      const aggregatedByIsPrimary = await this.aggregateByIsPrimary(repository);
+
+      if (isPrimary) {
+        if (aggregatedByIsPrimary.true > 0) {
+          throw new Error("Only one primary user is allowed");
+        }
+      } else {
+        if (aggregatedByIsPrimary.true < 1) {
+          throw new Error("At least one primary user is required");
+        }
+      }
+    }
+
+    return repository.create({
+      email,
+      password: passwordHash,
+      isPrimary,
+    });
+  }
+
+  private async aggregateByIsPrimary(
+    repository?: EntityRepository<UserEntity>,
+  ) {
+    repository = repository ?? this.usersRepository;
+    const aggregates = await repository.countBy("isPrimary");
+    return {
+      true: aggregates["true"] ?? 0,
+      false: aggregates["false"] ?? 0,
+    };
+  }
+}

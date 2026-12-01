@@ -1,0 +1,10 @@
+{
+  "label": "Internals",
+  "position": 90,
+  "link": {
+    "type": "generated-index",
+    "title": "Internals",
+    "description": "How Panteon works under the hood. Implementation detail for developers auditing or contributing to the codebase; not required for operating or using the product. These details can change without notice.",
+    "slug": "/internals"
+  }
+}
