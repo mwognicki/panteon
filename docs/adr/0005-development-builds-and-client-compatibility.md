@@ -11,7 +11,7 @@ related: []
 
 # Development builds and client compatibility
 
-Approval: agreed decisions approved by maintainer dictation on 2026-12-01 during PT-4 refinement. Open questions below remain unapproved and must be resolved before dependent implementation.
+Approval: decisions approved by maintainer dictation on 2026-12-01 during PT-4 refinement, including the subsequent registry, tagging, build counter, platform, and version API decisions.
 
 ## Context
 
@@ -25,7 +25,7 @@ The original PT-4 scope included release automation and deployment environments.
 
 Use pull requests targeting `main`. Run the Gateway test suite whenever such a pull request is opened or synchronized. Gateway is the only application whose tests are included in this pipeline. Do not manually run linting or typecheck the documentation site.
 
-Build and publish gateway and web container images on pushes to `main`, including merges. Use GitHub Container Registry (GHCR). Add the application Dockerfiles as part of PT-4; do not make formal releases a prerequisite for image delivery.
+Build and publish gateway and web container images on pushes to `main`, including merges. Use GitHub Container Registry (GHCR) with public image visibility. Target Linux AMD64 (`linux/amd64`) initially. Add the application Dockerfiles as part of PT-4; do not make formal releases a prerequisite for image delivery.
 
 Helm charts, deployments, and environment rollout configuration are outside this issue. Defer automated release tooling, generated changelogs, and formal GitHub Releases until there is a concrete need.
 
@@ -33,7 +33,11 @@ Helm charts, deployments, and environment rollout configuration are outside this
 
 Use the version shape `0.0.0-dev.N` before MVP, where `N` identifies the development build. The three numeric components are major, minor, and patch; `dev.N` is the prerelease portion.
 
-Clients and gateway must expose enough version information to assess compatibility. The exact counter allocation, retry behavior, shared build metadata mechanism, and additional image tags are open implementation decisions, not approved by this record.
+Assign one shared development version to the artifacts of each main delivery workflow run. Use an increasing workflow build counter for `N`. Retries of the same run retain its version; a new run receives a new number, including when rebuilding the same commit.
+
+Publish each image with its development version tag and a commit SHA tag. Images built from `main` also receive the moving `latest` tag. Do not publish a `main` tag. Version tags distinguish workflow runs; commit SHA tags identify source and may be republished when a new run rebuilds that commit. Retries reuse their existing tags.
+
+Clients and gateway must expose enough version information to assess compatibility. Expose the gateway application version and source SHA through a small GraphQL query. Implement that query in PT-22, outside PT-4; the delivery foundation supplies its build metadata.
 
 ### Client compatibility
 
@@ -48,7 +52,7 @@ For example, against gateway `1.3.5`, web `1.3.x` and mobile `1.x.x` meet the po
 
 These are Panteon's explicit compatibility rules, including during major version zero. They are not an inference that all SemVer major-zero versions are compatible. While the numeric base remains `0.0.0`, prerelease build differences alone cannot identify incompatibility.
 
-Until MVP, treat compatibility checks as advisory. Temporary glitches and compatibility deviations are expected. A mismatch may be reported for diagnosis but must not block client access, builds, publication, or deployment. This exception does not make failed tests or failed container builds successful.
+Until MVP, treat compatibility checks as advisory and show a nonblocking warning in clients when a mismatch is detected. Temporary glitches and compatibility deviations are expected. A mismatch must not block client access, builds, publication, or deployment. This exception does not make failed tests or failed container builds successful.
 
 ## Rationale
 
@@ -70,16 +74,10 @@ Different compatibility granularity reflects client update costs: web clients ca
 ## Consequences
 
 - Main builds produce development artifacts rather than stable release promises.
-- Clients need embedded version metadata and the gateway needs an accessible version contract; those are subsequent implementation slices.
+- Clients need embedded version metadata. The gateway GraphQL version query is separately tracked and excluded from PT-4; client warning integration depends on that API becoming available.
+- Public containers can be pulled without registry credentials. Container contents must be suitable for public distribution.
+- AMD64 is the initial container target; other architectures require a later extension.
+- `latest` is a convenience pointer, not a reproducible build identity. Use the development version to identify a specific workflow build.
 - Version comparisons cannot prove behavior is compatible. Expected pre-MVP deviations remain diagnosable rather than blocking.
 - Container delivery does not deploy the application. Deployment remains separately authorized work.
 - The pre-MVP tolerance and formal release strategy must be revisited at MVP. MVP does not by itself mandate version `1.0.0`.
-
-## Open decisions
-
-- How `N` is allocated and shared across artifacts, including the treatment of retries and rebuilds of the same commit.
-- Additional source-identity or moving image tags and their update rules.
-- The concrete gateway version API and client presentation of advisory mismatches.
-- Registry package visibility and target container platforms.
-
-Resolve these with the maintainer before the corresponding implementation slice. This record does not implicitly approve the earlier recommendations on shared counters, retry reuse, or additional tags.
