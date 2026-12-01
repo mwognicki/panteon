@@ -42,11 +42,6 @@ export class UsersService {
           true,
         ),
       );
-      if (!password) {
-        this.logger.warn("Password password resolved to undefined");
-        await fork.rollback();
-        return;
-      }
       const email = this.configService.getOrThrow<string>("users.defaultEmail");
       const created = await this.create(
         email,

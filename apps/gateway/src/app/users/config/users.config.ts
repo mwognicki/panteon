@@ -1,18 +1,24 @@
-import { registerAs } from "@nestjs/config";
+import {z} from "zod";
+import {registerConfig} from "@panteon/gateway/shared/utils/config.utils";
 
-function resolveDefaultPassword(envValue?: string|null) {
-    const stringValue = String(envValue ?? "").trim();
-    if(stringValue.length === 0) {
-        return undefined
-    } else if(stringValue.length < 8) {
-        throw new Error("Default password must be at least 8 characters long");
-    } else {
-        return stringValue;
-    }
+export interface IUsersConfig {
+    defaultEmail: string;
+    defaultPassword?: string;
+    defaultPasswordLength: number;
 }
 
-export default registerAs('users', () => ({
-    defaultEmail: process.env.USERS_DEFAULT_EMAIL ?? "admin@panteon.local",
-    defaultPassword: resolveDefaultPassword(process.env.USERS_DEFAULT_PASSWORD),
-    defaultPasswordLength: parseInt(process.env.USERS_DEFAULT_PASSWORD_LENGTH ?? "24", 10)
-}))
+const USER_SCHEMA = z.object({
+    USERS_DEFAULT_EMAIL: z.email().default("admin@panteon.local"),
+    // Empty/whitespace means "generate a random password" — normalize to unset.
+    USERS_DEFAULT_PASSWORD: z.preprocess(
+        (value) => (typeof value === "string" && value.trim().length === 0 ? undefined : value),
+        z.string().trim().min(8).max(128).optional(),
+    ),
+    USERS_DEFAULT_PASSWORD_LENGTH: z.coerce.number().min(8).max(128).default(24),
+}).transform((env): IUsersConfig => ({
+    defaultEmail: env.USERS_DEFAULT_EMAIL,
+    defaultPassword: env.USERS_DEFAULT_PASSWORD,
+    defaultPasswordLength: env.USERS_DEFAULT_PASSWORD_LENGTH
+}));
+
+export default registerConfig("users", USER_SCHEMA);
