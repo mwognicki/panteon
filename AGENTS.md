@@ -18,6 +18,7 @@ Product code is primarily TypeScript. Use `apps/` for runnable applications, `pa
 | [docs/AGENTS.md](docs/AGENTS.md) | Specifications, decisions, references, and operational documentation |
 | [Functional specification](docs/functional/README.md) | Product capabilities and vocabulary |
 | [Technical specification index](docs/technical/README.md) | Technical contracts and architectural boundaries |
+| [Web application](apps/web/AGENTS.md) | React web frontend for Panteon |
 | [Gateway application](apps/gateway/AGENTS.md) | NestJS gateway: entry point to the agent application |
 | [Mobile application](apps/mobile/AGENTS.md) | React mobile frontend: static build, Capacitor-ready |
 
