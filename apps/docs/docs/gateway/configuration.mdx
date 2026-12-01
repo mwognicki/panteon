@@ -36,3 +36,14 @@ Used once, to create the first administrator account on a fresh deployment. See 
 | `USERS_DEFAULT_PASSWORD_LENGTH` | Length of the generated password, used only when `USERS_DEFAULT_PASSWORD` is unset | `24` |
 
 If `USERS_DEFAULT_PASSWORD` is unset, a random password of `USERS_DEFAULT_PASSWORD_LENGTH` characters is printed to the log on first start and cannot be recovered later.
+
+## Authentication
+
+Both secrets are required with no default; the gateway refuses to start if either is missing. Use long, random, distinct values per environment. See [Authentication](./authentication).
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `ACCESS_TOKEN_SECRET` | Secret used to sign access tokens | none (required) |
+| `REFRESH_TOKEN_SECRET` | Secret used to sign refresh tokens | none (required) |
+| `ACCESS_TOKEN_EXPIRES_IN` | Access token lifetime (e.g. `15m`) | `15m` |
+| `REFRESH_TOKEN_EXPIRES_IN` | Refresh token lifetime (e.g. `7d`) | `7d` |

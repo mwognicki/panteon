@@ -1,0 +1,38 @@
+---
+sidebar_position: 5
+title: Authentication
+---
+
+# Authentication
+
+The gateway authenticates clients with JWT bearer tokens over GraphQL. There are two mutations: `loginWithPassword` to obtain a token pair, and `refreshAccessToken` to exchange a refresh token for a new pair.
+
+## Login
+
+`loginWithPassword` takes `{ email, password }` and returns an `AuthenticationTokensObject`:
+
+| Field | Meaning |
+|---|---|
+| `accessToken` | Short-lived JWT to send as `Authorization: Bearer <token>` |
+| `refreshToken` | Long-lived JWT used only to obtain a new pair |
+| `tokenType` | Always `Bearer` |
+| `expiresIn` | Access token lifetime in seconds, derived from the signed token |
+
+The password is checked against the stored Argon2 hash. On success the caller receives both tokens; on failure the mutation returns an unauthorized error.
+
+## Refreshing
+
+`refreshAccessToken` takes `{ refreshToken }` and returns the same `AuthenticationTokensObject`. It does not require an access token. The refresh token is verified against its own secret; an expired, malformed or wrongly-signed refresh token yields an unauthorized error.
+
+Access tokens carry the user's `id` (`sub`) and `email`, and the email is re-checked against the database on every authenticated request. If the account's email changed since the token was issued, the token is rejected — rotate tokens after an email change by logging in again.
+
+Refresh tokens are self-contained and cannot be revoked individually. They live for `REFRESH_TOKEN_EXPIRES_IN` and are re-issued on every refresh.
+
+## Protecting operations
+
+Resolvers that act on the authenticated user are annotated with the `@AuthUser()` decorator. It verifies the bearer token and attaches the resolved user to the request context; resolvers then read it via the shared context helpers. Public operations (`loginWithPassword`, `refreshAccessToken`) carry no such annotation.
+
+## Limitations
+
+- No logout or revocation endpoint; a refresh token remains valid until it expires.
+- No roles or additional scopes — authentication proves identity only.

@@ -11,5 +11,6 @@ It carries:
 
 - **`id`** — a per-request identifier. Useful for correlating logs.
 - **`postTransactionActions`** — the queue drained after commit by the [unit of work](./unit-of-work).
+- **`user`** — the authenticated user (`{ id, email }`) on requests that carry a valid access token; unset otherwise. Set by the JWT strategy after it verifies the token and re-checks the account. Resolvers read it via the shared context helpers.
 
 Code anywhere in the request call stack can read the current context without it being passed through every function signature. Outside a request, there is no context — accessing it throws, which is why bootstrap code cannot use these helpers.

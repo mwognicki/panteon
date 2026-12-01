@@ -1,4 +1,4 @@
-import { EntityRepository } from "@mikro-orm/core";
+import { EntityRepository, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -92,6 +92,10 @@ export class UsersService {
 
   async getById(id: string) {
     return this.usersRepository.findOneOrFail({ id });
+  }
+
+  async findOne(where: FilterQuery<UserEntity>) {
+    return this.usersRepository.findOne(where);
   }
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
