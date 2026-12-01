@@ -6,6 +6,7 @@
     "build": "nest build",
     "dev": "nest start --watch",
     "lint": "eslint --config eslint.config.mjs ./src --fix",
+    "pre-push": "true",
     "migrate": "ts-node -r tsconfig-paths/register src/migrate.ts",
     "migrate:sync": "ts-node -r tsconfig-paths/register src/migrate.ts && ts-node -r tsconfig-paths/register src/sync.ts",
     "start": "nest start",
