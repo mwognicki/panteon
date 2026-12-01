@@ -2,15 +2,14 @@ import { UnauthorizedException } from "@nestjs/common";
 import { CommandHandler, ICommandHandler } from "@nestjs/cqrs";
 import { IAuthenticationTokens } from "@panteon/gateway/infrastructure/auth/auth.types";
 import { AuthService } from "@panteon/gateway/infrastructure/auth/services/auth.service";
+import { Operation } from "@panteon/gateway/shared/cqrs/operation";
 
 export interface ILoginWithPasswordDto {
   email: string;
   password: string;
 }
 
-export class LoginWithPassword {
-  constructor(public readonly dto: ILoginWithPasswordDto) {}
-}
+export class LoginWithPassword extends Operation<ILoginWithPasswordDto> {}
 
 @CommandHandler(LoginWithPassword)
 export class LoginWithPasswordHandler implements ICommandHandler<
