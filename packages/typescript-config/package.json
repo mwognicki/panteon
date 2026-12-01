@@ -5,5 +5,9 @@
   "files": ["base.json", "node.json", "react.json"],
   "peerDependencies": {
     "typescript": "^5.0.0"
-  }
+  },
+  "devDependencies": {
+    "@panteon/prettier-config": "workspace:*"
+  },
+  "prettier": "@panteon/prettier-config"
 }

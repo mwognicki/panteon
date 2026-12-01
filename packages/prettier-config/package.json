@@ -2,5 +2,8 @@
   "name": "@panteon/prettier-config",
   "version": "0.0.0",
   "private": true,
-  "main": "index.json"
+  "main": "index.json",
+  "dependencies": {
+    "prettier": "^3.9.6"
+  }
 }

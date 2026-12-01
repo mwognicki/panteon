@@ -14,5 +14,6 @@
     "docs:start": "pnpm --filter @panteon/docs start",
     "docs:build": "pnpm --filter @panteon/docs build"
   },
-  "packageManager": "pnpm@12.19.0"
+  "packageManager": "pnpm@12.19.0",
+  "prettier": "@panteon/prettier-config"
 }
