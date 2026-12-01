@@ -5,8 +5,6 @@ import { ConfigService } from "@nestjs/config";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
-const PRIMARY_PASSWORD_LENGTH = 24;
-
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
@@ -34,7 +32,13 @@ export class UsersService {
 
       const password = this.configService.get<string>(
         "users.defaultPassword",
-        StringUtils.random(PRIMARY_PASSWORD_LENGTH, true, true, true, true),
+        StringUtils.random(
+          this.configService.getOrThrow<number>("users.defaultPasswordLength"),
+          true,
+          true,
+          true,
+          true,
+        ),
       );
       if (!password) {
         this.logger.warn("Password password resolved to undefined");
