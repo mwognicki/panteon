@@ -6,10 +6,7 @@ import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 
 @Module({
-  imports: [
-    MikroOrmModule.forFeature([UserEntity]),
-    ConfigModule.forFeature(usersConfig),
-  ],
+  imports: [MikroOrmModule.forFeature([UserEntity]), ConfigModule.forFeature(usersConfig)],
   providers: [UsersService],
 })
 export class UsersModule {}

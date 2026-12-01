@@ -20,9 +20,7 @@ export class UnitOfWorkService {
     const context = RequestContext.get<AppRequestContext>();
 
     try {
-      const result = await this.entityManager.transactional(() =>
-        lastValueFrom(work.handle()),
-      );
+      const result = await this.entityManager.transactional(() => lastValueFrom(work.handle()));
 
       for (const action of context.drainPostTransactionActions()) {
         this.eventBus.publish(action);

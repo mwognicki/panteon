@@ -20,10 +20,7 @@ export class StringUtils {
     if (lowercase) chars += this._LOWERCASE;
     if (uppercase) chars += this._UPPERCASE;
     if (specialChars) chars += this._SPECIAL_CHARS + this._DIGITS; // @todo Better way to enhance likelihood of digits
-    return Array.from(
-      { length },
-      () => chars[Math.floor(randomInt(0, chars.length))],
-    ).join("");
+    return Array.from({ length }, () => chars[Math.floor(randomInt(0, chars.length))]).join("");
   }
 
   static async hash(value: string): Promise<string> {
