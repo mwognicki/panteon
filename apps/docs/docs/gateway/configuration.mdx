@@ -32,7 +32,7 @@ Used once, to create the first administrator account on a fresh deployment. See 
 | Variable | Meaning | Default |
 |---|---|---|
 | `USERS_DEFAULT_EMAIL` | Email for the primary user | `admin@panteon.local` |
-| `USERS_DEFAULT_PASSWORD` | Password for the primary user | random string, logged once at startup |
+| `USERS_DEFAULT_PASSWORD` | Password for the primary user. Must be at least 8 characters long if set | random string, logged once at startup |
 | `USERS_DEFAULT_PASSWORD_LENGTH` | Length of the generated password, used only when `USERS_DEFAULT_PASSWORD` is unset | `24` |
 
-If `USERS_DEFAULT_PASSWORD` is set it must be at least 8 characters long. If it is unset, a random password of `USERS_DEFAULT_PASSWORD_LENGTH` characters is printed to the log on first start and cannot be recovered later.
+If `USERS_DEFAULT_PASSWORD` is unset, a random password of `USERS_DEFAULT_PASSWORD_LENGTH` characters is printed to the log on first start and cannot be recovered later.

@@ -14,6 +14,10 @@ A fresh Panteon deployment has no users. On first start the gateway creates one 
 
 Set those variables before the first start. If `USERS_DEFAULT_PASSWORD` is set it must be at least 8 characters long. If it is unset, a random password of `USERS_DEFAULT_PASSWORD_LENGTH` characters is generated and printed to the log once; it cannot be recovered.
 
+:::caution
+The generated password is printed **once**, at first startup, and is never shown again. Capture the log line when the deployment starts; if you miss it, the password cannot be retrieved again.
+:::
+
 ## Passwords
 
 Passwords are stored as Argon2 hashes, never in plain text.

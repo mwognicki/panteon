@@ -15,6 +15,8 @@ export class UsersService {
     private readonly usersRepository: EntityRepository<UserEntity>,
   ) {}
 
+  // @llm This runs outside any request context at application bootstrap, so it cannot
+  // rely on the global unit-of-work interceptor and manages its own forked transaction instead.
   async createPrimaryUser() {
     const fork = this.usersRepository.getEntityManager().fork();
 
