@@ -10,4 +10,14 @@ export class UserObject extends EntityInterface {
 
   @Field(() => Boolean)
   isPrimary: boolean;
+
+  @Field({
+    nullable: true,
+  })
+  firstname?: string;
+
+  @Field({
+    nullable: true,
+  })
+  lastname?: string;
 }
