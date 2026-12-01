@@ -6,13 +6,14 @@ The idea is similar to OpenClaw or Open Harness, with a more closed, deliberatel
 
 ## Core experience
 
-Panteon has two central parts:
+Panteon has three central parts:
 
 - **Gateway:** a self-hosted gateway running on Kubernetes, with agent work carried out inside Kubernetes workloads.
+- **Web UI:** a browser-based interface for managing the platform and interacting with agents.
 - **iPhone application:** a mobile application for interacting with agents and accessing their work from an iPhone.
 
 ## Private access
 
-Panteon operates behind a Tailscale VPN. The gateway, agent workloads, and mobile experience belong to that private environment, where agents can use connected tools and MCP services, including services available only within the VPN.
+Panteon is designed to operate behind a Tailscale VPN. The gateway, agent workloads, and mobile experience are intended to belong to that private environment, where agents can use connected tools and MCP services, including services available only within the VPN.
 
 The goal is an agent application tailored to everyday personal and professional work, with private access to the services it needs and room to optimize the experience around those needs.
