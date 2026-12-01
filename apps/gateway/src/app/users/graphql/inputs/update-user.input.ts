@@ -1,6 +1,6 @@
 import { Field, InputType } from "@nestjs/graphql";
 import { IUpdateUserDto } from "@panteon/gateway/app/users/cqrs/commands/update-user";
-import { IsOptional, IsString, MinLength } from "class-validator";
+import { IsOptional, IsString, MaxLength, MinLength } from "class-validator";
 
 @InputType()
 export class UpdateUserInput implements IUpdateUserDto {
@@ -10,6 +10,7 @@ export class UpdateUserInput implements IUpdateUserDto {
   @IsOptional()
   @IsString()
   @MinLength(3)
+  @MaxLength(128)
   firstname?: string | null;
 
   @Field(() => String, {
@@ -18,5 +19,6 @@ export class UpdateUserInput implements IUpdateUserDto {
   @IsOptional()
   @IsString()
   @MinLength(3)
+  @MaxLength(128)
   lastname?: string | null;
 }
