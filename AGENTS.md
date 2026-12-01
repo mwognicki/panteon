@@ -19,6 +19,7 @@ Product code is primarily TypeScript. Use `apps/` for runnable applications, `pa
 | [Functional specification](docs/functional/README.md) | Product capabilities and vocabulary |
 | [Technical specification index](docs/technical/README.md) | Technical contracts and architectural boundaries |
 | [Gateway application](apps/gateway/AGENTS.md) | NestJS gateway: entry point to the agent application |
+| [Mobile application](apps/mobile/AGENTS.md) | React mobile frontend: static build, Capacitor-ready |
 
 ## Guidance boundaries
 
