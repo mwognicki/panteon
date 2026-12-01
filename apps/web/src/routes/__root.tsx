@@ -1,12 +1,7 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { system } from "@panteon/web/theme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  createRootRoute,
-  HeadContent,
-  Outlet,
-  Scripts,
-} from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 

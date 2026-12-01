@@ -23,9 +23,7 @@ export class UsersService {
     await fork.begin();
 
     try {
-      const aggregatedByPrimary = await this.aggregateByIsPrimary(
-        fork.getRepository(UserEntity),
-      );
+      const aggregatedByPrimary = await this.aggregateByIsPrimary(fork.getRepository(UserEntity));
       if (aggregatedByPrimary.true >= 1) {
         this.logger.log(`🧑‍🦲Primary user exists, skipping...`);
         await fork.rollback();
@@ -92,9 +90,7 @@ export class UsersService {
     });
   }
 
-  private async aggregateByIsPrimary(
-    repository?: EntityRepository<UserEntity>,
-  ) {
+  private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {
     repository = repository ?? this.usersRepository;
     const aggregates = await repository.countBy("isPrimary");
     return {

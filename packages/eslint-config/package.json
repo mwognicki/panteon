@@ -23,5 +23,9 @@
     "eslint-plugin-unused-imports": "^4.0.0",
     "prettier": "^3.0.0",
     "typescript-eslint": "^8.0.0"
-  }
+  },
+  "devDependencies": {
+    "@panteon/prettier-config": "workspace:*"
+  },
+  "prettier": "@panteon/prettier-config"
 }

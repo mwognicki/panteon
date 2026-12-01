@@ -12,7 +12,9 @@
   },
   "scripts": {
     "docs:start": "pnpm --filter @panteon/docs start",
-    "docs:build": "pnpm --filter @panteon/docs build"
+    "docs:build": "pnpm --filter @panteon/docs build",
+    "lint": "pnpm turbo run lint"
   },
-  "packageManager": "pnpm@12.19.0"
+  "packageManager": "pnpm@12.19.0",
+  "prettier": "@panteon/prettier-config"
 }
