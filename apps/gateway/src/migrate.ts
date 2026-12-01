@@ -11,4 +11,4 @@ async function bootstrap(): Promise<void> {
   process.exit(0);
 }
 
-bootstrap();
+void bootstrap();

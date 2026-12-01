@@ -1,4 +1,6 @@
+import { Opt } from "@mikro-orm/core";
 import { PrimaryKey, Property } from "@mikro-orm/decorators/legacy";
+import { DateUtils } from "@panteon/gateway/shared/utils/date.utils";
 import { UuidUtils } from "@panteon/gateway/shared/utils/uuid.utils";
 
 export abstract class BaseEntity {
@@ -7,9 +9,14 @@ export abstract class BaseEntity {
   })
   id: string = UuidUtils.v4();
 
-  @Property()
-  createdAt: Date = new Date();
+  @Property({
+    onCreate: () => DateUtils.now(),
+  })
+  createdAt: Date & Opt;
 
-  @Property({ onUpdate: () => new Date() })
-  updatedAt: Date = new Date();
+  @Property({
+    onCreate: () => DateUtils.now(),
+    onUpdate: () => DateUtils.now(),
+  })
+  updatedAt: Date & Opt;
 }
