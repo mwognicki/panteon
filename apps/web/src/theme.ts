@@ -6,8 +6,8 @@ export const system = createSystem(
     theme: {
       tokens: {
         fonts: {
-          body: { value: "system-ui, sans-serif" },
-          heading: { value: "system-ui, sans-serif" },
+          body: { value: '"Google Sans", system-ui, sans-serif' },
+          heading: { value: '"Google Sans", system-ui, sans-serif' },
         },
       },
     },
