@@ -7,9 +7,15 @@ title: Gateway overview
 
 The gateway is the entry point to Panteon. It serves the API the clients talk to, and runs on your infrastructure, behind your network.
 
+## Why a separate backend
+
+Panteon deliberately keeps a hard split between the backend (this gateway) and the frontend clients. The two are built separately and talk only over the API. This is an old-fashioned split, and it is a deliberate choice: collapsing the two into one framework — for example, doing everything through the server side of a full-stack frontend framework — makes every client harder to build. When the backend is its own service with a stable contract, adding a new client (a mobile app, a different web frontend, a script) means writing a new frontend, not untangling an existing one. That flexibility is the reason the split exists.
+
+The gateway is built with [NestJS](https://nestjs.com/). It exposes an HTTP and GraphQL API and owns all application logic and persistence. Frontends render UI and call the API; they do not contain business logic.
+
 ## What it provides
 
-- An HTTP and GraphQL API for the Panteon web and mobile apps
+- An HTTP and GraphQL API for the Panteon clients
 - A health endpoint for uptime checks
 - A PostgreSQL-backed data store for application data
 
