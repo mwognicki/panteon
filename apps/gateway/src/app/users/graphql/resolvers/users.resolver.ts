@@ -1,7 +1,9 @@
 import { CommandBus } from "@nestjs/cqrs";
 import { Args, Mutation, Resolver } from "@nestjs/graphql";
+import { UpdateUser } from "@panteon/gateway/app/users/cqrs/commands/update-user";
 import { UpdateUserEmail } from "@panteon/gateway/app/users/cqrs/commands/update-user-email";
 import { UpdateUserPassword } from "@panteon/gateway/app/users/cqrs/commands/update-user-password";
+import { UpdateUserInput } from "@panteon/gateway/app/users/graphql/inputs/update-user.input";
 import { UpdateUserEmailInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-email.input";
 import { UpdateUserPasswordInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-password.input";
 import { AuthUser } from "@panteon/gateway/infrastructure/auth/decorators/auth-user";
@@ -32,5 +34,15 @@ export class UsersResolver {
     dto: UpdateUserEmailInput,
   ) {
     return this.commandBus.execute(new UpdateUserEmail(dto));
+  }
+
+  @Mutation(() => Boolean)
+  async updateUser(
+    @Args(`updateUserInput`, {
+      type: () => UpdateUserInput,
+    })
+    dto: UpdateUserInput,
+  ) {
+    return this.commandBus.execute(new UpdateUser(dto));
   }
 }

@@ -6,3 +6,8 @@ export interface IUpdateUserPassword {
 export interface IUpdateUserEmail {
   email: string;
 }
+
+export interface IUpdateUser {
+  firstname?: string | null;
+  lastname?: string | null;
+}

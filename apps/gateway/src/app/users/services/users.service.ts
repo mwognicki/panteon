@@ -94,6 +94,10 @@ export class UsersService {
     return this.usersRepository.findOneOrFail({ id });
   }
 
+  update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
+    this.usersRepository.assign(user, payload);
+  }
+
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
     const isMatch = await StringUtils.verify(oldPassword, user.password);
     if (!isMatch) {

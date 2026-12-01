@@ -10,11 +10,13 @@ export abstract class BaseEntity {
   id: string = UuidUtils.v4();
 
   @Property({
+    type: "timestamptz",
     onCreate: () => DateUtils.now(),
   })
   createdAt: Date & Opt;
 
   @Property({
+    type: "timestamptz",
     onCreate: () => DateUtils.now(),
     onUpdate: () => DateUtils.now(),
   })
