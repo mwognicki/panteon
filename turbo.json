@@ -20,6 +20,9 @@
     },
     "typecheck": {
       "dependsOn": ["^build"]
+    },
+    "pre-push": {
+      "dependsOn": ["lint", "typecheck"]
     }
   }
 }
