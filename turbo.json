@@ -4,16 +4,16 @@
     "pnpm-lock.yaml",
     "scripts/build-metadata.ts"
   ],
-  "globalEnv": [
-    "CI",
-    "GITHUB_ACTIONS",
-    "GITHUB_RUN_NUMBER",
-    "GITHUB_SHA",
-    "PANTEON_BUILD_NUMBER",
-    "PANTEON_SOURCE_SHA"
-  ],
   "tasks": {
     "build": {
+      "env": [
+        "CI",
+        "GITHUB_ACTIONS",
+        "GITHUB_RUN_NUMBER",
+        "GITHUB_SHA",
+        "PANTEON_BUILD_NUMBER",
+        "PANTEON_SOURCE_SHA"
+      ],
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", "out/**", "generated/**"]

@@ -20,7 +20,7 @@
       "cache": true
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": []
     },
     "typecheck": {
       "dependsOn": ["^build"]
