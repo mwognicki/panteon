@@ -5,7 +5,10 @@ node_modules/
 # Build outputs
 dist/
 out/
+.output/
+.nitro/
 generated/
+compiled-migrations/
 apps/gateway/src/build-metadata.json
 apps/web/public/build-metadata.json
 apps/mobile/public/build-metadata.json

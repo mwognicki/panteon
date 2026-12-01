@@ -5,4 +5,5 @@ allowBuilds:
   '@apollo/protobufjs': true
   '@swc/core': true
   argon2: true
+  esbuild: true
   'core-js': true

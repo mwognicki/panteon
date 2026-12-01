@@ -31,6 +31,7 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `pnpm dev` | Start Vite dev server |
 | `pnpm build` | Production build |
 | `pnpm preview` | Preview production build |
+| `pnpm start` | Run Nitro's production Node server from `.output/` |
 | `pnpm test` | Run Vitest suite |
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
@@ -42,3 +43,7 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
 | `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
+
+## Container runtime
+
+Nitro packages the SSR server and public assets into `.output/`. See [ADR 0006](../../docs/adr/0006-web-node-runtime.md) for the runtime decision and [container operations](../../docs/operations/containers.md) for image commands.
