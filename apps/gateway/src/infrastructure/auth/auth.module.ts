@@ -24,13 +24,7 @@ import { JwtStrategy } from "@panteon/gateway/infrastructure/auth/services/jwt.s
     }),
     UsersModule,
   ],
-  providers: [
-    AuthService,
-    JwtStrategy,
-    GraphqlJwtGuard,
-    ...AuthCommands,
-    ...AuthResolvers,
-  ],
+  providers: [AuthService, JwtStrategy, GraphqlJwtGuard, ...AuthCommands, ...AuthResolvers],
   exports: [AuthService],
 })
 export class AuthModule {}
