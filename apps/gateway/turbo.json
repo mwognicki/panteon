@@ -13,6 +13,12 @@
       "cache": false
     },
     "lint": {},
+    "sync": {
+      "dependsOn": ["^build"],
+      "outputs": ["migrations/**"],
+      "persistent": false,
+      "cache": true
+    },
     "test": {
       "dependsOn": ["^build"]
     },
