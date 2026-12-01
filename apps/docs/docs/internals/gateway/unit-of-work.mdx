@@ -1,0 +1,34 @@
+---
+sidebar_position: 1
+title: Unit of work
+---
+
+# Unit of work
+
+Every request the gateway handles runs inside a single database transaction. Code written against the usual request-scoped patterns does not open or close transactions explicitly — the gateway does it once per request.
+
+## How it works
+
+1. A global interceptor wraps every incoming request.
+2. The handler runs inside an `EntityManager.transactional` block bound to the current request context.
+3. Any code resolved inside the handler shares that transaction and connection.
+4. On success the transaction commits. On any error, it rolls back.
+
+## Post-transaction actions
+
+Some work must only happen once the write is durable — typically publishing an event. The request carries a queue for exactly this:
+
+- Register an action on the request context during the handler.
+- After the transaction commits, the unit of work drains the queue and publishes each action to the in-process event bus (`@nestjs/cqrs`).
+- If the transaction fails, the queue is discarded and nothing is published.
+
+This removes the common failure mode of emitting "it happened" before the database has accepted it.
+
+## Opting out
+
+Work that runs outside a request — application bootstrap, one-off setup — has no interceptor to rely on. It manages its own transaction explicitly. The primary-user bootstrap at startup is the reference example: it forks the entity manager and commits or rolls back itself.
+
+## Consequences
+
+- Long-running work inside a handler holds a database transaction open. Keep handlers short.
+- Events are not persisted. A crash after commit but before delivery loses them; delivery guarantees are at-most-once within the process.

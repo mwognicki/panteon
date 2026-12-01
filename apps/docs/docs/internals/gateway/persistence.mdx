@@ -1,0 +1,29 @@
+---
+sidebar_position: 3
+title: Persistence internals
+---
+
+# Persistence internals
+
+Operator-facing database setup is covered in [Persistence](../../gateway/persistence). This page describes how the gateway uses the database internally.
+
+## ORM wiring
+
+- MikroORM with the PostgreSQL driver, configured in `main.module.ts` from `postgres.config.ts`.
+- Entities are auto-loaded from modules that register them with `MikroOrmModule.forFeature`.
+- Entities use the legacy decorator metadata provider (`ReflectMetadataProvider` from `@mikro-orm/decorators/legacy`) rather than the `defineEntity` style.
+
+## Schema management
+
+- Migrations are TypeScript files under `apps/gateway/migrations/`, generated from the entity diff and committed.
+- `pnpm sync` generates a migration; `pnpm migrate` applies pending migrations; `pnpm sync:check` is a drift check whose current implementation still writes the generated file, so it is not a pure dry run.
+- `sync` rewrites a schema snapshot file (`migrations/.snapshot-<db>.json`) which is intentionally gitignored; the generated migrations are the durable record.
+- Migrations run in transactions; the table `mikro_orm_migrations` tracks what has been applied.
+
+## Base entity
+
+All entities extend an internal base providing a UUID primary key, plus `created_at` / `updated_at` timestamps maintained by the ORM.
+
+## Primary-user bootstrap
+
+At startup — before the HTTP listener binds — the gateway creates a single primary administrator if none exists. It runs outside the request context and therefore manages its own forked transaction. The generated password, when not supplied via environment, is logged once at startup and cannot be recovered afterwards.
