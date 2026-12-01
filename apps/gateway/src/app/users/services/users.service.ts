@@ -90,6 +90,27 @@ export class UsersService {
     });
   }
 
+  async getById(id: string) {
+    return this.usersRepository.findOneOrFail({ id });
+  }
+
+  async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
+    const isMatch = await StringUtils.verify(oldPassword, user.password);
+    if (!isMatch) {
+      throw new Error(`Invalid credentials`);
+    }
+    const newPasswordHash = await StringUtils.hash(newPassword);
+    this.usersRepository.assign(user, {
+      password: newPasswordHash,
+    });
+  }
+
+  updateEmail(user: UserEntity, newEmail: string) {
+    this.usersRepository.assign(user, {
+      email: newEmail,
+    });
+  }
+
   private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {
     repository = repository ?? this.usersRepository;
     const aggregates = await repository.countBy("isPrimary");
