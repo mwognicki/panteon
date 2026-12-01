@@ -6,6 +6,9 @@ node_modules/
 dist/
 out/
 generated/
+apps/gateway/src/build-metadata.json
+apps/web/public/build-metadata.json
+apps/mobile/public/build-metadata.json
 *.tsbuildinfo
 
 # Environment
