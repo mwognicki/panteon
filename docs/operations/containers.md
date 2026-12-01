@@ -40,4 +40,26 @@ docker run --rm --env-file /path/to/gateway.env -p 3000:3000 \
 
 The database must be reachable from the container. `localhost` inside a container is not the host database. The gateway starts only after its configured database is available and the schema is migrated. Container startup does not automatically migrate the database. Check `GET /health` after startup.
 
-Publishing and deployments are separate steps; building an image does not perform either operation.
+## Publishing from main
+
+The `Publish Images` workflow builds and publishes both applications on pushes to `main`. It can also be dispatched manually against `main`; runs selected against another branch skip publishing. It uses the repository's `GITHUB_TOKEN` with package write permission, so no additional registry secret is required for repository-linked packages.
+
+Images are named `ghcr.io/<owner>/<repository>-gateway` and `ghcr.io/<owner>/<repository>-web`, with lowercase repository names. Each run publishes:
+
+- `0.0.0-dev.N`, where `N` is the delivery workflow run number shared by both images.
+- `sha-<full-commit-sha>`, identifying the source commit.
+- `latest`, promoted from the built image digest only if the source commit is still the current `main` commit.
+
+Retries retain the run number. A new manual run allocates a new number, even for the same commit. Rebuilding the same commit can replace its SHA tag; use the version tag or digest to identify a particular run. Main publishing runs are serialized with `queue: max`, allowing up to 100 pending runs instead of replacing earlier pending runs. Re-running an older commit does not roll `latest` back to that commit. Gateway and web publish independently; a failed image build is not promoted, and the other image can succeed.
+
+Buildx caches intermediate layers in GitHub Actions with separate gateway and web scopes. Container builds receive the same run number and commit SHA used by the shared metadata job. The workflow targets only `linux/amd64` and does not deploy the images or create formal releases.
+
+GitHub documents the queue behavior in [workflow concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency#example-queueing-multiple-pending-runs).
+
+### First publication: public package visibility
+
+GitHub creates new container packages as private, even when the source repository is public. After the first successful publication, open each package's **Package settings**, then **Change visibility**, and select **Public**. Do this for both application packages. The source label links each package to the repository but does not make it public. Existing public packages retain their visibility on subsequent pushes. See [GitHub's visibility instructions](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility).
+
+Confirm public access by pulling the version tag from a Docker client without GHCR credentials. For an existing package that was published outside this repository's workflow, grant this repository access under **Manage Actions access** before publishing with `GITHUB_TOKEN`.
+
+Publishing and deployments are separate steps; this workflow publishes without deploying.
