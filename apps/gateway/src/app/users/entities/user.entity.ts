@@ -1,3 +1,4 @@
+import { Opt } from "@mikro-orm/core";
 import { Entity, Property } from "@mikro-orm/decorators/legacy";
 import { BaseEntity } from "@panteon/gateway/shared/postgres/base.entity";
 
@@ -12,4 +13,10 @@ export class UserEntity extends BaseEntity {
 
   @Property()
   password: string;
+
+  @Property({
+    type: "boolean",
+    default: false,
+  })
+  isPrimary: boolean & Opt;
 }

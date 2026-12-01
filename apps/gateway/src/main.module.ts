@@ -1,14 +1,17 @@
+import { RequestContextModule } from "@medibloc/nestjs-request-context";
 import { ReflectMetadataProvider } from "@mikro-orm/decorators/legacy";
 import { MikroOrmModule } from "@mikro-orm/nestjs";
 import { PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
+import { CqrsModule } from "@nestjs/cqrs";
 import { GraphQLModule } from "@nestjs/graphql";
 import { AppModule } from "@panteon/gateway/app/app.module";
 import appConfig from "@panteon/gateway/config/app.config";
 import postgresConfig from "@panteon/gateway/config/postgres.config";
 import { InfrastructureModule } from "@panteon/gateway/infrastructure/infrastructure.module";
+import { AppRequestContext } from "@panteon/gateway/shared/context/app.request-context";
 
 @Module({
   imports: [
@@ -21,6 +24,11 @@ import { InfrastructureModule } from "@panteon/gateway/infrastructure/infrastruc
       autoSchemaFile: true,
       graphiql: true,
       introspection: true,
+    }),
+    CqrsModule.forRoot(),
+    RequestContextModule.forRoot({
+      contextClass: AppRequestContext,
+      isGlobal: true,
     }),
     MikroOrmModule.forRootAsync({
       imports: [ConfigModule.forFeature(postgresConfig)],
