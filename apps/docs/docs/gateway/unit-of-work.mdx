@@ -1,0 +1,33 @@
+---
+sidebar_position: 3
+title: Unit of work
+---
+
+# Unit of work
+
+Every request that reaches the gateway runs inside a single database transaction, exposed as `UnitOfWorkModule` in `src/infrastructure/unit-of-work/`.
+
+## How it works
+
+1. `UnitOfWorkInterceptor` is registered as a global `APP_INTERCEPTOR`.
+2. It delegates to `UnitOfWorkService.run`, which wraps the handler in `EntityManager.transactional`.
+3. The transaction is bound to the current request context, so everything resolved inside the handler shares the same connection.
+4. On success the transaction commits; on any error it rolls back.
+
+## Post-transaction actions
+
+Domain logic often needs to emit events only once the write is durable. `AppRequestContext` carries a queue of `IEvent` objects for that purpose.
+
+- `addPostTransactionAction(event)` enqueues an event.
+- The unit of work drains the queue and publishes each event to the `@nestjs/cqrs` `EventBus` **after** the transaction commits.
+- If the transaction fails, the queue is discarded and nothing is published.
+
+This keeps "we wrote it" and "we announced it" from diverging. Handlers that need to react to a committed change should use `addPostTransactionAction`, not a direct `EventBus.publish` from inside the request path.
+
+## Request context
+
+`AppRequestContext` (`src/shared/context/app.request-context.ts`) is provided by `@medibloc/nestjs-request-context`, registered globally in `main.module.ts`. It carries the request's `id` and the post-transaction action queue.
+
+## Scope
+
+The interceptor applies to every request, including health checks. The transaction is opened before the handler runs; keep handlers that do not touch the database cheap.

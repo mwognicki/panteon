@@ -1,0 +1,45 @@
+---
+sidebar_position: 4
+title: Users and bootstrap
+---
+
+# Users and bootstrap
+
+The gateway seeds a single primary user on first start so a fresh deployment is usable without a separate provisioning step.
+
+## Primary user bootstrap
+
+`UsersService.createPrimaryUser()` runs once, before the HTTP listener binds, from `src/main.ts`. It:
+
+1. Opens a forked entity manager transaction.
+2. Counts users flagged `isPrimary`. If one exists, it does nothing.
+3. Otherwise creates one with the configured credentials and marks it primary.
+
+Only one primary user is allowed; the check and the insert run in the same transaction.
+
+If bootstrap fails, the error is logged and the gateway continues to start. A deployment without a primary user stays up but is not operable — check the logs after first boot.
+
+## Configuration
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `USERS_DEFAULT_EMAIL` | Email for the primary user | `admin@panteon.local` |
+| `USERS_DEFAULT_PASSWORD` | Password for the primary user | a random 24-character string generated at boot |
+
+When `USERS_DEFAULT_PASSWORD` is set it must be at least 8 characters; shorter values fail configuration loading. When it is unset, the generated password is logged once at startup and cannot be recovered.
+
+## Passwords
+
+Passwords are hashed with Argon2 (`argon2` package) via `StringUtils.hash` / `StringUtils.verify`. Plain-text passwords are never stored.
+
+## User model
+
+`users` table, via `UserEntity` (`src/app/users/entities/user.entity.ts`):
+
+| Column | Notes |
+|---|---|
+| `id` | UUID primary key |
+| `email` | Unique |
+| `password` | Argon2 hash |
+| `is_primary` | `true` for the bootstrap user |
+| `created_at` / `updated_at` | Managed by the base entity |

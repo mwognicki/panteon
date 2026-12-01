@@ -1,0 +1,37 @@
+---
+sidebar_position: 1
+title: Gateway overview
+---
+
+# Gateway
+
+The gateway is the NestJS application that hosts the Panteon API. It is the single entry point between clients and the agent runtime: a GraphQL endpoint for application-facing contracts, an HTTP surface for infrastructure concerns, and the host for persistence and application modules.
+
+## Stack
+
+- **Framework:** NestJS 12
+- **API:** GraphQL via `@nestjs/graphql` (Apollo driver), alongside a small REST surface for infrastructure endpoints
+- **Persistence:** PostgreSQL via MikroORM 7
+- **Orchestration:** `CqrsModule` for commands/queries and in-process events
+- **Runtime:** Node.js, TypeScript
+
+## Request shape
+
+1. An HTTP request arrives at the Nest application.
+2. `APP_INTERCEPTOR` wraps it in a unit of work: one database transaction.
+3. GraphQL resolvers or controllers run inside that transaction.
+4. Domain modules may queue post-transaction actions (events) on the request context.
+5. On success the transaction commits and queued actions are published to the event bus. On failure the actions are discarded with the rollback.
+
+Health checks (`GET /health`, GraphQL `health` query) report `{ status: "ok" }` and do not touch domain state.
+
+## Module layout
+
+| Path | Responsibility |
+|---|---|
+| `src/app/` | Domain-facing modules (e.g. `users`) |
+| `src/infrastructure/` | Non-domain machinery: health, unit of work |
+| `src/config/` | Environment-backed configuration namespaces |
+| `src/shared/` | Cross-cutting primitives (base entity, request context, small utilities) |
+
+See [Persistence](./persistence) for the database layer and [Unit of work](./unit-of-work) for the transaction and event pipeline.
