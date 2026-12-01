@@ -26,6 +26,10 @@ pnpm-debug.log*
 # Cache
 .eslintcache
 .prettiercache
+.tanstack/
+
+# IDE
+.idea/
 
 # Coverage
 coverage/
