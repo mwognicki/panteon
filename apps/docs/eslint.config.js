@@ -2,7 +2,7 @@ import panteonConfig from "@panteon/eslint-config";
 
 export default [
   {
-    ignores: [".docusaurus/**"],
+    ignores: [".docusaurus/**", "build/**"],
   },
   ...panteonConfig,
   {
