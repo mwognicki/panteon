@@ -14,5 +14,5 @@ function resolveDefaultPassword(envValue?: string|null) {
 export default registerAs('users', () => ({
     defaultEmail: process.env.USERS_DEFAULT_EMAIL ?? "admin@panteon.local",
     defaultPassword: resolveDefaultPassword(process.env.USERS_DEFAULT_PASSWORD),
-    defaultPasswordLength: parseInt(process.env.USERS_DEFAULT_PASSWORD_LENGTH ?? "24")
+    defaultPasswordLength: parseInt(process.env.USERS_DEFAULT_PASSWORD_LENGTH ?? "24", 10)
 }))
