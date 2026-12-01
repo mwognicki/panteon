@@ -11,8 +11,8 @@
     "turbo": "^2.11.9"
   },
   "scripts": {
-    "docs:start": "pnpm --filter docs start",
-    "docs:build": "pnpm --filter docs build"
+    "docs:start": "pnpm --filter @panteon/docs start",
+    "docs:build": "pnpm --filter @panteon/docs build"
   },
   "packageManager": "pnpm@12.19.0"
 }

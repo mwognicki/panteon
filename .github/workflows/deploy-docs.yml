@@ -8,6 +8,7 @@ on:
       - 'apps/docs/**'
       - 'pnpm-lock.yaml'
       - 'package.json'
+      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: write
