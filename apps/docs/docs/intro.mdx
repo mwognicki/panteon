@@ -1,47 +1,18 @@
----
-sidebar_position: 1
----
+# Panteon
 
-# Tutorial Intro
+Panteon is a personal agentic AI application and harness for personal and professional support. It is intended to provide a place to work with AI agents that can carry out tasks using the tools and services available in a private environment.
 
-Let's discover **Docusaurus in less than 5 minutes**.
+The idea is similar to OpenClaw or Open Harness, with a more closed, deliberately scoped experience shaped around the maintainer's own needs. The intended experience is closer to ChatGPT Work or Claude agents, with control over the environment in which the agents operate.
 
-## Getting Started
+## Core experience
 
-Get started by **creating a new site**.
+Panteon has two central parts:
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+- **Gateway:** a self-hosted gateway running on Kubernetes, with agent work carried out inside Kubernetes workloads.
+- **iPhone application:** a mobile application for interacting with agents and accessing their work from an iPhone.
 
-### What you'll need
+## Private access
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+Panteon operates behind a Tailscale VPN. The gateway, agent workloads, and mobile experience belong to that private environment, where agents can use connected tools and MCP services, including services available only within the VPN.
 
-## Generate a new site
-
-Generate a new Docusaurus site using the **classic template**.
-
-The classic template will automatically be added to your project after you run the command:
-
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+The goal is an agent application tailored to everyday personal and professional work, with private access to the services it needs and room to optimize the experience around those needs.
