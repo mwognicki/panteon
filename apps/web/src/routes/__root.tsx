@@ -1,22 +1,16 @@
+import {
+  ChakraProvider,
+} from "@chakra-ui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { ChakraProvider, createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
-
-const system = createSystem(
-  defaultConfig,
-  defineConfig({
-    theme: {
-      tokens: {
-        fonts: {
-          body: { value: "system-ui, sans-serif" },
-          heading: { value: "system-ui, sans-serif" },
-        },
-      },
-    },
-  }),
-);
+import { system } from "@panteon/web/theme";
 
 export const Route = createRootRoute({
   head: () => ({

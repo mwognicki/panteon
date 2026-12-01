@@ -1,8 +1,6 @@
 # Web Application Guidance
 
-Entry point for agentic work in `apps/web/`.
-
-Start at the root [AGENTS.md](../../AGENTS.md) for workspace boundaries, architecture ownership, and documentation scope.
+This file provides guidance for the agent skill operating in `apps/web/`.
 
 ## Local Purpose
 
@@ -10,8 +8,8 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 
 ## Module Structure
 
-- **`routes/`** — Page-level route components. File names map to URL paths via TanStack Router conventions.
-- **`components/`** — Reusable UI components.
+- **`routes/`** — Page-level route components. File names map to URL paths via TanStack Router conventions. Routes should primarily act as wrappers that load the corresponding view components from `components/`.
+- **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
 - **`hooks/`** — Custom React hooks.
 - **`lib/`** — Utility functions and helpers.
 
@@ -44,4 +42,3 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
 | `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
-| `src/routes/index.tsx` | Landing page (`/`) |

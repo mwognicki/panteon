@@ -2,10 +2,10 @@ import { Container, Heading, Text } from "@chakra-ui/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: LandingPage,
+  component: IndexPage,
 });
 
-function LandingPage() {
+function IndexPage() {
   return (
     <Container py={10}>
       <Heading as="h1" size="2xl" mb={4}>
