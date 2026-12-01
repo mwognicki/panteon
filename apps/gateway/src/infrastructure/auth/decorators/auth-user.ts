@@ -1,11 +1,6 @@
-import { applyDecorators, Logger, SetMetadata } from "@nestjs/common";
+import { applyDecorators, UseGuards } from "@nestjs/common";
+import { GraphqlJwtGuard } from "@panteon/gateway/infrastructure/auth/guards/graphql-jwt.guard";
 
-/**
- * @todo This should eventually follow the decorator composition pattern from NestJS (applyDecorators).
- * @constructor
- */
 export function AuthUser() {
-  const logger = new Logger(AuthUser.name);
-  logger.warn("Not implemented yet");
-  return applyDecorators(SetMetadata("noop", true));
+  return applyDecorators(UseGuards(GraphqlJwtGuard));
 }

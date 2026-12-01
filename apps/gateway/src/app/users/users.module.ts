@@ -11,5 +11,6 @@ import { UsersService } from "@panteon/gateway/app/users/services/users.service"
 @Module({
   imports: [MikroOrmModule.forFeature([UserEntity]), ConfigModule.forFeature(usersConfig)],
   providers: [UsersService, ...UsersCommands, ...UsersQueries, ...UsersResolvers],
+  exports: [UsersService],
 })
 export class UsersModule {}
