@@ -1,4 +1,4 @@
-import { isISO31661Alpha2, isISO6391, ValidateBy } from "class-validator";
+import { isISO6391, isISO31661Alpha2, ValidateBy } from "class-validator";
 
 export function IsBcp47(): PropertyDecorator {
   return ValidateBy({
