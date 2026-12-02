@@ -22,6 +22,11 @@ service address on the deployment network. Browsers connect to the web
 application; its `/api/graphql` endpoint forwards requests to the configured
 gateway.
 
+This browser request path is same-origin and needs no gateway CORS allowlist
+entries. Keep using `/api/graphql` in the browser; `GATEWAY_GRAPHQL_URL` is a
+server-side setting. See [Gateway CORS configuration](../gateway/configuration#cors)
+for clients that connect to the gateway directly.
+
 ## Docker Compose
 
 Apply the environment settings and port mapping to the web service in your
