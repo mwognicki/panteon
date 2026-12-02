@@ -56,10 +56,9 @@ consume committed generated output and do not run generation. See the
 
 `server/api/graphql.post.ts` exposes the same-origin `/api/graphql` endpoint.
 Its proxy reads `GATEWAY_GRAPHQL_URL` on the server, forwards bearer authorization,
-and preserves upstream HTTP statuses and GraphQL payloads. dotenv loads `.env`
-from the application's working directory for development and production;
-existing process environment variables take precedence. Configure the endpoint
-at runtime; the URL is not exposed through Vite's browser environment.
+and preserves upstream HTTP statuses and GraphQL payloads. Environment setup and
+production configuration are covered in the
+[web configuration guide](../docs/docs/web/configuration.mdx).
 
 Use `graphqlRequest` for typed requests and `graphqlQueryOptions` /
 `graphqlMutationOptions` with TanStack Query. `useGraphqlQuery` and
