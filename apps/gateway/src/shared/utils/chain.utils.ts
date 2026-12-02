@@ -1,9 +1,16 @@
-export function firstDefined<T>(values: readonly [...(T | null | undefined)[], T]): T;
-export function firstDefined<T>(values: readonly (T | null | undefined)[]): T | undefined;
-export function firstDefined<T>(values: readonly (T | null | undefined)[]): T | undefined {
-  return values.find((value): value is T => value !== null && value !== undefined);
+export function firstDefined<T>(values: readonly T[]): NonNullable<T> {
+  const value = values.find(
+    (candidate): candidate is NonNullable<T> => candidate !== null && candidate !== undefined,
+  );
+  if (value === undefined) {
+    throw new Error("firstDefined requires at least one defined value");
+  }
+  return value;
 }
 
-export function itemOr<T>(item: T, available: readonly [T, ...T[]]): T {
-  return available.includes(item) ? item : available[0];
+export function itemOr<T>(item: T, available: readonly T[]): T {
+  if (available.length === 0) {
+    throw new Error("itemOr requires a non-empty array");
+  }
+  return available.includes(item) ? item : (available[0] as T);
 }
