@@ -1,3 +1,4 @@
+import { graphqlCredentials } from "@panteon/web/lib/graphql-credentials";
 import type { TGraphqlRequest, TGraphqlResponseError } from "@panteon/web/types/graphql";
 
 import { GraphqlError } from "./graphql-error";
@@ -17,14 +18,14 @@ function isResponseError(value: unknown): value is TGraphqlResponseError {
 export async function graphqlRequest<TResult, TVariables>(
   request: TGraphqlRequest<TResult, TVariables>,
 ): Promise<TResult> {
-  const headers = new Headers({ "Content-Type": "application/json" });
-  if (request.accessToken) headers.set("Authorization", `Bearer ${request.accessToken}`);
+  const { credentials, headers } = graphqlCredentials(request.accessToken);
+  headers.set("Content-Type", "application/json");
 
   let response: Response;
   try {
     response = await fetch("/api/graphql", {
       body: JSON.stringify({ query: request.query.toString(), variables: request.variables }),
-      credentials: "same-origin",
+      credentials,
       headers,
       method: "POST",
       signal: request.signal,

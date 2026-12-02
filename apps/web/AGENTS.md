@@ -68,6 +68,8 @@ QueryClientProvider. Query keys include the operation and variables; mutation
 keys exclude submitted variables. Callers own mutation invalidation and supply
 access tokens explicitly. The transport preserves cancellation and reports
 network, HTTP, GraphQL, and protocol failures through `GraphqlError`.
+Keep credential composition in `src/lib/graphql-credentials.ts`, separate from
+the GraphQL transport.
 
 ## Entry Points
 
