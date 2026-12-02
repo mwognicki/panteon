@@ -8,6 +8,7 @@ Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and ag
 - Start research here, then follow relevant area guidance. Skills live in `.agents/skills/`; `.codex/skills` and `.opencode/skills` are relative symlinks to that shared directory.
 - Architecture remains subject to maintainer approval. Use ADRs selectively for architectural decisions with meaningful context, rationale, alternatives, or trade-offs; approval alone does not require an ADR.
 - Keep initial stack choices in technical specifications, outside reusable skills.
+- Follow [ADR 0005](docs/adr/0005-development-builds-and-client-compatibility.md) for versioning all Panteon artifacts.
 
 ## Workspace boundaries
 

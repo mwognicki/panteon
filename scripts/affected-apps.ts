@@ -51,6 +51,7 @@ export function selectAffectedApps(files: string[] | undefined, workspaces: IWor
       continue;
     }
     if (file.startsWith(".github/")) continue;
+    if (file.startsWith("infra/") || file.startsWith("scripts/publish-helm-chart.")) continue;
 
     const owner = workspaces.find((workspace) => file.startsWith(`${workspace.directory}/`));
     if (!owner) {
@@ -80,6 +81,19 @@ export function selectAffectedApps(files: string[] | undefined, workspaces: IWor
     }
   }
   return { gatewayTests, images: IMAGE_APPS.filter((app) => images.has(app)) };
+}
+
+export function selectChart(files: string[] | undefined, images: string[]) {
+  return (
+    images.length > 0 ||
+    files === undefined ||
+    files.some(
+      (file) =>
+        !/\.(md|mdx)$/i.test(file) &&
+        (file.startsWith("infra/charts/panteon/") ||
+          file.startsWith("scripts/publish-helm-chart.")),
+    )
+  );
 }
 
 export function compareEvent(eventName: string, event: IChangeEvent) {
@@ -135,20 +149,20 @@ function readWorkspaces(): IWorkspace[] {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, "utf8")) as IChangeEvent;
-  const result = selectAffectedApps(
-    compareEvent(process.env.GITHUB_EVENT_NAME!, event),
-    readWorkspaces(),
-  );
+  const files = compareEvent(process.env.GITHUB_EVENT_NAME!, event);
+  const result = selectAffectedApps(files, readWorkspaces());
+  const chart = selectChart(files, result.images);
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
       [
         `gateway_tests=${result.gatewayTests}`,
         `has_images=${result.images.length > 0}`,
+        `has_chart=${chart}`,
         `matrix=${JSON.stringify({ app: result.images })}`,
         "",
       ].join("\n"),
     );
   }
-  console.log(JSON.stringify(result));
+  console.log(JSON.stringify({ ...result, chart }));
 }

@@ -43,17 +43,20 @@ bootstrap:
 ```
 
 Each component has separate `image.repository` and `image.tag` values, including
-PostgreSQL. Use independent immutable release or SHA tags for controlled
-application updates. The example uses `latest` to show the repository names.
+PostgreSQL. Panteon application images use `0.0.0-dev.N` development versions
+and commit SHA tags. Select published version or SHA tags for controlled updates.
+The example uses `latest` to show the repository names.
 `imagePullSecrets` accepts a list of existing registry Secret names in the release
 namespace. The PostgreSQL image must contain pgvector and remain on major version
 18 unless you perform a separate database upgrade.
 
-Install a published chart version; a source checkout is not required:
+Set `PANTEON_VERSION` to the published chart build you want, in the form
+`0.0.0-dev.N`, with `N` replaced by its build number. Install it without a
+source checkout:
 
 ```sh
 helm upgrade --install panteon oci://ghcr.io/mwognicki/panteon/charts/panteon \
-  --version 0.2.0 \
+  --version "$PANTEON_VERSION" \
   --namespace panteon --create-namespace \
   --values /secure/config/panteon-values.yaml \
   --wait --timeout 5m
@@ -63,9 +66,11 @@ Choose your own release and namespace names; use them consistently in subsequent
 commands. Examples below use `panteon`. The resource prefix defaults to the release
 name and can be changed through `fullnameOverride` before installation.
 
-Select the chart version explicitly for each install or upgrade. Chart versions
-and application image tags are independent: set the desired gateway and web tags
-in your values file. Public packages can be downloaded without authentication;
+Select the chart version explicitly for each install or upgrade. Charts and
+Panteon application images use the same development version format. Artifacts
+published together share a version; an unchanged application may retain an earlier
+build. Set the desired published gateway and web image tags in your values file.
+Public packages can be downloaded without authentication;
 if package access is restricted, authenticate to GHCR before installation. Package
 visibility is controlled in GitHub's package settings.
 
