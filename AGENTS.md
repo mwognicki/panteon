@@ -21,6 +21,7 @@ Product code is primarily TypeScript. Use `apps/` for runnable applications, `pa
 | [Web application](apps/web/AGENTS.md) | React web frontend for Panteon |
 | [Gateway application](apps/gateway/AGENTS.md) | NestJS gateway: entry point to the agent application |
 | [Mobile application](apps/mobile/AGENTS.md) | React mobile frontend: static build, Capacitor-ready |
+| [GitHub Actions](.github/workflows/AGENTS.md) | Test checks, build orchestration, and publication workflows |
 
 ## Guidance boundaries
 

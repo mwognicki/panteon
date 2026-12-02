@@ -4,6 +4,22 @@
     "pnpm-lock.yaml"
   ],
   "tasks": {
+    "//#build-metadata": {
+      "inputs": ["scripts/build-metadata.ts"],
+      "outputs": [
+        "apps/gateway/src/build-metadata.json",
+        "apps/web/public/build-metadata.json",
+        "apps/mobile/public/build-metadata.json"
+      ],
+      "env": [
+        "CI",
+        "GITHUB_ACTIONS",
+        "GITHUB_RUN_NUMBER",
+        "GITHUB_SHA",
+        "PANTEON_BUILD_NUMBER",
+        "PANTEON_SOURCE_SHA"
+      ]
+    },
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],

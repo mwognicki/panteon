@@ -54,3 +54,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 ## Config
 
 Environment variables loaded via `@nestjs/config`. See `.env.example` for the current set; extend the sample when adding new configuration options.
+
+## Container runtime
+
+The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
