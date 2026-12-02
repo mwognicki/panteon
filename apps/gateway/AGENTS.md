@@ -25,6 +25,8 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 - `health.service.ts` — service logic
 - `health.types.ts` — structural artifacts
 
+Every REST response uses a DTO class, including unhealthy responses. Return class instances rather than inline response objects.
+
 ## Testing Philosophy
 
 - **Test only remarkable changes.** Scaffold, boilerplate, and framework wiring do not need tests.
@@ -51,6 +53,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/infrastructure/graphql/` | GraphQL error formatting and public error codes |
+| `src/infrastructure/health/` | Terminus dependency checks, REST health DTOs, and Kubernetes probe endpoints |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 

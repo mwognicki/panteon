@@ -8,12 +8,17 @@ title: ValRed connectivity
 Import the module where a consumer needs the shared connection and inject the
 service. The module owns connection startup, reconnection, and shutdown.
 Configuration lives in `config/` and the connection service in `services/`.
+The configuration factory resolves environment values only. The service validates
+the connection group and owns configuration and connectivity state.
 
 - `getClient()` returns the ioredis client while it is ready, otherwise
   `undefined`. Consumers must handle the unavailable case and leave the shared
   client's lifecycle to the module.
 - `ping()` returns `Promise<boolean>`: `false` when disabled, disconnected, or
   the command fails. Commands time out after one second.
+- `getConfigurationStatus()` distinguishes `unconfigured`, `invalid`, and
+  `configured` settings. A configured connection may still be unreachable;
+  consumers use `ping()` for connectivity status.
 
 Connection startup runs asynchronously. Shutdown attempts `QUIT` for a ready
 connection and always disconnects, including when a connection attempt is pending.
