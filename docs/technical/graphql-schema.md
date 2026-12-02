@@ -9,10 +9,16 @@ Commit the schema snapshot and generated web documents alongside changes to
 their sources. Regenerate artifacts through their owning commands rather than
 editing them by hand.
 
-The gateway's standalone schema exporter loads resolver metadata through Nest's
-schema builder without initializing the application runtime, connecting to
-PostgreSQL, or creating a primary user. Turbo orders gateway compilation,
-schema export, and web operation generation. Schema export declares its inputs
+The gateway's standalone schema exporter scans the application module graph in
+Nest preview mode. A separate context uses DiscoveryModule and the schema builder
+to generate the schema from discovered provider metatypes, including untyped
+resolvers. Registered resolvers are included automatically, with no exporter list
+to maintain. Production `buildSchemaOptions` are reused, with validation enabled.
+
+Preview suppresses application provider construction and lifecycle hooks; module
+imports and registration expressions are still evaluated. Schema export does not
+start HTTP, connect to PostgreSQL, or create a primary user. Turbo orders gateway
+compilation, schema export, and web operation generation. Schema export declares its inputs
 and output for cache invalidation and restoration. Web Codegen runs on each
 explicit generation request; its tracked outputs are not used as a cache key.
 

@@ -51,7 +51,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | `src/main.module.ts` | Root module importing AppModule + InfrastructureModule |
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure container with GraphQL wiring |
-| `src/generate-schema.ts` | Standalone schema export from resolver metadata; keep its resolver list aligned with domain and infrastructure modules |
+| `src/generate-schema.ts` | Standalone schema export from the application module graph |
 
 ## Schema generation
 
