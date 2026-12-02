@@ -3,7 +3,7 @@ name: panteon
 x-gateway: &gateway
   image: ${GATEWAY_IMAGE:?Set GATEWAY_IMAGE in .env}
   platform: ${APP_PLATFORM:-linux/amd64}
-  environment:
+  environment: &gateway-environment
     PG_HOST: postgres
     PG_PORT: "5432"
     PG_DATABASE: ${PG_DATABASE:-panteon}
@@ -45,6 +45,14 @@ services:
   gateway:
     <<: *gateway
     restart: unless-stopped
+    environment:
+      <<: *gateway-environment
+      QUEUE_HOST: ${QUEUE_HOST:-}
+      QUEUE_PORT: ${QUEUE_PORT:-}
+      QUEUE_USERNAME: ${QUEUE_USERNAME:-}
+      QUEUE_PASSWORD: ${QUEUE_PASSWORD:-}
+      QUEUE_DATABASE: ${QUEUE_DATABASE:-}
+      QUEUE_TLS: ${QUEUE_TLS:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -56,6 +64,29 @@ services:
       timeout: 5s
       retries: 20
       start_period: 10s
+
+  queue:
+    profiles: [queue]
+    image: ${DOCKER_IMAGE:-valkey/valkey:9.2.1-alpine}
+    restart: unless-stopped
+    environment:
+      PASSWORD: ${PASSWORD:-}
+    command:
+      - sh
+      - -ec
+      - |
+        : "$${PASSWORD:?Set PASSWORD for the bundled backend}"
+        exec docker-entrypoint.sh "${SERVER_COMMAND:-valkey-server}" \
+          --appendonly yes --appendfsync everysec --maxmemory-policy noeviction \
+          --requirepass "$$PASSWORD"
+    volumes:
+      - queuedata:/data
+    healthcheck:
+      test: [CMD-SHELL, 'test "$$(REDISCLI_AUTH="$$PASSWORD" VALKEYCLI_AUTH="$$PASSWORD" ${CLI_COMMAND:-valkey-cli} --raw ping)" = PONG']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   web:
     image: ${WEB_IMAGE:?Set WEB_IMAGE in .env}
@@ -77,3 +108,4 @@ services:
 
 volumes:
   pgdata:
+  queuedata:

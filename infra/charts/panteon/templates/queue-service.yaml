@@ -1,0 +1,16 @@
+{{- if .Values.queue.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "queue") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "queue") | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "panteon.selectorLabels" (dict "root" . "component" "queue") | nindent 4 }}
+  ports:
+    - name: queue
+      port: {{ include "panteon.queuePort" . }}
+      targetPort: queue
+{{- end }}

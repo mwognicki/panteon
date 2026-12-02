@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       has_images: ${{ steps.changes.outputs.has_images }}
+      has_chart: ${{ steps.changes.outputs.has_chart }}
       matrix: ${{ steps.changes.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +35,7 @@ jobs:
 
   metadata:
     needs: changes
-    if: needs.changes.outputs.has_images == 'true'
+    if: needs.changes.outputs.has_images == 'true' || needs.changes.outputs.has_chart == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -122,3 +123,56 @@ jobs:
           else
             echo 'Skipping latest: this run does not build the current main commit.'
           fi
+
+  chart:
+    name: Publish chart
+    needs: [changes, metadata, publish]
+    if: >-
+      always() && !cancelled() &&
+      needs.changes.outputs.has_chart == 'true' &&
+      needs.metadata.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      CHART_PATH: infra/charts/panteon
+      BUILD_VERSION: ${{ needs.metadata.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: azure/setup-helm@v5
+        with:
+          version: v3.19.0
+
+      - name: Check artifact selection
+        run: node --test scripts/affected-apps.test.ts
+
+      - name: Log in to GHCR
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_PASSWORD" | helm registry login ghcr.io --username "$REGISTRY_USER" --password-stdin
+
+      - name: Package and publish the shared development version
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repository="${GITHUB_REPOSITORY,,}/charts"
+          token_json=$(curl --fail --silent --show-error --get \
+            --connect-timeout 15 --max-time 60 \
+            --user "$REGISTRY_USER:$REGISTRY_PASSWORD" \
+            --data-urlencode 'service=ghcr.io' \
+            --data-urlencode "scope=repository:$repository/panteon:pull,push" \
+            https://ghcr.io/token)
+          token=$(printf '%s' "$token_json" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data.get("token") or data["access_token"])')
+          test -n "$token"
+          echo "::add-mask::$token"
+          REGISTRY_BEARER_TOKEN="$token" bash scripts/publish-helm-chart.sh "$CHART_PATH" "oci://ghcr.io/$repository" "$BUILD_VERSION"

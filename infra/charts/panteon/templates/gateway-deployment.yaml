@@ -49,6 +49,7 @@ spec:
           imagePullPolicy: {{ .Values.gateway.imagePullPolicy | quote }}
           env:
             {{- include "panteon.gatewayEnv" . | nindent 12 }}
+            {{- include "panteon.queueClientEnv" . | nindent 12 }}
           securityContext:
             {{- include "panteon.containerSecurityContext" . | nindent 12 }}
             {{- include "panteon.appSecurityContext" . | nindent 12 }}

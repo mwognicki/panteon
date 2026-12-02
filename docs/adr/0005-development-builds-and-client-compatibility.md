@@ -15,6 +15,8 @@ Approval: decisions approved by maintainer dictation on 2026-12-01 during PT-4 r
 
 Amendment approval: conditional tests and affected-application publishing approved by maintainer dictation on 2026-12-02.
 
+Amendment approval: shared development versioning across all Panteon artifacts, including Helm charts, approved by the maintainer on 2026-12-02.
+
 ## Context
 
 Panteon needs a simple delivery foundation while developing toward MVP. The gateway and web application need container images, and installed mobile clients can lag behind gateway updates. Formal releases and exact build equality would impose unnecessary coordination during this phase.
@@ -29,13 +31,19 @@ Use pull requests targeting `main`. Run the Gateway test suite when relevant gat
 
 Build and publish only affected gateway and web container images on pushes to `main`, including merges. Follow workspace dependencies when selecting affected applications. Documentation-only and isolated mobile changes must not publish unrelated images. Shared root build configuration and dependency resolution changes conservatively affect all applications. Manual dispatch can force a run. Unchanged applications retain their existing artifacts and versions; the compatibility policy ignores prerelease build differences. Use GitHub Container Registry (GHCR) with public image visibility. Target Linux AMD64 (`linux/amd64`) initially. Add the application Dockerfiles as part of PT-4; do not make formal releases a prerequisite for image delivery.
 
-Helm charts, deployments, and environment rollout configuration are outside this issue. Defer automated release tooling, generated changelogs, and formal GitHub Releases until there is a concrete need.
+Helm charts and deployments were outside PT-4. Chart publication follows the shared artifact versioning below; environment rollout remains separately scoped. Defer automated release tooling, generated changelogs, and formal GitHub Releases until there is a concrete need.
 
 ### Development versions
 
 Use the version shape `0.0.0-dev.N` before MVP, where `N` identifies the development build. The three numeric components are major, minor, and patch; `dev.N` is the prerelease portion.
 
 Assign one shared development version to the artifacts of each main delivery workflow run. Use an increasing workflow build counter for `N`. Retries of the same run retain its version; a new run receives a new number, including when rebuilding the same commit.
+
+This policy governs every Panteon-owned delivery artifact: application images, Helm charts, and future packaged clients or libraries. New artifact publishers join the shared delivery identity instead of introducing a separate counter or manually advancing major, minor, or patch before MVP. Third-party dependencies and backend images retain their upstream versions.
+
+Keep the existing main delivery workflow identity and counter. It generates build metadata once and supplies the same version to each selected publisher. Publish a chart when chart inputs change or application images are delivered; chart-only changes do not require application image rebuilds. Published chart `version` and `appVersion` both receive the shared development version during packaging. They do not have an independent stable-release sequence. Artifacts that are unchanged keep their previously published version, so a chart delivery does not imply a new image tag exists for every application.
+
+Source package manifests use `0.0.0` as a development placeholder. Local generated application metadata and unpackaged chart metadata use `0.0.0-dev.0`. Published versions require a positive build number from the delivery workflow. Neither source placeholders nor documentation examples authorize a release or a manual version bump. Documentation is delivered from its source commit and describes published artifact versions without defining another version sequence.
 
 Publish each image with its development version tag and a commit SHA tag. Images built from `main` also receive the moving `latest` tag. Do not publish a `main` tag. Version tags distinguish workflow runs; commit SHA tags identify source and may be republished when a new run rebuilds that commit. Retries reuse their existing tags.
 

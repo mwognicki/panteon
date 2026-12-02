@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { compareEvent, selectAffectedApps } from "./affected-apps.ts";
+import { compareEvent, selectAffectedApps, selectChart } from "./affected-apps.ts";
 import type { IWorkspace } from "./affected-apps.types";
 
 const WORKSPACES: IWorkspace[] = [
@@ -144,6 +144,40 @@ describe("selectAffectedApps", () => {
   it("distinguishes no changes from an unavailable comparison", () => {
     assert.deepEqual(selectAffectedApps([], WORKSPACES), NONE);
     assert.deepEqual(selectAffectedApps(undefined, WORKSPACES), ALL);
+  });
+
+  it("keeps deployment and chart-publication changes out of application builds", () => {
+    assert.deepEqual(
+      selectAffectedApps(
+        ["infra/docker-compose/docker-compose.yaml", "infra/charts/panteon/values.yaml",
+         "scripts/publish-helm-chart.sh"],
+        WORKSPACES,
+      ),
+      NONE,
+    );
+  });
+});
+
+describe("selectChart", () => {
+  it("delivers a matching chart whenever application images are delivered", () => {
+    assert.equal(selectChart(["apps/gateway/src/main.ts"], ["gateway"]), true);
+  });
+
+  it("selects chart inputs and publication rules without requiring image rebuilds", () => {
+    for (const file of ["infra/charts/panteon/values.yaml", "scripts/publish-helm-chart.sh"]) {
+      assert.equal(selectChart([file], []), true);
+    }
+  });
+
+  it("skips documentation, Compose, and unrelated changes", () => {
+    assert.equal(selectChart(["apps/docs/content/deployment/helm.mdx",
+                              "infra/charts/panteon/AGENTS.md",
+                              "infra/docker-compose/docker-compose.yaml"], []), false);
+    assert.equal(selectChart([], []), false);
+  });
+
+  it("selects the chart when the comparison is unavailable or manually forced", () => {
+    assert.equal(selectChart(undefined, []), true);
   });
 });
 

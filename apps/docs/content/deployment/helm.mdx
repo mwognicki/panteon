@@ -6,10 +6,11 @@ title: Helm
 # Helm
 
 The Panteon chart is distributed through GHCR as a versioned OCI artifact. It
-deploys the gateway, web UI, and PostgreSQL 18 with pgvector into one Kubernetes
-namespace. The gateway and database each run
-one replica. Web replicas are configurable. The database uses persistent storage;
-this chart does not provide database replication or high availability.
+deploys the gateway, web UI, PostgreSQL 18 with pgvector, and an optional
+Redis-compatible backend into one Kubernetes namespace. The gateway and each
+bundled backend run one replica. Web replicas are configurable. The backends use
+persistent storage; this chart does not provide database replication or high
+availability.
 
 ## Prerequisites
 
@@ -42,17 +43,20 @@ bootstrap:
 ```
 
 Each component has separate `image.repository` and `image.tag` values, including
-PostgreSQL. Use independent immutable release or SHA tags for controlled
-application updates. The example uses `latest` to show the repository names.
+PostgreSQL. Panteon application images use `0.0.0-dev.N` development versions
+and commit SHA tags. Select published version or SHA tags for controlled updates.
+The example uses `latest` to show the repository names.
 `imagePullSecrets` accepts a list of existing registry Secret names in the release
 namespace. The PostgreSQL image must contain pgvector and remain on major version
 18 unless you perform a separate database upgrade.
 
-Install a published chart version; a source checkout is not required:
+Set `PANTEON_VERSION` to the published chart build you want, in the form
+`0.0.0-dev.N`, with `N` replaced by its build number. Install it without a
+source checkout:
 
 ```sh
 helm upgrade --install panteon oci://ghcr.io/mwognicki/panteon/charts/panteon \
-  --version 0.1.1 \
+  --version "$PANTEON_VERSION" \
   --namespace panteon --create-namespace \
   --values /secure/config/panteon-values.yaml \
   --wait --timeout 5m
@@ -62,11 +66,63 @@ Choose your own release and namespace names; use them consistently in subsequent
 commands. Examples below use `panteon`. The resource prefix defaults to the release
 name and can be changed through `fullnameOverride` before installation.
 
-Select the chart version explicitly for each install or upgrade. Chart versions
-and application image tags are independent: set the desired gateway and web tags
-in your values file. Public packages can be downloaded without authentication;
+Select the chart version explicitly for each install or upgrade. Charts and
+Panteon application images use the same development version format. Artifacts
+published together share a version; an unchanged application may retain an earlier
+build. Set the desired published gateway and web image tags in your values file.
+Public packages can be downloaded without authentication;
 if package access is restricted, authenticate to GHCR before installation. Package
 visibility is controlled in GitHub's package settings.
+
+### Optional queue backend
+
+To deploy the bundled Valkey backend, add this to your values file:
+
+```yaml
+queue:
+  enabled: true
+  persistence:
+    size: 2Gi
+```
+
+The chart generates a separate password Secret and reuses it on upgrades.
+To supply your own password, set `queue.existingSecret` to a Secret in the
+release namespace containing `PASSWORD`. Keep the password in your
+secret-management system, rather than in a values file.
+
+You can use Redis instead by setting the image and executables:
+
+```yaml
+queue:
+  enabled: true
+  image:
+    repository: redis
+    tag: 8.12.0-alpine
+  serverCommand: redis-server
+  cliCommand: redis-cli
+```
+
+The bundled backend has an internal Service and uses password authentication
+without TLS. To connect to an existing backend instead, leave the bundled
+workload disabled and supply its discrete connection settings and password
+Secret:
+
+```yaml
+queue:
+  enabled: false
+  existingSecret: queue-connection
+  external:
+    host: queue.example.com
+    port: 6379
+    username: default
+    database: 0
+    tls: true
+```
+
+Connection configuration is optional and must be complete to be usable. Leave
+`queue.enabled=false` and `queue.external.host` empty to omit it. Missing Redis
+credentials or an unavailable backend do not prevent Gateway startup; features
+that depend on that connection remain unavailable.
 
 ## Startup and migrations
 
@@ -88,6 +144,8 @@ No gateway CORS changes are needed for this path. Additional non-secret gateway
 settings can be supplied through `gateway.environment`, including CORS settings
 for clients that call the gateway directly. Database connection and required
 secret variables are owned by the chart and cannot be overridden through this map.
+Use the `queue` values for Redis connection settings instead of
+`gateway.environment`.
 
 ## Credentials and administrator access
 
@@ -125,7 +183,7 @@ image's initial superuser privileges so it can enable pgvector.
 
 ## Private access and optional exposure
 
-By default, all three Services are internal. For temporary web access:
+By default, all Services are internal. For temporary web access:
 
 ```sh
 kubectl port-forward -n panteon service/panteon-web 8080:3000
@@ -150,10 +208,17 @@ postgres:
   loadBalancer:
     enabled: true
     hostname: panteon-postgres
+queue:
+  enabled: true
+  loadBalancer:
+    enabled: true
+    hostname: panteon-queue
 ```
 
-Both Ingresses use Tailscale. The PostgreSQL LoadBalancer defaults to the
-`tailscale` class; the gateway continues to use its internal database Service.
+Both Ingresses use Tailscale. PostgreSQL and queue LoadBalancers default to the
+`tailscale` class. Gateway uses their internal Services. Enable
+`queue.loadBalancer.enabled` to expose the bundled backend privately; its
+`className`, `hostname`, and `annotations` settings follow the PostgreSQL shape.
 For operator prerequisites and exposure configuration, follow the
 [Tailscale documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
 
@@ -169,6 +234,17 @@ it unset to use the cluster default. `postgres.persistence.size` configures the
 chart-managed claim; `postgres.persistence.existingClaim` selects an
 operator-managed claim. The chart does not create StorageClasses.
 
+The optional Redis-compatible backend uses the equivalent
+`queue.persistence.storageClass`, `queue.persistence.size`, and
+`queue.persistence.existingClaim` settings. Data is stored in the PVC's `data`
+subdirectory by default. When reusing existing data, set
+`queue.persistence.subPath` to its location within the claim, or `""` for the
+volume root. Ensure that directory is writable by the selected backend image.
+The backend uses append-only persistence with
+an fsync every second and a `noeviction` memory policy. Include its data in your
+backup policy; a host failure can lose roughly the last second of writes. Use
+separate storage and a deliberate data migration when switching backend engines.
+
 To update, rerun the installation command with the selected chart `--version`
 and updated application image tags. The gateway init container applies pending
 MikroORM migrations. A Helm rollback does not reverse database migrations.
@@ -179,9 +255,14 @@ Uninstall the application resources:
 helm uninstall panteon --namespace panteon
 ```
 
-The chart retains its managed database PVC and credentials Secret on uninstall.
+The chart retains its managed database PVC and credentials Secret on uninstall,
+along with the optional backend's PVC and password Secret when deployed.
 Deleting the namespace also removes those resources. Existing operator-managed
 claims and Secrets remain operator-managed.
+
+Changing a Redis password Secret requires restarting both the bundled backend
+and Gateway to pick up the new value. For an external backend, coordinate the
+password change with that service and restart Gateway.
 
 ## Troubleshooting
 
@@ -199,3 +280,9 @@ An image pull failure requires a reachable image reference and suitable
 the requested StorageClass. For Ingress or LoadBalancer provisioning failures,
 check the operator's permissions, tailnet policy, and
 [Tailscale troubleshooting guide](https://tailscale.com/kb/1446/kubernetes-operator-troubleshooting).
+
+For Redis connection failures, check the selected image and executables, password
+Secret, and backend logs. A missing Secret or `PASSWORD` key leaves the
+connection unavailable without blocking Gateway. With the bundled backend
+enabled, Helm's `--wait` also waits for it; a Redis failure can cause a Helm
+timeout while Gateway remains available.

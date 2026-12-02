@@ -1,6 +1,0 @@
-Panteon deploys one gateway, the web UI, and PostgreSQL 18 with pgvector.
-
-The operator guide covers access, credentials, persistent data, and updates:
-  apps/docs/content/deployment/helm.mdx
-
-The chart-managed credentials Secret and database PVC are retained on uninstall.
