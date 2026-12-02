@@ -67,35 +67,37 @@ Docker network; it is not configured for TLS. See
 [Gateway configuration](../gateway/configuration) for application settings and
 [Web configuration](../web/configuration) for the API proxy contract.
 
-### Optional Redis-compatible backend
+### Optional queue backend
 
 Use the bundled Valkey service by setting the following in `.env`, including a
-separate random `REDIS_PASSWORD` generated with `openssl rand -hex 32`:
+separate random `PASSWORD` generated with `openssl rand -hex 32`:
 
 ```dotenv
-COMPOSE_PROFILES=redis
-REDIS_HOST=redis
-REDIS_PORT=6379
-REDIS_USERNAME=default
-REDIS_PASSWORD=
-REDIS_DATABASE=0
-REDIS_TLS=false
+COMPOSE_PROFILES=queue
+PASSWORD=
+QUEUE_HOST=queue
+QUEUE_PORT=6379
+QUEUE_USERNAME=default
+QUEUE_PASSWORD=${PASSWORD}
+QUEUE_DATABASE=0
+QUEUE_TLS=false
 ```
 
-`COMPOSE_PROFILES` enables optional Compose services. The `redis` profile adds
+`COMPOSE_PROFILES` enables optional Compose services. The `queue` profile adds
 the bundled backend to the deployment.
 
-The connection settings form one optional group; supply them together. Leave
-the group and `COMPOSE_PROFILES` empty when no backend is wanted. The bundled
-service requires a password and does not publish a host port. Its internal
-connection is not configured for TLS.
+The backend receives `PASSWORD`; Gateway receives `QUEUE_PASSWORD`, which
+reuses it in this example. The connection settings form one optional group;
+supply them together. Leave the group and `COMPOSE_PROFILES` empty when no backend
+is wanted. The bundled service requires a password and does not publish a host
+port. Its internal connection is not configured for TLS.
 
 You can use Redis instead of Valkey by changing the image and executables:
 
 ```dotenv
-REDIS_IMAGE=redis:8.12.0-alpine
-REDIS_SERVER_COMMAND=redis-server
-REDIS_CLI_COMMAND=redis-cli
+DOCKER_IMAGE=redis:8.12.0-alpine
+SERVER_COMMAND=redis-server
+CLI_COMMAND=redis-cli
 ```
 
 See the [Valkey image](https://hub.docker.com/r/valkey/valkey) and
@@ -104,7 +106,7 @@ tags. Other compatible images may need a Compose override for their startup
 command and health check.
 
 For an existing external backend, leave `COMPOSE_PROFILES` empty and supply the
-complete connection group for that service. Set `REDIS_TLS=true` if it requires
+complete connection group for that service. Set `QUEUE_TLS=true` if it requires
 TLS. Redis availability does not gate Gateway startup; features that depend on
 it require a working connection.
 
@@ -123,7 +125,7 @@ then waits for PostgreSQL, enables pgvector in the configured database, runs the
 gateway image's bundled migrations as a one-shot `migrate` service, and starts
 the gateway followed by the web UI. These required steps must succeed before
 the next runs. Migration failures leave the application services stopped.
-When the `redis` profile is enabled, the script also attempts to pull and start
+When the `queue` profile is enabled, the script also attempts to pull and start
 the backend without waiting for its health check. Backend pull/start failures
 are reported without blocking the applications.
 
@@ -132,7 +134,7 @@ The deployment script repeats the idempotent extension step for an existing
 volume. Application migrations run on every deployment, even when the image
 reference has not changed. The `migrate` service is temporary; the three
 required long-running services are `postgres`, `gateway`, and `web`. The optional
-`redis` service runs when its profile is enabled.
+`queue` service runs when its profile is enabled.
 
 Use the deployment script for installs and updates. A plain `docker compose up`
 has startup dependency gates, but does not perform the full update procedure or
@@ -161,9 +163,9 @@ docker compose logs --tail=100 postgres gateway web
 ```
 
 If the optional backend is unavailable, inspect `docker compose logs --tail=100
-redis` and check its image, command, and credentials. Removing the `redis`
+queue` and check its image, command, and credentials. Removing the `queue`
 profile does not stop a previously started backend; run `docker compose stop
-redis` when switching to an external service or disabling it.
+queue` when switching to an external service or disabling it.
 
 ## Updates
 
@@ -186,7 +188,7 @@ rotation needs a matching database role change and application configuration
 update. Do not change the PostgreSQL major version on an existing volume as a
 routine image update.
 
-Changing `REDIS_PASSWORD` and redeploying updates the bundled backend password;
+Changing `PASSWORD` and redeploying updates the bundled backend password;
 update all clients at the same time. When switching between Valkey and Redis,
 use a separate data volume and migrate data separately rather than assuming
 their stored data formats are interchangeable.
@@ -198,7 +200,7 @@ updates. PostgreSQL 18 mounts it at `/var/lib/postgresql`; see the
 [image documentation](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
 MikroORM tracks applied migrations when the deployment starts.
 
-The optional backend stores its data in `redisdata`, mounted at `/data`. It uses
+The optional backend stores its data in `queuedata`, mounted at `/data`. It uses
 append-only persistence with an fsync every second and a `noeviction` memory
 policy. A host failure can lose roughly the last second of writes. Include this
 volume in your backup policy if its contents need to be recoverable.
@@ -209,8 +211,8 @@ Stop and remove the containers while keeping data volumes:
 docker compose down
 ```
 
-With the `redis` profile enabled, `down` also removes the backend container.
+With the `queue` profile enabled, `down` also removes the backend container.
 `docker compose down --volumes` deletes the named data volumes, including
-`redisdata`; stop any backend container left running under a disabled profile
+`queuedata`; stop any backend container left running under a disabled profile
 before removing its volume. Database backup policy belongs to your deployment's
 database administration.

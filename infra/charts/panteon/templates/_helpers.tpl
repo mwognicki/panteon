@@ -22,8 +22,8 @@ helm.sh/chart: {{ printf "%s-%s" .root.Chart.Name .root.Chart.Version | quote }}
 
 {{- define "panteon.httpPort" -}}3000{{- end -}}
 {{- define "panteon.postgresPort" -}}5432{{- end -}}
-{{- define "panteon.redisPort" -}}6379{{- end -}}
-{{- define "panteon.redisDataVolume" -}}redisdata{{- end -}}
+{{- define "panteon.queuePort" -}}6379{{- end -}}
+{{- define "panteon.queueDataVolume" -}}queuedata{{- end -}}
 
 {{- define "panteon.image" -}}
 {{- printf "%s:%s" .repository .tag -}}
@@ -37,52 +37,52 @@ helm.sh/chart: {{ printf "%s-%s" .root.Chart.Name .root.Chart.Version | quote }}
 {{- default (include "panteon.name" (dict "root" . "component" "pgdata")) .Values.postgres.persistence.existingClaim -}}
 {{- end -}}
 
-{{- define "panteon.redisSecretName" -}}
-{{- default (include "panteon.name" (dict "root" . "component" "redis-credentials")) .Values.redis.existingSecret -}}
+{{- define "panteon.queueSecretName" -}}
+{{- default (include "panteon.name" (dict "root" . "component" "queue-credentials")) .Values.queue.existingSecret -}}
 {{- end -}}
 
-{{- define "panteon.redisClaimName" -}}
-{{- default (include "panteon.name" (dict "root" . "component" (include "panteon.redisDataVolume" .))) .Values.redis.persistence.existingClaim -}}
+{{- define "panteon.queueClaimName" -}}
+{{- default (include "panteon.name" (dict "root" . "component" (include "panteon.queueDataVolume" .))) .Values.queue.persistence.existingClaim -}}
 {{- end -}}
 
-{{- define "panteon.redisPasswordEnv" -}}
-- name: REDIS_PASSWORD
+{{- define "panteon.queuePasswordEnv" -}}
+- name: {{ .name | quote }}
   valueFrom:
     secretKeyRef:
-      name: {{ include "panteon.redisSecretName" . | quote }}
-      key: "REDIS_PASSWORD"
+      name: {{ include "panteon.queueSecretName" .root | quote }}
+      key: "PASSWORD"
       optional: true
 {{- end -}}
 
-{{- define "panteon.redisClientEnv" -}}
-{{- $connection := .Values.redis.external -}}
-{{- if .Values.redis.enabled -}}
-{{- $connection = dict "host" (include "panteon.name" (dict "root" . "component" "redis")) "port" (include "panteon.redisPort" .) "username" "default" "database" 0 "tls" false -}}
+{{- define "panteon.queueClientEnv" -}}
+{{- $connection := .Values.queue.external -}}
+{{- if .Values.queue.enabled -}}
+{{- $connection = dict "host" (include "panteon.name" (dict "root" . "component" "queue")) "port" (include "panteon.queuePort" .) "username" "default" "database" 0 "tls" false -}}
 {{- end -}}
 {{- if $connection.host }}
-- name: REDIS_HOST
+- name: QUEUE_HOST
   value: {{ $connection.host | quote }}
-- name: REDIS_PORT
+- name: QUEUE_PORT
   value: {{ $connection.port | quote }}
-- name: REDIS_USERNAME
+- name: QUEUE_USERNAME
   value: {{ $connection.username | quote }}
-- name: REDIS_DATABASE
+- name: QUEUE_DATABASE
   value: {{ $connection.database | quote }}
-- name: REDIS_TLS
+- name: QUEUE_TLS
   value: {{ $connection.tls | quote }}
-{{- if or .Values.redis.enabled .Values.redis.existingSecret }}
-{{ include "panteon.redisPasswordEnv" . }}
+{{- if or .Values.queue.enabled .Values.queue.existingSecret }}
+{{ include "panteon.queuePasswordEnv" (dict "root" . "name" "QUEUE_PASSWORD") }}
 {{- end }}
 {{- end }}
 {{- end -}}
 
-{{- define "panteon.redisProbe" -}}
+{{- define "panteon.queueProbe" -}}
 exec:
   command:
     - sh
     - -ec
     - |
-      test "$(REDISCLI_AUTH="$REDIS_PASSWORD" VALKEYCLI_AUTH="$REDIS_PASSWORD" {{ .Values.redis.cliCommand | quote }} -p {{ include "panteon.redisPort" . }} --raw ping)" = PONG
+      test "$(REDISCLI_AUTH="$PASSWORD" VALKEYCLI_AUTH="$PASSWORD" {{ .Values.queue.cliCommand | quote }} -p {{ include "panteon.queuePort" . }} --raw ping)" = PONG
 {{- end -}}
 
 {{- define "panteon.imagePullSecrets" -}}

@@ -30,5 +30,8 @@ ValRed puts Valkey first and acknowledges Redis compatibility. `RedisModule`
 emphasizes one implementation. The hyphenated path preserves the two-word casing
 in kebab-case.
 
-Deployment settings use Redis protocol terminology (`REDIS_*` and Helm `redis`).
-The integration name does not restrict which compatible backend can be used.
+Deploy the backend as `queue`, with Helm settings under `queue`. Gateway connection
+variables use `QUEUE_*`. Resource-local settings use unqualified names such as
+`PASSWORD`; Compose image and executable settings use `DOCKER_IMAGE`,
+`SERVER_COMMAND`, and `CLI_COMMAND`. The integration name does not restrict which
+compatible backend can be used.

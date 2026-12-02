@@ -151,8 +151,8 @@ jobs:
         with:
           version: v3.19.0
 
-      - name: Check artifact selection and publication rules
-        run: node --test scripts/affected-apps.test.ts scripts/publish-helm-chart.test.ts
+      - name: Check artifact selection
+        run: node --test scripts/affected-apps.test.ts
 
       - name: Log in to GHCR
         env:

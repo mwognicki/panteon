@@ -15,20 +15,20 @@ if [ "$#" -ne 0 ]; then
 fi
 
 docker compose config --quiet
-redis_enabled=false
+queue_enabled=false
 for service in $(docker compose config --services); do
-  if [ "$service" = redis ]; then redis_enabled=true; fi
+  if [ "$service" = queue ]; then queue_enabled=true; fi
 done
 
 if [ "$pull" = true ]; then
   docker compose pull postgres migrate gateway web
-  if [ "$redis_enabled" = true ]; then
-    docker compose pull redis || echo "Warning: optional Redis backend image could not be pulled; continuing deployment." >&2
+  if [ "$queue_enabled" = true ]; then
+    docker compose pull queue || echo "Warning: optional queue backend image could not be pulled; continuing deployment." >&2
   fi
 fi
 
-if [ "$redis_enabled" = true ]; then
-  docker compose up -d --no-deps redis || echo "Warning: optional Redis backend could not be started; continuing deployment." >&2
+if [ "$queue_enabled" = true ]; then
+  docker compose up -d --no-deps queue || echo "Warning: optional queue backend could not be started; continuing deployment." >&2
 fi
 
 # Updates deliberately pause requests while migrations change the schema.

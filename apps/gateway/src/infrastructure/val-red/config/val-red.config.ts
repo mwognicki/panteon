@@ -2,23 +2,23 @@ import { Logger } from "@nestjs/common";
 import { registerAs } from "@nestjs/config";
 import { z } from "zod";
 
-import type { IValRedConfig } from "./val-red.types";
+import type { IValRedConfig } from "@panteon/gateway/infrastructure/val-red/val-red.types";
 
 const CONNECTION_SCHEMA = z.object({
-  REDIS_DATABASE: z
+  QUEUE_DATABASE: z
     .string()
     .regex(/^(0|[1-9]\d*)$/)
     .transform(Number)
     .pipe(z.number().int()),
-  REDIS_HOST: z.string().trim().min(1),
-  REDIS_PASSWORD: z.string().min(1),
-  REDIS_PORT: z
+  QUEUE_HOST: z.string().trim().min(1),
+  QUEUE_PASSWORD: z.string().min(1),
+  QUEUE_PORT: z
     .string()
     .regex(/^[1-9]\d*$/)
     .transform(Number)
     .pipe(z.number().int().max(65535)),
-  REDIS_TLS: z.enum(["true", "false"]).transform((value) => value === "true"),
-  REDIS_USERNAME: z.string().trim().min(1),
+  QUEUE_TLS: z.enum(["true", "false"]).transform((value) => value === "true"),
+  QUEUE_USERNAME: z.string().trim().min(1),
 });
 
 export default registerAs("val-red", (): IValRedConfig => {
@@ -34,12 +34,12 @@ export default registerAs("val-red", (): IValRedConfig => {
   const env = parsed.data;
   return {
     connection: {
-      database: env.REDIS_DATABASE,
-      host: env.REDIS_HOST,
-      password: env.REDIS_PASSWORD,
-      port: env.REDIS_PORT,
-      tls: env.REDIS_TLS,
-      username: env.REDIS_USERNAME,
+      database: env.QUEUE_DATABASE,
+      host: env.QUEUE_HOST,
+      password: env.QUEUE_PASSWORD,
+      port: env.QUEUE_PORT,
+      tls: env.QUEUE_TLS,
+      username: env.QUEUE_USERNAME,
     },
   };
 });

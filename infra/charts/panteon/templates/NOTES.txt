@@ -1,7 +1,0 @@
-Panteon deploys one gateway, the web UI, and PostgreSQL 18 with pgvector.
-The Redis-compatible backend is optional and disabled by default.
-
-The operator guide covers access, credentials, persistent data, and updates:
-  apps/docs/content/deployment/helm.mdx
-
-Chart-managed credentials Secrets and data PVCs are retained on uninstall.

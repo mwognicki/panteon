@@ -98,12 +98,12 @@
                 "REFRESH_TOKEN_SECRET",
                 "USERS_DEFAULT_EMAIL",
                 "USERS_DEFAULT_PASSWORD",
-                "REDIS_HOST",
-                "REDIS_PORT",
-                "REDIS_USERNAME",
-                "REDIS_PASSWORD",
-                "REDIS_DATABASE",
-                "REDIS_TLS"
+                "QUEUE_HOST",
+                "QUEUE_PORT",
+                "QUEUE_USERNAME",
+                "QUEUE_PASSWORD",
+                "QUEUE_DATABASE",
+                "QUEUE_TLS"
               ]
             }
           },
@@ -441,7 +441,7 @@
         "loadBalancer"
       ]
     },
-    "redis": {
+    "queue": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -460,7 +460,7 @@
           "pattern": "^[A-Za-z0-9_./-]+$"
         },
         "cliCommand": {
-          "$ref": "#/properties/redis/properties/serverCommand"
+          "$ref": "#/properties/queue/properties/serverCommand"
         },
         "existingSecret": {
           "$ref": "#/properties/secrets/properties/existingSecret"
@@ -522,6 +522,9 @@
             "size",
             "subPath"
           ]
+        },
+        "loadBalancer": {
+          "$ref": "#/properties/postgres/properties/loadBalancer"
         }
       },
       "required": [
@@ -533,7 +536,8 @@
         "existingSecret",
         "external",
         "resources",
-        "persistence"
+        "persistence",
+        "loadBalancer"
       ]
     }
   },
@@ -545,6 +549,6 @@
     "gateway",
     "web",
     "postgres",
-    "redis"
+    "queue"
   ]
 }

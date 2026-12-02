@@ -1,0 +1,60 @@
+{{- if .Values.queue.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "queue") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "queue") | nindent 4 }}
+spec:
+  serviceName: {{ include "panteon.name" (dict "root" . "component" "queue") | quote }}
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "panteon.selectorLabels" (dict "root" . "component" "queue") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "panteon.labels" (dict "root" . "component" "queue") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- include "panteon.imagePullSecrets" . | nindent 6 }}
+      containers:
+        - name: queue
+          image: {{ include "panteon.image" .Values.queue.image | quote }}
+          imagePullPolicy: {{ .Values.queue.imagePullPolicy | quote }}
+          command: [sh, -ec]
+          args:
+            - |
+              : "${PASSWORD:?Queue backend password is not configured}"
+              exec docker-entrypoint.sh {{ .Values.queue.serverCommand | quote }} \
+                --port {{ include "panteon.queuePort" . }} \
+                --appendonly yes --appendfsync everysec --maxmemory-policy noeviction \
+                --requirepass "$PASSWORD"
+          env:
+            {{- include "panteon.queuePasswordEnv" (dict "root" . "name" "PASSWORD") | nindent 12 }}
+          ports:
+            - name: queue
+              containerPort: {{ include "panteon.queuePort" . }}
+          startupProbe:
+            {{- include "panteon.queueProbe" . | nindent 12 }}
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            {{- include "panteon.queueProbe" . | nindent 12 }}
+            periodSeconds: 5
+          livenessProbe:
+            {{- include "panteon.queueProbe" . | nindent 12 }}
+            periodSeconds: 15
+          resources:
+            {{- toYaml .Values.queue.resources | nindent 12 }}
+          volumeMounts:
+            - name: {{ include "panteon.queueDataVolume" . | quote }}
+              mountPath: /data
+              {{- with .Values.queue.persistence.subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
+      volumes:
+        - name: {{ include "panteon.queueDataVolume" . | quote }}
+          persistentVolumeClaim:
+            claimName: {{ include "panteon.queueClaimName" . | quote }}
+{{- end }}

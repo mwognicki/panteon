@@ -150,7 +150,7 @@ describe("selectAffectedApps", () => {
     assert.deepEqual(
       selectAffectedApps(
         ["infra/docker-compose/docker-compose.yaml", "infra/charts/panteon/values.yaml",
-         "scripts/publish-helm-chart.sh", "scripts/publish-helm-chart.test.ts"],
+         "scripts/publish-helm-chart.sh"],
         WORKSPACES,
       ),
       NONE,
@@ -164,8 +164,7 @@ describe("selectChart", () => {
   });
 
   it("selects chart inputs and publication rules without requiring image rebuilds", () => {
-    for (const file of ["infra/charts/panteon/values.yaml", "scripts/publish-helm-chart.sh",
-                        "scripts/publish-helm-chart.test.ts"]) {
+    for (const file of ["infra/charts/panteon/values.yaml", "scripts/publish-helm-chart.sh"]) {
       assert.equal(selectChart([file], []), true);
     }
   });

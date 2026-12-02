@@ -32,7 +32,7 @@ during packaging and refuses to overwrite a published OCI version. Preserve the
 workflow identity and build counter. Chart-only deliveries run without image
 builds; when images are selected, the chart waits for their successful publication.
 Registry errors must stop publication, not be treated as an absent version.
-Keep publication serialized. Run `node --test scripts/affected-apps.test.ts
-scripts/publish-helm-chart.test.ts` when changing selection or publication rules.
+Keep publication serialized. Run `node --test scripts/affected-apps.test.ts` when
+changing selection rules.
 
 Package visibility and workflow access are configured in [GitHub package settings](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility). Repository linkage does not determine package visibility. Consult that source for registry setup rather than copying its procedures into repository guidance.

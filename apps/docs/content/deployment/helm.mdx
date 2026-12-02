@@ -74,26 +74,26 @@ Public packages can be downloaded without authentication;
 if package access is restricted, authenticate to GHCR before installation. Package
 visibility is controlled in GitHub's package settings.
 
-### Optional Redis-compatible backend
+### Optional queue backend
 
 To deploy the bundled Valkey backend, add this to your values file:
 
 ```yaml
-redis:
+queue:
   enabled: true
   persistence:
     size: 2Gi
 ```
 
 The chart generates a separate password Secret and reuses it on upgrades.
-To supply your own password, set `redis.existingSecret` to a Secret in the
-release namespace containing `REDIS_PASSWORD`. Keep the password in your
+To supply your own password, set `queue.existingSecret` to a Secret in the
+release namespace containing `PASSWORD`. Keep the password in your
 secret-management system, rather than in a values file.
 
 You can use Redis instead by setting the image and executables:
 
 ```yaml
-redis:
+queue:
   enabled: true
   image:
     repository: redis
@@ -108,11 +108,11 @@ workload disabled and supply its discrete connection settings and password
 Secret:
 
 ```yaml
-redis:
+queue:
   enabled: false
-  existingSecret: redis-connection
+  existingSecret: queue-connection
   external:
-    host: redis.example.com
+    host: queue.example.com
     port: 6379
     username: default
     database: 0
@@ -120,7 +120,7 @@ redis:
 ```
 
 Connection configuration is optional and must be complete to be usable. Leave
-`redis.enabled=false` and `redis.external.host` empty to omit it. Missing Redis
+`queue.enabled=false` and `queue.external.host` empty to omit it. Missing Redis
 credentials or an unavailable backend do not prevent Gateway startup; features
 that depend on that connection remain unavailable.
 
@@ -144,7 +144,7 @@ No gateway CORS changes are needed for this path. Additional non-secret gateway
 settings can be supplied through `gateway.environment`, including CORS settings
 for clients that call the gateway directly. Database connection and required
 secret variables are owned by the chart and cannot be overridden through this map.
-Use the `redis` values for Redis connection settings instead of
+Use the `queue` values for Redis connection settings instead of
 `gateway.environment`.
 
 ## Credentials and administrator access
@@ -208,10 +208,17 @@ postgres:
   loadBalancer:
     enabled: true
     hostname: panteon-postgres
+queue:
+  enabled: true
+  loadBalancer:
+    enabled: true
+    hostname: panteon-queue
 ```
 
-Both Ingresses use Tailscale. The PostgreSQL LoadBalancer defaults to the
-`tailscale` class; the gateway continues to use its internal database Service.
+Both Ingresses use Tailscale. PostgreSQL and queue LoadBalancers default to the
+`tailscale` class. Gateway uses their internal Services. Enable
+`queue.loadBalancer.enabled` to expose the bundled backend privately; its
+`className`, `hostname`, and `annotations` settings follow the PostgreSQL shape.
 For operator prerequisites and exposure configuration, follow the
 [Tailscale documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
 
@@ -228,10 +235,10 @@ chart-managed claim; `postgres.persistence.existingClaim` selects an
 operator-managed claim. The chart does not create StorageClasses.
 
 The optional Redis-compatible backend uses the equivalent
-`redis.persistence.storageClass`, `redis.persistence.size`, and
-`redis.persistence.existingClaim` settings. Data is stored in the PVC's `data`
+`queue.persistence.storageClass`, `queue.persistence.size`, and
+`queue.persistence.existingClaim` settings. Data is stored in the PVC's `data`
 subdirectory by default. When reusing existing data, set
-`redis.persistence.subPath` to its location within the claim, or `""` for the
+`queue.persistence.subPath` to its location within the claim, or `""` for the
 volume root. Ensure that directory is writable by the selected backend image.
 The backend uses append-only persistence with
 an fsync every second and a `noeviction` memory policy. Include its data in your
@@ -275,7 +282,7 @@ check the operator's permissions, tailnet policy, and
 [Tailscale troubleshooting guide](https://tailscale.com/kb/1446/kubernetes-operator-troubleshooting).
 
 For Redis connection failures, check the selected image and executables, password
-Secret, and backend logs. A missing Secret or `REDIS_PASSWORD` key leaves the
+Secret, and backend logs. A missing Secret or `PASSWORD` key leaves the
 connection unavailable without blocking Gateway. With the bundled backend
 enabled, Helm's `--wait` also waits for it; a Redis failure can cause a Helm
 timeout while Gateway remains available.

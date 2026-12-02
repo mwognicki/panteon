@@ -1,0 +1,27 @@
+{{- if and .Values.queue.enabled .Values.queue.loadBalancer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "queue-external") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "queue") | nindent 4 }}
+  {{- if or .Values.queue.loadBalancer.hostname .Values.queue.loadBalancer.annotations }}
+  annotations:
+    {{- with .Values.queue.loadBalancer.hostname }}
+    tailscale.com/hostname: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.queue.loadBalancer.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+spec:
+  type: LoadBalancer
+  loadBalancerClass: {{ .Values.queue.loadBalancer.className | quote }}
+  allocateLoadBalancerNodePorts: false
+  selector:
+    {{- include "panteon.selectorLabels" (dict "root" . "component" "queue") | nindent 4 }}
+  ports:
+    - name: queue
+      port: {{ include "panteon.queuePort" . }}
+      targetPort: queue
+{{- end }}

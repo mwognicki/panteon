@@ -98,8 +98,8 @@ postgres:
     # Additional Service annotations.
     annotations: {}
 
-redis:
-  # Deploy the optional, single-instance Redis-compatible backend.
+queue:
+  # Deploy the optional, single-instance queue backend.
   enabled: false
   image:
     # Backend image repository; Redis also needs matching server/CLI executables.
@@ -112,11 +112,11 @@ redis:
   serverCommand: valkey-server
   # CLI executable used by the backend probes.
   cliCommand: valkey-cli
-  # Secret containing REDIS_PASSWORD, for either a bundled or external backend.
+  # Secret containing PASSWORD, for either a bundled or external backend.
   # Empty generates a stable password only when the bundled backend is enabled.
   existingSecret: ""
   external:
-    # Used only when redis.enabled=false. Empty leaves connectivity disabled.
+    # Used only when queue.enabled=false. Empty leaves connectivity disabled.
     host: ""
     # External backend's TCP port.
     port: 6379
@@ -140,5 +140,14 @@ redis:
     size: 2Gi
     # null uses the cluster default; a string selects a class; "" disables provisioning.
     storageClass: null
-    # Subdirectory within the Redis PVC; empty mounts the volume root.
+    # Subdirectory within the queue PVC; empty mounts the volume root.
     subPath: data
+  loadBalancer:
+    # Create an additional queue LoadBalancer Service; internal access is unchanged.
+    enabled: false
+    # Default to the Tailscale operator rather than a public load balancer.
+    className: tailscale
+    # Optional short Tailscale MagicDNS label; empty lets the operator choose.
+    hostname: ""
+    # Additional Service annotations.
+    annotations: {}

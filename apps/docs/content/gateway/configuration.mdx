@@ -85,7 +85,7 @@ do not replace gateway authentication.
 | `PG_SSL_MODE` | `require` to enable TLS, anything else disables it | `disable` |
 | `PG_CHANNEL_BINDING` | `require` to require SCRAM channel binding | `disable` |
 
-## Redis-compatible backend
+## Queue backend
 
 This connection is optional. Leave all six variables empty to disable it, or
 supply the complete group. Missing or invalid values disable Redis connectivity
@@ -95,16 +95,16 @@ unavailable until connectivity is restored.
 
 | Variable | Meaning |
 |---|---|
-| `REDIS_HOST` | Backend hostname or IP address |
-| `REDIS_PORT` | TCP port, from `1` to `65535` |
-| `REDIS_USERNAME` | Authentication user; use `default` for password-only authentication |
-| `REDIS_PASSWORD` | Password for that user |
-| `REDIS_DATABASE` | Non-negative integer database index, usually `0` |
-| `REDIS_TLS` | Exactly `true` to require TLS or `false` for an unencrypted connection |
+| `QUEUE_HOST` | Backend hostname or IP address |
+| `QUEUE_PORT` | TCP port, from `1` to `65535` |
+| `QUEUE_USERNAME` | Authentication user; use `default` for password-only authentication |
+| `QUEUE_PASSWORD` | Password for that user |
+| `QUEUE_DATABASE` | Non-negative integer database index, usually `0` |
+| `QUEUE_TLS` | Exactly `true` to require TLS or `false` for an unencrypted connection |
 
 The connection group has no implicit defaults. Restart the gateway after changing
-its configuration. See the [Compose](../deployment/docker-compose#optional-redis-compatible-backend)
-and [Helm](../deployment/helm#optional-redis-compatible-backend) guides for deployment settings.
+its configuration. See the [Compose](../deployment/docker-compose#optional-queue-backend)
+and [Helm](../deployment/helm#optional-queue-backend) guides for deployment settings.
 
 ## Bootstrap user
 

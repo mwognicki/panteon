@@ -7,6 +7,7 @@ title: ValRed connectivity
 `ValRedModule` in `apps/gateway/src/infrastructure/val-red/` exports `ValRedService`.
 Import the module where a consumer needs the shared connection and inject the
 service. The module owns connection startup, reconnection, and shutdown.
+Configuration lives in `config/` and the connection service in `services/`.
 
 - `getClient()` returns the ioredis client while it is ready, otherwise
   `undefined`. Consumers must handle the unavailable case and leave the shared
@@ -20,5 +21,5 @@ Configuration and connection warnings omit endpoint and credential values.
 
 The Redis 8.12 container image can skip ownership correction when a mounted
 volume root contains `lost+found`, preventing append-only persistence from
-starting. The chart defaults `redis.persistence.subPath` to `data` so the image
+starting. The chart defaults `queue.persistence.subPath` to `data` so the image
 initializes a data directory separate from filesystem metadata.
