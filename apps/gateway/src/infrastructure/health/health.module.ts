@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
+import { HealthResolvers } from "@panteon/gateway/infrastructure/health/graphql/health.resolvers";
 import { HealthController } from "@panteon/gateway/infrastructure/health/health.controller";
-import { HealthResolver } from "@panteon/gateway/infrastructure/health/health.resolver";
 
 @Module({
   controllers: [HealthController],
-  providers: [HealthResolver],
+  providers: [...HealthResolvers],
 })
 export class HealthModule {}
