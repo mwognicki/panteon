@@ -29,21 +29,10 @@ for clients that connect to the gateway directly.
 
 ## Docker Compose
 
-Apply the environment settings and port mapping to the web service in your
-Compose configuration. For example:
-
-```yaml
-services:
-  web:
-    environment:
-      GATEWAY_GRAPHQL_URL: http://gateway:3000/graphql
-    ports:
-      - "8080:3000"
-```
-
-Here, `gateway` is the backend's Compose service name. Adapt it to your deployment.
-The port mapping exposes the web application on port `8080` of the Docker host.
-Apply the configuration through your normal Compose deployment workflow.
+Use the [Docker Compose deployment guide](../deployment/docker-compose). Its
+configuration sets `GATEWAY_GRAPHQL_URL` to `http://gateway:3000/graphql` and
+publishes the web UI on `127.0.0.1:8080` by default. The `gateway` hostname is
+resolved inside the Docker Compose network; browsers use the web UI's address.
 
 ## Kubernetes and Helm
 
@@ -55,7 +44,7 @@ Configure the web Service and Ingress through the same deployment. The web
 container listens on port `3000` by default; the Service or Ingress determines
 the address and port used by browsers.
 
-Configuration changes follow the deployment lifecycle managed by Compose or
+Configuration changes follow the deployment lifecycle managed by Docker Compose or
 Helm. The gateway URL is read at runtime, so the same web image can be used with
 different gateway addresses.
 

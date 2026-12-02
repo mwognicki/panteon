@@ -15,43 +15,16 @@ Panteon stores application data in PostgreSQL.
 The gateway is currently developed against [Neon](https://neon.tech/)'s managed PostgreSQL. Neon works, but without the `pgvector` extension. A self-hosted PostgreSQL 18 with `pgvector` remains the reference setup.
 :::
 
-## Running Postgres with Docker Compose
+## Docker Compose deployment
 
-A minimal local setup with the `pgvector` extension installed:
+The [Docker Compose guide](../deployment/docker-compose) provides the deployment
+for PostgreSQL 18 with pgvector, the gateway, and the web UI. It covers persistent
+storage, extension setup on new and existing databases, migrations, backups, and
+removal. Use that deployment's configuration rather than a separate database
+container example.
 
-```yaml
-services:
-  postgres:
-    image: pgvector/pgvector:pg18
-    environment:
-      POSTGRES_DB: panteon
-      POSTGRES_USER: panteon
-      POSTGRES_PASSWORD: panteon
-    ports:
-      - "5432:5432"
-    volumes:
-      - panteon-pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U panteon"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
-volumes:
-  panteon-pgdata:
-```
-
-Then point the gateway at it:
-
-```
-PG_HOST=localhost
-PG_PORT=5432
-PG_DATABASE=panteon
-PG_USERNAME=panteon
-PG_PASSWORD=panteon
-```
-
-See [Configuration](./configuration) for the full variable list, including TLS settings.
+For a separately managed database, see [Configuration](./configuration) for the
+connection variables and TLS settings.
 
 ## What you provide
 
