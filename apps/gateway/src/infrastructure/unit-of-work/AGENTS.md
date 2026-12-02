@@ -4,7 +4,7 @@ Non-domain machinery: wraps each request in a single database transaction and pu
 
 ## Contract
 
-- One request, one transaction. The unit-of-work interceptor wraps the whole handler unless it or its controller explicitly uses `@SkipUnitOfWork(true)`. Health checks opt out to report database outages and keep liveness independent of the database.
+- One request, one transaction. The unit-of-work interceptor wraps the whole handler unless it or its controller explicitly uses `@SkipUnitOfWork(true)`. REST health endpoints and the GraphQL health query opt out to report database outages and keep liveness independent of the database.
 - Publish events with `AppRequestContext.addPostTransactionAction`, not by emitting inside the handler. They run only after a successful commit, and are discarded on rollback.
 - Write helpers and services that need their own transaction (outside the request path) must manage their own fork; do not reach for the interceptor there.
 

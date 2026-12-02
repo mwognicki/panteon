@@ -1,5 +1,6 @@
 import type { ExecutionContext } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
+import { HealthObjectResolver } from "@panteon/gateway/infrastructure/health/graphql/resolvers/health-object.resolver";
 import { HealthController } from "@panteon/gateway/infrastructure/health/health.controller";
 import { UnitOfWorkInterceptor } from "@panteon/gateway/infrastructure/unit-of-work/interceptors/unit-of-work.interceptor";
 import type { UnitOfWorkService } from "@panteon/gateway/infrastructure/unit-of-work/services/unit-of-work.service";
@@ -7,14 +8,23 @@ import { of } from "rxjs";
 import { describe, expect, it, vi } from "vitest";
 
 describe("UnitOfWorkInterceptor transaction boundary", () => {
-  it.each(["health", "ready", "live"] as const)(
-    "keeps the %s endpoint independent of database transactions",
-    (method) => {
+  it.each([
+    { type: HealthController, handler: HealthController.prototype.health, name: "REST health" },
+    { type: HealthController, handler: HealthController.prototype.ready, name: "REST readiness" },
+    { type: HealthController, handler: HealthController.prototype.live, name: "REST liveness" },
+    {
+      type: HealthObjectResolver,
+      handler: HealthObjectResolver.prototype.health,
+      name: "GraphQL health",
+    },
+  ])(
+    "keeps $name independent of database transactions",
+    ({ type, handler }) => {
       const work = { run: vi.fn() };
       const interceptor = new UnitOfWorkInterceptor(work as unknown as UnitOfWorkService, new Reflector());
       const context = {
-        getClass: () => HealthController,
-        getHandler: () => HealthController.prototype[method],
+        getClass: () => type,
+        getHandler: () => handler,
       };
       const output = of("health");
       const next = { handle: vi.fn(() => output) };

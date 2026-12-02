@@ -63,8 +63,52 @@ as connection details. Sensitive credentials are redacted by omission: usernames
 passwords, connection URLs, and raw driver errors are excluded. Failure messages
 are generic. Invalid or unavailable connection details may be omitted.
 
-Responses are marked `Cache-Control: no-store` so health monitoring sees the
+REST responses are marked `Cache-Control: no-store` so health monitoring sees the
 current state.
+
+## GraphQL health
+
+The GraphQL `health` query uses the same dependency checks and exposes the same
+overall status, `info`, `error`, and `details` structure. Dependency outages are
+returned as health data so clients can display the status and connection details.
+They do not become GraphQL execution errors. The query runs without a database
+transaction so PostgreSQL outages can be reported.
+
+```graphql
+query GatewayHealth {
+  health {
+    status
+    details {
+      postgres {
+        status
+        message
+        connection {
+          host
+          port
+          database
+          tls
+        }
+      }
+      queue {
+        status
+        configurationStatus
+        message
+        connection {
+          host
+          port
+          database
+          tls
+        }
+      }
+    }
+  }
+}
+```
+
+Connection details and messages follow the same redaction rules as REST responses.
+Optional fields may be `null`; PostgreSQL does not report a queue configuration
+status. An unconfigured queue reports `configurationStatus: "unconfigured"` and
+does not make the overall status unhealthy.
 
 ## Deployment probes
 

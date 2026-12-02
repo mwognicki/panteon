@@ -29,9 +29,9 @@ This removes the common failure mode of emitting "it happened" before the databa
 Apply `@SkipUnitOfWork(true)` to a handler or controller that must run without a
 database transaction. The decorator lives in the unit-of-work module's
 `decorators/` directory. Handler metadata takes precedence over controller
-metadata. REST health endpoints opt out so they can report database outages and
-keep liveness independent of database connectivity. Ordinary application handlers
-retain the default transaction boundary.
+metadata. REST health endpoints and the GraphQL health query opt out so they can
+report database outages and keep liveness independent of database connectivity.
+Ordinary application handlers retain the default transaction boundary.
 
 Work that runs outside a request — application bootstrap, one-off setup — has no interceptor to rely on. It manages its own transaction explicitly. The primary-user bootstrap at startup is the reference example: it forks the entity manager and commits or rolls back itself.
 
