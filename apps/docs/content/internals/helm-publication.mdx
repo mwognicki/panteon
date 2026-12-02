@@ -1,0 +1,59 @@
+---
+title: Helm chart publication
+---
+
+# Helm chart publication
+
+The `Publish Helm Chart` GitHub Actions workflow packages
+`infra/charts/panteon/` and publishes it as an OCI artifact at
+`ghcr.io/mwognicki/panteon/charts/panteon`. In a fork, the registry namespace follows
+the lowercase GitHub repository name. The chart name supplies the final path
+component, and the chart version supplies the OCI tag.
+
+## Releasing a chart version
+
+1. Make the chart change and update its operator documentation.
+2. Bump `version` in `Chart.yaml` using SemVer. Choose a new version for a changed
+   chart; published versions are not overwritten by this workflow.
+3. Merge the reviewed change to `main`. The workflow compares the chart version
+   before and after the pushed commit range and publishes when it changes.
+
+Adding the chart for the first time also selects publication. Changes within the
+chart, workflow, or publishing helper trigger the workflow; an unchanged version
+on a push is skipped. `appVersion` is informational and does not determine the
+chart's release tag or replace the independent application image tags in values.
+
+For a failed publication, use **Run workflow** on `main` to retry the current
+version. Manual dispatch bypasses version-change selection, but still refuses to
+overwrite an existing OCI tag. If that version is already published, use it or
+prepare a new version; rerunning does not replace it.
+
+## Publication steps
+
+The workflow installs a pinned Helm CLI, authenticates to GHCR with the workflow's
+`GITHUB_TOKEN` and `packages: write`, checks for an existing OCI manifest, then
+runs `helm package` and `helm push`. A registry `404` permits publication; an
+existing version or an authentication, network, or registry error stops it.
+SemVer build metadata is mapped to the OCI tag using Helm's `+` to `_` convention.
+
+Runs are serialized to prevent this workflow from racing with itself. This is a
+workflow guard, not a registry-wide immutability policy: publish this package
+through the workflow rather than bypassing it with another writer.
+
+The chart includes a public source annotation linking it to this repository.
+Configure package visibility and workflow access in GitHub package settings;
+repository visibility alone does not determine package visibility. See
+[GitHub's package permissions documentation](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility).
+
+## Local publication smoke test
+
+The publishing helper can target a disposable local OCI registry. Set
+`REGISTRY_SCHEME=http` only for that local registry, then run its `publish` mode
+with the chart path and OCI namespace. A second publication of the same version
+must be refused. Pull the published version with Helm to verify consumption.
+
+This publication workflow does not access Kubernetes or run application
+deployments. Operator installation and upgrade commands belong in the
+[Helm deployment guide](../deployment/helm). Helm's
+[OCI registry documentation](https://helm.sh/docs/topics/registries/) describes
+the package and push conventions.

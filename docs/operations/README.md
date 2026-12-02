@@ -4,3 +4,4 @@ Add setup, deployment, acceptance, and recovery runbooks here as their workflows
 
 - [Docker Compose acceptance](docker-compose-acceptance.md) — deployment validation evidence for PT-30.
 - [Helm acceptance](helm-acceptance.md) — Helm deployment and optional Tailscale exposure smoke evidence for PT-30.
+- [Helm publication acceptance](helm-publication-acceptance.md) — local OCI publication smoke evidence for PT-30.

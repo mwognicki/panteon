@@ -5,8 +5,9 @@ title: Helm
 
 # Helm
 
-The chart at `infra/charts/panteon/` deploys the gateway, web UI, and PostgreSQL 18
-with pgvector into one Kubernetes namespace. The gateway and database each run
+The Panteon chart is distributed through GHCR as a versioned OCI artifact. It
+deploys the gateway, web UI, and PostgreSQL 18 with pgvector into one Kubernetes
+namespace. The gateway and database each run
 one replica. Web replicas are configurable. The database uses persistent storage;
 this chart does not provide database replication or high availability.
 
@@ -50,10 +51,11 @@ application updates. The example uses `latest` to show the repository names.
 namespace. The PostgreSQL image must contain pgvector and remain on major version
 18 unless you perform a separate database upgrade.
 
-From the repository root, install the release:
+Install a published chart version; a source checkout is not required:
 
 ```sh
-helm upgrade --install panteon infra/charts/panteon \
+helm upgrade --install panteon oci://ghcr.io/mwognicki/panteon/charts/panteon \
+  --version 0.1.0 \
   --namespace panteon --create-namespace \
   --values /secure/config/panteon-values.yaml \
   --wait --timeout 5m
@@ -63,6 +65,12 @@ helm test panteon --namespace panteon --logs
 Choose your own release and namespace names; use them consistently in subsequent
 commands. Examples below use `panteon`. The resource prefix defaults to the release
 name and can be changed through `fullnameOverride` before installation.
+
+Select the chart version explicitly for each install or upgrade. Chart versions
+and application image tags are independent: set the desired gateway and web tags
+in your values file. Public packages can be downloaded without authentication;
+if package access is restricted, authenticate to GHCR before installation. Package
+visibility is controlled in GitHub's package settings.
 
 ## Startup and migrations
 
@@ -204,7 +212,8 @@ the database/role names, resource prefix, or storage class on an existing
 deployment as a routine update.
 
 Back up the database before changing application images or chart versions. Rerun
-the installation command with your updated values to upgrade. Migrations in the
+the installation command with the selected `--version` and updated values to
+upgrade. Migrations in the
 gateway init container remain the schema authority. A Helm rollback changes
 Kubernetes resources; it does not reverse database migrations. Use images
 compatible with the schema, or restore a compatible backup.

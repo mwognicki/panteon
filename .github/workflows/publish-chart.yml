@@ -1,0 +1,69 @@
+name: Publish Helm Chart
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - infra/charts/panteon/**
+      - scripts/publish-helm-chart.sh
+      - .github/workflows/publish-chart.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-helm-chart-main
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      CHART_PATH: infra/charts/panteon
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: azure/setup-helm@v5
+        with:
+          version: v3.19.0
+
+      - name: Select a new chart version
+        id: chart
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: bash scripts/publish-helm-chart.sh metadata "$CHART_PATH"
+
+      - name: Log in to GHCR
+        if: steps.chart.outputs.publish == 'true'
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_PASSWORD" | helm registry login ghcr.io --username "$REGISTRY_USER" --password-stdin
+
+      - name: Package and publish without overwriting an existing version
+        if: steps.chart.outputs.publish == 'true'
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          CHART_NAME: ${{ steps.chart.outputs.name }}
+        run: |
+          repository="${GITHUB_REPOSITORY,,}/charts"
+          token_json=$(curl --fail --silent --show-error --get \
+            --connect-timeout 15 --max-time 60 \
+            --user "$REGISTRY_USER:$REGISTRY_PASSWORD" \
+            --data-urlencode 'service=ghcr.io' \
+            --data-urlencode "scope=repository:$repository/$CHART_NAME:pull,push" \
+            https://ghcr.io/token)
+          token=$(printf '%s' "$token_json" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data.get("token") or data["access_token"])')
+          test -n "$token"
+          echo "::add-mask::$token"
+          REGISTRY_BEARER_TOKEN="$token" bash scripts/publish-helm-chart.sh publish "$CHART_PATH" "oci://ghcr.io/$repository"
