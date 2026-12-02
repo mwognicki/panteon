@@ -22,13 +22,15 @@ const CONNECTION_SCHEMA = z.object({
 });
 
 export default registerAs("val-red", (): IValRedConfig => {
-  if (Object.keys(CONNECTION_SCHEMA.shape).every((key) => !process.env[key])) return {};
+  if (Object.keys(CONNECTION_SCHEMA.shape).every((key) => !process.env[key])) {
+    return { status: "unconfigured" };
+  }
 
   const parsed = CONNECTION_SCHEMA.safeParse(process.env);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
     new Logger("ValRedConfig").warn(`ValRed connectivity disabled: missing or invalid ${fields}`);
-    return {};
+    return { status: "invalid" };
   }
 
   const env = parsed.data;
@@ -41,5 +43,6 @@ export default registerAs("val-red", (): IValRedConfig => {
       tls: env.QUEUE_TLS,
       username: env.QUEUE_USERNAME,
     },
+    status: "configured",
   };
 });

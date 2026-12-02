@@ -7,6 +7,9 @@ export interface IValRedConnectionConfig {
   tls: boolean;
 }
 
+export type TValRedConfigurationStatus = "unconfigured" | "invalid" | "configured";
+
 export interface IValRedConfig {
   connection?: IValRedConnectionConfig;
+  status: TValRedConfigurationStatus;
 }
