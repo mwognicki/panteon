@@ -54,11 +54,46 @@ The gateway address is runtime configuration and is not required for the build.
 
 ## Regenerate API types
 
+### Full generation pipeline
+
 ```sh
-pnpm turbo run generate --filter=@panteon/web
+pnpm turbo run generate:client --filter=@panteon/web
 ```
 
-This command exports the gateway's schema file and regenerates the web client's
-typed operations. It does not start the gateway or connect to PostgreSQL, and it
-does not require `.env` or `GATEWAY_GRAPHQL_URL`. Ordinary application builds use
-the committed generated artifacts.
+Turbo builds the gateway, exports its schema through `generate:schema`, and then
+regenerates the web client's typed operations through `generate:client`.
+
+### Schema export from source
+
+To export the schema directly from TypeScript during development:
+
+```sh
+pnpm turbo run generate:schema:dev --filter=@panteon/gateway
+```
+
+This uses the source entry point through ts-node. Turbo prepares the build
+metadata required by the module graph without compiling the gateway bundle.
+
+### Schema export from an existing build
+
+For a gateway bundle you have already built:
+
+```sh
+pnpm --filter @panteon/gateway generate:schema
+```
+
+This runs `dist/generate-schema.js`. The gateway's Turbo pre-push task also
+includes compiled schema generation.
+
+### Client types from an existing schema
+
+```sh
+pnpm --filter @panteon/web generate:client
+```
+
+This consumes `apps/gateway/schema.graphql` directly. Both schema export variants
+write that file, which is committed alongside the generated web operations.
+
+Generation does not start the gateway or connect to PostgreSQL and does not
+require `.env` or `GATEWAY_GRAPHQL_URL`. Ordinary application builds and typechecks
+use the committed generated artifacts.

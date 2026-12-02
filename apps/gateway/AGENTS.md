@@ -38,7 +38,6 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 |---|---|
 | `pnpm dev` | Start in watch mode |
 | `pnpm build` | Production build via `nest build` |
-| `pnpm generate` | Export `schema.graphql` using the compiled schema-generation entry point |
 | `pnpm test` | Run Vitest suite |
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
@@ -51,17 +50,6 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | `src/main.module.ts` | Root module importing AppModule + InfrastructureModule |
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure container with GraphQL wiring |
-| `src/generate-schema.ts` | Standalone schema export from the application module graph |
-
-## Schema generation
-
-Run `pnpm turbo run generate --filter=@panteon/web` from the workspace root to
-build the gateway, export its schema, and regenerate web operations in order.
-The standalone schema exporter requires no runtime environment configuration,
-HTTP listener, or database connection. See the
-[GraphQL schema contract](../../docs/technical/graphql-schema.md) for artifact ownership.
-The gateway's Turbo `pre-push` task includes schema generation alongside the
-inherited lint and typecheck checks.
 
 ## Config
 

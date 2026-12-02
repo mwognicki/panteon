@@ -36,21 +36,22 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `pnpm test` | Run Vitest suite |
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
-| `pnpm generate` | Generate typed operations from the gateway's schema file |
+| `pnpm generate:client` | Generate typed operations from the gateway's schema file |
 
 ## GraphQL operations
+
+<!-- Remove this bootstrap section once representative web features demonstrate
+the GraphQL workflow; use those implementations as the precedent. -->
 
 Author one operation per `.graphql` file in `src/operations/`. `codegen.ts`
 generates typed operation strings into `src/generated/`; commit the output and
 regenerate it through the tool rather than editing it manually.
 
-Run `pnpm turbo run generate --filter=@panteon/web` from the workspace root for
-the full generation pipeline. Turbo builds the gateway and exports its schema
-before running web Codegen. `pnpm generate` in this application consumes the
-existing `../gateway/schema.graphql` file directly. Neither command needs a
-running gateway, database connection, or `.env` file. Builds and typechecks
-consume committed generated output and do not run generation. See the
-[GraphQL schema contract](../../docs/technical/graphql-schema.md) for artifact ownership.
+Run `pnpm turbo run generate:client --filter=@panteon/web` from the workspace root
+for the full generation pipeline. Compiled and source-based schema workflows are
+described in the [contributor guide](../docs/content/internals/web/development.mdx).
+See the [GraphQL schema contract](../../docs/technical/graphql-schema.md) for
+artifact ownership.
 
 ## Runtime GraphQL client
 

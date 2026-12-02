@@ -11,9 +11,9 @@
       "dependsOn": ["^build", "//#build-metadata"],
       "outputs": ["dist/**", ".output/**"]
     },
-    "generate": {
+    "generate:client": {
       "cache": false,
-      "dependsOn": ["@panteon/gateway#generate"],
+      "dependsOn": ["@panteon/gateway#generate:schema"],
       "inputs": ["codegen.ts", "src/operations/**", "package.json", "!src/generated/**"],
       "outputs": ["src/generated/**"]
     },

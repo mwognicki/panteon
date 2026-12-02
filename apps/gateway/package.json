@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "nest build",
-    "generate": "node dist/generate-schema.js",
+    "generate:schema": "node dist/generate-schema.js",
+    "generate:schema:dev": "ts-node -r tsconfig-paths/register src/generate-schema.ts",
     "dev": "nest start --watch",
     "lint": "eslint --config eslint.config.mjs ./src --fix",
     "pre-push": "true",
