@@ -1,6 +1,6 @@
 import type { OnApplicationShutdown, OnModuleInit } from "@nestjs/common";
-import { Inject, Injectable, Logger } from "@nestjs/common";
-import valRedConfig from "@panteon/gateway/infrastructure/val-red/config/val-red.config";
+import { Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import type { IValRedConfig } from "@panteon/gateway/infrastructure/val-red/val-red.types";
 import Redis from "ioredis";
 
@@ -10,10 +10,10 @@ export class ValRedService implements OnModuleInit, OnApplicationShutdown {
   private client?: Redis;
   private connected?: boolean;
 
-  constructor(@Inject(valRedConfig.KEY) private readonly config: IValRedConfig) {}
+  constructor(private readonly config: ConfigService) {}
 
   onModuleInit(): void {
-    const connection = this.config.connection;
+    const connection = this.config.get<IValRedConfig>("val-red")?.connection;
     if (!connection) return;
 
     const client = new Redis({

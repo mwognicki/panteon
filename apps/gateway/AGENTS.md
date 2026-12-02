@@ -62,6 +62,8 @@ Environment variables loaded via `@nestjs/config`. See `.env.example` for the cu
 
 Keep configuration parsing and validation in the existing Zod-based configuration setup. Runtime services own operational health-state evaluation.
 
+Consumers inject `ConfigService` and read configuration through `get` or `getOrThrow` when needed. Do not inject configuration factory tokens or cache resolved configuration in constructors. Register each configuration factory in its owning module rather than repeating registration in consumers.
+
 ## Container runtime
 
 The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
