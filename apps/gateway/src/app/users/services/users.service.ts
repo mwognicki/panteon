@@ -5,6 +5,7 @@ import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
+import { itemOr, joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 @Injectable()
@@ -107,16 +108,22 @@ export class UsersService {
   }
 
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
-    const [availableLanguage] = await this.getAvailableLanguages();
-    const [baseLanguage = availableLanguage, defaultRegion] = availableLanguage.split(/[-_]/);
-    const region =
-      language?.preferred?.split(/[-_]/)[1] ??
-      language?.browser?.split(/[-_]/)[1] ??
-      defaultRegion;
-    const appLanguage = region
-      ? `${baseLanguage.toLowerCase()}-${region.toUpperCase()}`
-      : baseLanguage.toLowerCase();
-    return { ...language, appLanguage };
+    const available = await this.getAvailableLanguages();
+    if (available.length !== 1) {
+      throw new Error("Language resolution currently requires exactly one available language");
+    }
+
+    const { lang: defLang = "en", region: defRegion = "US" } = splitLocale(available[0]);
+    const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
+    const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
+
+    const resolvedLang = itemOr(prefLang ?? browserLang ?? defLang, [defLang]);
+    const resolvedRegion = prefRegion ?? browserRegion ?? defRegion;
+
+    return {
+      ...language,
+      appLanguage: joinLocale(resolvedLang, resolvedRegion),
+    };
   }
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
