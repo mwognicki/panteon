@@ -1,7 +1,6 @@
 import { graphqlCredentials } from "@panteon/web/lib/graphql-credentials";
+import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import type { TGraphqlRequest, TGraphqlResponseError } from "@panteon/web/types/graphql";
-
-import { GraphqlError } from "./graphql-error";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
