@@ -49,7 +49,7 @@ All files in `reference/` are mandatory reading, loaded before responding to a m
 | `reference/instruction-driven-runs.md` | The declared alternative to slicing: strict instruction-following, minimum reasonable effort per instruction, one instruction = one commit, nothing unrequested, stop after every instruction. | Every prompt of a run where the maintainer declared it. |
 | `reference/harness-delivery.md` | Adapt operations to the harness. Codex commit + git identity quirks. | When committing or doing repo operations under a managed sandbox. |
 | `reference/communication-quirks.md` | ICAO alphabet, STT recovery, near-homophones, stop triggers. | Every prompt — STT is in the loop. |
-| `reference/issue-tracker-cooperation.md` | Status transitions, refinement comments, branch preflight, infrastructure privacy. | When working from a tracker task. |
+| `reference/issue-tracker-cooperation.md` | Tracker kickoff for either implementation flow, refinement comments, branch preflight, status transitions, and infrastructure privacy. | When work originates from a tracker task. |
 
 ## What this skill does not do
 

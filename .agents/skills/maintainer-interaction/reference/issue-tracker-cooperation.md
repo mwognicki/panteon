@@ -1,12 +1,14 @@
 # Issue-tracker cooperation
 
-Use this flow for work originating from an issue-tracker task.
+Use this reference to start work originating from an issue-tracker task. It extends both the [slice lifecycle](slice-lifecycle.md) and [instruction-driven runs](instruction-driven-runs.md) with a tracker kickoff and rules for interacting with the original issue.
+
+The maintainer can choose either implementation flow for tracker-originated work or for work they initiate directly. Apply the tracker kickoff when the work originates from an issue.
 
 ## Understanding checkpoint
 
-Read the original task and comments, then follow project guidance and the research workflow to understand the requested change. Respond to the maintainer in prose: explain your understanding, what should be added or changed, how it fits, and any unresolved requirements. Do not start slice planning or implementation yet.
+Read the original task and comments, then follow project guidance and the research workflow to understand the requested change. Respond to the maintainer in prose: explain your understanding, what should be added or changed, how it fits, and any unresolved requirements. Wait for confirmation before starting implementation planning or execution.
 
-Stop for confirmation. Only after the maintainer confirms there are no further corrections or explicitly authorizes continuation, enter the standard slice-planning flow. Silence is not approval. Corrections require updated understanding; normal slice approval boundaries still apply.
+If the maintainer corrects the understanding, update it and stop again for confirmation. Continue after the maintainer confirms the understanding or explicitly authorizes continuation. Then follow the applicable implementation flow and its approval boundaries. The kickoff confirmation does not by itself approve a slice plan or authorize an implementation instruction.
 
 ## Maintainer refinements
 
