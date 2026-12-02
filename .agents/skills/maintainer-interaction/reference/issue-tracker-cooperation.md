@@ -10,11 +10,13 @@ Read the original task and comments, then follow project guidance and the resear
 
 If the maintainer corrects the understanding, update it and stop again for confirmation. Continue after the maintainer confirms the understanding or explicitly authorizes continuation. Then follow the applicable implementation flow and its approval boundaries. The kickoff confirmation does not by itself approve a slice plan or authorize an implementation instruction.
 
-## Maintainer refinements
+## Significant changes to the task
 
-Immediately store every maintainer correction, redirection, or refinement as a comment on the original task before dependent work continues. This flow explicitly authorizes these task comments. Record the instruction faithfully, distinguishing it from agent suggestions. The latest maintainer refinement unconditionally supersedes conflicting task wording, previous plans, and agent interpretations, subject to higher-priority execution and security constraints.
+Use comments on the original issue to preserve a history of significant maintainer redirections or scope extensions so work can resume accurately after an interruption. Post a comment before proceeding with work that depends on a change to the task's agreed scope or direction. This guidance authorizes those comments. Record what changed faithfully and distinguish maintainer decisions from agent suggestions.
 
-If the tracker is unavailable or posting fails, retain the refinement in the conversation, report the failure, and pause dependent work until recorded or explicitly redirected by the maintainer. Never claim an unsaved comment was posted.
+Do not post routine green lights or approvals for work already in scope. For example, “implement slice 3” or “proceed with slice 2” authorizes that slice and must not be posted as an issue comment. The same applies to instructions to carry out already-agreed work in an instruction-driven run. If a message also materially redirects or extends the task, record only the change in scope or direction.
+
+The latest maintainer direction supersedes conflicting task wording, previous plans, and agent interpretations, subject to higher-priority execution and security constraints. If posting a required comment fails, retain the change in the conversation, report the failure, and pause dependent work until the change is recorded or the maintainer explicitly redirects you. Claim a comment was posted only after confirming it was saved.
 
 ## Implementation branch preflight
 
