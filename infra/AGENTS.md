@@ -16,8 +16,7 @@ never reuse an operator's database for smoke tests. `docker-compose/smoke.sh` ch
 running deployment and requires the current administrator credentials.
 
 Operator instructions belong in the documentation application's
-[Docker Compose guide](../apps/docs/content/deployment/docker-compose.mdx). Keep acceptance
-evidence in `docs/operations/`, not here.
+[Docker Compose guide](../apps/docs/content/deployment/docker-compose.mdx).
 
 ## Helm
 
@@ -39,5 +38,4 @@ Do not run mechanical chart validation (lint, template checks, or unit tests).
 For deployment smoke tests, select Longhorn storage configured with one replica.
 Never record cluster context, addresses, hostnames, or identifying output in the
 issue tracker or public repository. Keep operator instructions in the
-[Helm guide](../apps/docs/content/deployment/helm.mdx), and sanitized acceptance
-evidence in `docs/operations/`.
+[Helm guide](../apps/docs/content/deployment/helm.mdx).
