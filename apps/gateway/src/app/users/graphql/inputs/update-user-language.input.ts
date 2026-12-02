@@ -13,5 +13,5 @@ export class UpdateUserLanguageInput implements IUpdateUserLanguageDto {
   @Field(() => String, { nullable: true })
   @ValidateIf((_input: UpdateUserLanguageInput, value: unknown) => value !== undefined)
   @IsLanguage()
-  preference?: string;
+  preferred?: string;
 }

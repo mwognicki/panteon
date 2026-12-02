@@ -60,7 +60,7 @@ input UpdateUserInput {
 
 input UpdateUserLanguageInput {
   browser: String
-  preference: String
+  preferred: String
 }
 
 input UpdateUserPasswordInput {
