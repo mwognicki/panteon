@@ -14,7 +14,10 @@ export function useGraphqlQuery<TResult, TVariables>(
 
 export function useGraphqlMutation<TResult, TVariables>(
   request: IGraphqlOperation<TResult, TVariables>,
-  options?: Omit<UseMutationOptions<TResult, GraphqlError, TVariables>, "mutationKey" | "mutationFn">,
+  options?: Omit<
+    UseMutationOptions<TResult, GraphqlError, TVariables>,
+    "mutationKey" | "mutationFn"
+  >,
 ) {
   return useMutation({ ...graphqlMutationOptions(request), ...options });
 }

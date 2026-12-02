@@ -60,12 +60,19 @@ export async function graphqlRequest<TResult, TVariables>(
   }
 
   if (!isRecord(result) || (result.errors !== undefined && errors === undefined)) {
-    throw new GraphqlError("Invalid GraphQL response.", { kind: "protocol", status: response.status });
+    throw new GraphqlError("Invalid GraphQL response.", {
+      kind: "protocol",
+      status: response.status,
+    });
   }
 
   const firstError = errors?.[0];
   if (firstError) {
-    throw new GraphqlError(firstError.message, { errors, kind: "graphql", status: response.status });
+    throw new GraphqlError(firstError.message, {
+      errors,
+      kind: "graphql",
+      status: response.status,
+    });
   }
 
   if (result.data === undefined || result.data === null) {
