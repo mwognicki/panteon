@@ -1,7 +1,7 @@
 import { Embeddable, Property } from "@mikro-orm/decorators/legacy";
 
 @Embeddable()
-export class LanguageEmbeddable {
+export class UserLanguageEmbeddable {
   @Property({
     nullable: true,
     length: 8,

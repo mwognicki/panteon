@@ -1,6 +1,6 @@
 import { Opt } from "@mikro-orm/core";
 import { Embedded, Entity, Property } from "@mikro-orm/decorators/legacy";
-import { LanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/language.embeddable";
+import { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { BaseEntity } from "@panteon/gateway/shared/postgres/base.entity";
 
 @Entity({
@@ -27,8 +27,8 @@ export class UserEntity extends BaseEntity {
   })
   lastname?: string;
 
-  @Embedded(() => LanguageEmbeddable)
-  language: LanguageEmbeddable & Opt = new LanguageEmbeddable();
+  @Embedded(() => UserLanguageEmbeddable, { nullable: true })
+  language?: UserLanguageEmbeddable;
 
   @Property({
     type: "boolean",
