@@ -49,7 +49,7 @@ When a slice or step produces real wins, they get their own section near the top
 >
 > **Wins**
 >
-> | What | Why it matters |
+> | What | Effect |
 > |---|---|
 > | \<thing\> | \<one-line reason\> |
 >
