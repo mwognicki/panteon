@@ -135,46 +135,18 @@ rotation needs a matching database role change and application configuration
 update. Do not change the PostgreSQL major version on an existing volume as a
 routine image update.
 
-## Persistent data, backups, and removal
+## Persistent data and removal
 
-The `pgdata` named volume holds the database. It is mounted at
-`/var/lib/postgresql`, as required by the
-[PostgreSQL 18 image layout](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
-The image keeps its database directory under `18/docker`. The volume survives
-container replacement and `docker compose down`.
+The `pgdata` named volume holds the database and is reused during ordinary
+updates. PostgreSQL 18 mounts it at `/var/lib/postgresql`; see the
+[image documentation](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+MikroORM tracks applied migrations when the deployment starts.
 
-Create a backup outside the repository and protect it as application data:
-
-```sh
-docker compose exec -T postgres sh -ec 'exec pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --format=custom' > /secure/backup/panteon.dump
-```
-
-To restore a backup into this deployment, keep the same database/role settings,
-stop the applications, and ensure the database is running. The restore replaces
-the current database objects and data:
-
-```sh
-docker compose stop web gateway
-docker compose up -d --wait postgres
-docker compose exec -T postgres sh -ec 'exec pg_restore --clean --if-exists --exit-on-error --username "$POSTGRES_USER" --dbname "$POSTGRES_DB"' < /secure/backup/panteon.dump
-./deploy.sh --no-pull
-```
-
-Use application images compatible with the restored schema. Back up `.env`
-separately so you retain signing secrets and credentials.
-
-Stop and remove the containers while retaining the database:
+Stop and remove the containers while keeping the database volume:
 
 ```sh
 docker compose down
 ```
 
-To deliberately erase this deployment's database volume as well:
-
-```sh
-docker compose down --volumes
-```
-
-The last command permanently removes the database data. Take and verify a backup
-first if you need to retain it. See [Persistence](../gateway/persistence) for the
-database's role in Panteon.
+`docker compose down --volumes` also deletes the database data. Database backup
+policy belongs to your deployment's database administration.

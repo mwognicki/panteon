@@ -34,7 +34,7 @@ gateway:
     enabled: false
     # Required when enabled: a short MagicDNS label, without a tailnet suffix.
     hostname: ""
-    # Optional operator annotations, for example tailscale.com/proxy-group.
+    # Additional Ingress annotations.
     annotations: {}
 
 web:
@@ -59,7 +59,7 @@ web:
     enabled: false
     # Required when enabled: a short MagicDNS label distinct from the gateway's.
     hostname: ""
-    # Optional operator annotations, for example tailscale.com/proxy-group.
+    # Additional Ingress annotations.
     annotations: {}
 
 postgres:
@@ -95,5 +95,5 @@ postgres:
     className: tailscale
     # Optional short Tailscale MagicDNS label; empty lets the operator choose.
     hostname: ""
-    # Optional Service annotations, such as tailscale.com/proxy-group.
+    # Additional Service annotations.
     annotations: {}

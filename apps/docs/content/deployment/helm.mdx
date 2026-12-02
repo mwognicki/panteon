@@ -16,12 +16,10 @@ this chart does not provide database replication or high availability.
 - Kubernetes 1.27 or newer, Helm 3, and a configured `kubectl` context.
 - Access to the application container registry. Published application images use
   `linux/amd64`; use compatible nodes or supply images built for your nodes.
-- A persistent-storage provisioner. Longhorn is the reference storage provider.
-- The Tailscale Kubernetes Operator when enabling either Ingress or the default
-  PostgreSQL LoadBalancer. The chart does not install the operator.
-- For Ingress, MagicDNS and HTTPS certificate support configured in your tailnet,
-  and the operator permissions described in the
-  [Tailscale documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
+- A persistent-storage provisioner for the database PVC.
+- For optional Tailscale exposure, an existing Tailscale Kubernetes Operator and
+  the prerequisites in the [upstream ingress documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
+  The chart does not install or configure the operator.
 
 ## Configure and install
 
@@ -39,7 +37,6 @@ web:
 postgres:
   persistence:
     size: 8Gi
-    storageClass: longhorn
 bootstrap:
   email: admin@example.com
 ```
@@ -136,9 +133,9 @@ kubectl port-forward -n panteon service/panteon-web 8080:3000
 
 Then open `http://127.0.0.1:8080` on the machine running the command.
 
-### Tailscale Ingresses
+### Optional exposure
 
-Enable web and gateway exposure independently:
+The chart exposes each component independently through these values:
 
 ```yaml
 web:
@@ -149,96 +146,42 @@ gateway:
   ingress:
     enabled: true
     hostname: panteon-gateway
-```
-
-Each Ingress follows Tailscale's shape: `ingressClassName: tailscale`, a short
-MagicDNS name in `tls.hosts`, and an HTTP route to the component's internal
-Service. Do not supply a full domain or certificate Secret. The operator assigns
-the tailnet domain and manages HTTPS certificates. The two Ingresses require
-distinct hostnames. Read the resulting address with:
-
-```sh
-kubectl get ingress -n panteon
-```
-
-For an existing ingress ProxyGroup, add
-`tailscale.com/proxy-group` through the relevant `ingress.annotations` map. The
-chart does not create ProxyGroups. See Tailscale's
-[layer 7 setup](https://tailscale.com/docs/kubernetes-operator/ingress/expose-workload-to-tailnet-l7)
-for operator configuration and permissions.
-
-The gateway Ingress is useful for clients that need direct API access; the web UI
-continues to use the internal proxy path. Configure gateway CORS only for browser
-clients connecting directly, as described in
-[Gateway configuration](../gateway/configuration#cors).
-
-### PostgreSQL LoadBalancer
-
-To enable private database access from the tailnet:
-
-```yaml
 postgres:
   loadBalancer:
     enabled: true
-    className: tailscale
     hostname: panteon-postgres
 ```
 
-This creates an additional Service, `panteon-postgres-external`, on port `5432`;
-the gateway keeps using the internal Service. `loadBalancer.annotations` accepts
-operator annotations, including an existing `tailscale.com/proxy-group`. Set
-`hostname` through its dedicated field. The `className` can select another
-load-balancer controller deliberately; this may change who can reach the database.
+Both Ingresses use Tailscale. The PostgreSQL LoadBalancer defaults to the
+`tailscale` class; the gateway continues to use its internal database Service.
+For operator prerequisites and exposure configuration, follow the
+[Tailscale documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
 
-Tailscale encrypts the tailnet path. The bundled PostgreSQL server itself is not
-configured for PostgreSQL TLS, so connections through this private LoadBalancer
-use `sslmode=disable`. Use database authentication and tailnet access policy to
-control access. See Tailscale's
-[layer 3 setup](https://tailscale.com/docs/kubernetes-operator/ingress/expose-workload-to-tailnet-l3).
+Browser clients calling the gateway directly may need
+[gateway CORS settings](../gateway/configuration#cors). The web UI's built-in
+proxy needs no additional CORS configuration.
 
 ## Storage, updates, and removal
 
-`postgres.persistence.storageClass: null` uses the cluster's default class. Set it
-to a particular Longhorn class when required. For tests, use a class configured
-with Longhorn's `numberOfReplicas: "1"`; this storage replica count is separate
-from the chart's single PostgreSQL replica. The chart does not create or modify
-StorageClasses.
+The database PVC is reused during ordinary updates. Set
+`postgres.persistence.storageClass` to select an existing StorageClass, or leave
+it unset to use the cluster default. `postgres.persistence.size` configures the
+chart-managed claim; `postgres.persistence.existingClaim` selects an
+operator-managed claim. The chart does not create StorageClasses.
 
-The chart-managed PVC uses `ReadWriteOnce` and mounts `/var/lib/postgresql`, the
-[PostgreSQL 18 image's volume location](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
-To bring your own claim, set `postgres.persistence.existingClaim`. Do not change
-the database/role names, resource prefix, or storage class on an existing
-deployment as a routine update.
+To update, rerun the installation command with the selected chart `--version`
+and updated application image tags. The gateway init container applies pending
+MikroORM migrations. A Helm rollback does not reverse database migrations.
 
-Back up the database before changing application images or chart versions. Rerun
-the installation command with the selected `--version` and updated values to
-upgrade. Migrations in the
-gateway init container remain the schema authority. A Helm rollback changes
-Kubernetes resources; it does not reverse database migrations. Use images
-compatible with the schema, or restore a compatible backup.
-
-Create a database backup outside the repository:
-
-```sh
-kubectl exec -n panteon panteon-postgres-0 -- \
-  sh -ec 'exec pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --format=custom' \
-  > /secure/backup/panteon.dump
-```
-
-Uninstall the application resources while retaining chart-managed data and
-credentials:
+Uninstall the application resources:
 
 ```sh
 helm uninstall panteon --namespace panteon
 ```
 
-Reinstall with the same release name, namespace, prefix, and database settings to
-reuse the retained claim and credentials. Do not delete the namespace to retain
-them: namespace deletion also removes these resources. To deliberately erase
-the retained resources after uninstall, remove `panteon-pgdata` and
-`panteon-credentials` yourself, only after retaining any required backup. Deleting
-a PVC can delete its underlying volume according to the StorageClass reclaim
-policy. Existing operator-owned Secrets and PVCs remain operator-managed.
+The chart retains its managed database PVC and credentials Secret on uninstall.
+Deleting the namespace also removes those resources. Existing operator-managed
+claims and Secrets remain operator-managed.
 
 ## Troubleshooting
 
