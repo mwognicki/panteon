@@ -2,8 +2,17 @@ import { EntityRepository, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
+import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
+import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
+import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
+
+const DEFAULT_LOCALE = "en-US";
+const DEFAULT_LOCALE_PARTS = splitLocale(DEFAULT_LOCALE);
+const DEFAULT_LANGUAGE = firstDefined([DEFAULT_LOCALE_PARTS.lang]);
+const DEFAULT_REGION = firstDefined([DEFAULT_LOCALE_PARTS.region]);
 
 @Injectable()
 export class UsersService {
@@ -98,8 +107,40 @@ export class UsersService {
     return this.usersRepository.findOne(where);
   }
 
+  // @llm Mock only the lookup data. Keep this asynchronous boundary so an external
+  // provider can replace the placeholder without changing resolution or its callers.
+  getAvailableLanguages(): Promise<readonly [string, ...string[]]> {
+    return Promise.resolve([DEFAULT_LOCALE]);
+  }
+
+  async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
+    const available = await this.getAvailableLanguages();
+    if (available.length !== 1) {
+      throw new Error("Language resolution currently requires exactly one available language");
+    }
+
+    const { lang: defLang = DEFAULT_LANGUAGE, region: defRegion = DEFAULT_REGION } = splitLocale(
+      available[0],
+    );
+    const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
+    const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
+
+    const requestedLang = firstDefined([prefLang, browserLang, defLang]);
+    const resolvedLang = itemOr(requestedLang.toLowerCase(), [defLang.toLowerCase()]);
+    const resolvedRegion = firstDefined([prefRegion, browserRegion, defRegion]);
+
+    return {
+      ...language,
+      app: joinLocale(resolvedLang, resolvedRegion),
+    };
+  }
+
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
     this.usersRepository.assign(user, payload);
+  }
+
+  updateLanguage(user: UserEntity, language: IUpdateUserLanguage) {
+    this.usersRepository.assign(user, { language }, { ignoreUndefined: true });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
