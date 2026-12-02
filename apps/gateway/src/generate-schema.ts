@@ -3,8 +3,8 @@ import "reflect-metadata";
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { createGraphqlSchema } from "@panteon/gateway/generate-schema/create-graphql-schema";
 import { MainModule } from "@panteon/gateway/main.module";
-import { createGraphqlSchema } from "@panteon/gateway/shared/graphql/schema.utils";
 import { lexicographicSortSchema, printSchema } from "graphql";
 
 async function generateSchema(): Promise<void> {
