@@ -1,0 +1,63 @@
+---
+sidebar_position: 1
+title: Web configuration
+---
+
+# Web configuration
+
+Run the web service through your Docker Compose deployment or Kubernetes Helm
+release. Supply its configuration through the deployment's environment settings.
+See [Gateway configuration](../gateway/configuration) for setting up the backend.
+
+## Environment variables
+
+| Variable | Meaning | Container image default |
+|---|---|---|
+| `GATEWAY_GRAPHQL_URL` | Absolute HTTP or HTTPS URL of the gateway's GraphQL endpoint, including `/graphql` | none (required for API requests) |
+| `HOST` | Address the web server listens on inside the container | `0.0.0.0` |
+| `PORT` | Port the web server listens on inside the container | `3000` |
+
+The gateway address must be reachable from the web container. Use the backend's
+service address on the deployment network. Browsers connect to the web
+application; its `/api/graphql` endpoint forwards requests to the configured
+gateway.
+
+## Docker Compose
+
+Apply the environment settings and port mapping to the web service in your
+Compose configuration. For example:
+
+```yaml
+services:
+  web:
+    environment:
+      GATEWAY_GRAPHQL_URL: http://gateway:3000/graphql
+    ports:
+      - "8080:3000"
+```
+
+Here, `gateway` is the backend's Compose service name. Adapt it to your deployment.
+The port mapping exposes the web application on port `8080` of the Docker host.
+Apply the configuration through your normal Compose deployment workflow.
+
+## Kubernetes and Helm
+
+Set `GATEWAY_GRAPHQL_URL` in the web container's environment through your Helm
+chart's environment configuration. Point it at the gateway's Kubernetes Service
+address, including its port and `/graphql` path.
+
+Configure the web Service and Ingress through the same deployment. The web
+container listens on port `3000` by default; the Service or Ingress determines
+the address and port used by browsers.
+
+Configuration changes follow the deployment lifecycle managed by Compose or
+Helm. The gateway URL is read at runtime, so the same web image can be used with
+different gateway addresses.
+
+## Configuration errors
+
+An empty or invalid gateway URL makes `/api/graphql` return HTTP 500 with
+`Gateway is not configured.` If the server cannot connect to the configured
+gateway, the endpoint returns HTTP 502 with `Gateway is unavailable.`
+
+For source-checkout workflows, see [Web development](../internals/web/development).

@@ -58,7 +58,7 @@ consume committed generated output and do not run generation. See the
 Its proxy reads `GATEWAY_GRAPHQL_URL` on the server, forwards bearer authorization,
 and preserves upstream HTTP statuses and GraphQL payloads. Environment setup and
 production configuration are covered in the
-[web configuration guide](../docs/docs/web/configuration.mdx).
+[web configuration guide](../docs/content/web/configuration.mdx).
 
 Use `graphqlRequest` for typed requests and `graphqlQueryOptions` /
 `graphqlMutationOptions` with TanStack Query. `useGraphqlQuery` and

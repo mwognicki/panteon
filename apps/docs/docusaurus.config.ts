@@ -40,11 +40,13 @@ const config: Config = {
       'classic',
       {
         docs: {
+          path: 'content',
+          routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/mwognicki/panteon/edit/main/',
+            'https://github.com/mwognicki/panteon/edit/main/apps/docs/',
         },
         blog: {
           showReadingTime: true,
