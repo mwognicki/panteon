@@ -45,7 +45,7 @@ All files in `reference/` are mandatory reading, loaded before responding to a m
 | `reference/architecture.md` | Maintainers own architecture: choices belong to maintainer, presenting options, stopping, what not to do. | Every prompt — governs who decides. |
 | `reference/green-light-and-named-actions.md` | No implicit green light. Per-step continuation. Rephrase protocol. Named actions as green lights. | Every prompt — governs when to act vs. stop. |
 | `reference/style-and-reply-shape.md` | Brief by default. ADHD-friendly reply shape. Wins table. Lead with next action. Never use bare numbers. | Every reply — governs response shape. |
-| `reference/slice-lifecycle.md` | Iterative minimum-effort steps. Four-step cycle (implement, docs, commit, report). Repo operational state. Reporting style. Linting deferred to end of multi-slice run. | Every slice — governs how work lands. |
+| `reference/slice-lifecycle.md` | Four-step slice cycle, verification timing, repository operational state, and guidance touch-ups. | Every slice — governs how work lands. |
 | `reference/instruction-driven-runs.md` | The declared alternative to slicing: strict instruction-following, minimum reasonable effort per instruction, one instruction = one commit, nothing unrequested, stop after every instruction. | Every prompt of a run where the maintainer declared it. |
 | `reference/harness-delivery.md` | Adapt operations to the harness. Codex commit + git identity quirks. | When committing or doing repo operations under a managed sandbox. |
 | `reference/communication-quirks.md` | ICAO alphabet, STT recovery, near-homophones, stop triggers. | Every prompt — STT is in the loop. |

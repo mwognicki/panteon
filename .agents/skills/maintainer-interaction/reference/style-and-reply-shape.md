@@ -67,6 +67,8 @@ Examples of trivial actions: `commit everything` / `commit this` / `commit the s
 
 ### Never use bare numbers
 
+Number slices with Arabic numerals (`1`, `2`, `3`). Label sub-slices with the parent number and an uppercase letter (`3A`, `3B`).
+
 A bare `slice 7` or `step 2` is a near-guarantee the maintainer has to ask back. Every reference to a numbered thing (slice, step, work item) gets a short inline reminder of what it is.
 
 - Bad: `Slice 7 is done.` Good: `Slice 7 (commit the slice plan) is done.`
