@@ -5,7 +5,8 @@ import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
-import { itemOr, joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
+import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
+import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 const DEFAULT_LOCALE = "en-US";
@@ -122,8 +123,9 @@ export class UsersService {
     const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
     const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
 
-    const resolvedLang = itemOr(prefLang ?? browserLang ?? defLang, [defLang]);
-    const resolvedRegion = prefRegion ?? browserRegion ?? defRegion;
+    const requestedLang = firstDefined([prefLang, browserLang, defLang]);
+    const resolvedLang = itemOr(requestedLang.toLowerCase(), [defLang.toLowerCase()]);
+    const resolvedRegion = firstDefined([prefRegion, browserRegion, defRegion]);
 
     return {
       ...language,
