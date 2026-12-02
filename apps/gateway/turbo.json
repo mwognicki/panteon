@@ -3,9 +3,18 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build", "//#build-metadata"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!schema.graphql"],
       "outputs": ["dist/**"],
       "cache": true,
       "persistent": false
+    },
+    "generate": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "!schema.graphql"],
+      "outputs": ["schema.graphql"]
+    },
+    "pre-push": {
+      "dependsOn": ["$TURBO_EXTENDS$", "generate"]
     },
     "dev": {
       "dependsOn": ["^build"],

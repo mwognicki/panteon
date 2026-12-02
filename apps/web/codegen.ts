@@ -1,13 +1,4 @@
 import type { CodegenConfig } from "@graphql-codegen/cli";
-import "dotenv/config";
-
-const schema = process.env.GATEWAY_GRAPHQL_URL;
-
-if (!schema) {
-  throw new Error(
-    "GATEWAY_GRAPHQL_URL is required. Set it in the environment or apps/web/.env.",
-  );
-}
 
 const config: CodegenConfig = {
   documents: ["src/operations/**/*.graphql"],
@@ -32,7 +23,7 @@ const config: CodegenConfig = {
       },
     },
   },
-  schema,
+  schema: "../gateway/schema.graphql",
 };
 
 export default config;

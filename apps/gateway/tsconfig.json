@@ -2,6 +2,7 @@
   "extends": "@panteon/typescript-config/node.json",
   "compilerOptions": {
     "module": "commonjs",
+    "customConditions": ["node"],
     "target": "ES2022",
     "verbatimModuleSyntax": false,
     "strictPropertyInitialization": false,
