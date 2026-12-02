@@ -102,27 +102,13 @@ export class UsersService {
 
   // @llm Mock only the lookup data. Keep this asynchronous boundary so an external
   // provider can replace the placeholder without changing resolution or its callers.
-  getAvailableLanguages(): Promise<readonly string[]> {
-    return Promise.resolve(["en"]);
+  getAvailableLanguages(): Promise<readonly [string, ...string[]]> {
+    return Promise.resolve(["en-US"]);
   }
 
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
-    const availableLanguages = await this.getAvailableLanguages();
-
-    for (const value of [language?.preferred, language?.browser]) {
-      if (!value) continue;
-
-      const normalized = value.toLowerCase();
-      const appLanguage =
-        availableLanguages.find((available) => available.toLowerCase() === normalized) ??
-        availableLanguages.find(
-          (available) => available.toLowerCase() === normalized.split("-")[0],
-        );
-
-      if (appLanguage) return { ...language, appLanguage };
-    }
-
-    return { ...language, appLanguage: "en" };
+    const [appLanguage] = await this.getAvailableLanguages();
+    return { ...language, appLanguage };
   }
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
