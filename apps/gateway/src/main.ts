@@ -2,8 +2,8 @@ import { Logger, ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
-import { createValidationException } from "@panteon/gateway/infrastructure/graphql/graphql.validation";
 import { MainModule } from "@panteon/gateway/main.module";
+import { createValidationException } from "@panteon/gateway/shared/validation/validation-exception.factory";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(MainModule);

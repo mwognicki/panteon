@@ -1,6 +1,6 @@
 import { ApolloServerErrorCode, unwrapResolverError } from "@apollo/server/errors";
 import { BadRequestException, HttpException, HttpStatus } from "@nestjs/common";
-import { getValidationMessages } from "@panteon/gateway/infrastructure/graphql/graphql.validation";
+import { getValidationIssues } from "@panteon/gateway/shared/validation/validation.utils";
 import type { GraphQLFormattedError } from "graphql";
 import { GraphQLError } from "graphql";
 
@@ -28,33 +28,39 @@ export function graphqlErrorFormatter(
   formattedError: GraphQLFormattedError,
   error: unknown,
 ): GraphQLFormattedError {
+  // Resolver errors are wrapped by GraphQL; classify the underlying Nest exception.
   const exception = unwrapResolverError(error);
   const position = { locations: formattedError.locations, path: formattedError.path };
 
   if (exception instanceof HttpException) {
     const httpStatus = exception.getStatus();
-    if (httpStatus >= HttpStatus.BAD_REQUEST && httpStatus < HttpStatus.INTERNAL_SERVER_ERROR) {
-      const messages =
-        exception instanceof BadRequestException ? getValidationMessages(exception) : undefined;
+    if (isClientErrorStatus(httpStatus)) {
+      // The validation factory retains constraint details in the exception cause.
+      if (exception instanceof BadRequestException) {
+        const validationIssues = getValidationIssues(exception);
+        if (validationIssues !== undefined) {
+          return {
+            ...position,
+            message: "Input validation failed.",
+            extensions: { code: "VALIDATION_ERROR", httpStatus, validationIssues },
+          };
+        }
+      }
+
+      // Other 4xx exceptions expose their public message without their response body.
       return {
         ...position,
-        message: messages ? "Input validation failed." : exception.message,
+        message: exception.message,
         extensions: {
-          code: messages ? "VALIDATION_ERROR" : (HTTP_ERROR_CODES[httpStatus] ?? "REQUEST_FAILED"),
+          code: HTTP_ERROR_CODES[httpStatus] ?? "REQUEST_FAILED",
           httpStatus,
-          ...(messages && { messages }),
         },
       };
     }
   }
 
   const code = formattedError.extensions?.code;
-  if (
-    error instanceof GraphQLError &&
-    !error.path &&
-    typeof code === "string" &&
-    REQUEST_ERROR_CODES.has(code)
-  ) {
+  if (isGraphqlRequestError(error, code)) {
     return {
       ...position,
       message: formattedError.message,
@@ -62,6 +68,7 @@ export function graphqlErrorFormatter(
     };
   }
 
+  // Mask unexpected messages and extensions, including those from 5xx HTTP exceptions.
   return {
     ...position,
     message: "Internal server error.",
@@ -70,4 +77,18 @@ export function graphqlErrorFormatter(
       httpStatus: HttpStatus.INTERNAL_SERVER_ERROR,
     },
   };
+}
+
+function isClientErrorStatus(httpStatus: number): boolean {
+  return httpStatus >= HttpStatus.BAD_REQUEST && httpStatus < HttpStatus.INTERNAL_SERVER_ERROR;
+}
+
+function isGraphqlRequestError(error: unknown, code: unknown): boolean {
+  // Request errors have no response path; resolver failures cannot opt in with a code.
+  return (
+    error instanceof GraphQLError &&
+    !error.path &&
+    typeof code === "string" &&
+    REQUEST_ERROR_CODES.has(code)
+  );
 }
