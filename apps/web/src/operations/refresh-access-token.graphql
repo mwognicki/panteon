@@ -1,0 +1,8 @@
+mutation RefreshAccessToken($input: RefreshAccessTokenInput!) {
+  refreshAccessToken(refreshAccessTokenInput: $input) {
+    accessToken
+    tokenType
+    refreshToken
+    expiresIn
+  }
+}

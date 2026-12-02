@@ -1,0 +1,11 @@
+query Me {
+  me {
+    id
+    createdAt
+    updatedAt
+    email
+    isPrimary
+    firstname
+    lastname
+  }
+}

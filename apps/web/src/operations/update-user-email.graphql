@@ -1,0 +1,3 @@
+mutation UpdateUserEmail($input: UpdateUserEmailInput!) {
+  updateUserEmail(updateUserEmailInput: $input)
+}
