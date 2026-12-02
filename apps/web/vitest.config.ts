@@ -1,8 +1,10 @@
 import { fileURLToPath } from "node:url";
 
+import { lingui } from "@lingui/vite-plugin";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  plugins: [lingui({ macroTransform: true, failOnMissing: false, failOnCompileError: true })],
   resolve: {
     alias: [
       {

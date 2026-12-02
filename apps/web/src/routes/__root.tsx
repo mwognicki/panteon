@@ -1,4 +1,7 @@
 import { ChakraProvider } from "@chakra-ui/react";
+import { setupI18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
@@ -29,6 +32,7 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const [i18n] = useState(() => setupI18n({ locale: "en", messages: { en: messages } }));
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -43,13 +47,15 @@ function RootComponent() {
   );
 
   return (
-    <RootDocument>
-      <ChakraProvider value={system}>
-        <QueryClientProvider client={queryClient}>
-          <Outlet />
-        </QueryClientProvider>
-      </ChakraProvider>
-    </RootDocument>
+    <I18nProvider i18n={i18n}>
+      <RootDocument>
+        <ChakraProvider value={system}>
+          <QueryClientProvider client={queryClient}>
+            <Outlet />
+          </QueryClientProvider>
+        </ChakraProvider>
+      </RootDocument>
+    </I18nProvider>
   );
 }
 

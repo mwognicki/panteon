@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "i18n:extract": "lingui extract --clean",
     "lint": "eslint . --fix",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit",
@@ -15,12 +16,16 @@
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
     "@emotion/react": "^11.14.0",
+    "@lingui/core": "^6.12.0",
+    "@lingui/react": "^6.12.0",
     "@tanstack/react-router": "^1.170.46",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@lingui/cli": "^6.12.0",
+    "@lingui/vite-plugin": "^6.12.0",
     "@panteon/eslint-config": "workspace:*",
     "@panteon/prettier-config": "workspace:*",
     "@panteon/typescript-config": "workspace:*",
