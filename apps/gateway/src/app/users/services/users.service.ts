@@ -107,7 +107,15 @@ export class UsersService {
   }
 
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
-    const [appLanguage] = await this.getAvailableLanguages();
+    const [availableLanguage] = await this.getAvailableLanguages();
+    const [baseLanguage = availableLanguage, defaultRegion] = availableLanguage.split(/[-_]/);
+    const region =
+      language?.preferred?.split(/[-_]/)[1] ??
+      language?.browser?.split(/[-_]/)[1] ??
+      defaultRegion;
+    const appLanguage = region
+      ? `${baseLanguage.toLowerCase()}-${region.toUpperCase()}`
+      : baseLanguage.toLowerCase();
     return { ...language, appLanguage };
   }
 
