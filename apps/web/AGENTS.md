@@ -12,6 +12,7 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 - **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
 - **`hooks/`** — Custom React hooks.
 - **`lib/`** — Utility functions and helpers.
+- **`server/`** — Nitro API routes and server-only request handling.
 
 ## Naming Conventions
 
@@ -51,6 +52,23 @@ running gateway, database connection, or `.env` file. Builds and typechecks
 consume committed generated output and do not run generation. See the
 [GraphQL schema contract](../../docs/technical/graphql-schema.md) for artifact ownership.
 
+## Runtime GraphQL client
+
+`server/api/graphql.post.ts` exposes the same-origin `/api/graphql` endpoint.
+Its proxy reads `GATEWAY_GRAPHQL_URL` on the server, forwards bearer authorization,
+and preserves upstream HTTP statuses and GraphQL payloads. dotenv loads `.env`
+from the application's working directory for development and production;
+existing process environment variables take precedence. Configure the endpoint
+at runtime; the URL is not exposed through Vite's browser environment.
+
+Use `graphqlRequest` for typed requests and `graphqlQueryOptions` /
+`graphqlMutationOptions` with TanStack Query. `useGraphqlQuery` and
+`useGraphqlMutation` wrap these options for components under the root's existing
+QueryClientProvider. Query keys include the operation and variables; mutation
+keys exclude submitted variables. Callers own mutation invalidation and supply
+access tokens explicitly. The transport preserves cancellation and reports
+network, HTTP, GraphQL, and protocol failures through `GraphqlError`.
+
 ## Entry Points
 
 | File | Purpose |
@@ -59,6 +77,8 @@ consume committed generated output and do not run generation. See the
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
 | `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
+| `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
+| `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |
 
 ## Container runtime
 
