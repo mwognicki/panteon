@@ -136,10 +136,6 @@ reference has not changed. The `migrate` service is temporary; the three
 required long-running services are `postgres`, `gateway`, and `web`. The optional
 `queue` service runs when its profile is enabled.
 
-The gateway startup gate uses process liveness so optional backend failures do
-not prevent application startup. See [Health and readiness](../gateway/health)
-for dependency checks and response details.
-
 Use the deployment script for installs and updates. A plain `docker compose up`
 has startup dependency gates, but does not perform the full update procedure or
 reconcile pgvector on an existing database. `docker compose restart` restarts

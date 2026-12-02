@@ -53,7 +53,6 @@ Every REST response uses a DTO class, including unhealthy responses. Return clas
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/infrastructure/graphql/` | GraphQL error formatting and public error codes |
-| `src/infrastructure/health/` | Terminus dependency checks, REST health DTOs, and Kubernetes probe endpoints |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
@@ -61,7 +60,7 @@ Every REST response uses a DTO class, including unhealthy responses. Return clas
 
 Environment variables loaded via `@nestjs/config`. See `.env.example` for the current set; extend the sample when adding new configuration options.
 
-Configuration factories resolve configuration values only. Services own state classification and subsequent operational processing.
+Keep configuration parsing and validation in the existing Zod-based configuration setup. Runtime services own operational health-state evaluation.
 
 ## Container runtime
 

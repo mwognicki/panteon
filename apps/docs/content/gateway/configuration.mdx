@@ -93,11 +93,6 @@ and produce a warning naming the affected fields. Backend connection and
 authentication failures leave the gateway running; dependent features remain
 unavailable until connectivity is restored.
 
-An unconfigured backend does not affect readiness. Incomplete or malformed
-settings, rejected credentials, and connectivity failures make health and
-readiness fail while liveness stays independent. See [Health and readiness](./health)
-for response details and probe behavior.
-
 | Variable | Meaning |
 |---|---|
 | `QUEUE_HOST` | Backend hostname or IP address |

@@ -124,10 +124,6 @@ Connection configuration is optional and must be complete to be usable. Leave
 credentials or an unavailable backend do not prevent Gateway startup; features
 that depend on that connection remain unavailable.
 
-An invalid or unavailable configured backend fails gateway readiness without
-triggering liveness restarts. See [Health and readiness](../gateway/health) for
-probe behavior and safe connection details.
-
 ## Startup and migrations
 
 PostgreSQL starts from its retained volume. Before the gateway starts, a

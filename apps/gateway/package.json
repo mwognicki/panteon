@@ -46,6 +46,7 @@
     "class-validator": "^0.15.1",
     "dayjs": "^1.11.23",
     "graphql": "^17.1.0",
+    "graphql-scalars": "^2.0.1",
     "ioredis": "^6.1.0",
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",

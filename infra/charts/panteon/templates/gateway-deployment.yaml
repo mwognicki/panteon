@@ -58,18 +58,18 @@ spec:
               containerPort: {{ include "panteon.httpPort" . }}
           startupProbe:
             httpGet:
-              path: /health/live
+              path: /health
               port: http
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
             httpGet:
-              path: /health/ready
+              path: /health
               port: http
             periodSeconds: 5
           livenessProbe:
             httpGet:
-              path: /health/live
+              path: /health
               port: http
             periodSeconds: 15
           resources:

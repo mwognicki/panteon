@@ -22,29 +22,7 @@ interface EntityInterface {
 }
 
 type Health {
-  details: HealthChecks!
-  error: HealthChecks
-  info: HealthChecks
   status: String!
-}
-
-type HealthCheck {
-  configurationStatus: String
-  connection: HealthConnection
-  message: String
-  status: String!
-}
-
-type HealthChecks {
-  postgres: HealthCheck
-  queue: HealthCheck
-}
-
-type HealthConnection {
-  database: String
-  host: String
-  port: Int
-  tls: Boolean
 }
 
 input LoginWithPasswordInput {

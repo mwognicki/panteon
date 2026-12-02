@@ -5,11 +5,11 @@ title: Unit of work
 
 # Unit of work
 
-Application requests run inside a single database transaction by default. Code written against the usual request-scoped patterns does not open or close transactions explicitly — the gateway does it once per request.
+Every request the gateway handles runs inside a single database transaction. Code written against the usual request-scoped patterns does not open or close transactions explicitly — the gateway does it once per request.
 
 ## How it works
 
-1. A global interceptor wraps each incoming request unless its handler or controller explicitly opts out.
+1. A global interceptor wraps every incoming request.
 2. The handler runs inside an `EntityManager.transactional` block bound to the current request context.
 3. Any code resolved inside the handler shares that transaction and connection.
 4. On success the transaction commits. On any error, it rolls back.
@@ -25,13 +25,6 @@ Some work must only happen once the write is durable — typically publishing an
 This removes the common failure mode of emitting "it happened" before the database has accepted it.
 
 ## Opting out
-
-Apply `@SkipUnitOfWork(true)` to a handler or controller that must run without a
-database transaction. The decorator lives in the unit-of-work module's
-`decorators/` directory. Handler metadata takes precedence over controller
-metadata. REST health endpoints and the GraphQL health query opt out so they can
-report database outages and keep liveness independent of database connectivity.
-Ordinary application handlers retain the default transaction boundary.
 
 Work that runs outside a request — application bootstrap, one-off setup — has no interceptor to rely on. It manages its own transaction explicitly. The primary-user bootstrap at startup is the reference example: it forks the entity manager and commits or rolls back itself.
 
