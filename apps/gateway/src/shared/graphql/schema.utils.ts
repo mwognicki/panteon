@@ -1,12 +1,12 @@
 import type { Type } from "@nestjs/common";
 import { Module } from "@nestjs/common";
 import { DiscoveryModule, DiscoveryService, ModulesContainer, NestFactory } from "@nestjs/core";
+import type { GqlModuleOptions } from "@nestjs/graphql";
 import {
   GRAPHQL_MODULE_OPTIONS,
   GraphQLSchemaBuilderModule,
   GraphQLSchemaFactory,
 } from "@nestjs/graphql";
-import type { GqlModuleOptions } from "@nestjs/graphql";
 import type { GraphQLSchema } from "graphql";
 
 @Module({ imports: [DiscoveryModule, GraphQLSchemaBuilderModule] })
@@ -38,7 +38,9 @@ export async function createGraphqlSchema(rootModule: Type<unknown>): Promise<Gr
       // schema factory select GraphQL metadata from all discovered metatypes.
       const classes = [
         ...new Set(
-          providers.map((provider) => provider.metatype).filter((type) => typeof type === "function"),
+          providers
+            .map((provider) => provider.metatype)
+            .filter((type) => typeof type === "function"),
         ),
       ];
 
