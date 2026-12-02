@@ -76,4 +76,4 @@ instruction that way.
 | Repo state | Operational at every commit | May sit invalid between instructions; verification is a maintainer decision, declared up front |
 
 Everything else — architecture ownership, reply shape, repo operational
-state, communication quirks, tool-failure rules — applies unchanged.
+state, communication quirks — applies unchanged.

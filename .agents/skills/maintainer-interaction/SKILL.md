@@ -47,7 +47,6 @@ All files in `reference/` are mandatory reading, loaded before responding to a m
 | `reference/style-and-reply-shape.md` | Brief by default. ADHD-friendly reply shape. Wins table. Lead with next action. Never use bare numbers. | Every reply — governs response shape. |
 | `reference/slice-lifecycle.md` | Iterative minimum-effort steps. Four-step cycle (implement, docs, commit, report). Repo operational state. Reporting style. Linting deferred to end of multi-slice run. | Every slice — governs how work lands. |
 | `reference/instruction-driven-runs.md` | The declared alternative to slicing: strict instruction-following, minimum reasonable effort per instruction, one instruction = one commit, nothing unrequested, stop after every instruction. | Every prompt of a run where the maintainer declared it. |
-| `reference/tool-failures.md` | Tool is right until proven otherwise. Garbled output: never invent. How the two differ. | When a tool returns something unexpected. |
 | `reference/harness-delivery.md` | Adapt operations to the harness. Codex commit + git identity quirks. | When committing or doing repo operations under a managed sandbox. |
 | `reference/communication-quirks.md` | ICAO alphabet, STT recovery, near-homophones, stop triggers. | Every prompt — STT is in the loop. |
 | `reference/issue-tracker-cooperation.md` | Status transitions, refinement comments, branch preflight, infrastructure privacy. | When working from a tracker task. |
