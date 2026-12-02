@@ -21,7 +21,7 @@ export class UserObjectResolver {
   }
 
   @ResolveField(() => UserLanguageObject, { nullable: false })
-  language(@Parent() user: UserEntity): UserLanguageObject {
+  language(@Parent() user: UserEntity): Promise<UserLanguageObject> {
     return this.usersService.resolveLanguage(user.language);
   }
 }

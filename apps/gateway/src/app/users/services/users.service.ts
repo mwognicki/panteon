@@ -7,8 +7,6 @@ import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
-const AVAILABLE_LANGUAGES = ["en"];
-
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
@@ -102,14 +100,22 @@ export class UsersService {
     return this.usersRepository.findOne(where);
   }
 
-  resolveLanguage(language?: UserLanguageEmbeddable): IUserLanguage {
+  // @llm Mock only the lookup data. Keep this asynchronous boundary so an external
+  // provider can replace the placeholder without changing resolution or its callers.
+  getAvailableLanguages(): Promise<readonly string[]> {
+    return Promise.resolve(["en"]);
+  }
+
+  async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
+    const availableLanguages = await this.getAvailableLanguages();
+
     for (const value of [language?.preferred, language?.browser]) {
       if (!value) continue;
 
       const normalized = value.toLowerCase();
       const appLanguage =
-        AVAILABLE_LANGUAGES.find((available) => available.toLowerCase() === normalized) ??
-        AVAILABLE_LANGUAGES.find(
+        availableLanguages.find((available) => available.toLowerCase() === normalized) ??
+        availableLanguages.find(
           (available) => available.toLowerCase() === normalized.split("-")[0],
         );
 
