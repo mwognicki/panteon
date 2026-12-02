@@ -1,8 +1,8 @@
 import { isISO31661Alpha2, ValidateBy } from "class-validator";
 
-export function IsLanguage(): PropertyDecorator {
+export function IsBcp47(): PropertyDecorator {
   return ValidateBy({
-    name: "isLanguage",
+    name: "isBcp47",
     validator: {
       validate(value: unknown): boolean {
         if (typeof value !== "string") return false;

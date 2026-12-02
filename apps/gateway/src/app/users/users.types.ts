@@ -1,10 +1,10 @@
 export interface IUserLanguage {
   browser?: string;
   preferred?: string;
-  appLanguage: string;
+  app: string;
 }
 
-export interface IUpdateUserLanguage extends Omit<IUserLanguage, "appLanguage"> {}
+export interface IUpdateUserLanguage extends Omit<IUserLanguage, "app"> {}
 
 export interface IUpdateUserPassword {
   currentPassword: string;

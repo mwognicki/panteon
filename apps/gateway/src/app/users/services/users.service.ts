@@ -129,7 +129,7 @@ export class UsersService {
 
     return {
       ...language,
-      appLanguage: joinLocale(resolvedLang, resolvedRegion),
+      app: joinLocale(resolvedLang, resolvedRegion),
     };
   }
 
