@@ -50,7 +50,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
-| `src/infrastructure/graphql/` | GraphQL error formatting and public error codes |
+| `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 

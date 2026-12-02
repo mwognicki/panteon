@@ -11,9 +11,9 @@ import { AppModule } from "@panteon/gateway/app/app.module";
 import appConfig from "@panteon/gateway/config/app.config";
 import corsConfig from "@panteon/gateway/config/cors.config";
 import postgresConfig from "@panteon/gateway/config/postgres.config";
-import { graphqlErrorFormatter } from "@panteon/gateway/infrastructure/graphql/graphql.error-formatter";
 import { InfrastructureModule } from "@panteon/gateway/infrastructure/infrastructure.module";
 import { AppRequestContext } from "@panteon/gateway/shared/context/app.request-context";
+import { graphqlErrorFormatter } from "@panteon/gateway/shared/graphql/graphql.error-formatter";
 
 @Module({
   imports: [
