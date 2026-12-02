@@ -2,8 +2,12 @@ import { EntityRepository, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
+import type { IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
+
+const AVAILABLE_LANGUAGES = ["en"];
 
 @Injectable()
 export class UsersService {
@@ -96,6 +100,23 @@ export class UsersService {
 
   async findOne(where: FilterQuery<UserEntity>) {
     return this.usersRepository.findOne(where);
+  }
+
+  resolveLanguage(language?: UserLanguageEmbeddable): IUserLanguage {
+    for (const value of [language?.preferred, language?.browser]) {
+      if (!value) continue;
+
+      const normalized = value.toLowerCase();
+      const appLanguage =
+        AVAILABLE_LANGUAGES.find((available) => available.toLowerCase() === normalized) ??
+        AVAILABLE_LANGUAGES.find(
+          (available) => available.toLowerCase() === normalized.split("-")[0],
+        );
+
+      if (appLanguage) return { ...language, appLanguage };
+    }
+
+    return { ...language, appLanguage: "en" };
   }
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {

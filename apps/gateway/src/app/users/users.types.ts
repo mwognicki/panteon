@@ -1,3 +1,9 @@
+export interface IUserLanguage {
+  browser?: string;
+  preferred?: string;
+  appLanguage: string;
+}
+
 export interface IUpdateUserPassword {
   currentPassword: string;
   newPassword: string;

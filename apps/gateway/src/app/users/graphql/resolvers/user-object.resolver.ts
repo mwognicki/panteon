@@ -4,12 +4,16 @@ import { GetMe } from "@panteon/gateway/app/users/cqrs/queries/get-me";
 import type { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { UserLanguageObject } from "@panteon/gateway/app/users/graphql/objects/user-language.object";
 import { UserObject } from "@panteon/gateway/app/users/graphql/objects/user.object";
+import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import { AuthUser } from "@panteon/gateway/infrastructure/auth/decorators/auth-user";
 
 @AuthUser()
 @Resolver(() => UserObject)
 export class UserObjectResolver {
-  constructor(private readonly queryBus: QueryBus) {}
+  constructor(
+    private readonly queryBus: QueryBus,
+    private readonly usersService: UsersService,
+  ) {}
 
   @Query(() => UserObject)
   async me(): Promise<UserObject> {
@@ -18,6 +22,6 @@ export class UserObjectResolver {
 
   @ResolveField(() => UserLanguageObject, { nullable: false })
   language(@Parent() user: UserEntity): UserLanguageObject {
-    return user.language ?? {};
+    return this.usersService.resolveLanguage(user.language);
   }
 }

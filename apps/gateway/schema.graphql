@@ -75,6 +75,7 @@ type User implements EntityInterface {
 }
 
 type UserLanguage {
+  appLanguage: String!
   browser: String
   preferred: String
 }
