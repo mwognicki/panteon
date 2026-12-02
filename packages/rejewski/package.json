@@ -1,0 +1,23 @@
+{
+  "name": "@panteon/rejewski",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@panteon/eslint-config": "workspace:*",
+    "@panteon/prettier-config": "workspace:*",
+    "@panteon/typescript-config": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "prettier": "@panteon/prettier-config"
+}

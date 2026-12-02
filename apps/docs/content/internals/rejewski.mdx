@@ -1,0 +1,22 @@
+---
+title: Rejewski
+---
+
+# Rejewski
+
+`@panteon/rejewski` is the name of Panteon's shared cryptography library.
+It honors Marian Rejewski, the Polish mathematician and cryptologist whose
+mathematical work enabled the initial breaking of the military Enigma cipher.
+The [National Security Agency's historical biography](https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/1621548/marian-rejewski/)
+describes his contribution.
+
+The library boundary covers reusable cryptographic machinery for the gateway
+and client applications. Applications own the user interaction and policy:
+which secrets a user supplies, how they are collected, and when an unlocked
+vault must lock again. Cryptographic operations accept caller-supplied secret
+material without defining a login flow or an unlock lifetime.
+
+Envelopes contain only the metadata needed to interpret and authenticate the
+cryptographic construction. Payloads and any caller-supplied additional
+authenticated data are opaque bytes. Applications own credential schemas,
+business fields, and payload format/version identifiers.
