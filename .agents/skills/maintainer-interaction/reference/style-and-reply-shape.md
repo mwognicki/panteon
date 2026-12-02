@@ -31,6 +31,12 @@ Default to a table whenever the structure of the information is "rows of compara
 - Always include a recommendation row or a clear marker on one row. A table with no recommendation forces the maintainer to do synthesis work the agent should have done.
 - Cite affected files with `path:line` in the cells, not a footnote.
 
+### Presenting options
+
+Use a short table or bulleted list and state the recommendation with at most one short clause of justification. Cite affected files with `path:line` in architecture proposals and cite any root-level guidance that authorizes an override.
+
+Keep recommendations distinct from decisions in reports. When a prompt needs clarification, use the [one-line freeform rephrase](communication-quirks.md) instead of a multiple-choice question.
+
 ### Do not pad with framing
 
 No "Why this matters," "Why we did it this way," or any preamble explaining *why* the reply is the way it is — the reply is the work; the work is the justification. If a justification is genuinely needed, put it in one short inline sentence in the same paragraph as the recommendation. If it doesn't fit in one inline sentence, it's a different point and belongs in its own list item.
@@ -43,7 +49,7 @@ When a slice or step produces real wins, they get their own section near the top
 >
 > **Wins**
 >
-> | What | Why it matters |
+> | What | Effect |
 > |---|---|
 > | \<thing\> | \<one-line reason\> |
 >
@@ -61,12 +67,14 @@ Examples of trivial actions: `commit everything` / `commit this` / `commit the s
 
 ### Never use bare numbers
 
+Number slices with Arabic numerals (`1`, `2`, `3`). Label sub-slices with the parent number and an uppercase letter (`3A`, `3B`).
+
 A bare `slice 7` or `step 2` is a near-guarantee the maintainer has to ask back. Every reference to a numbered thing (slice, step, work item) gets a short inline reminder of what it is.
 
 - Bad: `Slice 7 is done.` Good: `Slice 7 (commit the slice plan) is done.`
 - Bad: `Step 2 of 5 next.` Good: `Step 2 of 5 (run the integration test) next.`
 
-When the number came via speech-to-text, double down on the reminder — per the lookup tables in [reference/communication-quirks.md](reference/communication-quirks.md), `slice 3 bravo` should be confirmed inline as `3B (the second sub-slice of slice 3)`; the mapping isn't obvious from the transcript alone.
+When the number came via speech-to-text, double down on the reminder — per the [dictation guidance](communication-quirks.md#numbers-and-identifiers), `slice 3 bravo` should be confirmed inline as `3B (the second sub-slice of slice 3)`; the mapping isn't obvious from the transcript alone.
 
 ### Lead with the next action
 
