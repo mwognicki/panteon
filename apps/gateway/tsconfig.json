@@ -2,6 +2,9 @@
   "extends": "@panteon/typescript-config/node.json",
   "compilerOptions": {
     "module": "commonjs",
+    // @llm Select one GraphQL.js declaration tree for CommonJS code and Nest's ESM types.
+    // Rationale: ../../docs/references/graphql.md
+    "customConditions": ["node"],
     "target": "ES2022",
     "verbatimModuleSyntax": false,
     "strictPropertyInitialization": false,

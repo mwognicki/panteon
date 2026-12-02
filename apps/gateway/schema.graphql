@@ -1,0 +1,68 @@
+type AuthenticationTokens {
+  accessToken: String!
+  expiresIn: Int!
+  refreshToken: String!
+  tokenType: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+interface EntityInterface {
+  createdAt: DateTime!
+  id: ID!
+  updatedAt: DateTime!
+}
+
+type Health {
+  status: String!
+}
+
+input LoginWithPasswordInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  loginWithPassword(loginWithPasswordInput: LoginWithPasswordInput!): AuthenticationTokens!
+  refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
+  updateUser(updateUserInput: UpdateUserInput!): Boolean!
+  updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
+  updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
+}
+
+type Query {
+  health: Health!
+  me: User!
+}
+
+input RefreshAccessTokenInput {
+  refreshToken: String!
+}
+
+input UpdateUserEmailInput {
+  email: String!
+}
+
+input UpdateUserInput {
+  firstname: String
+  lastname: String
+}
+
+input UpdateUserPasswordInput {
+  currentPassword: String!
+  newPassword: String!
+  newPasswordConfirmation: String!
+}
+
+type User implements EntityInterface {
+  createdAt: DateTime!
+  email: String!
+  firstname: String
+  id: ID!
+  isPrimary: Boolean!
+  lastname: String
+  updatedAt: DateTime!
+}

@@ -8,6 +8,7 @@ out/
 .output/
 .nitro/
 generated/
+!apps/web/src/generated/
 compiled-migrations/
 apps/gateway/src/build-metadata.json
 apps/web/public/build-metadata.json

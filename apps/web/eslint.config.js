@@ -1,7 +1,9 @@
 import config from "@panteon/eslint-config/react";
 
 export default [
-  { ignores: ["dist/**", ".output/**", ".nitro/**", "routeTree.gen.ts"] },
+  {
+    ignores: ["dist/**", ".output/**", ".nitro/**", "routeTree.gen.ts", "src/generated/**"],
+  },
   ...config,
   {
     languageOptions: {

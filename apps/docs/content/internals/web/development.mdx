@@ -1,0 +1,99 @@
+---
+sidebar_position: 1
+title: Web development
+---
+
+# Web development
+
+These instructions are for contributors working from a source checkout. Runtime
+deployment settings are covered in [Web configuration](../../web/configuration).
+
+## Local configuration
+
+From the workspace root, copy the development template:
+
+```sh
+cp apps/web/.env.example apps/web/.env
+```
+
+Edit `apps/web/.env` to point at your local gateway:
+
+```dotenv
+GATEWAY_GRAPHQL_URL=http://localhost:3000/graphql
+```
+
+The web development server loads this file with dotenv. Existing process
+environment variables take precedence. The example address assumes that the
+gateway runs locally on port `3000`.
+
+`.env` is a local development convenience. Compose and Kubernetes deployments
+provide the web container's environment through their deployment configuration.
+
+## Start the development server
+
+From the workspace root:
+
+```sh
+pnpm --filter @panteon/web dev
+```
+
+To use Turbo:
+
+```sh
+pnpm turbo run dev --filter=@panteon/web
+```
+
+## Build and run
+
+```sh
+pnpm turbo run build --filter=@panteon/web
+pnpm --filter @panteon/web start
+```
+
+The gateway address is runtime configuration and is not required for the build.
+
+## Regenerate API types
+
+### Full generation pipeline
+
+```sh
+pnpm turbo run generate:client --filter=@panteon/web
+```
+
+Turbo builds the gateway, exports its schema through `generate:schema`, and then
+regenerates the web client's typed operations through `generate:client`.
+
+### Schema export from source
+
+To export the schema directly from TypeScript during development:
+
+```sh
+pnpm turbo run generate:schema:dev --filter=@panteon/gateway
+```
+
+This uses the source entry point through ts-node. Turbo prepares the build
+metadata required by the module graph without compiling the gateway bundle.
+
+### Schema export from an existing build
+
+For a gateway bundle you have already built:
+
+```sh
+pnpm --filter @panteon/gateway generate:schema
+```
+
+This runs `dist/generate-schema.js`. The gateway's Turbo pre-push task also
+includes compiled schema generation.
+
+### Client types from an existing schema
+
+```sh
+pnpm --filter @panteon/web generate:client
+```
+
+This consumes `apps/gateway/schema.graphql` directly. Both schema export variants
+write that file, which is committed alongside the generated web operations.
+
+Generation does not start the gateway or connect to PostgreSQL and does not
+require `.env` or `GATEWAY_GRAPHQL_URL`. Ordinary application builds and typechecks
+use the committed generated artifacts.

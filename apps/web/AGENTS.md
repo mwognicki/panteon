@@ -12,10 +12,14 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 - **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
 - **`hooks/`** — Custom React hooks.
 - **`lib/`** — Utility functions and helpers.
+- **`server/`** — Nitro API routes and server-only request handling.
 
 ## Naming Conventions
 
 Follow TypeScript best practices. Use kebab-case for directories and PascalCase for React component files.
+Use `@panteon/web/*` for client imports and `@panteon/web/server/*` for server
+imports. Keep the server scope before the client scope in Vite and Vitest aliases;
+Nitro's server bundler also registers the server scope.
 
 ## Testing Philosophy
 
@@ -35,6 +39,40 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `pnpm test` | Run Vitest suite |
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
+| `pnpm generate:client` | Generate typed operations from the gateway's schema file |
+
+## GraphQL operations
+
+<!-- Remove this bootstrap section once representative web features demonstrate
+the GraphQL workflow; use those implementations as the precedent. -->
+
+Author one operation per `.graphql` file in `src/operations/`. `codegen.ts`
+generates typed operation strings into `src/generated/`; commit the output and
+regenerate it through the tool rather than editing it manually.
+
+Run `pnpm turbo run generate:client --filter=@panteon/web` from the workspace root
+for the full generation pipeline. Compiled and source-based schema workflows are
+described in the [contributor guide](../docs/content/internals/web/development.mdx).
+See the [GraphQL schema contract](../../docs/technical/graphql-schema.md) for
+artifact ownership.
+
+## Runtime GraphQL client
+
+`server/api/graphql.post.ts` exposes the same-origin `/api/graphql` endpoint.
+Its proxy reads `GATEWAY_GRAPHQL_URL` on the server, forwards bearer authorization,
+and preserves upstream HTTP statuses and GraphQL payloads. Environment setup and
+production configuration are covered in the
+[web configuration guide](../docs/content/web/configuration.mdx).
+
+Use `graphqlRequest` for typed requests and `graphqlQueryOptions` /
+`graphqlMutationOptions` with TanStack Query. `useGraphqlQuery` and
+`useGraphqlMutation` wrap these options for components under the root's existing
+QueryClientProvider. Query keys include the operation and variables; mutation
+keys exclude submitted variables. Callers own mutation invalidation and supply
+access tokens explicitly. The transport preserves cancellation and reports
+network, HTTP, GraphQL, and protocol failures through `GraphqlError`.
+Keep credential composition in `src/lib/graphql-credentials.ts`, separate from
+the GraphQL transport.
 
 ## Entry Points
 
@@ -43,6 +81,9 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
 | `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
+| `codegen.ts` | GraphQL schema source and typed-operation generation |
+| `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
+| `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |
 
 ## Container runtime
 

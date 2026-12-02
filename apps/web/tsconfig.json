@@ -5,8 +5,9 @@
     "moduleResolution": "bundler",
     "noEmit": true,
     "paths": {
-      "@panteon/web/*": ["./src/*"]
+      "@panteon/web/*": ["./src/*"],
+      "@panteon/web/server/*": ["./server/*"]
     }
   },
-  "include": ["src", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "server", "codegen*.ts", "vite.config.ts", "vitest.config.ts"]
 }
