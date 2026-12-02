@@ -61,7 +61,7 @@
     "@panteon/typescript-config": "workspace:*",
     "@swc/core": "^1.16.22",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.11",
     "@types/passport-jwt": "^4.0.2",
     "@types/uuid": "^11.0.0",
     "@vitest/coverage-v8": "^5.1.2",

@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS build
+FROM node:26.13.1-bookworm-slim AS build
 RUN npm install --global pnpm@12.19.0
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -13,7 +13,7 @@ RUN PANTEON_BUILD_NUMBER=$PANTEON_BUILD_NUMBER \
 RUN pnpm --filter @panteon/gateway exec tsc --project tsconfig.migrations.json
 RUN pnpm --filter @panteon/gateway deploy --prod /runtime
 
-FROM node:22-bookworm-slim AS runtime
+FROM node:26.13.1-bookworm-slim AS runtime
 ENV NODE_ENV=production
 ENV PORT=3000
 WORKDIR /app
