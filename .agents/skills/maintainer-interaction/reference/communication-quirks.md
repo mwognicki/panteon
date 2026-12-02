@@ -53,7 +53,7 @@ When the maintainer explicitly asked for a rephrase (see `SKILL.md` → "Rephras
 
 The maintainer knows the STT pipeline rephrases without context, so when a phrasing is likely to get mangled, they attach an extra clause in the same prompt that pins the literal reading and rules out the recovered one. The agent trusts the literal text when this clause is present.
 
-Example: `comment the current branch, in the PR description so the next agent sees the ADR pointer` — the extra clause makes `comment` make sense, so the agent doesn't recover to `commit`. Without the disambiguating clause, trigger 1 fires as normal.
+Example: `comment the current branch, in the PR description so the next agent sees the design reference` — the extra clause makes `comment` make sense, so the agent doesn't recover to `commit`. Without the disambiguating clause, trigger 1 fires as normal.
 
 ## What not to do
 

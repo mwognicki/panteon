@@ -31,20 +31,11 @@ Heuristic: if a change would be hard to reverse cheaply, it's architectural.
 ### How to act when in doubt
 
 1. Read the root-level `AGENTS.md` and `CLAUDE.md` of the project.
-2. Read any `docs/adr/`, `docs/architecture/`, or equivalent, and the current code in the affected area.
+2. Read the documented architecture decisions and the current code in the affected area.
 3. Draft the decision with options, trade-offs, a recommendation, and references to the affected files.
 4. Stop. Wait for the maintainer.
 
-An agent may draft an ADR or contract and send it for review — but does not self-approve it.
-
-### Maintainer override: dictated decisions are signed off
-
-The maintainer dictates decisions in this project. Two flows, two ADR statuses:
-
-- **Dictated with certainty** ("we're switching to NestJS", "MongoDB stays secondary") — the dictation *is* the sign-off. The ADR lands directly as **Accepted**, dated the day of dictation. No Proposed interim state, no separate approval round-trip.
-- **Options flow** ("what are our options?" → discussion → "put it down as an ADR") — the ADR lands as **Proposed** until the maintainer accepts it.
-
-When the register of a prompt is unclear, land the ADR as **Proposed** and record that choice in the slice report.
+The maintainer approves design and contract drafts.
 
 ### Overrides
 
@@ -55,4 +46,4 @@ The rule is overridden only by **explicit, unambiguous** text in the root-level 
 - Do not pick one and start implementing it without the maintainer's green light.
 - Do not treat a recommendation as implicit consent.
 - Do not preemptively call tools that move work forward ("I'll fix option 1 now…").
-- Do not discover an existing ADR and quietly route around it.
+- Surface conflicts with existing architecture decisions.

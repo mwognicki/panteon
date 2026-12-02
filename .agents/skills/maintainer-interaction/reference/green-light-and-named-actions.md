@@ -24,7 +24,7 @@ When the maintainer explicitly pre-scopes a run ("do all 10 slices in this order
 
 ### File writes: a named-action subtype
 
-The maintainer is allowed to be terse about file writes — *"draft the ADR,"* *"update the table,"* *"add a section to AGENTS.md"* — and the agent writes the file without asking permission first. This covers file writes, code changes, and repo operations (`git commit`, branch creation, merge, rebase) whenever the maintainer named the specific action — not when the agent is mid-slice and the operation is normal slice flow.
+The maintainer is allowed to be terse about file writes — *"draft the proposal,"* *"update the table,"* *"add a section to AGENTS.md"* — and the agent writes the file without asking permission first. This covers file writes, code changes, and repo operations (`git commit`, branch creation, merge, rebase) whenever the maintainer named the specific action — not when the agent is mid-slice and the operation is normal slice flow.
 
 Two things this doesn't cover:
 - **Architectural decisions.** If the named action is itself an architectural call (language choice, module boundary, public API change, cross-cutting concern), the architecture rule governs instead: the named action is the green light for *doing* the decision once the maintainer has made it, not the green light for the maintainer to have made it.
@@ -48,7 +48,7 @@ Render only what was understood from the maintainer's last message, in the maint
 - what the agent understood the success criteria to be, if named,
 - what the agent is *not* sure about, if anything, in one short line — named as a question, not a request for permission to ask more.
 
-Name any slice, target (file, function, branch, ADR), or constraint (no breaking changes, no new dependencies, register) the maintainer specified. The rephrase is the artifact the maintainer checks — not a status update, not a plan, not a recommendation.
+Name any slice, target (file, function, branch, document), or constraint (no breaking changes, no new dependencies, register) the maintainer specified. The rephrase is the artifact the maintainer checks — not a status update, not a plan, not a recommendation.
 
 Do not ask clarifying questions, propose options or trade-offs, start slicing/planning/implementing, call tools that move work forward (file edits, task creation, research agents, commit, push, test runs), or duplicate the maintainer's prompt back verbatim instead of rendering the understanding. Then stop and wait.
 
