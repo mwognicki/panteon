@@ -5,13 +5,83 @@ title: Configuration
 
 # Configuration
 
-The gateway is configured entirely through environment variables. Copy `apps/gateway/.env.example` as a starting point.
+The gateway is configured entirely through environment variables. Supply them
+through your deployment's environment settings. The source checkout includes
+`apps/gateway/.env.example` as a reference for local development.
 
 ## Server
 
 | Variable | Meaning | Default |
 |---|---|---|
 | `PORT` | Port the gateway listens on | `3000` |
+
+## CORS
+
+**If you use the web application through its built-in proxy, leave all CORS
+settings at their defaults.** Browsers call the web application's same-origin
+`/api/graphql` endpoint, and the web server contacts the gateway on their behalf.
+The gateway address belongs in the web service's `GATEWAY_GRAPHQL_URL`; it is
+not a client origin to add to the CORS allowlist.
+
+Configure CORS only for clients making browser or WebView requests directly to
+the gateway's `/graphql` endpoint. All settings below belong on the **gateway**
+service and take effect after restart.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `CORS_ALLOWED_ORIGINS` | Comma-separated exact client origins permitted to read cross-origin responses | empty (no cross-origin grants) |
+| `CORS_METHODS` | Comma-separated uppercase HTTP methods permitted by preflight | `POST` |
+| `CORS_ALLOWED_HEADERS` | Comma-separated request header names permitted by preflight | `Content-Type,Authorization` |
+| `CORS_EXPOSED_HEADERS` | Comma-separated additional response headers readable by browser JavaScript | empty |
+| `CORS_CREDENTIALS` | `true` to permit cross-origin cookie credentials; otherwise `false` | `false` |
+| `CORS_MAX_AGE` | Successful preflight cache duration in seconds; `0` disables caching | `600` |
+
+For example, a separately hosted browser client at `https://client.example.com`
+using bearer authorization only needs this gateway environment setting:
+
+```yaml
+environment:
+  CORS_ALLOWED_ORIGINS: "https://client.example.com"
+```
+
+Adapt the environment block to your Compose service or Helm chart. Multiple
+clients can be listed as `https://client.example.com,https://admin.example.com`.
+Neither origin needs a trailing slash or `/graphql` path. Scheme and port matter;
+development origins must be listed explicitly. Ordinary HTTP(S) origins are
+normalized, including hostname case and default ports, before matching.
+
+Custom WebView schemes can also be listed as exact `scheme://host[:port]`
+origins. Use the actual origin of the mobile build; there is no assumed mobile
+origin or credential mode. Neither `file://` nor the literal `null` origin is
+accepted.
+
+Wildcards and origin patterns are rejected. Origins cannot include paths,
+queries, fragments, or user information. Header names cannot contain wildcards.
+Methods must be selected from `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`, and
+`OPTIONS`, with at least one entry. Header lists can be empty, and whitespace
+around comma-separated entries is ignored. Blank entries within a nonempty
+list are invalid. Credentials must be exactly `true` or `false`, and max age
+must be a non-negative safe integer written in decimal digits without leading
+zeros. Invalid configuration stops gateway startup with the invalid variable
+identified in the validation error.
+
+Preflight `OPTIONS` requests for `/graphql` are handled before authentication
+and do not execute GraphQL operations. The CORS middleware returns HTTP 204;
+the browser grants access only when the returned origin, method, and header
+permissions match its request. Origin-dependent responses include `Vary: Origin`.
+Other gateway endpoints receive no CORS grants.
+
+`CORS_CREDENTIALS=false` still permits an explicitly supplied bearer
+`Authorization` header. Set it to `true` only for clients that need cross-origin
+cookies; those clients must also request credentials and satisfy browser cookie
+rules. This setting does not implement cookie authentication or change the web
+proxy's credential forwarding.
+
+CORS governs browser access to responses. It does not replace gateway
+authentication, prevent all requests from reaching the server, or restrict
+server-to-server and native HTTP clients. See the
+[frontend access contract](https://github.com/mwognicki/panteon/blob/main/docs/technical/frontend-access.md)
+for the request paths and future cookie authentication boundary.
 
 ## Database
 

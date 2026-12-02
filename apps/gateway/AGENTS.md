@@ -46,7 +46,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 
 | File | Purpose |
 |---|---|
-| `src/main.ts` | Bootstrap with env-based port configuration |
+| `src/main.ts` | HTTP bootstrap with configured CORS and port binding |
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
