@@ -4,7 +4,9 @@ import type { IUpdateUserLanguage } from "@panteon/gateway/app/users/users.types
 import { Operation } from "@panteon/gateway/shared/cqrs/operation";
 import { ContextUtils } from "@panteon/gateway/shared/utils/context.utils";
 
-export interface IUpdateUserLanguageDto extends IUpdateUserLanguage {}
+export interface IUpdateUserLanguageDto extends Omit<IUpdateUserLanguage, "preferred"> {
+  preference?: IUpdateUserLanguage["preferred"];
+}
 
 export class UpdateUserLanguage extends Operation<IUpdateUserLanguageDto> {}
 
@@ -14,7 +16,10 @@ export class UpdateUserLanguageHandler implements ICommandHandler<UpdateUserLang
 
   async execute({ dto }: UpdateUserLanguage): Promise<true> {
     const user = await this.usersService.getById(ContextUtils.user().id);
-    this.usersService.updateLanguage(user, dto);
+    this.usersService.updateLanguage(user, {
+      browser: dto.browser,
+      preferred: dto.preference,
+    });
     return true;
   }
 }

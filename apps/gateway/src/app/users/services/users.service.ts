@@ -137,10 +137,10 @@ export class UsersService {
     this.usersRepository.assign(user, payload);
   }
 
-  updateLanguage(user: UserEntity, { browser, preference }: IUpdateUserLanguage) {
+  updateLanguage(user: UserEntity, language: IUpdateUserLanguage) {
     this.usersRepository.assign(
       user,
-      { language: { browser, preferred: preference } },
+      { language },
       { ignoreUndefined: true },
     );
   }
