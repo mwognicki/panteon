@@ -10,7 +10,9 @@ import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.ut
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 const DEFAULT_LOCALE = "en-US";
-const [DEFAULT_LANGUAGE, DEFAULT_REGION] = DEFAULT_LOCALE.split("-") as [string, string];
+const DEFAULT_LOCALE_PARTS = splitLocale(DEFAULT_LOCALE);
+const DEFAULT_LANGUAGE = firstDefined([DEFAULT_LOCALE_PARTS.lang]);
+const DEFAULT_REGION = firstDefined([DEFAULT_LOCALE_PARTS.region]);
 
 @Injectable()
 export class UsersService {
