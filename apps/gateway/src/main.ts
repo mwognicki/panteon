@@ -2,13 +2,16 @@ import { Logger, ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
+import { createValidationException } from "@panteon/gateway/infrastructure/graphql/graphql.validation";
 import { MainModule } from "@panteon/gateway/main.module";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(MainModule);
   app.useGlobalPipes(
     new ValidationPipe({
+      exceptionFactory: createValidationException,
       transform: true,
+      validationError: { target: false, value: false },
       whitelist: true,
     }),
   );

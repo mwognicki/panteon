@@ -47,9 +47,14 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | File | Purpose |
 |---|---|
 | `src/main.ts` | Bootstrap with env-based port configuration |
-| `src/main.module.ts` | Root module importing AppModule + InfrastructureModule |
+| `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
-| `src/infrastructure/infrastructure.module.ts` | Infrastructure container with GraphQL wiring |
+| `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
+| `src/infrastructure/graphql/` | GraphQL error formatter and validation exception factory |
+
+The [GraphQL error contract](../../docs/technical/graphql-errors.md) owns public
+messages, codes, and validation details. Keep serialization in the formatter and
+retain validation structure through the global pipe's exception factory.
 
 ## Config
 

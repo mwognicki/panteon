@@ -10,6 +10,7 @@ import { GraphQLModule } from "@nestjs/graphql";
 import { AppModule } from "@panteon/gateway/app/app.module";
 import appConfig from "@panteon/gateway/config/app.config";
 import postgresConfig from "@panteon/gateway/config/postgres.config";
+import { graphqlErrorFormatter } from "@panteon/gateway/infrastructure/graphql/graphql.error-formatter";
 import { InfrastructureModule } from "@panteon/gateway/infrastructure/infrastructure.module";
 import { AppRequestContext } from "@panteon/gateway/shared/context/app.request-context";
 
@@ -22,7 +23,10 @@ import { AppRequestContext } from "@panteon/gateway/shared/context/app.request-c
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
+      autoTransformHttpErrors: false,
+      formatError: graphqlErrorFormatter,
       graphiql: true,
+      includeStacktraceInErrorResponses: false,
       introspection: true,
     }),
     CqrsModule.forRoot(),
