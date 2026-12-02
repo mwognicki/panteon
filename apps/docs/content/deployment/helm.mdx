@@ -55,11 +55,10 @@ Install a published chart version; a source checkout is not required:
 
 ```sh
 helm upgrade --install panteon oci://ghcr.io/mwognicki/panteon/charts/panteon \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace panteon --create-namespace \
   --values /secure/config/panteon-values.yaml \
   --wait --timeout 5m
-helm test panteon --namespace panteon --logs
 ```
 
 Choose your own release and namespace names; use them consistently in subsequent
@@ -241,20 +240,7 @@ the retained resources after uninstall, remove `panteon-pgdata` and
 a PVC can delete its underlying volume according to the StorageClass reclaim
 policy. Existing operator-owned Secrets and PVCs remain operator-managed.
 
-## Smoke test and troubleshooting
-
-`helm test` runs a smoke pod that checks PostgreSQL 18, a vector query, gateway
-health, the web page, and database-backed login through the web proxy. It uses
-the bootstrap credentials from the configured Secret and does not print tokens
-or passwords. If the administrator password has changed since bootstrap, a login
-failure can mean those test credentials are outdated. It does not test
-MikroORM's migration replay behavior or your external Tailscale access policy.
-The completed smoke pod remains available for logs and is replaced on the next
-test run. Remove it when you no longer need its logs:
-
-```sh
-kubectl delete pod panteon-smoke -n panteon
-```
+## Troubleshooting
 
 Inspect initialization and rollout failures:
 

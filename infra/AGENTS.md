@@ -12,8 +12,8 @@ It stops on failure. Preserve this ordering when changing the flow.
 
 Run `docker compose config --quiet` from `docker-compose/` with the required environment
 configured. Validate runtime changes in an isolated Docker Compose project and volume;
-never reuse an operator's database for smoke tests. `docker-compose/smoke.sh` checks the
-running deployment and requires the current administrator credentials.
+never reuse an operator's database for temporary runtime checks. Do not ship test
+scripts as deployment assets or require them in operator installation flows.
 
 Operator instructions belong in the documentation application's
 [Docker Compose guide](../apps/docs/content/deployment/docker-compose.mdx).
@@ -33,7 +33,8 @@ Gateway and web Ingresses use the Tailscale operator shape; PostgreSQL has an
 optional additional LoadBalancer Service. Exposure is disabled by default.
 Chart resources do not provision cluster infrastructure or StorageClasses.
 
-Validate deployment behavior with an isolated Helm install and `helm test`.
+Validate deployment behavior with temporary runtime checks against an isolated
+Helm install. Do not ship test pods or require test commands in installation flows.
 Do not run mechanical chart validation (lint, template checks, or unit tests).
 For deployment smoke tests, select Longhorn storage configured with one replica.
 Never record cluster context, addresses, hostnames, or identifying output in the

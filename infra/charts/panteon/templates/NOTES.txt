@@ -1,8 +1,5 @@
 Panteon deploys one gateway, the web UI, and PostgreSQL 18 with pgvector.
 
-Run the application smoke test after the workloads are ready:
-  helm test {{ .Release.Name }} --namespace {{ .Release.Namespace }} --logs
-
 The operator guide covers access, credentials, persistent data, and updates:
   apps/docs/content/deployment/helm.mdx
 

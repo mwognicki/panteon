@@ -73,7 +73,6 @@ Run from `infra/docker-compose/`:
 ```sh
 docker compose config --quiet
 ./deploy.sh
-./smoke.sh
 docker compose ps
 ```
 
@@ -100,7 +99,7 @@ When using images already loaded on the host, skip the pull explicitly:
 ./deploy.sh --no-pull
 ```
 
-## Access and verification
+## Access
 
 Open `http://127.0.0.1:8080` on the Docker host and sign in using the configured
 administrator credentials. For access from another machine, place a private
@@ -108,25 +107,6 @@ reverse proxy or Tailscale Serve in front of this loopback address, or bind
 `WEB_BIND_ADDRESS` to the host's private Tailscale address. Keep access within
 your private network. On Docker Desktop or a VM-based runtime, use the host's
 forwarded address. No gateway CORS changes are needed for the built-in web proxy.
-
-`smoke.sh` checks PostgreSQL major version 18, a vector distance query, gateway
-health, the web page, and database-backed login through `/api/graphql`. It does
-not print passwords or issued tokens. It uses the configured bootstrap
-credentials by default. After changing your administrator credentials, provide
-the current ones without putting a password in shell history:
-
-```sh
-export SMOKE_EMAIL=admin@example.com
-printf 'Current administrator password: '
-read -rs SMOKE_PASSWORD
-export SMOKE_PASSWORD
-./smoke.sh
-unset SMOKE_PASSWORD
-```
-
-The hidden-input `read -rs` example works in Bash and Zsh. A successful `/health`
-response alone does not check database access; keep the login check in the
-verification sequence.
 
 Inspect service logs when diagnosing startup problems:
 
@@ -141,7 +121,6 @@ Back up the database before updating. Change the application image references in
 
 ```sh
 ./deploy.sh
-./smoke.sh
 ```
 
 Updates include downtime while the applications stop and migrations run. If a
@@ -179,7 +158,6 @@ docker compose stop web gateway
 docker compose up -d --wait postgres
 docker compose exec -T postgres sh -ec 'exec pg_restore --clean --if-exists --exit-on-error --username "$POSTGRES_USER" --dbname "$POSTGRES_DB"' < /secure/backup/panteon.dump
 ./deploy.sh --no-pull
-./smoke.sh
 ```
 
 Use application images compatible with the restored schema. Back up `.env`
