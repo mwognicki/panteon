@@ -3,12 +3,15 @@ import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import { MainModule } from "@panteon/gateway/main.module";
+import { createValidationException } from "@panteon/gateway/shared/validation/create-validation-exception";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(MainModule);
   app.useGlobalPipes(
     new ValidationPipe({
+      exceptionFactory: createValidationException,
       transform: true,
+      validationError: { target: false, value: false },
       whitelist: true,
     }),
   );

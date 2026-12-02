@@ -47,9 +47,11 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | File | Purpose |
 |---|---|
 | `src/main.ts` | Bootstrap with env-based port configuration |
-| `src/main.module.ts` | Root module importing AppModule + InfrastructureModule |
+| `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
-| `src/infrastructure/infrastructure.module.ts` | Infrastructure container with GraphQL wiring |
+| `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
+| `src/infrastructure/graphql/` | GraphQL error formatting and public error codes |
+| `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
 
