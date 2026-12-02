@@ -4,6 +4,8 @@ title: Frontend localization
 
 # Frontend localization
 
+This guide is for maintainers and contributors changing frontend source code.
+
 The web and mobile applications use [Lingui](https://lingui.dev) with English
 (`en`) as their source and active language. Each app owns its configuration in
 `lingui.config.ts` and its message catalog in `src/locales/en/messages.po`.
@@ -44,6 +46,9 @@ function SaveButton() {
 `Trans` supports JSX content. Use the `t` returned by `useLingui` for attributes
 and other strings rendered by a component; it uses the app's provider instance.
 Avoid the global Lingui singleton in server-rendered application code.
+
+Keep the product name `Panteon` unchanged in headings and document titles; localize
+the surrounding UI copy.
 
 ## Update catalogs
 

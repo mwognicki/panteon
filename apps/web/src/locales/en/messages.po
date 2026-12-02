@@ -6,3 +6,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+
+#. Application tagline on the home screen.
+#: src/routes/index.tsx:16
+msgid "Agentic AI application"
+msgstr "Agentic AI application"
