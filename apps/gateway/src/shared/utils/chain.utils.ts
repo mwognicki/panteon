@@ -8,9 +8,28 @@ export function firstDefined<T>(values: readonly T[]): NonNullable<T> {
   return value;
 }
 
-export function itemOr<T>(item: T, available: readonly T[]): T {
-  if (available.length === 0) {
+export function itemOr<T>(item: T, arr: readonly T[], resolver?: number): T;
+export function itemOr<T>(
+  item: T,
+  arr: readonly T[],
+  resolver: (value: T, index: number) => boolean,
+): T | undefined;
+export function itemOr<T>(
+  item: T,
+  arr: readonly T[],
+  resolver: number | ((value: T, index: number) => boolean) = 0,
+): T | undefined {
+  if (arr.length === 0) {
     throw new Error("itemOr requires a non-empty array");
   }
-  return available.includes(item) ? item : (available[0] as T);
+  if (arr.includes(item)) return item;
+
+  if (typeof resolver === "number") {
+    if (!Number.isInteger(resolver) || resolver < 0 || resolver >= arr.length) {
+      throw new Error("itemOr requires a valid fallback index");
+    }
+    return arr[resolver];
+  }
+
+  return arr.find(resolver);
 }

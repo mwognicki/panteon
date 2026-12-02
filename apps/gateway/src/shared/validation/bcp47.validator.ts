@@ -1,4 +1,4 @@
-import { isISO31661Alpha2, ValidateBy } from "class-validator";
+import { isISO31661Alpha2, isISO6391, ValidateBy } from "class-validator";
 
 export function IsBcp47(): PropertyDecorator {
   return ValidateBy({
@@ -6,15 +6,16 @@ export function IsBcp47(): PropertyDecorator {
     validator: {
       validate(value: unknown): boolean {
         if (typeof value !== "string") return false;
-        const match = /^[a-z]{2}(?:[-_]([a-z]{2}))?$/i.exec(value);
+        const match = /^([a-z]{2})(?:[-_]([a-z]{2}))?$/i.exec(value);
         return (
           match !== null &&
           match[0] === value &&
-          (!match[1] || isISO31661Alpha2(match[1].toUpperCase()))
+          isISO6391(match[1]?.toLowerCase()) &&
+          (!match[2] || isISO31661Alpha2(match[2].toUpperCase()))
         );
       },
       defaultMessage: () =>
-        "$property must contain a two-letter language with an optional ISO country code separated by - or _",
+        "$property must contain an ISO 639-1 language with an optional ISO country code separated by - or _",
     },
   });
 }

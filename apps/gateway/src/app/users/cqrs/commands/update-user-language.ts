@@ -14,7 +14,10 @@ export class UpdateUserLanguageHandler implements ICommandHandler<UpdateUserLang
 
   async execute({ dto }: UpdateUserLanguage): Promise<true> {
     const user = await this.usersService.getById(ContextUtils.user().id);
-    this.usersService.updateLanguage(user, dto);
+    this.usersService.updateLanguage(user, {
+      browser: dto.browser ?? user.language?.browser,
+      preferred: dto.preferred ?? user.language?.preferred,
+    });
     return true;
   }
 }
