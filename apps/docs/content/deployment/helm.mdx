@@ -1,0 +1,263 @@
+---
+sidebar_position: 2
+title: Helm
+---
+
+# Helm
+
+The chart at `infra/charts/panteon/` deploys the gateway, web UI, and PostgreSQL 18
+with pgvector into one Kubernetes namespace. The gateway and database each run
+one replica. Web replicas are configurable. The database uses persistent storage;
+this chart does not provide database replication or high availability.
+
+## Prerequisites
+
+- Kubernetes 1.27 or newer, Helm 3, and a configured `kubectl` context.
+- Access to the application container registry. Published application images use
+  `linux/amd64`; use compatible nodes or supply images built for your nodes.
+- A persistent-storage provisioner. Longhorn is the reference storage provider.
+- The Tailscale Kubernetes Operator when enabling either Ingress or the default
+  PostgreSQL LoadBalancer. The chart does not install the operator.
+- For Ingress, MagicDNS and HTTPS certificate support configured in your tailnet,
+  and the operator permissions described in the
+  [Tailscale documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
+
+## Configure and install
+
+Create an operator-owned values file outside the repository. For example:
+
+```yaml
+gateway:
+  image:
+    repository: ghcr.io/mwognicki/panteon-gateway
+    tag: latest
+web:
+  image:
+    repository: ghcr.io/mwognicki/panteon-web
+    tag: latest
+postgres:
+  persistence:
+    size: 8Gi
+    storageClass: longhorn
+bootstrap:
+  email: admin@example.com
+```
+
+Each component has separate `image.repository` and `image.tag` values, including
+PostgreSQL. Use independent immutable release or SHA tags for controlled
+application updates. The example uses `latest` to show the repository names.
+`imagePullSecrets` accepts a list of existing registry Secret names in the release
+namespace. The PostgreSQL image must contain pgvector and remain on major version
+18 unless you perform a separate database upgrade.
+
+From the repository root, install the release:
+
+```sh
+helm upgrade --install panteon infra/charts/panteon \
+  --namespace panteon --create-namespace \
+  --values /secure/config/panteon-values.yaml \
+  --wait --timeout 5m
+helm test panteon --namespace panteon --logs
+```
+
+Choose your own release and namespace names; use them consistently in subsequent
+commands. Examples below use `panteon`. The resource prefix defaults to the release
+name and can be changed through `fullnameOverride` before installation.
+
+## Startup and migrations
+
+PostgreSQL starts from its retained volume. Before the gateway starts, a
+`database-ready` init container waits for database connectivity and enables the
+`vector` extension. The `migrate` init container then runs `node dist/migrate.js`
+from the same image and with the same configuration as the gateway. MikroORM
+tracks which migrations have already been applied.
+
+Kubernetes does not start the gateway container until its init containers have
+succeeded. If an init container fails, inspect its logs and fix the cause; the
+gateway remains unavailable until initialization succeeds. The gateway uses one
+replica and the `Recreate` deployment strategy so a replacement gateway does not
+run migrations alongside the previous gateway process. An application update
+that changes the gateway pod includes downtime.
+
+The web server uses the internal gateway Service for its same-origin API proxy.
+No gateway CORS changes are needed for this path. Additional non-secret gateway
+settings can be supplied through `gateway.environment`, including CORS settings
+for clients that call the gateway directly. Database connection and required
+secret variables are owned by the chart and cannot be overridden through this map.
+
+## Credentials and administrator access
+
+By default, the chart generates a credentials Secret on the first install and
+reuses its values on upgrades. It holds the database password, two independent
+token-signing secrets, and the initial administrator password. The chart retains
+this Secret on uninstall, together with the database PVC. Keep a secure backup of
+both the credentials and database data.
+
+To display the initial administrator password for your own release:
+
+```sh
+kubectl get secret panteon-credentials -n panteon \
+  -o jsonpath='{.data.USERS_DEFAULT_PASSWORD}' | base64 --decode
+```
+
+Sign in using `bootstrap.email` and this password. Changing bootstrap settings
+does not reset an existing administrator; see [Bootstrap](../gateway/users).
+
+For externally managed credentials, set `secrets.existingSecret` to a Secret in
+the release namespace containing these keys:
+
+| Key | Purpose |
+|---|---|
+| `PG_PASSWORD` | Password for the bundled database role |
+| `ACCESS_TOKEN_SECRET` | Access-token signing secret |
+| `REFRESH_TOKEN_SECRET` | Separate refresh-token signing secret |
+| `USERS_DEFAULT_PASSWORD` | Initial administrator password, at least eight characters |
+
+Supply secret data through your secret-management system, rather than committing
+it or placing it in values files. Changing a Secret does not automatically
+restart pods. Coordinate database password rotation with the actual database
+role and restart the affected workloads. The bundled database role has the
+image's initial superuser privileges so it can enable pgvector.
+
+## Private access and optional exposure
+
+By default, all three Services are internal. For temporary web access:
+
+```sh
+kubectl port-forward -n panteon service/panteon-web 8080:3000
+```
+
+Then open `http://127.0.0.1:8080` on the machine running the command.
+
+### Tailscale Ingresses
+
+Enable web and gateway exposure independently:
+
+```yaml
+web:
+  ingress:
+    enabled: true
+    hostname: panteon-web
+gateway:
+  ingress:
+    enabled: true
+    hostname: panteon-gateway
+```
+
+Each Ingress follows Tailscale's shape: `ingressClassName: tailscale`, a short
+MagicDNS name in `tls.hosts`, and an HTTP route to the component's internal
+Service. Do not supply a full domain or certificate Secret. The operator assigns
+the tailnet domain and manages HTTPS certificates. The two Ingresses require
+distinct hostnames. Read the resulting address with:
+
+```sh
+kubectl get ingress -n panteon
+```
+
+For an existing ingress ProxyGroup, add
+`tailscale.com/proxy-group` through the relevant `ingress.annotations` map. The
+chart does not create ProxyGroups. See Tailscale's
+[layer 7 setup](https://tailscale.com/docs/kubernetes-operator/ingress/expose-workload-to-tailnet-l7)
+for operator configuration and permissions.
+
+The gateway Ingress is useful for clients that need direct API access; the web UI
+continues to use the internal proxy path. Configure gateway CORS only for browser
+clients connecting directly, as described in
+[Gateway configuration](../gateway/configuration#cors).
+
+### PostgreSQL LoadBalancer
+
+To enable private database access from the tailnet:
+
+```yaml
+postgres:
+  loadBalancer:
+    enabled: true
+    className: tailscale
+    hostname: panteon-postgres
+```
+
+This creates an additional Service, `panteon-postgres-external`, on port `5432`;
+the gateway keeps using the internal Service. `loadBalancer.annotations` accepts
+operator annotations, including an existing `tailscale.com/proxy-group`. Set
+`hostname` through its dedicated field. The `className` can select another
+load-balancer controller deliberately; this may change who can reach the database.
+
+Tailscale encrypts the tailnet path. The bundled PostgreSQL server itself is not
+configured for PostgreSQL TLS, so connections through this private LoadBalancer
+use `sslmode=disable`. Use database authentication and tailnet access policy to
+control access. See Tailscale's
+[layer 3 setup](https://tailscale.com/docs/kubernetes-operator/ingress/expose-workload-to-tailnet-l3).
+
+## Storage, updates, and removal
+
+`postgres.persistence.storageClass: null` uses the cluster's default class. Set it
+to a particular Longhorn class when required. For tests, use a class configured
+with Longhorn's `numberOfReplicas: "1"`; this storage replica count is separate
+from the chart's single PostgreSQL replica. The chart does not create or modify
+StorageClasses.
+
+The chart-managed PVC uses `ReadWriteOnce` and mounts `/var/lib/postgresql`, the
+[PostgreSQL 18 image's volume location](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+To bring your own claim, set `postgres.persistence.existingClaim`. Do not change
+the database/role names, resource prefix, or storage class on an existing
+deployment as a routine update.
+
+Back up the database before changing application images or chart versions. Rerun
+the installation command with your updated values to upgrade. Migrations in the
+gateway init container remain the schema authority. A Helm rollback changes
+Kubernetes resources; it does not reverse database migrations. Use images
+compatible with the schema, or restore a compatible backup.
+
+Create a database backup outside the repository:
+
+```sh
+kubectl exec -n panteon panteon-postgres-0 -- \
+  sh -ec 'exec pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --format=custom' \
+  > /secure/backup/panteon.dump
+```
+
+Uninstall the application resources while retaining chart-managed data and
+credentials:
+
+```sh
+helm uninstall panteon --namespace panteon
+```
+
+Reinstall with the same release name, namespace, prefix, and database settings to
+reuse the retained claim and credentials. Do not delete the namespace to retain
+them: namespace deletion also removes these resources. To deliberately erase
+the retained resources after uninstall, remove `panteon-pgdata` and
+`panteon-credentials` yourself, only after retaining any required backup. Deleting
+a PVC can delete its underlying volume according to the StorageClass reclaim
+policy. Existing operator-owned Secrets and PVCs remain operator-managed.
+
+## Smoke test and troubleshooting
+
+`helm test` runs a smoke pod that checks PostgreSQL 18, a vector query, gateway
+health, the web page, and database-backed login through the web proxy. It uses
+the bootstrap credentials from the configured Secret and does not print tokens
+or passwords. If the administrator password has changed since bootstrap, a login
+failure can mean those test credentials are outdated. It does not test
+MikroORM's migration replay behavior or your external Tailscale access policy.
+The completed smoke pod remains available for logs and is replaced on the next
+test run. Remove it when you no longer need its logs:
+
+```sh
+kubectl delete pod panteon-smoke -n panteon
+```
+
+Inspect initialization and rollout failures:
+
+```sh
+kubectl get pods,pvc -n panteon
+kubectl logs -n panteon deployment/panteon-gateway -c database-ready
+kubectl logs -n panteon deployment/panteon-gateway -c migrate
+kubectl logs -n panteon deployment/panteon-gateway -c gateway
+```
+
+An image pull failure requires a reachable image reference and suitable
+`imagePullSecrets`. A pending PVC requires a working provisioner, capacity, and
+the requested StorageClass. For Ingress or LoadBalancer provisioning failures,
+check the operator's permissions, tailnet policy, and
+[Tailscale troubleshooting guide](https://tailscale.com/kb/1446/kubernetes-operator-troubleshooting).

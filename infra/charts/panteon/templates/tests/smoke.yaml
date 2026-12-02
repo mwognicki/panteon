@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "smoke") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "smoke") | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 120
+  automountServiceAccountToken: false
+  {{- include "panteon.imagePullSecrets" . | nindent 2 }}
+  initContainers:
+    - name: postgres-smoke
+      image: {{ include "panteon.image" .Values.postgres.image | quote }}
+      imagePullPolicy: {{ .Values.postgres.imagePullPolicy | quote }}
+      env:
+        {{- include "panteon.postgresClientEnv" . | nindent 8 }}
+      command:
+        - sh
+        - -ec
+        - |
+          psql --set ON_ERROR_STOP=1 <<'SQL'
+          DO $smoke$
+          BEGIN
+            IF current_setting('server_version_num')::integer / 10000 <> 18 THEN
+              RAISE EXCEPTION 'Expected PostgreSQL 18';
+            END IF;
+            IF ('[1,2,3]'::vector <-> '[1,2,3]'::vector) <> 0 THEN
+              RAISE EXCEPTION 'Unexpected vector distance';
+            END IF;
+          END
+          $smoke$;
+          SQL
+      resources:
+        {{- toYaml .Values.postgres.resources | nindent 8 }}
+  containers:
+    - name: application-smoke
+      image: {{ include "panteon.image" .Values.gateway.image | quote }}
+      imagePullPolicy: {{ .Values.gateway.imagePullPolicy | quote }}
+      securityContext:
+        {{- include "panteon.containerSecurityContext" . | nindent 8 }}
+        {{- include "panteon.appSecurityContext" . | nindent 8 }}
+      env:
+        {{- include "panteon.gatewayEnv" . | nindent 8 }}
+        - name: GATEWAY_URL
+          value: {{ printf "http://%s:%s" (include "panteon.name" (dict "root" . "component" "gateway")) (include "panteon.httpPort" .) | quote }}
+        - name: WEB_URL
+          value: {{ printf "http://%s:%s" (include "panteon.name" (dict "root" . "component" "web")) (include "panteon.httpPort" .) | quote }}
+      command:
+        - node
+        - --input-type=module
+        - -e
+        - |
+          import assert from 'node:assert/strict';
+          const get = async url => fetch(url, { signal: AbortSignal.timeout(10000) });
+          const health = await get(process.env.GATEWAY_URL + '/health');
+          assert.equal(health.status, 200);
+          assert.equal((await health.json()).status, 'ok');
+          assert.equal((await get(process.env.WEB_URL)).status, 200);
+          const response = await fetch(process.env.WEB_URL + '/api/graphql', {
+            method: 'POST', signal: AbortSignal.timeout(10000),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              query: 'mutation($input: LoginWithPasswordInput!) { loginWithPassword(loginWithPasswordInput: $input) { accessToken } }',
+              variables: { input: { email: process.env.USERS_DEFAULT_EMAIL, password: process.env.USERS_DEFAULT_PASSWORD } },
+            }),
+          });
+          assert.equal(response.status, 200);
+          const result = await response.json();
+          assert.ok(!result.errors, 'Login through the web proxy failed; check current administrator credentials and database connectivity.');
+          assert.ok(result.data?.loginWithPassword?.accessToken, 'Login returned no token.');
+          console.log('Helm smoke passed: gateway, web UI, database-backed login, PostgreSQL 18, and pgvector.');
+      resources:
+        {{- toYaml .Values.gateway.resources | nindent 8 }}

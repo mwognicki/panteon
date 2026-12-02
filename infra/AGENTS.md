@@ -18,3 +18,26 @@ running deployment and requires the current administrator credentials.
 Operator instructions belong in the documentation application's
 [Docker Compose guide](../apps/docs/content/deployment/docker-compose.mdx). Keep acceptance
 evidence in `docs/operations/`, not here.
+
+## Helm
+
+`charts/panteon/` deploys the same three application components. The gateway uses
+one replica and the Recreate strategy: its database readiness/extension init
+container runs before the migration init container, then the gateway starts.
+MikroORM owns migration tracking. Do not add migration replay tests.
+
+The chart retains its generated credentials Secret and standalone database PVC
+on uninstall. Secret lookup must preserve credentials across upgrades. Values
+accept an existing Secret or PVC when the operator owns those resources.
+
+Gateway and web Ingresses use the Tailscale operator shape; PostgreSQL has an
+optional additional LoadBalancer Service. Exposure is disabled by default.
+Chart resources do not provision cluster infrastructure or StorageClasses.
+
+Validate deployment behavior with an isolated Helm install and `helm test`.
+Do not run mechanical chart validation (lint, template checks, or unit tests).
+For deployment smoke tests, select Longhorn storage configured with one replica.
+Never record cluster context, addresses, hostnames, or identifying output in the
+issue tracker or public repository. Keep operator instructions in the
+[Helm guide](../apps/docs/content/deployment/helm.mdx), and sanitized acceptance
+evidence in `docs/operations/`.

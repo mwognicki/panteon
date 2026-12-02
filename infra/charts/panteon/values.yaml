@@ -1,0 +1,99 @@
+# Optional resource-name prefix; defaults to the release name.
+fullnameOverride: ""
+# Names of existing registry credential Secrets in the release namespace.
+imagePullSecrets: []
+
+secrets:
+  # Existing Secret containing PG_PASSWORD, ACCESS_TOKEN_SECRET,
+  # REFRESH_TOKEN_SECRET, and USERS_DEFAULT_PASSWORD. Empty generates stable secrets.
+  existingSecret: ""
+
+bootstrap:
+  # Email for the first administrator; password comes from the credentials Secret.
+  email: admin@panteon.local
+
+gateway:
+  image:
+    # Gateway image repository, without a version tag.
+    repository: ghcr.io/mwognicki/panteon-gateway
+    # Gateway version tag; use an immutable release or SHA tag for controlled updates.
+    tag: latest
+  # Kubernetes image pull policy.
+  imagePullPolicy: IfNotPresent
+  # Additional non-secret gateway environment settings, such as CORS_ALLOWED_ORIGINS.
+  environment: {}
+  # Gateway and migration-container resource requests/limits.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  ingress:
+    # Create a private Tailscale Ingress for the gateway.
+    enabled: false
+    # Required when enabled: a short MagicDNS label, without a tailnet suffix.
+    hostname: ""
+    # Optional operator annotations, for example tailscale.com/proxy-group.
+    annotations: {}
+
+web:
+  image:
+    # Web application image repository, without a version tag.
+    repository: ghcr.io/mwognicki/panteon-web
+    # Web application version tag, independently configurable from the gateway.
+    tag: latest
+  # Kubernetes image pull policy.
+  imagePullPolicy: IfNotPresent
+  # Number of stateless web replicas.
+  replicas: 1
+  # Web container resource requests/limits.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  ingress:
+    # Create a private Tailscale Ingress for the web UI.
+    enabled: false
+    # Required when enabled: a short MagicDNS label distinct from the gateway's.
+    hostname: ""
+    # Optional operator annotations, for example tailscale.com/proxy-group.
+    annotations: {}
+
+postgres:
+  image:
+    # PostgreSQL image repository containing pgvector.
+    repository: pgvector/pgvector
+    # PostgreSQL 18/pgvector tag; major upgrades need a separate procedure.
+    tag: 0.8.7-pg18-bookworm
+  # Kubernetes image pull policy.
+  imagePullPolicy: IfNotPresent
+  # Database created on an empty volume.
+  database: panteon
+  # Initial database owner; the bundled image creates this role as a superuser.
+  username: panteon
+  # PostgreSQL resource requests/limits.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  persistence:
+    # Reuse an existing PVC instead of creating a retained claim.
+    existingClaim: ""
+    # Capacity of the chart-managed, single-instance ReadWriteOnce claim.
+    size: 8Gi
+    # null uses the cluster default; a string selects a class; "" disables provisioning.
+    storageClass: null
+  loadBalancer:
+    # Create an additional PostgreSQL LoadBalancer Service; internal access is unchanged.
+    enabled: false
+    # Default to the Tailscale operator rather than a public load balancer.
+    className: tailscale
+    # Optional short Tailscale MagicDNS label; empty lets the operator choose.
+    hostname: ""
+    # Optional Service annotations, such as tailscale.com/proxy-group.
+    annotations: {}

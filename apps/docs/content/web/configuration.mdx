@@ -36,13 +36,10 @@ resolved inside the Docker Compose network; browsers use the web UI's address.
 
 ## Kubernetes and Helm
 
-Set `GATEWAY_GRAPHQL_URL` in the web container's environment through your Helm
-chart's environment configuration. Point it at the gateway's Kubernetes Service
-address, including its port and `/graphql` path.
-
-Configure the web Service and Ingress through the same deployment. The web
-container listens on port `3000` by default; the Service or Ingress determines
-the address and port used by browsers.
+Use the [Panteon Helm guide](../deployment/helm). The chart sets
+`GATEWAY_GRAPHQL_URL` to the internal gateway Service address, including its port
+and `/graphql` path. Its optional Tailscale Ingress controls the web UI's browser
+address; it does not change this internal gateway URL.
 
 Configuration changes follow the deployment lifecycle managed by Docker Compose or
 Helm. The gateway URL is read at runtime, so the same web image can be used with
