@@ -12,6 +12,7 @@ React hybrid mobile frontend for Panteon, intended for later wrapping with Capac
 - **`components/`** — View and reusable UI components. Design, layouting, and business logic live here rather than directly in route files.
 - **`hooks/`** — Custom React hooks.
 - **`lib/`** — Utility functions and helpers.
+- **`locales/`** — App-owned Lingui message catalogs.
 
 ## Naming Conventions
 
@@ -34,6 +35,12 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 | `pnpm test` | Run Vitest suite |
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
+| `pnpm i18n:extract` | Extract source messages into Lingui catalogs and remove obsolete entries |
+
+## Localization
+
+See the [localization contributor guide](../docs/content/internals/localization.mdx)
+for authoring messages, catalog ownership, and the extraction/build workflow.
 
 ## Entry Points
 
@@ -41,6 +48,7 @@ Follow TypeScript best practices. Use kebab-case for directories and PascalCase 
 |---|---|
 | `vite.config.ts` | Vite configuration; `base: './'` keeps assets relative for file:// loading inside a native shell |
 | `index.html` | Static HTML entry |
-| `src/main.tsx` | Client entry; mounts ChakraProvider and router |
+| `src/main.tsx` | Client entry; mounts Lingui, Chakra, and router providers |
+| `lingui.config.ts` | Source locale and catalog extraction configuration |
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
 | `src/routes/__root.tsx` | Root route |

@@ -1,0 +1,76 @@
+---
+title: Frontend localization
+---
+
+# Frontend localization
+
+This guide is for maintainers and contributors changing frontend source code.
+
+The web and mobile applications use [Lingui](https://lingui.dev) with English
+(`en`) as their source and active language. Each app owns its configuration in
+`lingui.config.ts` and its message catalog in `src/locales/en/messages.po`.
+
+## Runtime and builds
+
+The web root route and mobile client entry each initialize a Lingui instance
+inside their React tree and provide it through `I18nProvider`. The web instance
+is scoped to a render tree rather than shared across server requests. English
+messages load synchronously so server rendering and client hydration start with
+the same catalog; the mobile bundle includes its catalog for use in a native
+shell without a translation service.
+
+Vite's Lingui plugin transforms macros and compiles imported `.po` catalogs in
+development and production. Vitest uses the same Lingui plugin for source imports.
+No separately generated JavaScript catalogs are needed. Missing translations do
+not fail builds; invalid message syntax does. Keep the English catalog in sync
+with source messages so production bundles can resolve their generated IDs.
+
+## Author messages
+
+Use the React macros so messages are extracted from source:
+
+```tsx
+import { Trans, useLingui } from "@lingui/react/macro";
+
+function SaveButton() {
+  const { t } = useLingui();
+
+  return (
+    <button aria-label={t`Save changes`}>
+      <Trans>Save</Trans>
+    </button>
+  );
+}
+```
+
+`Trans` supports JSX content. Use the `t` returned by `useLingui` for attributes
+and other strings rendered by a component; it uses the app's provider instance.
+Avoid the global Lingui singleton in server-rendered application code.
+
+Keep the product name `Panteon` unchanged in headings and document titles; localize
+the surrounding UI copy.
+
+## Update catalogs
+
+From the workspace root, extract messages after adding, changing, or removing
+translatable source text:
+
+```sh
+pnpm --filter @panteon/web i18n:extract
+pnpm --filter @panteon/mobile i18n:extract
+```
+
+To extract both applications through Turbo:
+
+```sh
+pnpm turbo run i18n:extract --filter=@panteon/web --filter=@panteon/mobile
+```
+
+Extraction updates the `.po` files and removes obsolete entries. Review and
+commit those files with the source changes. The extraction task is uncached
+because it updates committed source catalogs. Test files and generated source
+are excluded from extraction.
+
+Build and run each app with its usual commands; catalog compilation is part of
+Vite. The web output remains a Node SSR application and mobile remains a static
+build with relative asset paths.

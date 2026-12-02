@@ -12,6 +12,7 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 - **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
 - **`hooks/`** — Custom React hooks.
 - **`lib/`** — Utility functions and helpers.
+- **`locales/`** — App-owned Lingui message catalogs.
 - **`server/`** — Nitro API routes and server-only request handling.
 
 ## Naming Conventions
@@ -40,6 +41,12 @@ Nitro's server bundler also registers the server scope.
 | `pnpm typecheck` | TypeScript check without emit |
 | `pnpm lint` | ESLint check (auto-fix on pre-push) |
 | `pnpm generate:client` | Generate typed operations from the gateway's schema file |
+| `pnpm i18n:extract` | Extract source messages into Lingui catalogs and remove obsolete entries |
+
+## Localization
+
+See the [localization contributor guide](../docs/content/internals/localization.mdx)
+for authoring messages, catalog ownership, and the extraction/build workflow.
 
 ## GraphQL operations
 
@@ -80,7 +87,8 @@ the GraphQL transport.
 |---|---|
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
 | `src/router.tsx` | TanStack Router bootstrap with generated route tree |
-| `src/routes/__root.tsx` | Root route with ChakraProvider and QueryClientProvider |
+| `src/routes/__root.tsx` | Root route with Lingui, Chakra, and Query providers |
+| `lingui.config.ts` | Source locale and catalog extraction configuration |
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
 | `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
 | `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |

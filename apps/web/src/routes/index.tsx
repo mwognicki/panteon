@@ -1,4 +1,5 @@
 import { Container, Heading, Text } from "@chakra-ui/react";
+import { Trans } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -12,7 +13,7 @@ function IndexPage() {
         Panteon
       </Heading>
       <Text fontSize="lg" color="fg.muted">
-        Agentic AI application
+        <Trans comment="Application tagline on the home screen.">Agentic AI application</Trans>
       </Text>
     </Container>
   );
