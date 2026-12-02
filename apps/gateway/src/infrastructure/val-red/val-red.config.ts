@@ -2,7 +2,7 @@ import { Logger } from "@nestjs/common";
 import { registerAs } from "@nestjs/config";
 import { z } from "zod";
 
-import type { IRedisConfig } from "./redis.types";
+import type { IValRedConfig } from "./val-red.types";
 
 const CONNECTION_SCHEMA = z.object({
   REDIS_DATABASE: z
@@ -21,13 +21,13 @@ const CONNECTION_SCHEMA = z.object({
   REDIS_USERNAME: z.string().trim().min(1),
 });
 
-export default registerAs("redis", (): IRedisConfig => {
+export default registerAs("val-red", (): IValRedConfig => {
   if (Object.keys(CONNECTION_SCHEMA.shape).every((key) => !process.env[key])) return {};
 
   const parsed = CONNECTION_SCHEMA.safeParse(process.env);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
-    new Logger("RedisConfig").warn(`Redis connectivity disabled: missing or invalid ${fields}`);
+    new Logger("ValRedConfig").warn(`ValRed connectivity disabled: missing or invalid ${fields}`);
     return {};
   }
 

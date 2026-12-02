@@ -1,10 +1,10 @@
 ---
-title: Redis connectivity
+title: ValRed connectivity
 ---
 
-# Redis connectivity
+# ValRed connectivity
 
-`RedisModule` in `apps/gateway/src/infrastructure/redis/` exports `RedisService`.
+`ValRedModule` in `apps/gateway/src/infrastructure/val-red/` exports `ValRedService`.
 Import the module where a consumer needs the shared connection and inject the
 service. The module owns connection startup, reconnection, and shutdown.
 

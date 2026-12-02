@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { AuthModule } from "@panteon/gateway/infrastructure/auth/auth.module";
 import { HealthModule } from "@panteon/gateway/infrastructure/health/health.module";
-import { RedisModule } from "@panteon/gateway/infrastructure/redis/redis.module";
 import { UnitOfWorkModule } from "@panteon/gateway/infrastructure/unit-of-work/unit-of-work.module";
+import { ValRedModule } from "@panteon/gateway/infrastructure/val-red/val-red.module";
 
 @Module({
-  imports: [AuthModule, HealthModule, RedisModule, UnitOfWorkModule],
+  imports: [AuthModule, HealthModule, ValRedModule, UnitOfWorkModule],
 })
 export class InfrastructureModule {}

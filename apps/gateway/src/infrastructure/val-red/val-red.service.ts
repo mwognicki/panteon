@@ -2,16 +2,16 @@ import type { OnApplicationShutdown, OnModuleInit } from "@nestjs/common";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import Redis from "ioredis";
 
-import redisConfig from "./redis.config";
-import type { IRedisConfig } from "./redis.types";
+import valRedConfig from "./val-red.config";
+import type { IValRedConfig } from "./val-red.types";
 
 @Injectable()
-export class RedisService implements OnModuleInit, OnApplicationShutdown {
-  private readonly logger = new Logger(RedisService.name);
+export class ValRedService implements OnModuleInit, OnApplicationShutdown {
+  private readonly logger = new Logger(ValRedService.name);
   private client?: Redis;
   private connected?: boolean;
 
-  constructor(@Inject(redisConfig.KEY) private readonly config: IRedisConfig) {}
+  constructor(@Inject(valRedConfig.KEY) private readonly config: IValRedConfig) {}
 
   onModuleInit(): void {
     const connection = this.config.connection;
@@ -60,7 +60,7 @@ export class RedisService implements OnModuleInit, OnApplicationShutdown {
     try {
       if (client.status === "ready") await client.quit();
     } catch {
-      this.logger.warn("Redis connection could not close gracefully; disconnecting.");
+      this.logger.warn("ValRed connection could not close gracefully; disconnecting.");
     } finally {
       client.disconnect();
     }
@@ -69,7 +69,7 @@ export class RedisService implements OnModuleInit, OnApplicationShutdown {
   private reportConnection(connected: boolean): void {
     if (!this.client || this.connected === connected) return;
     this.connected = connected;
-    if (connected) this.logger.log("Redis connection ready.");
-    else this.logger.warn("Redis connection unavailable; dependent functionality is unavailable.");
+    if (connected) this.logger.log("ValRed connection ready.");
+    else this.logger.warn("ValRed connection unavailable; dependent functionality is unavailable.");
   }
 }
