@@ -36,7 +36,7 @@ Load flow references according to the work in this turn:
   sliced implementation, the default flow.
 - [Instruction-driven runs](reference/instruction-driven-runs.md) when the
   maintainer has declared that flow.
-- [Issue-tracker cooperation](reference/issue-tracker-cooperation.md) when
+- [Issue-tracker kickoff](reference/issue-tracker-kickoff.md) when
   work originates from a tracker task, alongside whichever implementation flow
   applies.
 

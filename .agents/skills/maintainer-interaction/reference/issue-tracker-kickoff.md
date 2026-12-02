@@ -1,4 +1,4 @@
-# Issue-tracker cooperation
+# Issue-tracker kickoff
 
 Use this reference to start work originating from an issue-tracker task. It extends both the [slice lifecycle](slice-lifecycle.md) and [instruction-driven runs](instruction-driven-runs.md) with a tracker kickoff and rules for interacting with the original issue.
 
