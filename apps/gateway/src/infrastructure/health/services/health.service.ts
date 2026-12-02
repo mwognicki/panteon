@@ -1,17 +1,12 @@
 import { Injectable } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import type { IPostgresConnectionConfig } from "@panteon/gateway/config/postgres.types";
-import type { IValRedConfig } from "@panteon/gateway/infrastructure/val-red/val-red.types";
+import { ValRedService } from "@panteon/gateway/infrastructure/val-red/services/val-red.service";
+import type { IValRedSafeConfig } from "@panteon/gateway/infrastructure/val-red/val-red.types";
 
 @Injectable()
 export class HealthService {
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly valRedService: ValRedService) {}
 
-  private get postgresConfig(): IPostgresConnectionConfig | undefined {
-    return this.configService.get<IPostgresConnectionConfig>("postgres");
-  }
-
-  private get valRedConfig(): IValRedConfig | undefined {
-    return this.configService.get<IValRedConfig>("val-red");
+  private get valRedConfig(): IValRedSafeConfig | undefined {
+    return this.valRedService.safeConfig;
   }
 }

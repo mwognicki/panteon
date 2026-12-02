@@ -9,6 +9,7 @@ import {
 } from "@panteon/gateway/infrastructure/val-red/val-red.consts";
 import type {
   IValRedConfig,
+  IValRedSafeConfig,
   TValRedConnectionEvent,
 } from "@panteon/gateway/infrastructure/val-red/val-red.types";
 import Redis from "ioredis";
@@ -24,6 +25,17 @@ export class ValRedService implements OnModuleInit, OnApplicationShutdown {
 
   private get config(): IValRedConfig | undefined {
     return (this.resolvedConfig ??= this.configService.get<IValRedConfig>("val-red"));
+  }
+
+  get safeConfig(): IValRedSafeConfig | undefined {
+    const connection = this.config?.connection;
+    if (!connection) return undefined;
+    return {
+      database: connection.database,
+      host: connection.host,
+      port: connection.port,
+      tls: connection.tls,
+    };
   }
 
   onModuleInit(): void {
