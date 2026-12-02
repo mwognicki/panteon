@@ -1,9 +1,8 @@
 import type { OnApplicationShutdown, OnModuleInit } from "@nestjs/common";
 import { Inject, Injectable, Logger } from "@nestjs/common";
-import Redis from "ioredis";
-
 import valRedConfig from "@panteon/gateway/infrastructure/val-red/config/val-red.config";
 import type { IValRedConfig } from "@panteon/gateway/infrastructure/val-red/val-red.types";
+import Redis from "ioredis";
 
 @Injectable()
 export class ValRedService implements OnModuleInit, OnApplicationShutdown {
