@@ -97,3 +97,46 @@ postgres:
     hostname: ""
     # Additional Service annotations.
     annotations: {}
+
+redis:
+  # Deploy the optional, single-instance Redis-compatible backend.
+  enabled: false
+  image:
+    # Backend image repository; Redis also needs matching server/CLI executables.
+    repository: valkey/valkey
+    # Pinned backend image version.
+    tag: 9.2.1-alpine
+  # Kubernetes image pull policy.
+  imagePullPolicy: IfNotPresent
+  # Server executable supplied by the backend image.
+  serverCommand: valkey-server
+  # CLI executable used by the backend probes.
+  cliCommand: valkey-cli
+  # Secret containing REDIS_PASSWORD, for either a bundled or external backend.
+  # Empty generates a stable password only when the bundled backend is enabled.
+  existingSecret: ""
+  external:
+    # Used only when redis.enabled=false. Empty leaves connectivity disabled.
+    host: ""
+    # External backend's TCP port.
+    port: 6379
+    # Authentication user; use default for password-only authentication.
+    username: default
+    # Logical database index.
+    database: 0
+    # Require TLS for the external connection.
+    tls: false
+  # Bundled backend resource requests/limits.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  persistence:
+    # Reuse an existing PVC instead of creating a retained claim.
+    existingClaim: ""
+    # Capacity of the chart-managed, single-instance ReadWriteOnce claim.
+    size: 2Gi
+    # null uses the cluster default; a string selects a class; "" disables provisioning.
+    storageClass: null

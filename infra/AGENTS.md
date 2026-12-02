@@ -23,14 +23,21 @@ Operator instructions belong in the documentation application's
 
 ## Helm
 
-`charts/panteon/` deploys the gateway, web UI, and PostgreSQL. The gateway uses
-one replica and the Recreate strategy: its database readiness/extension init
+`charts/panteon/` deploys the gateway, web UI, PostgreSQL, and an optional
+Redis-compatible backend. The gateway uses one replica and the Recreate strategy:
+its database readiness/extension init
 container runs before the migration init container, then the gateway starts.
 MikroORM owns migration tracking. Do not add migration replay tests.
 
 The chart retains its generated credentials Secret and standalone database PVC
 on uninstall. Secret lookup must preserve credentials across upgrades. Values
 accept an existing Secret or PVC when the operator owns those resources.
+
+Redis uses a separate retained Secret and PVC. Its connection settings go only
+to the Gateway container, with optional password references; database readiness
+and migrations remain independent of Redis. Do not make Redis readiness a
+Gateway startup gate. `redis.enabled` controls the bundled workload; an external
+backend uses `redis.external` and `redis.existingSecret` instead.
 
 Gateway and web Ingresses use the Tailscale operator shape; PostgreSQL has an
 optional additional LoadBalancer Service. Exposure is disabled by default.
