@@ -10,10 +10,6 @@ Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and ag
 - Keep initial stack choices in technical specifications, outside reusable skills.
 - Follow [ADR 0005](docs/adr/0005-development-builds-and-client-compatibility.md) for versioning all Panteon artifacts.
 
-## Toolchain
-
-Follow the suggested development versions in [.tool-versions](.tool-versions) and the pnpm version pinned by `packageManager` in [package.json](package.json), using the toolchain manager available on the machine. The project does not require a particular toolchain manager. Do not install tools or change machine defaults without maintainer authorization.
-
 ## Workspace boundaries
 
 Product code is primarily TypeScript. Use `apps/` for runnable applications, `packages/` for reusable libraries and shared tooling, and `infra/` for infrastructure. Do not add language-first directories or scaffold future members.
