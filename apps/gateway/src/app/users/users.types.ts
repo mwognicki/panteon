@@ -4,6 +4,11 @@ export interface IUserLanguage {
   appLanguage: string;
 }
 
+export interface IUpdateUserLanguage {
+  browser?: string;
+  preference?: string;
+}
+
 export interface IUpdateUserPassword {
   currentPassword: string;
   newPassword: string;

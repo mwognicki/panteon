@@ -4,7 +4,7 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
-import type { IUserLanguage } from "@panteon/gateway/app/users/users.types";
+import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 @Injectable()
@@ -113,6 +113,14 @@ export class UsersService {
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
     this.usersRepository.assign(user, payload);
+  }
+
+  updateLanguage(user: UserEntity, { browser, preference }: IUpdateUserLanguage) {
+    this.usersRepository.assign(
+      user,
+      { language: { browser, preferred: preference } },
+      { ignoreUndefined: true },
+    );
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
