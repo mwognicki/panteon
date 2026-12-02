@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_panteon_docs=self.webpackChunk_panteon_docs||[]).push([["668"],{7595(e,s,r){r.r(s),r.d(s,{default:()=>d});var a=r(4066);r(4394);var n=r(851),c=r(8040),t=r(9891),u=r(5002),o=r(4261);function d(e){return(0,a.jsx)(c.e3,{className:(0,n.A)(t.G.wrapper.docsPages),children:(0,a.jsx)(o.A,{children:(0,u.v)(e.route.routes)})})}}}]);
