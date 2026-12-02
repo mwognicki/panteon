@@ -16,10 +16,13 @@ Workflow YAML owns triggers, permissions, caching, and publishing configuration.
 
 - [Root Turbo configuration](../../turbo.json) owns the shared metadata task; application Turbo configurations declare build dependencies on it.
 - [The metadata generator](../../scripts/build-metadata.ts) owns metadata generation and validation. Keep its inputs and generated outputs aligned with the Turbo task.
+- [Change detection](../../scripts/affected-apps.ts) selects Gateway tests and the image matrix before dependency installation. It follows workspace dependencies, compares PRs from their merge base and pushes across the pushed commit range, and conservatively selects all applications when comparison history is unavailable. Shared root configuration and lockfile changes affect all applications; manual dispatch forces selection.
 - Application package scripts invoke local build tools. Express prerequisites in Turbo rather than chaining parent-directory scripts into application commands.
 - The [gateway](../../apps/gateway/Dockerfile) and [web](../../apps/web/Dockerfile) Dockerfiles invoke the Turbo build pipeline. Preserve that dependency ordering when changing container builds.
 
 For example, `pnpm turbo run build --filter=@panteon/gateway` exercises the gateway build and its prerequisites. When changing this graph, verify task ordering, cache invalidation, restoration of generated metadata, and the affected application and container builds.
+
+Run `node --test scripts/affected-apps.test.ts` when changing selection rules. Keep the lightweight detection job present even when downstream tests or publishing are skipped.
 
 ## Registry configuration
 

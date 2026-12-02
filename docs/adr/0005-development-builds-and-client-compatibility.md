@@ -13,6 +13,8 @@ related: []
 
 Approval: decisions approved by maintainer dictation on 2026-12-01 during PT-4 refinement, including the subsequent registry, tagging, build counter, platform, and version API decisions.
 
+Amendment approval: conditional tests and affected-application publishing approved by maintainer dictation on 2026-12-02.
+
 ## Context
 
 Panteon needs a simple delivery foundation while developing toward MVP. The gateway and web application need container images, and installed mobile clients can lag behind gateway updates. Formal releases and exact build equality would impose unnecessary coordination during this phase.
@@ -23,9 +25,9 @@ The original PT-4 scope included release automation and deployment environments.
 
 ### Trunk development and container delivery
 
-Use pull requests targeting `main`. Run the Gateway test suite whenever such a pull request is opened or synchronized. Gateway is the only application whose tests are included in this pipeline. Do not manually run linting or typecheck the documentation site.
+Use pull requests targeting `main`. Run the Gateway test suite when relevant gateway code, tests, configuration, or workspace dependencies change. Documentation-only and isolated frontend changes skip Gateway tests. Gateway is the only application whose tests are included in this pipeline. Do not manually run linting or typecheck the documentation site.
 
-Build and publish gateway and web container images on pushes to `main`, including merges. Use GitHub Container Registry (GHCR) with public image visibility. Target Linux AMD64 (`linux/amd64`) initially. Add the application Dockerfiles as part of PT-4; do not make formal releases a prerequisite for image delivery.
+Build and publish only affected gateway and web container images on pushes to `main`, including merges. Follow workspace dependencies when selecting affected applications. Documentation-only and isolated mobile changes must not publish unrelated images. Shared root build configuration and dependency resolution changes conservatively affect all applications. Manual dispatch can force a run. Unchanged applications retain their existing artifacts and versions; the compatibility policy ignores prerelease build differences. Use GitHub Container Registry (GHCR) with public image visibility. Target Linux AMD64 (`linux/amd64`) initially. Add the application Dockerfiles as part of PT-4; do not make formal releases a prerequisite for image delivery.
 
 Helm charts, deployments, and environment rollout configuration are outside this issue. Defer automated release tooling, generated changelogs, and formal GitHub Releases until there is a concrete need.
 

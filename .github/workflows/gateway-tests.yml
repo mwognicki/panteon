@@ -14,8 +14,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      gateway_tests: ${{ steps.changes.outputs.gateway_tests }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Select affected applications
+        id: changes
+        run: node scripts/affected-apps.ts
+
   test:
     name: Gateway tests
+    needs: changes
+    if: needs.changes.outputs.gateway_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,6 +49,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check change detection
+        run: node --test scripts/affected-apps.test.ts
 
       - name: Restore Turbo cache
         uses: actions/cache@v4

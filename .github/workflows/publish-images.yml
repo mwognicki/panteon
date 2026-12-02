@@ -14,8 +14,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  metadata:
+  changes:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_images: ${{ steps.changes.outputs.has_images }}
+      matrix: ${{ steps.changes.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Select affected applications
+        id: changes
+        run: node scripts/affected-apps.ts
+
+  metadata:
+    needs: changes
+    if: needs.changes.outputs.has_images == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -47,7 +66,8 @@ jobs:
 
   publish:
     name: Publish ${{ matrix.app }}
-    needs: metadata
+    needs: [changes, metadata]
+    if: needs.changes.outputs.has_images == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -55,8 +75,7 @@ jobs:
       packages: write
     strategy:
       fail-fast: false
-      matrix:
-        app: [gateway, web]
+      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
