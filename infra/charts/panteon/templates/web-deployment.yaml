@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "web") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "web") | nindent 4 }}
+spec:
+  replicas: {{ .Values.web.replicas }}
+  selector:
+    matchLabels:
+      {{- include "panteon.selectorLabels" (dict "root" . "component" "web") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "panteon.labels" (dict "root" . "component" "web") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- include "panteon.imagePullSecrets" . | nindent 6 }}
+      securityContext:
+        {{- include "panteon.appSecurityContext" . | nindent 8 }}
+      containers:
+        - name: web
+          image: {{ include "panteon.image" .Values.web.image | quote }}
+          imagePullPolicy: {{ .Values.web.imagePullPolicy | quote }}
+          env:
+            - name: GATEWAY_GRAPHQL_URL
+              value: {{ printf "http://%s:%s/graphql" (include "panteon.name" (dict "root" . "component" "gateway")) (include "panteon.httpPort" .) | quote }}
+          securityContext:
+            {{- include "panteon.containerSecurityContext" . | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ include "panteon.httpPort" . }}
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}

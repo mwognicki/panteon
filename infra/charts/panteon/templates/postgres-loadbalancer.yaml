@@ -1,0 +1,27 @@
+{{- if .Values.postgres.loadBalancer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "panteon.name" (dict "root" . "component" "postgres-external") | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "postgres") | nindent 4 }}
+  {{- if or .Values.postgres.loadBalancer.hostname .Values.postgres.loadBalancer.annotations }}
+  annotations:
+    {{- with .Values.postgres.loadBalancer.hostname }}
+    tailscale.com/hostname: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.postgres.loadBalancer.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+spec:
+  type: LoadBalancer
+  loadBalancerClass: {{ .Values.postgres.loadBalancer.className | quote }}
+  allocateLoadBalancerNodePorts: false
+  selector:
+    {{- include "panteon.selectorLabels" (dict "root" . "component" "postgres") | nindent 4 }}
+  ports:
+    - name: postgres
+      port: {{ include "panteon.postgresPort" . }}
+      targetPort: postgres
+{{- end }}

@@ -7,7 +7,6 @@
 | Documentation application | [Introduction](../apps/docs/content/intro.mdx) and [Internals](../apps/docs/content/internals/) | User/operator guides and ongoing implementation/contributor documentation |
 | Architecture decisions | [ADR guidance](adr/AGENTS.md) and [current index](adr/_INDEX-2026-11-30-open.md) | Decisions, rationale, and related companion notes |
 | Dependency references | [references/README.md](references/README.md) | Non-obvious version-specific integration findings |
-| Operations | [operations/README.md](operations/README.md) | Setup, deployment, acceptance, and recovery procedures |
 
 ## Specification conventions
 
@@ -15,6 +14,6 @@ Functional and initial technical specifications use parallel directories, `funct
 
 ## Content boundaries
 
-ADRs explain decisions and their consequences. Technical specifications capture initial technical choices and contracts; functional specifications describe product behavior. The documentation application owns user/operator guides, with implementation details and contributor/maintainer material under Internals. Operations owns operational records, acceptance evidence, and recovery procedures. Guidance provides navigation and durable working conventions, without deployment state or task progress.
+ADRs explain decisions and their consequences. Technical specifications capture initial technical choices and contracts; functional specifications describe product behavior. The documentation application owns user/operator guides, with implementation details and contributor/maintainer material under Internals. Guidance provides navigation and durable working conventions, without deployment state or task progress. Follow the [root documentation boundaries](../AGENTS.md#documentation-scope) for temporary work context and agent reports.
 
 Document essential architectural changes. Routine implementation and UI changes need no ADR or guidance expansion unless requested; correct inaccurate guidance when touched. Keep documents self-contained for a public reader and omit private-project provenance.

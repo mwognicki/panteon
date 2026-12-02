@@ -1,0 +1,152 @@
+---
+sidebar_position: 1
+title: Docker Compose
+---
+
+# Docker Compose
+
+Deploy the gateway, web UI, and PostgreSQL 18 with pgvector on one Docker host.
+The web UI is the only service published to the host. It proxies API requests to
+the gateway; PostgreSQL and the gateway use the deployment network.
+
+## Prerequisites
+
+- Docker Engine and the Docker Compose plugin (`docker compose version`). Use a
+  version supporting `up --wait` and dependency completion conditions.
+- A checkout of the Panteon repository containing `infra/docker-compose/`.
+- Access to the gateway and web container images. Published application images
+  target `linux/amd64`; another host architecture needs working emulation or
+  application images built for that architecture.
+- Persistent disk space and a backup location for the database.
+
+This deployment runs one database instance on one host. It provides persistence,
+not database replication or high availability.
+
+## Configure the deployment
+
+From the repository root:
+
+```sh
+cd infra/docker-compose
+umask 077
+cp .env.example .env
+```
+
+Edit `.env`. Fill in `PG_PASSWORD`, `ACCESS_TOKEN_SECRET`,
+`REFRESH_TOKEN_SECRET`, and `USERS_DEFAULT_PASSWORD` with distinct random values.
+For each value, generate a fresh secret:
+
+```sh
+openssl rand -hex 32
+```
+
+Set `USERS_DEFAULT_EMAIL` to your administrator email. The gateway uses the
+bootstrap credentials only when creating the first administrator; changing them
+later does not change an existing account. See [Bootstrap](../gateway/users).
+
+Keep `.env` private and backed up securely. It is ignored by Git. Supply values
+through Docker Compose's environment settings; do not source the file as a shell
+script. Avoid printing `docker compose config` without `--quiet`, because its
+output includes expanded secrets.
+
+| Setting | Purpose |
+|---|---|
+| `GATEWAY_IMAGE`, `WEB_IMAGE` | Independent image references for the two applications. The sample uses `latest`; select immutable release tags, SHA tags, or digests for controlled updates. |
+| `APP_PLATFORM` | Application image platform; defaults to `linux/amd64`. |
+| `POSTGRES_IMAGE` | PostgreSQL image containing pgvector; defaults to `pgvector/pgvector:0.8.7-pg18-bookworm`. Keep PostgreSQL on major version 18. |
+| `PG_DATABASE`, `PG_USERNAME`, `PG_PASSWORD` | Database and role created by the bundled PostgreSQL instance; the gateway uses the same credentials. |
+| `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET` | Distinct gateway token-signing secrets. |
+| `USERS_DEFAULT_EMAIL`, `USERS_DEFAULT_PASSWORD` | Initial administrator credentials. |
+| `WEB_BIND_ADDRESS`, `WEB_PORT` | Host address and port; defaults to `127.0.0.1:8080`. |
+| `COMPOSE_PROJECT_NAME` | Deployment identity and database-volume prefix; keep it stable between updates. |
+
+The bundled database role owns the database and has the image's initial
+superuser privileges so it can enable pgvector. Database traffic stays within the
+Docker network; it is not configured for TLS. See
+[Gateway configuration](../gateway/configuration) for application settings and
+[Web configuration](../web/configuration) for the API proxy contract.
+
+## Start the deployment
+
+Run from `infra/docker-compose/`:
+
+```sh
+docker compose config --quiet
+./deploy.sh
+docker compose ps
+```
+
+`deploy.sh` pulls the selected images before stopping application services. It
+then waits for PostgreSQL, enables pgvector in the configured database, runs the
+gateway image's bundled migrations as a one-shot `migrate` service, and starts
+the gateway followed by the web UI. Each step must succeed before the next runs.
+Migration failures leave the application services stopped.
+
+The PostgreSQL image also enables pgvector during fresh database initialization.
+The deployment script repeats the idempotent extension step for an existing
+volume. Application migrations run on every deployment, even when the image
+reference has not changed. The `migrate` service is temporary; the three
+long-running services are `postgres`, `gateway`, and `web`.
+
+Use the deployment script for installs and updates. A plain `docker compose up`
+has startup dependency gates, but does not perform the full update procedure or
+reconcile pgvector on an existing database. `docker compose restart` restarts
+existing containers; it does not apply image or configuration changes.
+
+When using images already loaded on the host, skip the pull explicitly:
+
+```sh
+./deploy.sh --no-pull
+```
+
+## Access
+
+Open `http://127.0.0.1:8080` on the Docker host and sign in using the configured
+administrator credentials. For access from another machine, place a private
+reverse proxy or Tailscale Serve in front of this loopback address, or bind
+`WEB_BIND_ADDRESS` to the host's private Tailscale address. Keep access within
+your private network. On Docker Desktop or a VM-based runtime, use the host's
+forwarded address. No gateway CORS changes are needed for the built-in web proxy.
+
+Inspect service logs when diagnosing startup problems:
+
+```sh
+docker compose logs --tail=100 postgres gateway web
+```
+
+## Updates
+
+Back up the database before updating. Change the application image references in
+`.env` as needed, then run:
+
+```sh
+./deploy.sh
+```
+
+Updates include downtime while the applications stop and migrations run. If a
+step fails, fix the reported cause and rerun the script. It does not
+automatically restart the previous application version after a migration
+failure. Returning to an older image does not reverse database migrations;
+check schema compatibility or restore the pre-update backup.
+
+Keep the project name, database name, and role stable. Changing `.env` database
+credentials does not rotate a password in an already initialized database; a
+rotation needs a matching database role change and application configuration
+update. Do not change the PostgreSQL major version on an existing volume as a
+routine image update.
+
+## Persistent data and removal
+
+The `pgdata` named volume holds the database and is reused during ordinary
+updates. PostgreSQL 18 mounts it at `/var/lib/postgresql`; see the
+[image documentation](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata).
+MikroORM tracks applied migrations when the deployment starts.
+
+Stop and remove the containers while keeping the database volume:
+
+```sh
+docker compose down
+```
+
+`docker compose down --volumes` also deletes the database data. Database backup
+policy belongs to your deployment's database administration.

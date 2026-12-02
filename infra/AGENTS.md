@@ -1,0 +1,42 @@
+# Infrastructure guidance
+
+Start at the root [AGENTS.md](../AGENTS.md) for workspace boundaries and working conventions.
+
+## Docker Compose
+
+`docker-compose/compose.yaml` owns the gateway, web UI, and PostgreSQL deployment. Its
+`migrate` service uses the gateway image as a one-shot command. `docker-compose/deploy.sh`
+owns install/update ordering: pull images, stop application services, wait for the
+database, enable pgvector, run migrations, and start the gateway followed by web.
+It stops on failure. Preserve this ordering when changing the flow.
+
+Run `docker compose config --quiet` from `docker-compose/` with the required environment
+configured. Validate runtime changes in an isolated Docker Compose project and volume;
+never reuse an operator's database for temporary runtime checks. Do not ship test
+scripts as deployment assets or require them in operator installation flows.
+
+Operator instructions belong in the documentation application's
+[Docker Compose guide](../apps/docs/content/deployment/docker-compose.mdx).
+
+## Helm
+
+`charts/panteon/` deploys the same three application components. The gateway uses
+one replica and the Recreate strategy: its database readiness/extension init
+container runs before the migration init container, then the gateway starts.
+MikroORM owns migration tracking. Do not add migration replay tests.
+
+The chart retains its generated credentials Secret and standalone database PVC
+on uninstall. Secret lookup must preserve credentials across upgrades. Values
+accept an existing Secret or PVC when the operator owns those resources.
+
+Gateway and web Ingresses use the Tailscale operator shape; PostgreSQL has an
+optional additional LoadBalancer Service. Exposure is disabled by default.
+Chart resources do not provision cluster infrastructure or StorageClasses.
+
+Validate deployment behavior with temporary runtime checks against an isolated
+Helm install. Do not ship test pods or require test commands in installation flows.
+Do not run mechanical chart validation (lint, template checks, or unit tests).
+For deployment smoke tests, select Longhorn storage configured with one replica.
+Never record cluster context, addresses, hostnames, or identifying output in the
+issue tracker or public repository. Keep operator instructions in the
+[Helm guide](../apps/docs/content/deployment/helm.mdx).

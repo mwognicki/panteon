@@ -1,0 +1,79 @@
+name: panteon
+
+x-gateway: &gateway
+  image: ${GATEWAY_IMAGE:?Set GATEWAY_IMAGE in .env}
+  platform: ${APP_PLATFORM:-linux/amd64}
+  environment:
+    PG_HOST: postgres
+    PG_PORT: "5432"
+    PG_DATABASE: ${PG_DATABASE:-panteon}
+    PG_USERNAME: ${PG_USERNAME:-panteon}
+    PG_PASSWORD: ${PG_PASSWORD:?Set PG_PASSWORD in .env}
+    PG_SSL_MODE: disable
+    ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?Set ACCESS_TOKEN_SECRET in .env}
+    REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?Set REFRESH_TOKEN_SECRET in .env}
+    USERS_DEFAULT_EMAIL: ${USERS_DEFAULT_EMAIL:-admin@panteon.local}
+    USERS_DEFAULT_PASSWORD: ${USERS_DEFAULT_PASSWORD:?Set USERS_DEFAULT_PASSWORD in .env}
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-pgvector/pgvector:0.8.7-pg18-bookworm}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DATABASE:-panteon}
+      POSTGRES_USER: ${PG_USERNAME:-panteon}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?Set PG_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./enable-vector.sql:/docker-entrypoint-initdb.d/enable-vector.sql:ro
+      - ./enable-vector.sql:/deployment/enable-vector.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  migrate:
+    <<: *gateway
+    command: [node, dist/migrate.js]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  gateway:
+    <<: *gateway
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  web:
+    image: ${WEB_IMAGE:?Set WEB_IMAGE in .env}
+    platform: ${APP_PLATFORM:-linux/amd64}
+    restart: unless-stopped
+    environment:
+      GATEWAY_GRAPHQL_URL: http://gateway:3000/graphql
+    ports:
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:3000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  pgdata:
