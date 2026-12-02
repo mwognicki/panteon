@@ -33,7 +33,4 @@ Pushes compare `Chart.yaml` versions across the pushed commit range; manual
 dispatch retries publication from `main`. Registry errors must stop publication,
 not be treated as an absent version. Keep publication serialized.
 
-Chart release instructions belong in the documentation application's
-[Helm publication guide](../../apps/docs/content/internals/helm-publication.mdx).
-
 Package visibility and workflow access are configured in [GitHub package settings](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility). Repository linkage does not determine package visibility. Consult that source for registry setup rather than copying its procedures into repository guidance.
