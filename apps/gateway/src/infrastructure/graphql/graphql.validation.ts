@@ -6,7 +6,9 @@ export function createValidationException(errors: ValidationError[]): BadRequest
   return new BadRequestException("VALIDATION_ERROR", { cause: errors });
 }
 
-export function getValidationMessages(exception: BadRequestException): IValidationMessage[] | undefined {
+export function getValidationMessages(
+  exception: BadRequestException,
+): IValidationMessage[] | undefined {
   const errors: unknown = exception.cause;
   if (!Array.isArray(errors) || !errors.every((error) => error instanceof ValidationError)) {
     return undefined;

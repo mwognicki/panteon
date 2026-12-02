@@ -1,8 +1,8 @@
 import { ApolloServerErrorCode, unwrapResolverError } from "@apollo/server/errors";
 import { BadRequestException, HttpException, HttpStatus } from "@nestjs/common";
 import { getValidationMessages } from "@panteon/gateway/infrastructure/graphql/graphql.validation";
-import { GraphQLError } from "graphql";
 import type { GraphQLFormattedError } from "graphql";
+import { GraphQLError } from "graphql";
 
 const HTTP_ERROR_CODES: Readonly<Partial<Record<number, string>>> = {
   [HttpStatus.BAD_REQUEST]: "BAD_USER_INPUT",
