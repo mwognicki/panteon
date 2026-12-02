@@ -10,6 +10,10 @@ export interface IValRedConnectionConfig {
 export type TValRedConfigurationStatus = "unconfigured" | "invalid" | "configured";
 
 export interface IValRedConfig {
-  connection?: IValRedConnectionConfig;
-  status: TValRedConfigurationStatus;
+  database?: string;
+  host?: string;
+  password?: string;
+  port?: string;
+  tls?: string;
+  username?: string;
 }

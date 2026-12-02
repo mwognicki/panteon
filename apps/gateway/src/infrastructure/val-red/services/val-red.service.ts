@@ -1,8 +1,10 @@
 import type { OnApplicationShutdown, OnModuleInit } from "@nestjs/common";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import valRedConfig from "@panteon/gateway/infrastructure/val-red/config/val-red.config";
+import { VAL_RED_CONNECTION_SCHEMA } from "@panteon/gateway/infrastructure/val-red/schemas/val-red-connection.schema";
 import type {
   IValRedConfig,
+  IValRedConnectionConfig,
   TValRedConfigurationStatus,
 } from "@panteon/gateway/infrastructure/val-red/val-red.types";
 import Redis from "ioredis";
@@ -10,13 +12,31 @@ import Redis from "ioredis";
 @Injectable()
 export class ValRedService implements OnModuleInit, OnApplicationShutdown {
   private readonly logger = new Logger(ValRedService.name);
+  private readonly configurationStatus: TValRedConfigurationStatus;
+  private readonly connection?: IValRedConnectionConfig;
   private client?: Redis;
   private connected?: boolean;
 
-  constructor(@Inject(valRedConfig.KEY) private readonly config: IValRedConfig) {}
+  constructor(@Inject(valRedConfig.KEY) config: IValRedConfig) {
+    if (Object.values(config).every((value) => !value)) {
+      this.configurationStatus = "unconfigured";
+      return;
+    }
+
+    const parsed = VAL_RED_CONNECTION_SCHEMA.safeParse(config);
+    if (!parsed.success) {
+      this.configurationStatus = "invalid";
+      const fields = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
+      this.logger.warn(`ValRed connectivity disabled: missing or invalid ${fields}`);
+      return;
+    }
+
+    this.configurationStatus = "configured";
+    this.connection = parsed.data;
+  }
 
   onModuleInit(): void {
-    const connection = this.config.connection;
+    const connection = this.connection;
     if (!connection) return;
 
     const client = new Redis({
@@ -46,7 +66,7 @@ export class ValRedService implements OnModuleInit, OnApplicationShutdown {
   }
 
   getConfigurationStatus(): TValRedConfigurationStatus {
-    return this.config.status;
+    return this.configurationStatus;
   }
 
   async ping(): Promise<boolean> {
