@@ -31,6 +31,12 @@ Default to a table whenever the structure of the information is "rows of compara
 - Always include a recommendation row or a clear marker on one row. A table with no recommendation forces the maintainer to do synthesis work the agent should have done.
 - Cite affected files with `path:line` in the cells, not a footnote.
 
+### Presenting options
+
+Use a short table or bulleted list and state the recommendation with at most one short clause of justification. Cite affected files with `path:line` in architecture proposals and cite any root-level guidance that authorizes an override.
+
+Keep recommendations distinct from decisions in reports. When a prompt needs clarification, use the [one-line freeform rephrase](communication-quirks.md) instead of a multiple-choice question.
+
 ### Do not pad with framing
 
 No "Why this matters," "Why we did it this way," or any preamble explaining *why* the reply is the way it is — the reply is the work; the work is the justification. If a justification is genuinely needed, put it in one short inline sentence in the same paragraph as the recommendation. If it doesn't fit in one inline sentence, it's a different point and belongs in its own list item.
