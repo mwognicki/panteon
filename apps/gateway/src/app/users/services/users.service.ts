@@ -140,11 +140,7 @@ export class UsersService {
   }
 
   updateLanguage(user: UserEntity, language: IUpdateUserLanguage) {
-    this.usersRepository.assign(
-      user,
-      { language },
-      { ignoreUndefined: true },
-    );
+    this.usersRepository.assign(user, { language }, { ignoreUndefined: true });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {

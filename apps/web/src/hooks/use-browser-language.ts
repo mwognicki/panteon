@@ -28,9 +28,7 @@ function getBrowserLanguage(): string | undefined {
     if (!/^[a-z]{2}$/.test(locale.language)) continue;
 
     const region = locale.region;
-    return region && /^[A-Z]{2}$/.test(region)
-      ? `${locale.language}-${region}`
-      : locale.language;
+    return region && /^[A-Z]{2}$/.test(region) ? `${locale.language}-${region}` : locale.language;
   }
 
   return undefined;
