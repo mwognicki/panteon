@@ -10,3 +10,5 @@ export interface IValRedConnectionConfig {
 export interface IValRedConfig {
   connection?: IValRedConnectionConfig;
 }
+
+export type TValRedConnectionEvent = "ready" | "error" | "close";

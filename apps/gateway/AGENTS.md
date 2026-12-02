@@ -62,7 +62,7 @@ Environment variables loaded via `@nestjs/config`. See `.env.example` for the cu
 
 Keep configuration parsing and validation in the existing Zod-based configuration setup. Runtime services own operational health-state evaluation.
 
-Consumers inject `ConfigService` and read configuration through `get` or `getOrThrow` when needed. Do not inject configuration factory tokens or cache resolved configuration in constructors. Register each configuration factory in its owning module rather than repeating registration in consumers.
+Consumers inject `ConfigService` as `configService` and read configuration through private getters using `get` or `getOrThrow`. Do not inject configuration factory tokens or cache resolved configuration in constructors. Modules explicitly import each consumed configuration through `ConfigModule.forFeature`. Where lazy caching is needed, cache after resolution and retry the lookup while the value is undefined.
 
 ## Container runtime
 
