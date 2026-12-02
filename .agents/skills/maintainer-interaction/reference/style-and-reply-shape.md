@@ -72,7 +72,7 @@ A bare `slice 7` or `step 2` is a near-guarantee the maintainer has to ask back.
 - Bad: `Slice 7 is done.` Good: `Slice 7 (commit the slice plan) is done.`
 - Bad: `Step 2 of 5 next.` Good: `Step 2 of 5 (run the integration test) next.`
 
-When the number came via speech-to-text, double down on the reminder — per the lookup tables in [reference/communication-quirks.md](reference/communication-quirks.md), `slice 3 bravo` should be confirmed inline as `3B (the second sub-slice of slice 3)`; the mapping isn't obvious from the transcript alone.
+When the number came via speech-to-text, double down on the reminder — per the [dictation guidance](communication-quirks.md#numbers-and-identifiers), `slice 3 bravo` should be confirmed inline as `3B (the second sub-slice of slice 3)`; the mapping isn't obvious from the transcript alone.
 
 ### Lead with the next action
 

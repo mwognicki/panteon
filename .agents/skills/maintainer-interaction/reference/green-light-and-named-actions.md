@@ -8,7 +8,7 @@ A concrete named action is its own green light — for that action only. The sto
 
 Concrete action verbs: `write`, `update`, `refactor`, `add`, `create`, `commit`, `fix`, `rename`, `move`, `delete`, `merge`, `rebase`, `run`, `test`, `build`, `deploy`, `document`, `draft`, `land`.
 
-Vague verbs don't count as named actions — `do something`, `handle that`, `make this happen`, `fix the obvious one`, or any prompt without a concrete verb-target pair. These hit the under-specified-prompt trigger in [reference/communication-quirks.md](reference/communication-quirks.md): stop with a one-line rephrase, freeform, C2 register.
+Vague verbs don't count as named actions — `do something`, `handle that`, `make this happen`, `fix the obvious one`, or any prompt without a concrete verb-target pair. These hit the [dictation recovery rule](communication-quirks.md#recover-or-ask-for-a-rephrase): stop with a one-line rephrase, freeform, C2 register.
 
 #### Worked shapes
 
@@ -60,7 +60,7 @@ This holds even if:
 Scope notes:
 - Doesn't apply unless the maintainer asked for a rephrase — the default reply shape (one-line summary, named next move, stop) is unchanged otherwise.
 - Doesn't override the named-action rule: if a prompt both names an action and asks for a rephrase, the rephrase is the response, and the named action is held until the maintainer confirms it.
-- Doesn't chain with the stop-trigger rules in [reference/communication-quirks.md](reference/communication-quirks.md). If the rephrase turn itself surfaces an ambiguity, the agent stops with a one-line rephrase of *that* ambiguity, not the original task.
+- Doesn't chain with the [dictation recovery rule](communication-quirks.md#recover-or-ask-for-a-rephrase). If the rephrase turn itself surfaces an ambiguity, the agent stops with a one-line rephrase of *that* ambiguity, not the original task.
 
 ### What not to do
 
