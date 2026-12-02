@@ -69,6 +69,12 @@ type User implements EntityInterface {
   firstname: String
   id: ID!
   isPrimary: Boolean!
+  language: UserLanguage!
   lastname: String
   updatedAt: DateTime!
+}
+
+type UserLanguage {
+  browser: String
+  preferred: String
 }

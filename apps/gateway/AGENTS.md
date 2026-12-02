@@ -25,6 +25,13 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 - `health.service.ts` — service logic
 - `health.types.ts` — structural artifacts
 
+## GraphQL object fields
+
+For resolver-owned object fields, declare the return type and nullability on
+`@ResolveField()` in the object's resolver rather than duplicating the field on
+the `@ObjectType()` class. Use `@Parent()` to access the resolved parent data.
+See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolvers#code-first-resolver).
+
 ## Testing Philosophy
 
 - **Test only remarkable changes.** Scaffold, boilerplate, and framework wiring do not need tests.
