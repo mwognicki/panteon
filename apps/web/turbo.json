@@ -14,7 +14,7 @@
     "generate:client": {
       "cache": false,
       "dependsOn": ["@panteon/gateway#generate:schema"],
-      "inputs": ["codegen.ts", "src/operations/**", "package.json", "!src/generated/**"],
+      "inputs": ["codegen*.ts", "src/operations/**", "package.json", "!src/generated/**"],
       "outputs": ["src/generated/**"]
     },
     "typecheck": {},

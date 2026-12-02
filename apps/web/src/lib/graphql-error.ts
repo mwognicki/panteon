@@ -1,7 +1,11 @@
-import type { IGraphqlErrorOptions, TGraphqlResponseError } from "@panteon/web/types/graphql";
+import type {
+  IGraphqlErrorOptions,
+  TGraphqlErrorKind,
+  TGraphqlResponseError,
+} from "@panteon/web/types/graphql";
 
 export class GraphqlError extends Error {
-  readonly kind: IGraphqlErrorOptions["kind"];
+  readonly kind: TGraphqlErrorKind;
   readonly status?: number;
   readonly errors: readonly TGraphqlResponseError[];
 

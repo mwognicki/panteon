@@ -1,77 +1,77 @@
 /* eslint-disable */
 import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
 /** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+type TExact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
-export type LoginWithPasswordInput = {
+export type TIncremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type TLoginWithPasswordInput = {
   email: string;
   password: string;
 };
 
-export type RefreshAccessTokenInput = {
+export type TRefreshAccessTokenInput = {
   refreshToken: string;
 };
 
-export type UpdateUserEmailInput = {
+export type TUpdateUserEmailInput = {
   email: string;
 };
 
-export type UpdateUserInput = {
+export type TUpdateUserInput = {
   firstname?: string | null | undefined;
   lastname?: string | null | undefined;
 };
 
-export type UpdateUserPasswordInput = {
+export type TUpdateUserPasswordInput = {
   currentPassword: string;
   newPassword: string;
   newPasswordConfirmation: string;
 };
 
-export type HealthQueryVariables = Exact<{ [key: string]: never; }>;
+export type THealthQueryVariables = TExact<{ [key: string]: never; }>;
 
 
-export type HealthQuery = { health: { status: string } };
+export type THealthQuery = { health: { status: string } };
 
-export type LoginWithPasswordMutationVariables = Exact<{
-  input: LoginWithPasswordInput;
+export type TLoginWithPasswordMutationVariables = TExact<{
+  input: TLoginWithPasswordInput;
 }>;
 
 
-export type LoginWithPasswordMutation = { loginWithPassword: { accessToken: string, tokenType: string, refreshToken: string, expiresIn: number } };
+export type TLoginWithPasswordMutation = { loginWithPassword: { accessToken: string, tokenType: string, refreshToken: string, expiresIn: number } };
 
-export type MeQueryVariables = Exact<{ [key: string]: never; }>;
+export type TMeQueryVariables = TExact<{ [key: string]: never; }>;
 
 
-export type MeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null } };
+export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null } };
 
-export type RefreshAccessTokenMutationVariables = Exact<{
-  input: RefreshAccessTokenInput;
+export type TRefreshAccessTokenMutationVariables = TExact<{
+  input: TRefreshAccessTokenInput;
 }>;
 
 
-export type RefreshAccessTokenMutation = { refreshAccessToken: { accessToken: string, tokenType: string, refreshToken: string, expiresIn: number } };
+export type TRefreshAccessTokenMutation = { refreshAccessToken: { accessToken: string, tokenType: string, refreshToken: string, expiresIn: number } };
 
-export type UpdateUserEmailMutationVariables = Exact<{
-  input: UpdateUserEmailInput;
+export type TUpdateUserEmailMutationVariables = TExact<{
+  input: TUpdateUserEmailInput;
 }>;
 
 
-export type UpdateUserEmailMutation = { updateUserEmail: boolean };
+export type TUpdateUserEmailMutation = { updateUserEmail: boolean };
 
-export type UpdateUserPasswordMutationVariables = Exact<{
-  input: UpdateUserPasswordInput;
+export type TUpdateUserPasswordMutationVariables = TExact<{
+  input: TUpdateUserPasswordInput;
 }>;
 
 
-export type UpdateUserPasswordMutation = { updateUserPassword: boolean };
+export type TUpdateUserPasswordMutation = { updateUserPassword: boolean };
 
-export type UpdateUserMutationVariables = Exact<{
-  input: UpdateUserInput;
+export type TUpdateUserMutationVariables = TExact<{
+  input: TUpdateUserInput;
 }>;
 
 
-export type UpdateUserMutation = { updateUser: boolean };
+export type TUpdateUserMutation = { updateUser: boolean };
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -98,7 +98,7 @@ export const HealthDocument = new TypedDocumentString(`
     status
   }
 }
-    `) as unknown as TypedDocumentString<HealthQuery, HealthQueryVariables>;
+    `) as unknown as TypedDocumentString<THealthQuery, THealthQueryVariables>;
 export const LoginWithPasswordDocument = new TypedDocumentString(`
     mutation LoginWithPassword($input: LoginWithPasswordInput!) {
   loginWithPassword(loginWithPasswordInput: $input) {
@@ -108,7 +108,7 @@ export const LoginWithPasswordDocument = new TypedDocumentString(`
     expiresIn
   }
 }
-    `) as unknown as TypedDocumentString<LoginWithPasswordMutation, LoginWithPasswordMutationVariables>;
+    `) as unknown as TypedDocumentString<TLoginWithPasswordMutation, TLoginWithPasswordMutationVariables>;
 export const MeDocument = new TypedDocumentString(`
     query Me {
   me {
@@ -121,7 +121,7 @@ export const MeDocument = new TypedDocumentString(`
     lastname
   }
 }
-    `) as unknown as TypedDocumentString<MeQuery, MeQueryVariables>;
+    `) as unknown as TypedDocumentString<TMeQuery, TMeQueryVariables>;
 export const RefreshAccessTokenDocument = new TypedDocumentString(`
     mutation RefreshAccessToken($input: RefreshAccessTokenInput!) {
   refreshAccessToken(refreshAccessTokenInput: $input) {
@@ -131,19 +131,19 @@ export const RefreshAccessTokenDocument = new TypedDocumentString(`
     expiresIn
   }
 }
-    `) as unknown as TypedDocumentString<RefreshAccessTokenMutation, RefreshAccessTokenMutationVariables>;
+    `) as unknown as TypedDocumentString<TRefreshAccessTokenMutation, TRefreshAccessTokenMutationVariables>;
 export const UpdateUserEmailDocument = new TypedDocumentString(`
     mutation UpdateUserEmail($input: UpdateUserEmailInput!) {
   updateUserEmail(updateUserEmailInput: $input)
 }
-    `) as unknown as TypedDocumentString<UpdateUserEmailMutation, UpdateUserEmailMutationVariables>;
+    `) as unknown as TypedDocumentString<TUpdateUserEmailMutation, TUpdateUserEmailMutationVariables>;
 export const UpdateUserPasswordDocument = new TypedDocumentString(`
     mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {
   updateUserPassword(updateUserPasswordInput: $input)
 }
-    `) as unknown as TypedDocumentString<UpdateUserPasswordMutation, UpdateUserPasswordMutationVariables>;
+    `) as unknown as TypedDocumentString<TUpdateUserPasswordMutation, TUpdateUserPasswordMutationVariables>;
 export const UpdateUserDocument = new TypedDocumentString(`
     mutation UpdateUser($input: UpdateUserInput!) {
   updateUser(updateUserInput: $input)
 }
-    `) as unknown as TypedDocumentString<UpdateUserMutation, UpdateUserMutationVariables>;
+    `) as unknown as TypedDocumentString<TUpdateUserMutation, TUpdateUserMutationVariables>;

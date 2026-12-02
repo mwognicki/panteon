@@ -15,8 +15,10 @@ export type TGraphqlRequest<TResult, TVariables> = IGraphqlOperation<TResult, TV
 
 export type TGraphqlResponseError = Pick<GraphQLFormattedError, "message" | "extensions">;
 
+export type TGraphqlErrorKind = "network" | "http" | "graphql" | "protocol";
+
 export interface IGraphqlErrorOptions {
-  kind: "network" | "http" | "graphql" | "protocol";
+  kind: TGraphqlErrorKind;
   status?: number;
   errors?: readonly TGraphqlResponseError[];
   cause?: unknown;

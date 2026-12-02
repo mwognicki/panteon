@@ -8,5 +8,5 @@
       "@panteon/web/*": ["./src/*"]
     }
   },
-  "include": ["src", "server", "codegen.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "server", "codegen*.ts", "vite.config.ts", "vitest.config.ts"]
 }

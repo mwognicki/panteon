@@ -14,7 +14,7 @@ import * as types from './graphql';
  * Therefore it is highly recommended to use the babel or swc plugin for production.
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
-type Documents = {
+type TDocuments = {
     "query Health {\n  health {\n    status\n  }\n}": typeof types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": typeof types.LoginWithPasswordDocument,
     "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n  }\n}": typeof types.MeDocument,
@@ -23,7 +23,7 @@ type Documents = {
     "mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {\n  updateUserPassword(updateUserPasswordInput: $input)\n}": typeof types.UpdateUserPasswordDocument,
     "mutation UpdateUser($input: UpdateUserInput!) {\n  updateUser(updateUserInput: $input)\n}": typeof types.UpdateUserDocument,
 };
-const documents: Documents = {
+const documents: TDocuments = {
     "query Health {\n  health {\n    status\n  }\n}": types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": types.LoginWithPasswordDocument,
     "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n  }\n}": types.MeDocument,
