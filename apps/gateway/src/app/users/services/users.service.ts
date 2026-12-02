@@ -8,6 +8,9 @@ import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/us
 import { itemOr, joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
+const DEFAULT_LOCALE = "en-US";
+const [DEFAULT_LANGUAGE, DEFAULT_REGION] = DEFAULT_LOCALE.split("-") as [string, string];
+
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
@@ -104,7 +107,7 @@ export class UsersService {
   // @llm Mock only the lookup data. Keep this asynchronous boundary so an external
   // provider can replace the placeholder without changing resolution or its callers.
   getAvailableLanguages(): Promise<readonly [string, ...string[]]> {
-    return Promise.resolve(["en-US"]);
+    return Promise.resolve([DEFAULT_LOCALE]);
   }
 
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
@@ -113,7 +116,9 @@ export class UsersService {
       throw new Error("Language resolution currently requires exactly one available language");
     }
 
-    const { lang: defLang = "en", region: defRegion = "US" } = splitLocale(available[0]);
+    const { lang: defLang = DEFAULT_LANGUAGE, region: defRegion = DEFAULT_REGION } = splitLocale(
+      available[0],
+    );
     const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
     const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
 
