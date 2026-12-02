@@ -37,8 +37,8 @@ Load flow references according to the work in this turn:
 - [Instruction-driven runs](reference/instruction-driven-runs.md) when the
   maintainer has declared that flow.
 - [Issue-tracker kickoff](reference/issue-tracker-kickoff.md) when
-  work originates from a tracker task, alongside whichever implementation flow
-  applies.
+  work originates from a tracker task, including when putting that implementation
+  on hold, alongside whichever implementation flow applies.
 
 ## Maintainer conventions
 

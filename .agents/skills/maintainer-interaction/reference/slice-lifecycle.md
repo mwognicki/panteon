@@ -25,20 +25,22 @@ Sequence slices so each can be reviewed, redirected, or reverted on its own.
 
 ## Verification timing
 
-Run agreed routine checks once per affected area, after its final planned
-change and before committing that slice. A single-slice run verifies before
-its commit. Follow any separate authorization requirements for checks.
-Intermediate slices still have to preserve operational state.
+Defer routine mechanical checks and tests until all changes in the agreed
+implementation are complete. Then run the required checks and tests before
+pushing and opening the PR/MR. Do not routinely repeat validation after each
+slice. Intermediate slices still have to preserve operational state.
 
-Run targeted diagnostics earlier when a concrete failure, unexpected tool
-result, or maintainer instruction calls for them. After fixing a failure,
-rerun only the checks whose results the fix invalidated. Trust checks the
-maintainer already ran at the relevant boundary unless a later edit
-invalidates them.
+Run a check earlier only when genuinely necessary to proceed safely or
+resolve a concrete uncertainty, such as a failure or unexpected tool result,
+or when the maintainer explicitly instructs it. Mandatory Git hooks still
+run when committing; they do not justify adding a full validation cycle at
+every commit.
 
-For example, if three slices change the same package, run its agreed checks
-after the third change. A later documentation-only slice leaves those
-results valid.
+After fixing a failure, rerun only the checks whose results the fix
+invalidated. Trust checks the maintainer already ran at the relevant
+boundary unless a later edit invalidates them. An explicit
+[implementation hold](issue-tracker-kickoff.md#putting-implementation-on-hold) overrides routine validation
+and operational-state requirements.
 
 ## Repository operational state
 
