@@ -1,5 +1,5 @@
 export enum ServiceHealthStatus {
-  UP = "up",
-  DOWN = "down",
-  UNCONFIGURED = "unconfigured",
+  Up = "up",
+  Down = "down",
+  NotApplicable = "not applicable",
 }

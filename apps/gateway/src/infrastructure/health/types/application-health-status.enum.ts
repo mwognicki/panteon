@@ -1,4 +1,6 @@
 export enum ApplicationHealthStatus {
-  HEALTHY = "healthy",
-  UNHEALTHY = "unhealthy",
+  Healthy = "healthy",
+  Unhealthy = "unhealthy",
+  Unknown = "unknown",
+  Partial = "partial",
 }
