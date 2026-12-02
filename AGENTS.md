@@ -17,7 +17,8 @@ Product code is primarily TypeScript. Use `apps/` for runnable applications, `pa
 |---|---|
 | [docs/AGENTS.md](docs/AGENTS.md) | Specifications, decisions, references, and operational documentation |
 | [Functional specification](docs/functional/README.md) | Product capabilities and vocabulary |
-| [Technical specification index](docs/technical/README.md) | Technical contracts and architectural boundaries |
+| [Technical specification index](docs/technical/README.md) | Initial technical specifications |
+| [Documentation application](apps/docs/content/intro.mdx) | User/operator guides and contributor documentation under Internals |
 | [Web application](apps/web/AGENTS.md) | React web frontend for Panteon |
 | [Gateway application](apps/gateway/AGENTS.md) | NestJS gateway: entry point to the agent application |
 | [Mobile application](apps/mobile/AGENTS.md) | React mobile frontend: static build, Capacitor-ready |
@@ -33,4 +34,6 @@ This repository is public. Guidance and documentation must be self-contained and
 
 ## Documentation scope
 
-Give each fact one authoritative home: functional specifications own product behavior, technical specifications own technical choices and contracts, guidance owns agent navigation and working conventions, and ADRs own architectural reasoning. Link only where navigation requires it; do not repeat decisions or add parallel references across all layers. Initial stack selections and preferences without architectural reasoning do not need ADRs. A comparison of alternatives and the reasons for choosing one can warrant an ADR. Routine presentation changes do not trigger ADRs, specification edits, or guidance updates unless they actually change the corresponding contract. This scope overrides broader skill requirements to document every change.
+Give each fact one authoritative home: functional specifications own product behavior, `docs/technical/` holds initial technical specifications, guidance owns agent navigation and working conventions, and ADRs own architectural reasoning. Ongoing user/operator documentation belongs in the documentation application; implementation details and contributor/maintainer material belong in its Internals section. Do not duplicate that material in the initial specifications.
+
+Link only where navigation requires it; do not repeat decisions or add parallel references across all layers. Initial stack selections and preferences without architectural reasoning do not need ADRs. A comparison of alternatives and the reasons for choosing one can warrant an ADR. Routine presentation changes do not trigger ADRs, specification edits, or guidance updates unless they actually change the corresponding contract. This scope overrides broader skill requirements to document every change.

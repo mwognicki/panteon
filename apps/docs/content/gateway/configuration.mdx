@@ -6,8 +6,7 @@ title: Configuration
 # Configuration
 
 The gateway is configured entirely through environment variables. Supply them
-through your deployment's environment settings. The source checkout includes
-`apps/gateway/.env.example` as a reference for local development.
+through your deployment's environment settings.
 
 ## Server
 
@@ -16,6 +15,9 @@ through your deployment's environment settings. The source checkout includes
 | `PORT` | Port the gateway listens on | `3000` |
 
 ## CORS
+
+For an introduction to browser cross-origin rules, see
+[MDN's CORS guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
 
 **If you use the web application through its built-in proxy, leave all CORS
 settings at their defaults.** Browsers call the web application's same-origin
@@ -46,42 +48,30 @@ environment:
 
 Adapt the environment block to your Compose service or Helm chart. Multiple
 clients can be listed as `https://client.example.com,https://admin.example.com`.
-Neither origin needs a trailing slash or `/graphql` path. Scheme and port matter;
-development origins must be listed explicitly. Ordinary HTTP(S) origins are
-normalized, including hostname case and default ports, before matching.
+Use exact `scheme://host[:port]` origins without trailing slashes or `/graphql`
+paths. Scheme and port matter, and development origins must be listed
+explicitly. Wildcards, origin patterns, `file://`, and `null` are not accepted.
 
-Custom WebView schemes can also be listed as exact `scheme://host[:port]`
-origins. Use the actual origin of the mobile build; there is no assumed mobile
-origin or credential mode. Neither `file://` nor the literal `null` origin is
-accepted.
-
-Wildcards and origin patterns are rejected. Origins cannot include paths,
-queries, fragments, or user information. Header names cannot contain wildcards.
-Methods must be selected from `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`, and
-`OPTIONS`, with at least one entry. Header lists can be empty, and whitespace
-around comma-separated entries is ignored. Blank entries within a nonempty
-list are invalid. Credentials must be exactly `true` or `false`, and max age
-must be a non-negative safe integer written in decimal digits without leading
-zeros. Invalid configuration stops gateway startup with the invalid variable
-identified in the validation error.
-
-Preflight `OPTIONS` requests for `/graphql` are handled before authentication
-and do not execute GraphQL operations. The CORS middleware returns HTTP 204;
-the browser grants access only when the returned origin, method, and header
-permissions match its request. Origin-dependent responses include `Vary: Origin`.
-Other gateway endpoints receive no CORS grants.
+Use comma-separated values for methods and headers. Supported methods are
+`GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`, and `OPTIONS`; select at least
+one. Header names cannot contain wildcards. Origins and header lists can be
+empty, but nonempty lists cannot contain blank entries between commas.
 
 `CORS_CREDENTIALS=false` still permits an explicitly supplied bearer
-`Authorization` header. Set it to `true` only for clients that need cross-origin
-cookies; those clients must also request credentials and satisfy browser cookie
-rules. This setting does not implement cookie authentication or change the web
-proxy's credential forwarding.
+`Authorization` header. Setting it to `true` permits credentialed cross-origin
+responses; it does not enable cookie authentication by itself. CORS settings
+do not replace gateway authentication.
 
-CORS governs browser access to responses. It does not replace gateway
-authentication, prevent all requests from reaching the server, or restrict
-server-to-server and native HTTP clients. See the
-[frontend access contract](https://github.com/mwognicki/panteon/blob/main/docs/technical/frontend-access.md)
-for the request paths and future cookie authentication boundary.
+### Troubleshooting
+
+- If a browser reports a CORS error, compare its request's `Origin` header with
+  `CORS_ALLOWED_ORIGINS`, including the scheme and port. Also check that the
+  requested method and headers are permitted.
+- After changing environment settings, restart the gateway. Browsers can cache
+  preflight permissions for the duration set by `CORS_MAX_AGE`.
+- If the gateway refuses to start, its validation error names the invalid
+  setting. Check the list syntax, use exactly `true` or `false` for credentials,
+  and supply max age as a non-negative integer in seconds without leading zeros.
 
 ## Database
 

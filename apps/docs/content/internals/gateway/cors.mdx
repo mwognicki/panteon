@@ -1,4 +1,15 @@
-# Frontend access to the gateway
+---
+sidebar_position: 4
+title: CORS and frontend access
+---
+
+# CORS and frontend access
+
+This page describes the gateway and frontend implementation boundaries.
+Deployment settings and examples live in
+[Gateway configuration](../../gateway/configuration#cors).
+Source checkouts can use `apps/gateway/.env.example` as the local configuration
+template.
 
 ## Request boundaries
 
@@ -21,16 +32,18 @@ particular mobile origin.
 ## CORS ownership
 
 The gateway owns CORS at its NestJS HTTP boundary, scoped to `/graphql` and its
-trailing-slash form. Nest's CORS middleware performs origin matching, response
-header generation, and preflight handling before GraphQL authentication. Other
-gateway endpoints and the web proxy receive no cross-origin grants. Deployments
-should not add a competing CORS policy in front of this application policy.
+trailing-slash form in `apps/gateway/src/main.ts`. Nest's CORS middleware performs
+origin matching, response header generation, and preflight handling before
+GraphQL authentication. Other gateway endpoints and the web proxy receive no
+cross-origin grants. A second CORS policy in a proxy or ingress could conflict
+with this application policy.
 
-Installers control origins, methods, allowed request headers, exposed response
-headers, cookie credentials, and preflight caching through gateway environment
-settings. The authoritative settings, defaults, validation rules, and deployment
-examples live in the
-[gateway configuration guide](../../apps/docs/content/gateway/configuration.mdx#cors).
+`apps/gateway/src/config/cors.config.ts` validates deployment settings and maps
+them to Nest's CORS options. Ordinary HTTP(S) origins are normalized, including
+hostname case and default ports. Custom-scheme WebView origins are preserved
+for exact matching. Successful preflight requests return HTTP 204 without
+executing GraphQL operations, and origin-dependent responses include
+`Vary: Origin`.
 
 The origin allowlist restricts which browser origins may read responses. It is
 not an authentication mechanism or a guarantee that a rejected browser request
