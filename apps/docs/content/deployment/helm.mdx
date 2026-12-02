@@ -229,7 +229,11 @@ operator-managed claim. The chart does not create StorageClasses.
 
 The optional Redis-compatible backend uses the equivalent
 `redis.persistence.storageClass`, `redis.persistence.size`, and
-`redis.persistence.existingClaim` settings. It uses append-only persistence with
+`redis.persistence.existingClaim` settings. Data is stored in the PVC's `data`
+subdirectory by default. When reusing existing data, set
+`redis.persistence.subPath` to its location within the claim, or `""` for the
+volume root. Ensure that directory is writable by the selected backend image.
+The backend uses append-only persistence with
 an fsync every second and a `noeviction` memory policy. Include its data in your
 backup policy; a host failure can lose roughly the last second of writes. Use
 separate storage and a deliberate data migration when switching backend engines.

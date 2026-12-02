@@ -50,6 +50,9 @@ spec:
           volumeMounts:
             - name: {{ include "panteon.redisDataVolume" . | quote }}
               mountPath: /data
+              {{- with .Values.redis.persistence.subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
       volumes:
         - name: {{ include "panteon.redisDataVolume" . | quote }}
           persistentVolumeClaim:

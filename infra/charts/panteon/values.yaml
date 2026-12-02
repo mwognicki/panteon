@@ -140,3 +140,5 @@ redis:
     size: 2Gi
     # null uses the cluster default; a string selects a class; "" disables provisioning.
     storageClass: null
+    # Subdirectory within the Redis PVC; empty mounts the volume root.
+    subPath: data

@@ -501,7 +501,27 @@
           "$ref": "#/properties/postgres/properties/resources"
         },
         "persistence": {
-          "$ref": "#/properties/postgres/properties/persistence"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "existingClaim": {
+              "$ref": "#/properties/postgres/properties/persistence/properties/existingClaim"
+            },
+            "size": {
+              "$ref": "#/properties/postgres/properties/persistence/properties/size"
+            },
+            "storageClass": {
+              "$ref": "#/properties/postgres/properties/persistence/properties/storageClass"
+            },
+            "subPath": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "existingClaim",
+            "size",
+            "subPath"
+          ]
         }
       },
       "required": [

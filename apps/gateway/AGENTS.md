@@ -51,6 +51,7 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 | `src/app/app.module.ts` | Domain module container |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/infrastructure/graphql/` | GraphQL error formatting and public error codes |
+| `src/infrastructure/redis/` | Optional Redis-compatible connection lifecycle and bounded ping |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
