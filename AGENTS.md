@@ -12,7 +12,7 @@ Panteon is a personal agentic AI application: a Kubernetes-hosted gateway and ag
 
 ## Toolchain
 
-Use asdf-managed tools with its shims first on `PATH`. Follow the suggested development versions in [.tool-versions](.tool-versions) and the pnpm version pinned by `packageManager` in [package.json](package.json). If shims are unavailable, inspect `asdf current` and use `asdf exec` rather than an application-bundled runtime. Do not install tools or change machine defaults without maintainer authorization; use `asdf set` for authorized version selection.
+Follow the suggested development versions in [.tool-versions](.tool-versions) and the pnpm version pinned by `packageManager` in [package.json](package.json), using the toolchain manager available on the machine. The project does not require a particular toolchain manager. Do not install tools or change machine defaults without maintainer authorization.
 
 ## Workspace boundaries
 
