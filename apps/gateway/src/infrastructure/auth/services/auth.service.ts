@@ -1,14 +1,12 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
-import type { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import {
   IAuthenticationTokens,
   IAuthPrincipal,
   IJwtPayload,
 } from "@panteon/gateway/infrastructure/auth/auth.types";
-import { ctx } from "@panteon/gateway/shared/utils/context.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 @Injectable()
@@ -27,7 +25,10 @@ export class AuthService {
       return null;
     }
 
-    return this.initializeAuthenticatedContext(user);
+    return {
+      id: user.id,
+      email: user.email,
+    };
   }
 
   async validateAuthenticatedUser(payload: IJwtPayload): Promise<IAuthPrincipal | null> {
@@ -36,16 +37,10 @@ export class AuthService {
       return null;
     }
 
-    return this.initializeAuthenticatedContext(user);
-  }
-
-  private async initializeAuthenticatedContext(user: UserEntity): Promise<IAuthPrincipal> {
-    const { appLanguage } = await this.usersService.resolveLanguage(user.language);
-    const principal: IAuthPrincipal = { id: user.id, email: user.email };
-    const context = ctx();
-    context.appLanguage = appLanguage;
-    context.user = principal;
-    return principal;
+    return {
+      id: user.id,
+      email: user.email,
+    };
   }
 
   async signTokens(principal: IAuthPrincipal): Promise<IAuthenticationTokens> {

@@ -32,13 +32,6 @@ For resolver-owned object fields, declare the return type and nullability on
 the `@ObjectType()` class. Use `@Parent()` to access the resolved parent data.
 See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolvers#code-first-resolver).
 
-## Authenticated request context
-
-`AuthService` initializes the request context's `user` and `appLanguage` after
-successful authentication. It resolves the language through `UsersService` before
-returning the principal, so handlers can use it without requesting the GraphQL
-language field. The context shape lives in `src/shared/context/app.request-context.ts`.
-
 ## Testing Philosophy
 
 - **Test only remarkable changes.** Scaffold, boilerplate, and framework wiring do not need tests.

@@ -12,7 +12,6 @@ export class AppRequestContext extends RequestContext {
   postTransactionActions: IEvent[] = [];
 
   user?: IAuthUser;
-  appLanguage?: string;
 
   addPostTransactionAction(action: IEvent): void {
     this.postTransactionActions.push(action);
