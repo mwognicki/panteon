@@ -29,6 +29,8 @@ shared production contracts where applicable.
 Algorithm identifiers come from the closed `Algorithm` enum and remain
 specific to each key role and cryptographic construction.
 
+Every function implementation that returns a promise must be explicitly `async`.
+
 ## Tests
 
 Use Vitest and the `*.spec.ts` suffix. Runtime verification specs live in

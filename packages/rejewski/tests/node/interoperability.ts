@@ -8,8 +8,8 @@ const NODE_API = createRequire(import.meta.url)(
   "@panteon/rejewski",
 ) as typeof import("@panteon/rejewski");
 
-export const produceNodeArtifacts = () => produceArtifacts(NODE_API);
-export const consumeBrowserArtifacts = (artifacts: Parameters<typeof consumeArtifacts>[1]) =>
+export const produceNodeArtifacts = async () => produceArtifacts(NODE_API);
+export const consumeBrowserArtifacts = async (artifacts: Parameters<typeof consumeArtifacts>[1]) =>
   consumeArtifacts(NODE_API, artifacts);
-export const referenceNodeOutcomes = () => referenceOutcomes(NODE_API);
-export const failureNodeOutcomes = () => failureOutcomes(NODE_API);
+export const referenceNodeOutcomes = async () => referenceOutcomes(NODE_API);
+export const failureNodeOutcomes = async () => failureOutcomes(NODE_API);

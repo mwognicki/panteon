@@ -50,7 +50,7 @@ describe("Signing messages and verifying their authorship", () => {
 
   it("returns the same signature bytes on repeated calls without an initialization step", async () => {
     const results = await Promise.all(
-      Array.from({ length: 3 }, () =>
+      Array.from({ length: 3 }, async () =>
         new SigningService().sign(Uint8Array.from(data.payload), signingPrivateKey()),
       ),
     );

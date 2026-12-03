@@ -7,15 +7,15 @@ import type {
 } from "../types";
 
 export class SigningService implements ISigningService {
-  generateSigningKeyPair(): Promise<ISigningKeyPair> {
+  async generateSigningKeyPair(): Promise<ISigningKeyPair> {
     return Promise.reject(new NotImplementedError("generateSigningKeyPair"));
   }
 
-  sign(_message: Uint8Array, _privateKey: TSigningPrivateKey): Promise<Uint8Array> {
+  async sign(_message: Uint8Array, _privateKey: TSigningPrivateKey): Promise<Uint8Array> {
     return Promise.reject(new NotImplementedError("sign"));
   }
 
-  verify(
+  async verify(
     _message: Uint8Array,
     _signature: Uint8Array,
     _publicKey: TSigningPublicKey,

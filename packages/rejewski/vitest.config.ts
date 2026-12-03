@@ -30,13 +30,13 @@ export default mergeConfig(
             testTimeout: 30000,
             browser: {
               commands: {
-                produceNodeArtifacts: () => produceNodeArtifacts(),
-                consumeBrowserArtifacts: (
+                produceNodeArtifacts: async () => produceNodeArtifacts(),
+                consumeBrowserArtifacts: async (
                   _context,
                   artifacts: Parameters<typeof consumeBrowserArtifacts>[0],
                 ) => consumeBrowserArtifacts(artifacts),
-                referenceNodeOutcomes: () => referenceNodeOutcomes(),
-                failureNodeOutcomes: () => failureNodeOutcomes(),
+                referenceNodeOutcomes: async () => referenceNodeOutcomes(),
+                failureNodeOutcomes: async () => failureNodeOutcomes(),
               },
               enabled: true,
               headless: true,

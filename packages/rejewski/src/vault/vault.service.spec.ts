@@ -231,7 +231,7 @@ describe("Protecting a local vault with caller-supplied secret bytes", () => {
     expect(aad).toEqual(context());
   });
 
-  describeEnvelopeValidation(vector.vault, (serialized) =>
+  describeEnvelopeValidation(vector.vault, async (serialized) =>
     service.openVault(serialized, secret(), context()),
   );
 });

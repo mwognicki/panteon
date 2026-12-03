@@ -93,7 +93,7 @@ describe("Encrypting opaque bytes with a supplied key", () => {
 
   it("uses a fresh 24-byte nonce for repeated sealing with the same key", async () => {
     const envelopes = await Promise.all(
-      Array.from({ length: 3 }, () =>
+      Array.from({ length: 3 }, async () =>
         new EncryptionService().seal(payload(), encryptionKey(), context()),
       ),
     );
@@ -205,7 +205,7 @@ describe("Encrypting opaque bytes with a supplied key", () => {
     expect(key).toEqual(encryptionKey());
   });
 
-  describeEnvelopeValidation(vector.sealed, (serialized) =>
+  describeEnvelopeValidation(vector.sealed, async (serialized) =>
     service.open(serialized, encryptionKey(), context()),
   );
 });
