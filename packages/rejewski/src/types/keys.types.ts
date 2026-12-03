@@ -1,26 +1,29 @@
-import type { Algorithm } from "./algorithm.types";
+import { Algorithm } from "./algorithm.types";
 
-export interface ISigningPublicKey {
+export interface IKey {
+  algorithm: Algorithm;
+  role: string;
+  bytes: Uint8Array;
+}
+
+export type TSigningPublicKey = IKey & {
   algorithm: Algorithm.Ed25519;
   role: "public";
-  bytes: Uint8Array;
-}
+};
 
-export interface ISigningPrivateKey {
+export type TSigningPrivateKey = IKey & {
   algorithm: Algorithm.Ed25519;
   role: "seed";
-  bytes: Uint8Array;
-}
+};
 
-export interface IEncryptionKey {
+export type TEncryptionKey = IKey & {
   algorithm: Algorithm.XChaCha20Poly1305Ietf;
   role: "symmetric";
-  bytes: Uint8Array;
-}
+};
 
 export interface ISigningKeyPair {
-  publicKey: ISigningPublicKey;
-  privateKey: ISigningPrivateKey;
+  publicKey: TSigningPublicKey;
+  privateKey: TSigningPrivateKey;
 }
 
-export type TKey = ISigningPublicKey | ISigningPrivateKey | IEncryptionKey;
+export type TKey = TSigningPublicKey | TSigningPrivateKey | TEncryptionKey;

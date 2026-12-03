@@ -22,7 +22,9 @@ policy. Start at the [root guidance](../../AGENTS.md) for workspace conventions.
 ## Types
 
 Shared production contracts live under `src/types/`. Reuse them from tests
-and implementation; do not create test-only API declaration shims or aliases.
+and implementation; do not duplicate them in test-only API declarations.
+Framework module augmentations belong in dedicated `*.d.ts` files and import
+shared production contracts where applicable.
 Algorithm identifiers come from the closed `Algorithm` enum and remain
 specific to each key role and cryptographic construction.
 
@@ -33,10 +35,13 @@ Use Vitest and the `*.spec.ts` suffix. Runtime verification specs live in
 exercise. Group shared test support by concern rather than using catch-all
 helper or contract files. Describe the observable expectation in test names.
 
-Write cryptographic behavior tests before implementation. Once their contract
-is accepted and frozen, do not modify, move, remove, skip, or weaken them to
-accommodate the implementation. If a fixed test exposes a contract problem,
-stop for maintainer direction.
+Write cryptographic behavior tests before implementation. Freezing preserves
+their behavior and expectations, not their formatting. Linting, reformatting,
+and refactoring are allowed when they preserve the same assertions, coverage,
+and expected outcomes. Do not remove or skip tests, weaken assertions, or
+change expected outcomes just to make a failing implementation pass. Correct
+the implementation instead. If the contract itself needs correction, stop for
+maintainer direction.
 
 The browser project runs headlessly in Chromium and WebKit through Playwright.
 Install browsers with `pnpm exec playwright install --with-deps chromium webkit`
@@ -57,5 +62,5 @@ available for tooling without adding Node globals to source by default.
 | `pnpm test`         | Run Vitest                                      |
 | `pnpm typecheck`    | Check TypeScript without emitting output        |
 
-Format and lint tests before they are frozen. Afterwards, keep checks
-non-mutating.
+Linting and formatting may be applied before and after behavioral contracts
+are frozen, provided they preserve test behavior.

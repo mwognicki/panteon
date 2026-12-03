@@ -87,9 +87,10 @@ plaintext. Errors never contain secret material or plaintext.
 Shared production contracts live under `src/types/` and are reused by tests
 and implementation. Algorithm identifiers are members of the closed
 `Algorithm` enum, restricted by key role and construction. Runtime key
-objects carry `algorithm`, `role`, and `bytes: Uint8Array`.
-`ISigningPublicKey` uses `ed25519` / `public`, `ISigningPrivateKey` uses
-`ed25519` / `seed`, and `IEncryptionKey` uses `xchacha20-poly1305-ietf` /
+objects share the `IKey` interface with `algorithm`, `role`, and
+`bytes: Uint8Array`; constrained aliases specify valid role/algorithm pairs.
+`TSigningPublicKey` uses `ed25519` / `public`, `TSigningPrivateKey` uses
+`ed25519` / `seed`, and `TEncryptionKey` uses `xchacha20-poly1305-ietf` /
 `symmetric`. `TKey` is their discriminated union. `ISigningKeyPair` contains
 `publicKey` and `privateKey` with those signing-key types.
 
@@ -104,7 +105,7 @@ separately.
 | `generateSigningKeyPair()`                       | `ISigningKeyPair` with a fresh seed and its public key |
 | `sign(message, privateKey)`                      | Detached signature bytes                               |
 | `verify(message, signature, publicKey)`          | Boolean verification result                            |
-| `generateEncryptionKey()`                        | Fresh `IEncryptionKey`                                 |
+| `generateEncryptionKey()`                        | Fresh `TEncryptionKey`                                 |
 | `serializeKey(key)`                              | Versioned key JSON string                              |
 | `parseKey(serialized)`                           | Validated `TKey`                                       |
 | `seal(payload, key, additionalData?)`            | Serialized supplied-key envelope                       |
@@ -150,7 +151,15 @@ Use a JSON object with exactly three fields: `protected`, `nonce`, and
 the encrypted payload followed by the authentication tag. `nonce` decodes to
 24 bytes. Encryption keys are 32 bytes; ciphertext is at least 16 bytes.
 
-`protected` encodes the UTF-8 bytes of a fixed-position JSON array:
+`IProtectedHeader` is the named, decoded metadata model, with `format`,
+`version`, `algorithm`, and `derivation` fields. `IVaultDerivation` names the
+derivation algorithm, opslimit, memory limit in bytes, and salt. Version and
+cost fields are ordinary numbers; the codec and derivation operations enforce
+supported values at runtime.
+
+The codec serializes these models into the compact wire representation below.
+`protected` encodes its UTF-8 bytes; the arrays are a serialization layout, not
+the public in-memory type:
 
 ```text
 ["rejewski.envelope", 1, "xchacha20-poly1305-ietf", derivation]

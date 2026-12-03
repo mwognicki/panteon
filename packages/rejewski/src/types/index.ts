@@ -1,9 +1,10 @@
 export { Algorithm } from "./algorithm.types";
-export type { IEnvelope, TProtectedHeader, TVaultDerivation } from "./envelope.types";
+export type { IEnvelope, IProtectedHeader, IVaultDerivation } from "./envelope.types";
 export type {
-  IEncryptionKey,
+  IKey,
   ISigningKeyPair,
-  ISigningPrivateKey,
-  ISigningPublicKey,
+  TEncryptionKey,
   TKey,
+  TSigningPrivateKey,
+  TSigningPublicKey,
 } from "./keys.types";
