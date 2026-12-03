@@ -59,6 +59,9 @@ jobs:
       - name: Check formatting
         run: pnpm --filter @panteon/rejewski format:check
 
+      - name: Build public exports and declarations
+        run: pnpm --filter @panteon/rejewski build
+
       - name: Lint
         run: pnpm --filter @panteon/rejewski lint
 
