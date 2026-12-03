@@ -36,12 +36,15 @@
     "@types/node": "^26.6.11",
     "@vitest/browser-playwright": "5.1.2",
     "eslint": "^9.39.5",
-    "prettier": "^3.10.1",
     "playwright": "^1.65.2",
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "unplugin-dts": "^1.1.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "prettier": "@panteon/prettier-config"
+  "prettier": "@panteon/prettier-config",
+  "dependencies": {
+    "libsodium-wrappers-sumo": "0.8.4"
+  }
 }

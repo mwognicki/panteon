@@ -6,6 +6,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     target: "es2022",
+    rolldownOptions: {
+      external: ["libsodium-wrappers-sumo"],
+    },
     lib: {
       entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
       formats: ["es", "cjs"],
