@@ -10,14 +10,48 @@ const WORKSPACES: IWorkspace[] = [
   { name: "mobile", directory: "apps/mobile", dependencies: ["mobile-lib"] },
   { name: "docs", directory: "apps/docs", dependencies: [] },
   { name: "common", directory: "packages/common", dependencies: [] },
+  { name: "rejewski", directory: "packages/rejewski", dependencies: ["crypto-lib"] },
+  { name: "crypto-lib", directory: "packages/crypto-lib", dependencies: ["common"] },
   { name: "gateway-lib", directory: "packages/gateway-lib", dependencies: ["common"] },
   { name: "web-lib", directory: "packages/web-lib", dependencies: ["common"] },
   { name: "mobile-lib", directory: "packages/mobile-lib", dependencies: [] },
 ];
-const NONE = { gatewayTests: false, images: [] };
-const ALL = { gatewayTests: true, images: ["gateway", "web"] };
+const NONE = { gatewayTests: false, rejewskiTests: false, images: [] };
+const ALL = { gatewayTests: true, rejewskiTests: true, images: ["gateway", "web"] };
 
 describe("selectAffectedApps", () => {
+  it("selects Rejewski checks for its implementation, tests, fixtures and tooling", () => {
+    for (const file of [
+      "packages/rejewski/src/vault/vault.service.ts",
+      "packages/rejewski/src/vault/vault.service.spec.ts",
+      "packages/rejewski/tests/fixtures/vault.json",
+      "packages/rejewski/vite.config.ts",
+      "packages/rejewski/package.json",
+    ]) {
+      assert.deepEqual(selectAffectedApps([file], WORKSPACES), {
+        gatewayTests: false,
+        rejewskiTests: true,
+        images: [],
+      });
+    }
+  });
+
+  it("selects Rejewski checks when one of its workspace dependencies changes", () => {
+    assert.deepEqual(selectAffectedApps(["packages/crypto-lib/index.ts"], WORKSPACES), {
+      gatewayTests: false,
+      rejewskiTests: true,
+      images: [],
+    });
+  });
+
+  it("selects only Rejewski checks when its workflow changes", () => {
+    assert.deepEqual(selectAffectedApps([".github/workflows/rejewski-tests.yml"], WORKSPACES), {
+      gatewayTests: false,
+      rejewskiTests: true,
+      images: [],
+    });
+  });
+
   it("skips README, guidance, and documentation-only changes", () => {
     assert.deepEqual(
       selectAffectedApps(
@@ -48,6 +82,7 @@ describe("selectAffectedApps", () => {
   it("publishes only web for isolated web changes", () => {
     assert.deepEqual(selectAffectedApps(["apps/web/src/routes/index.tsx"], WORKSPACES), {
       gatewayTests: false,
+      rejewskiTests: false,
       images: ["web"],
     });
   });
@@ -55,6 +90,7 @@ describe("selectAffectedApps", () => {
   it("tests and publishes only gateway for gateway source changes", () => {
     assert.deepEqual(selectAffectedApps(["apps/gateway/src/main.ts"], WORKSPACES), {
       gatewayTests: true,
+      rejewskiTests: false,
       images: ["gateway"],
     });
   });
@@ -66,13 +102,18 @@ describe("selectAffectedApps", () => {
       "apps/gateway/vitest.config.mts",
       "apps/gateway/tsconfig.test.json",
     ]) {
-      assert.deepEqual(selectAffectedApps([file], WORKSPACES), { gatewayTests: true, images: [] });
+      assert.deepEqual(selectAffectedApps([file], WORKSPACES), {
+        gatewayTests: true,
+        rejewskiTests: false,
+        images: [],
+      });
     }
   });
 
   it("publishes gateway without running unit tests for its Dockerfile", () => {
     assert.deepEqual(selectAffectedApps(["apps/gateway/Dockerfile"], WORKSPACES), {
       gatewayTests: false,
+      rejewskiTests: false,
       images: ["gateway"],
     });
   });
@@ -81,6 +122,7 @@ describe("selectAffectedApps", () => {
     assert.deepEqual(selectAffectedApps(["packages/common/index.ts"], WORKSPACES), ALL);
     assert.deepEqual(selectAffectedApps(["packages/gateway-lib/index.ts"], WORKSPACES), {
       gatewayTests: true,
+      rejewskiTests: false,
       images: ["gateway"],
     });
   });
@@ -108,6 +150,7 @@ describe("selectAffectedApps", () => {
   it("scopes workflow and metadata changes to their consumers", () => {
     assert.deepEqual(selectAffectedApps([".github/workflows/gateway-tests.yml"], WORKSPACES), {
       gatewayTests: true,
+      rejewskiTests: false,
       images: [],
     });
     for (const file of [
@@ -117,6 +160,7 @@ describe("selectAffectedApps", () => {
     ]) {
       assert.deepEqual(selectAffectedApps([file], WORKSPACES), {
         gatewayTests: false,
+        rejewskiTests: false,
         images: ["gateway", "web"],
       });
     }
@@ -137,7 +181,7 @@ describe("selectAffectedApps", () => {
   it("accounts for both sides of moves and deleted source files", () => {
     assert.deepEqual(
       selectAffectedApps(["apps/gateway/src/old.ts", "apps/web/src/new.ts"], WORKSPACES),
-      ALL,
+      { gatewayTests: true, rejewskiTests: false, images: ["gateway", "web"] },
     );
   });
 
@@ -149,8 +193,11 @@ describe("selectAffectedApps", () => {
   it("keeps deployment and chart-publication changes out of application builds", () => {
     assert.deepEqual(
       selectAffectedApps(
-        ["infra/docker-compose/docker-compose.yaml", "infra/charts/panteon/values.yaml",
-         "scripts/publish-helm-chart.sh"],
+        [
+          "infra/docker-compose/docker-compose.yaml",
+          "infra/charts/panteon/values.yaml",
+          "scripts/publish-helm-chart.sh",
+        ],
         WORKSPACES,
       ),
       NONE,
@@ -170,9 +217,17 @@ describe("selectChart", () => {
   });
 
   it("skips documentation, Compose, and unrelated changes", () => {
-    assert.equal(selectChart(["apps/docs/content/deployment/helm.mdx",
-                              "infra/charts/panteon/AGENTS.md",
-                              "infra/docker-compose/docker-compose.yaml"], []), false);
+    assert.equal(
+      selectChart(
+        [
+          "apps/docs/content/deployment/helm.mdx",
+          "infra/charts/panteon/AGENTS.md",
+          "infra/docker-compose/docker-compose.yaml",
+        ],
+        [],
+      ),
+      false,
+    );
     assert.equal(selectChart([], []), false);
   });
 

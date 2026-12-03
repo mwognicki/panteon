@@ -19,8 +19,10 @@ const SHARED_INPUTS = new Set([
 export function selectAffectedApps(files: string[] | undefined, workspaces: IWorkspace[]) {
   const images = new Set<string>();
   let gatewayTests = false;
+  let rejewskiTests = false;
   const all = () => {
     gatewayTests = true;
+    rejewskiTests = true;
     IMAGE_APPS.forEach((app) => images.add(app));
   };
 
@@ -38,6 +40,10 @@ export function selectAffectedApps(files: string[] | undefined, workspaces: IWor
     }
     if (file === ".github/workflows/gateway-tests.yml") {
       gatewayTests = true;
+      continue;
+    }
+    if (file === ".github/workflows/rejewski-tests.yml") {
+      rejewskiTests = true;
       continue;
     }
     if (
@@ -69,6 +75,7 @@ export function selectAffectedApps(files: string[] | undefined, workspaces: IWor
       /\.(?:spec|test)\.[cm]?[jt]sx?$/.test(file) ||
       /\/(?:vitest\.config\.[^/]+|tsconfig\.test\.json)$/.test(file);
     for (const workspace of workspaces.filter((item) => affected.has(item.name))) {
+      if (workspace.directory === "packages/rejewski") rejewskiTests = true;
       if (workspace.directory === "apps/gateway" && !file.endsWith("/Dockerfile"))
         gatewayTests = true;
       for (const app of IMAGE_APPS) {
@@ -80,7 +87,7 @@ export function selectAffectedApps(files: string[] | undefined, workspaces: IWor
       }
     }
   }
-  return { gatewayTests, images: IMAGE_APPS.filter((app) => images.has(app)) };
+  return { gatewayTests, rejewskiTests, images: IMAGE_APPS.filter((app) => images.has(app)) };
 }
 
 export function selectChart(files: string[] | undefined, images: string[]) {
@@ -119,7 +126,7 @@ export function compareEvent(eventName: string, event: IChangeEvent) {
       .split("\0")
       .filter(Boolean);
   } catch {
-    console.warn("Comparison history unavailable; selecting all applications.");
+    console.warn("Comparison history unavailable; selecting all workspace checks and images.");
     return undefined;
   }
 }
@@ -157,6 +164,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.env.GITHUB_OUTPUT,
       [
         `gateway_tests=${result.gatewayTests}`,
+        `rejewski_tests=${result.rejewskiTests}`,
         `has_images=${result.images.length > 0}`,
         `has_chart=${chart}`,
         `matrix=${JSON.stringify({ app: result.images })}`,

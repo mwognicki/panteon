@@ -61,8 +61,11 @@ The public entry point supports ESM imports and CommonJS consumers. It exports
 `VaultService`, along with errors and shared production interfaces. Consumers
 instantiate a service and call its methods; there are no standalone method
 exports. Operations accept `Uint8Array` payloads and return promises.
-Cryptographic operations are API skeletons and reject with `NotImplementedError`
-until implemented.
+Each operation awaits shared libsodium initialization; callers do not initialize
+the backend separately. Malformed input rejects with `InvalidInputError`.
+Opening with a wrong key, secret, or authenticated context rejects with
+`AuthenticationError`. A well-formed signature that does not verify returns
+`false`.
 
 ## Application responsibilities
 
