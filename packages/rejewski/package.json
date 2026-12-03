@@ -14,8 +14,10 @@
     "@panteon/prettier-config": "workspace:*",
     "@panteon/typescript-config": "workspace:*",
     "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "5.1.2",
     "eslint": "^9.39.5",
     "prettier": "^3.10.1",
+    "playwright": "^1.65.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

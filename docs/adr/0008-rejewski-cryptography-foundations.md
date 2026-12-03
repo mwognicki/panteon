@@ -10,26 +10,19 @@ related: []
 
 # Rejewski cryptography foundations
 
-Approval: the foundations covered by the task and explicit maintainer
-instructions are approved. This includes the library name, libsodium.js,
-Ed25519 signing, Argon2id vault derivation, XChaCha20-Poly1305 with random
-24-byte nonces, separation of private and public key roles, versioned
-authenticated formats, and application ownership of vault-unlocking inputs
-and lifetime. Persisting signing private keys as 32-byte Ed25519 seeds was
-approved by maintainer direction on 2026-12-03. Approval remains pending only for the additional contract and
-scope choices listed below.
+Approval: the task-covered foundations and subsequent detailed contracts were
+approved by the maintainer on 2026-12-03. Approval covers the public API and
+minimal cryptographic serialization, the Ed25519 seed representation, the fixed
+Argon2id profile, and the application-protocol integration boundary below.
 
-## Additional decisions requiring approval
+## Decisions
 
-| Decision                                      | Proposed choice                                                                                                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Exact public contracts and serialization      | Use the verification/error behavior, key descriptors, and minimal cryptographic envelope specified below, with opaque payloads and optional caller-supplied additional authenticated data. |
-| Concrete derivation profile and compatibility | Use three Argon2id passes and 64 MiB, and accept only that exact profile in envelope version 1.                                                                                            |
-| Placement of unresolved application protocols | Defer key exchange, request-proof selection, mobile JWT binding, and gateway signing-key lifecycle to the installation/session integration decision.                                       |
-
-The task's discussion of candidate application protocols does not itself
-select one. The proposed deferrals above require approval because they decide
-where outstanding work belongs.
+- Use the byte-based public operations and typed keys specified below, with
+  opaque payloads and optional caller-supplied additional authenticated data.
+- Use three Argon2id passes and 64 MiB, accepting only that explicit profile in
+  envelope version 1.
+- Keep key exchange, request-proof selection, mobile JWT binding, and gateway
+  signing-key lifecycle in installation/session integration.
 
 ## Context
 
@@ -83,15 +76,18 @@ and vault sealing and opening from caller-supplied secret bytes. Do not expose
 nonce selection on production sealing APIs.
 
 Verification accepts the message, detached signature, and public key only.
-The following exact result and error semantics are proposed public contracts.
+The following exact result and error semantics define the public contracts.
 A well-formed signature that does not verify returns `false`; malformed
 inputs raise an input error. Opening with a wrong key, wrong secret, altered
 ciphertext, or mismatched authenticated context fails without returning
 plaintext. Errors never contain secret material or plaintext.
 
-### Proposed public surface
+### public surface
 
-Runtime key objects carry `algorithm`, `role`, and `bytes: Uint8Array`.
+Shared production contracts live under `src/types/` and are reused by tests
+and implementation. Algorithm identifiers are members of the closed
+`Algorithm` enum, restricted by key role and construction. Runtime key
+objects carry `algorithm`, `role`, and `bytes: Uint8Array`.
 `ISigningPublicKey` uses `ed25519` / `public`, `ISigningPrivateKey` uses
 `ed25519` / `seed`, and `IEncryptionKey` uses `xchacha20-poly1305-ietf` /
 `symmetric`. `TKey` is their discriminated union. `ISigningKeyPair` contains
@@ -147,7 +143,7 @@ Signing arbitrary bytes is a primitive, not a request-proof protocol. The
 application must specify the signed transcript, purpose, participating keys,
 freshness, and replay handling before using signatures for authorization.
 
-## Proposed envelope representation
+## envelope representation
 
 Use a JSON object with exactly three fields: `protected`, `nonce`, and
 `ciphertext`. Each value is canonical unpadded base64url. `ciphertext` contains
@@ -183,14 +179,14 @@ header types. Do not silently downgrade, reinterpret a format, or return
 partially authenticated plaintext. Envelope authenticity does not prevent
 replacement with an older valid envelope; applications own rollback policy.
 
-## Vault derivation and proposed profile
+## Vault derivation profile
 
 Use Argon2id version 1.3 to derive a 32-byte encryption key directly from
 caller-supplied secret bytes and a random 16-byte salt. Preserve the bytes
 exactly: no trimming, Unicode normalization, secret concatenation, or
 application password policy inside the library.
 
-Propose one initial profile: `opslimit = 3`, `memlimit = 67108864` bytes
+Use one initial profile: `opslimit = 3`, `memlimit = 67108864` bytes
 (64 MiB). Store the explicit algorithm, costs, and salt in the protected
 header rather than persisting a reference to mutable library defaults:
 
@@ -208,10 +204,10 @@ The library does not retain an unlocked vault session. Temporary derived keys
 and expanded private-key buffers are cleared where practical. JavaScript and
 garbage collection do not provide a guarantee that every secret copy is erased.
 
-## Proposed protocol boundary
+## protocol boundary
 
 Do not introduce application-level transport encryption without an explicit
-requirement for it. Consequently, propose deferring X25519, HKDF, authenticated
+requirement for it. Consequently, defer X25519, HKDF, authenticated
 key exchange, and forward-secrecy machinery until that requirement and its
 transcript are approved. Shared-secret encryption would be readable by both
 participants and would not replace the local vault.
@@ -220,8 +216,8 @@ Likewise, defer selection of DPoP or another request-proof protocol, mobile
 JWT binding, gateway token-signing provisioning and rotation, and replay-store
 ownership to the installation/session integration decision. Do not replace
 the existing browser-account authentication flow as part of this foundation.
-These are proposed boundaries, not claims that those protocols are unnecessary
-or already decided.
+The foundation does not select those application protocols; their requirements
+and integration contracts remain with installation/session integration.
 
 Pairing tickets, QR payloads, approval, polling, installation/session records,
 revocation, expiry, and cleanup remain application responsibilities. Gateway

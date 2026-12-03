@@ -19,16 +19,29 @@ policy. Start at the [root guidance](../../AGENTS.md) for workspace conventions.
 - Use libsodium.js and XChaCha20-Poly1305 with cryptographically random 24-byte
   nonces. Nonce generation is stateless.
 
+## Types
+
+Shared production contracts live under `src/types/`. Reuse them from tests
+and implementation; do not create test-only API declaration shims or aliases.
+Algorithm identifiers come from the closed `Algorithm` enum and remain
+specific to each key role and cryptographic construction.
+
 ## Tests
 
-Write tests before implementation. Once written, tests and their fixtures are
-fixed: do not modify, move, remove, skip, or weaken them to accommodate the
-implementation. Do not alter test discovery to hide failures. If a fixed test
-exposes a contract problem, stop for maintainer direction.
+Use Vitest and the `*.spec.ts` suffix. Runtime verification specs live in
+`tests/node/` and `tests/browser/`; keep other specs next to the code they
+exercise. Group shared test support by concern rather than using catch-all
+helper or contract files. Describe the observable expectation in test names.
 
-Verify the public package entry point in Node and real browser engines,
-including the browser bundler path and shared interoperability fixtures.
-Node or jsdom execution alone does not establish browser compatibility.
+Write cryptographic behavior tests before implementation. Once their contract
+is accepted and frozen, do not modify, move, remove, skip, or weaken them to
+accommodate the implementation. If a fixed test exposes a contract problem,
+stop for maintainer direction.
+
+The browser project runs headlessly in Chromium and WebKit through Playwright.
+Install browsers with `pnpm exec playwright install --with-deps chromium webkit`
+on a supported host. An optional `PLAYWRIGHT_WS_ENDPOINT` connects to a matching
+remote Playwright server.
 
 ## Tooling
 
