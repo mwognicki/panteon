@@ -38,9 +38,7 @@ signature nor encrypted storage supplies request freshness or replay rejection.
 
 ## Confirmed boundary
 
-The library is named `@panteon/rejewski`. Its attribution and application-policy
-boundary are documented in the documentation application's
-[Rejewski guide](../../apps/docs/content/internals/rejewski.mdx).
+The library is named `@panteon/rejewski`. Agent guidance and this record own the cryptographic boundary.
 
 Use libsodium.js and XChaCha20-Poly1305 with cryptographically random 24-byte
 nonces. Nonce generation is stateless. Do not introduce a counter, nonce
@@ -57,7 +55,10 @@ Place the implementation in `packages/rejewski`, with public imports through
 `@panteon/rejewski`. Keep the library independent of NestJS, React, Capacitor,
 application persistence, and transport. Structural contracts live separately
 from executable modules. Expose focused operations rather than the underlying
-sodium object or a general-purpose application identity wrapper.
+sodium object or a general-purpose application identity wrapper. Signing,
+encryption, key-serialization, and vault services implement shared production
+interfaces. The public entry point exports the service classes, errors, and
+shared types, without singleton instances or standalone bound methods.
 
 The public entry point must be usable from Node, including the gateway's
 CommonJS consumer, and browser bundles. Module loading, asynchronous sodium
@@ -66,7 +67,7 @@ TypeScript source alone does not establish compatibility.
 
 Pin `libsodium-wrappers-sumo` to `0.8.4`. Argon2id requires the sumo
 distribution's `crypto_pwhash` API. Use its bundled TypeScript declarations.
-All cryptographic operations await one internal initialization promise;
+Once implemented, all cryptographic operations await one internal initialization promise;
 initialization failure propagates to the caller. Use `Uint8Array` for binary
 inputs and outputs, with explicit serialization at storage boundaries.
 
@@ -82,7 +83,13 @@ inputs raise an input error. Opening with a wrong key, wrong secret, altered
 ciphertext, or mismatched authenticated context fails without returning
 plaintext. Errors never contain secret material or plaintext.
 
-### public surface
+The production API skeletons precede behavioral tests and reject with
+`NotImplementedError` until their operations are implemented. The stable
+interfaces are reused by the services and their tests. Library builds emit ESM
+and CommonJS JavaScript with matching ESM/CommonJS declaration files; package
+exports select the corresponding pair.
+
+### Public surface
 
 Shared production contracts live under `src/types/` and are reused by tests
 and implementation. Algorithm identifiers are members of the closed
@@ -100,18 +107,21 @@ when opening; it is not stored in the envelope or interpreted by the library.
 Each operation below returns a promise; callers do not initialize sodium
 separately.
 
-| Operation                                        | Result                                                 |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| `generateSigningKeyPair()`                       | `ISigningKeyPair` with a fresh seed and its public key |
-| `sign(message, privateKey)`                      | Detached signature bytes                               |
-| `verify(message, signature, publicKey)`          | Boolean verification result                            |
-| `generateEncryptionKey()`                        | Fresh `TEncryptionKey`                                 |
-| `serializeKey(key)`                              | Versioned key JSON string                              |
-| `parseKey(serialized)`                           | Validated `TKey`                                       |
-| `seal(payload, key, additionalData?)`            | Serialized supplied-key envelope                       |
-| `open(serialized, key, additionalData?)`         | Authenticated payload bytes                            |
-| `sealVault(payload, secret, additionalData?)`    | Serialized secret-derived vault envelope               |
-| `openVault(serialized, secret, additionalData?)` | Authenticated payload bytes                            |
+Consumers instantiate the service classes. Their instance methods form the
+stable API below.
+
+| Service                 | Method                                           | Result                                   |
+| ----------------------- | ------------------------------------------------ | ---------------------------------------- |
+| SigningService          | `generateSigningKeyPair()`                       | `ISigningKeyPair`                        |
+| SigningService          | `sign(message, privateKey)`                      | Detached signature bytes                 |
+| SigningService          | `verify(message, signature, publicKey)`          | Boolean verification result              |
+| EncryptionService       | `generateEncryptionKey()`                        | Fresh `TEncryptionKey`                   |
+| EncryptionService       | `seal(payload, key, additionalData?)`            | Serialized supplied-key envelope         |
+| EncryptionService       | `open(serialized, key, additionalData?)`         | Authenticated payload bytes              |
+| KeySerializationService | `serializeKey(key)`                              | Versioned key JSON string                |
+| KeySerializationService | `parseKey(serialized)`                           | Validated `TKey`                         |
+| VaultService            | `sealVault(payload, secret, additionalData?)`    | Serialized secret-derived vault envelope |
+| VaultService            | `openVault(serialized, secret, additionalData?)` | Authenticated payload bytes              |
 
 Every operation validates key roles and exact byte lengths at runtime, even
 when a caller bypasses TypeScript. `InvalidInputError` covers malformed
@@ -144,21 +154,21 @@ Signing arbitrary bytes is a primitive, not a request-proof protocol. The
 application must specify the signed transcript, purpose, participating keys,
 freshness, and replay handling before using signatures for authorization.
 
-## envelope representation
+## Envelope representation
 
-Use a JSON object with exactly three fields: `protected`, `nonce`, and
+Use a JSON object with exactly three fields: `secured`, `nonce`, and
 `ciphertext`. Each value is canonical unpadded base64url. `ciphertext` contains
 the encrypted payload followed by the authentication tag. `nonce` decodes to
 24 bytes. Encryption keys are 32 bytes; ciphertext is at least 16 bytes.
 
-`IProtectedHeader` is the named, decoded metadata model, with `format`,
+`IEnvelopeHeader` is the named, decoded metadata model, with `format`,
 `version`, `algorithm`, and `derivation` fields. `IVaultDerivation` names the
 derivation algorithm, opslimit, memory limit in bytes, and salt. Version and
 cost fields are ordinary numbers; the codec and derivation operations enforce
 supported values at runtime.
 
 The codec serializes these models into the compact wire representation below.
-`protected` encodes its UTF-8 bytes; the arrays are a serialization layout, not
+`secured` encodes its UTF-8 bytes; the arrays are a serialization layout, not
 the public in-memory type:
 
 ```text
@@ -213,7 +223,7 @@ The library does not retain an unlocked vault session. Temporary derived keys
 and expanded private-key buffers are cleared where practical. JavaScript and
 garbage collection do not provide a guarantee that every secret copy is erased.
 
-## protocol boundary
+## Protocol boundary
 
 Do not introduce application-level transport encryption without an explicit
 requirement for it. Consequently, defer X25519, HKDF, authenticated

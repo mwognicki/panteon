@@ -2,7 +2,7 @@ import { Algorithm } from "./algorithm.types";
 
 export interface IEnvelope {
   /** Base64url-encoded header metadata authenticated together with the payload. */
-  protected: string;
+  secured: string;
   /** Base64url-encoded public nonce. */
   nonce: string;
   /** Base64url-encoded encrypted payload followed by its authentication tag. */
@@ -21,7 +21,7 @@ export interface IVaultDerivation {
 }
 
 /** Decoded cryptographic metadata; the codec owns its wire representation. */
-export interface IProtectedHeader {
+export interface IEnvelopeHeader {
   format: string;
   version: number;
   algorithm: Algorithm.XChaCha20Poly1305Ietf;

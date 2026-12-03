@@ -1,9 +1,10 @@
 # Rejewski
 
-`@panteon/rejewski` is Panteon's shared cryptography library. See the
-[Rejewski guide](../../apps/docs/content/internals/rejewski.mdx) for the name's
-attribution and the boundary between cryptographic machinery and application
-policy. Start at the [root guidance](../../AGENTS.md) for workspace conventions.
+`@panteon/rejewski` is Panteon's shared cryptography library. Start at the
+[root guidance](../../AGENTS.md) for workspace conventions and
+[ADR 0008](../../docs/adr/0008-rejewski-cryptography-foundations.md) for the
+cryptographic design and rationale. Agent guidance and ADRs own agent-facing
+contracts; the documentation application explains the library to its readers.
 
 ## Boundaries
 
@@ -35,7 +36,9 @@ Use Vitest and the `*.spec.ts` suffix. Runtime verification specs live in
 exercise. Group shared test support by concern rather than using catch-all
 helper or contract files. Describe the observable expectation in test names.
 
-Write cryptographic behavior tests before implementation. Freezing preserves
+Define shared contracts and production API skeletons first; unimplemented
+operations reject with `NotImplementedError`. Write cryptographic behavior
+tests against that stable API before implementing those operations. Freezing preserves
 their behavior and expectations, not their formatting. Linting, reformatting,
 and refactoring are allowed when they preserve the same assertions, coverage,
 and expected outcomes. Do not remove or skip tests, weaken assertions, or
@@ -57,6 +60,7 @@ available for tooling without adding Node globals to source by default.
 
 | Command             | Purpose                                         |
 | ------------------- | ----------------------------------------------- |
+| `pnpm build`        | Build ESM/CommonJS JavaScript and declarations  |
 | `pnpm format:check` | Check formatting without rewriting files        |
 | `pnpm lint`         | Check source and tests without auto-fixing them |
 | `pnpm test`         | Run Vitest                                      |
@@ -64,3 +68,9 @@ available for tooling without adding Node globals to source by default.
 
 Linting and formatting may be applied before and after behavioral contracts
 are frozen, provided they preserve test behavior.
+
+The Vite configuration owns library outputs. Package exports select ESM or
+CommonJS JavaScript with matching declarations; Vitest reuses the Vite
+configuration. Export service classes, errors, and shared types without
+singleton instances or standalone bound-method exports. Service interfaces
+live under `src/types/services/`.
