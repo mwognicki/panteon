@@ -36,6 +36,12 @@ Use Vitest and the `*.spec.ts` suffix. Runtime verification specs live in
 exercise. Group shared test support by concern rather than using catch-all
 helper or contract files. Describe the observable expectation in test names.
 
+Both runtime projects collect the same colocated service specs through the
+public package exports. `pnpm test` builds those exports first. Browser
+interoperability specs exchange data with Node's CommonJS consumer and compare
+deterministic results and error categories. Fixed reference data lives in
+`tests/fixtures/`; keep expected values independent of the implementation.
+
 Define shared contracts and production API skeletons first; unimplemented
 operations reject with `NotImplementedError`. Write cryptographic behavior
 tests against that stable API before implementing those operations. Freezing preserves

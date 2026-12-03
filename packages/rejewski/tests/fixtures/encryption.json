@@ -1,0 +1,6 @@
+{
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "sealed": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLG51bGxd\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"HaZMSzo36qtoaWfuNCIQxwd94q30BkC7\"}",
+  "sealedNoAad": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLG51bGxd\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"HaZMSzo36qv0z28w6UMhjTu-gsxLVm69\"}",
+  "sealedEmpty": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLG51bGxd\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"7kTJ7BtLA8U2fOdqrS1KWg\"}"
+}

@@ -1,0 +1,7 @@
+{
+  "secret": [32, 112, 97, 115, 115, 0, 255, 101, 204, 129, 32],
+  "salt": "QEFCQ0RFRkdISUpLTE1OTw",
+  "vault": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLFsiYXJnb24yaWQxMyIsMyw2NzEwODg2NCwiUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyJdXQ\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"a0EDUyX8lMprKTpQL9MD72faD9LOh28W\"}",
+  "vaultNoAad": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLFsiYXJnb24yaWQxMyIsMyw2NzEwODg2NCwiUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyJdXQ\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"a0EDUyX8lMoAQVVulFjU6irxsNPFXKjX\"}",
+  "vaultEmpty": "{\"secured\":\"WyJyZWpld3NraS5lbnZlbG9wZSIsMSwieGNoYWNoYTIwLXBvbHkxMzA1LWlldGYiLFsiYXJnb24yaWQxMyIsMyw2NzEwODg2NCwiUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyJdXQ\",\"nonce\":\"ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3\",\"ciphertext\":\"AAtI4SW3vRuSI2SksOzCdw\"}"
+}

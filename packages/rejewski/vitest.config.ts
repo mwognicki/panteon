@@ -3,6 +3,12 @@ import { env } from "node:process";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig, mergeConfig } from "vitest/config";
 
+import {
+  consumeBrowserArtifacts,
+  failureNodeOutcomes,
+  produceNodeArtifacts,
+  referenceNodeOutcomes,
+} from "./tests/node/interoperability.ts";
 import viteConfig from "./vite.config.ts";
 
 export default mergeConfig(
@@ -14,14 +20,24 @@ export default mergeConfig(
           test: {
             name: "node",
             environment: "node",
-            include: ["tests/node/**/*.spec.ts"],
+            include: ["src/**/*.spec.ts", "tests/node/**/*.spec.ts"],
           },
         },
         {
           test: {
             name: "browser",
-            include: ["tests/browser/**/*.spec.ts"],
+            include: ["src/**/*.spec.ts", "tests/browser/**/*.spec.ts"],
+            testTimeout: 30000,
             browser: {
+              commands: {
+                produceNodeArtifacts: () => produceNodeArtifacts(),
+                consumeBrowserArtifacts: (
+                  _context,
+                  artifacts: Parameters<typeof consumeBrowserArtifacts>[0],
+                ) => consumeBrowserArtifacts(artifacts),
+                referenceNodeOutcomes: () => referenceNodeOutcomes(),
+                failureNodeOutcomes: () => failureNodeOutcomes(),
+              },
               enabled: true,
               headless: true,
               screenshotFailures: false,
