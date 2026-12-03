@@ -6,3 +6,4 @@ Keep one `<dependency>.md` document per non-obvious dependency finding, with rel
 - [GraphQL Code Generator](graphql-codegen.md) — client-preset lookup behavior for multi-operation files.
 - [GraphQL.js](graphql.md) — CommonJS/ESM declaration identity in the Node gateway.
 - [Turborepo](turborepo.md) — tracked generated files in web Codegen task inputs.
+- [libsodium-wrappers-sumo](libsodium-wrappers-sumo.md) — version-specific authentication failure identification.

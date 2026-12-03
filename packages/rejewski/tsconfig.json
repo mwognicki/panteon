@@ -1,0 +1,9 @@
+{
+  "extends": "@panteon/typescript-config/base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022", "DOM"],
+    "types": []
+  },
+  "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
+}

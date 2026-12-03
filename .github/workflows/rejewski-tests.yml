@@ -1,0 +1,72 @@
+name: Rejewski Checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rejewski-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rejewski_tests: ${{ steps.changes.outputs.rejewski_tests }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+      - name: Select affected workspaces
+        id: changes
+        run: node scripts/affected-apps.ts
+
+  check:
+    name: Node and browser contracts
+    needs: changes
+    if: needs.changes.outputs.rejewski_tests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --init --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check change detection
+        run: node --test scripts/affected-apps.test.ts
+
+      - name: Check formatting
+        run: pnpm --filter @panteon/rejewski format:check
+
+      - name: Build public exports and declarations
+        run: pnpm --filter @panteon/rejewski build
+
+      - name: Lint
+        run: pnpm --filter @panteon/rejewski lint
+
+      - name: Check types
+        run: pnpm --filter @panteon/rejewski typecheck
+
+      - name: Build and run Node, Chromium and WebKit contracts
+        run: pnpm --filter @panteon/rejewski test

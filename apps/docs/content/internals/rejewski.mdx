@@ -1,0 +1,81 @@
+---
+title: Rejewski
+---
+
+# Rejewski
+
+`@panteon/rejewski` is the name of Panteon's shared cryptography library.
+It honors Marian Rejewski, the Polish mathematician and cryptologist whose
+mathematical work enabled the initial breaking of the military Enigma cipher.
+The [National Security Agency's historical biography](https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/1621548/marian-rejewski/)
+describes his contribution.
+
+## Algorithms
+
+libsodium.js is the selected cryptographic backend. The suite separates the
+following jobs:
+
+| Algorithm          | Purpose                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| Ed25519            | Sign messages with a private signing key and verify them with the public key.                    |
+| XChaCha20-Poly1305 | Encrypt bytes with a symmetric key and detect changes to the ciphertext and associated metadata. |
+| Argon2id           | Derive a vault encryption key from caller-supplied secret bytes and a random salt.               |
+
+The `Algorithm` enum identifies these supported constructions. Signing keys,
+encryption keys, and derivation parameters have distinct roles; a matching
+byte length does not make one key interchangeable with another.
+
+## Signatures and encryption
+
+A signature establishes that a message matches its signing key. Verification
+requires public material only and does not reveal the private key. Signatures
+do not hide the message or establish whether a request is fresh.
+
+Authenticated encryption provides confidentiality and detects changes before
+returning plaintext. XChaCha20-Poly1305 uses a 32-byte encryption key and a
+fresh random 24-byte nonce for each encryption. The nonce is public and stored
+with the ciphertext. Nonce generation is stateless.
+
+Additional authenticated data is caller-supplied context that must match when
+opening an envelope. It is authenticated rather than encrypted, and the
+caller supplies it again when decrypting. The library treats it as opaque
+bytes.
+
+## Vaults and envelopes
+
+A vault derives its encryption key from a secret using Argon2id, then encrypts
+the private payload. A random salt and explicit derivation parameters travel
+with the encrypted data so that the same key can be derived when opening it.
+Supported cost parameters are validated at runtime. Argon2id hardens secret
+derivation; it does not determine the application's password or unlock policy.
+
+An envelope contains `secured`, `nonce`, and `ciphertext`. `secured` encodes
+the authenticated format, version, algorithm, and optional derivation metadata.
+It is not encrypted. `ciphertext` contains the encrypted payload and its
+authentication tag. Encoded binary fields use unpadded base64url.
+
+## API
+
+The public entry point supports ESM imports and CommonJS consumers. It exports
+`SigningService`, `EncryptionService`, `KeySerializationService`, and
+`VaultService`, along with errors and shared production interfaces. Consumers
+instantiate a service and call its methods; there are no standalone method
+exports. Operations accept `Uint8Array` payloads and return promises.
+Each operation awaits shared libsodium initialization; callers do not initialize
+the backend separately. Malformed input rejects with `InvalidInputError`.
+Opening with a wrong key, secret, or authenticated context rejects with
+`AuthenticationError`. A well-formed signature that does not verify returns
+`false`.
+
+## Application responsibilities
+
+The library boundary covers reusable cryptographic machinery for the gateway
+and client applications. Applications own the user interaction and policy:
+which secrets a user supplies, how they are collected, and when an unlocked
+vault must lock again. Cryptographic operations accept caller-supplied secret
+material without defining a login flow or an unlock lifetime.
+
+Envelopes contain only the metadata needed to interpret and authenticate the
+cryptographic construction. Payloads and any caller-supplied additional
+authenticated data are opaque bytes. Applications own credential schemas,
+business fields, and payload format/version identifiers.
