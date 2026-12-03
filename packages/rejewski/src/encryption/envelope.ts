@@ -1,6 +1,7 @@
+import { AuthenticationError } from "../errors/authentication.error";
 import { InvalidInputError } from "../errors/invalid-input.error";
 import sodium from "../sodium";
-import type { IEnvelope, IEnvelopeHeader } from "../types";
+import type { IEnvelope, IEnvelopeHeader, IVaultDerivation } from "../types";
 import { Algorithm } from "../types";
 
 const ENVELOPE_FIELDS = ["secured", "nonce", "ciphertext"];
@@ -10,6 +11,17 @@ const SUPPLIED_KEY_HEADER: IEnvelopeHeader = {
   algorithm: Algorithm.XChaCha20Poly1305Ietf,
   derivation: null,
 };
+const VAULT_PROFILE = {
+  algorithm: Algorithm.Argon2id13,
+  opslimit: 3,
+  memlimit: 67108864,
+} as const;
+
+export function assertBytes(bytes: unknown): asserts bytes is Uint8Array {
+  if (!(bytes instanceof Uint8Array)) {
+    throw new InvalidInputError("Expected byte array");
+  }
+}
 
 function parseJson(serialized: unknown): unknown {
   if (typeof serialized !== "string") {
@@ -40,9 +52,38 @@ function decodeBase64url(value: unknown): Uint8Array {
   return sodium.from_base64(value, sodium.base64_variants.URLSAFE_NO_PADDING);
 }
 
-export function encodeSuppliedKeyHeader(): Uint8Array {
-  const { format, version, algorithm, derivation } = SUPPLIED_KEY_HEADER;
-  return new TextEncoder().encode(JSON.stringify([format, version, algorithm, derivation]));
+export function createVaultDerivation(salt: Uint8Array): IVaultDerivation {
+  return {
+    ...VAULT_PROFILE,
+    salt: sodium.to_base64(salt, sodium.base64_variants.URLSAFE_NO_PADDING),
+  };
+}
+
+export function encodeHeader(derivation: IVaultDerivation | null = null): Uint8Array {
+  const { format, version, algorithm } = SUPPLIED_KEY_HEADER;
+  const tuple =
+    derivation === null
+      ? null
+      : [derivation.algorithm, derivation.opslimit, derivation.memlimit, derivation.salt];
+  return new TextEncoder().encode(JSON.stringify([format, version, algorithm, tuple]));
+}
+
+function decodeDerivation(value: unknown): IVaultDerivation | null {
+  if (value === null) return null;
+  if (
+    !Array.isArray(value) ||
+    value.length !== 4 ||
+    value[0] !== VAULT_PROFILE.algorithm ||
+    value[1] !== VAULT_PROFILE.opslimit ||
+    value[2] !== VAULT_PROFILE.memlimit ||
+    typeof value[3] !== "string"
+  ) {
+    throw new InvalidInputError("Invalid vault derivation profile");
+  }
+  if (decodeBase64url(value[3]).length !== 16) {
+    throw new InvalidInputError("Invalid vault salt length");
+  }
+  return { ...VAULT_PROFILE, salt: value[3] };
 }
 
 export function encodeEnvelope(
@@ -92,12 +133,33 @@ export function decodeEnvelope(serialized: string) {
     header.length !== 4 ||
     header[0] !== SUPPLIED_KEY_HEADER.format ||
     header[1] !== SUPPLIED_KEY_HEADER.version ||
-    header[2] !== SUPPLIED_KEY_HEADER.algorithm ||
-    header[3] !== null
+    header[2] !== SUPPLIED_KEY_HEADER.algorithm
   ) {
-    throw new InvalidInputError("Invalid supplied-key envelope header");
+    throw new InvalidInputError("Invalid envelope header");
   }
-  return { secured, nonce, ciphertext };
+  const derivation = decodeDerivation(header[3]);
+  return { secured, nonce, ciphertext, derivation };
+}
+
+export function decryptPayload(
+  ciphertext: Uint8Array,
+  aad: Uint8Array,
+  nonce: Uint8Array,
+  key: Uint8Array,
+): Uint8Array {
+  try {
+    return sodium.crypto_aead_xchacha20poly1305_ietf_decrypt(null, ciphertext, aad, nonce, key);
+  } catch (error) {
+    // Sodium 0.8.4 has no typed authentication error. Preserve every other failure.
+    if (
+      error instanceof Error &&
+      error.constructor === Error &&
+      error.message === "ciphertext cannot be decrypted using that key"
+    ) {
+      throw new AuthenticationError();
+    }
+    throw error;
+  }
 }
 
 export function frameAdditionalData(header: Uint8Array, additionalData: Uint8Array): Uint8Array {

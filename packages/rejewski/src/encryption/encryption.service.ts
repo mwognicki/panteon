@@ -1,20 +1,15 @@
-import { AuthenticationError } from "../errors/authentication.error";
 import { InvalidInputError } from "../errors/invalid-input.error";
 import sodium, { SODIUM_READY } from "../sodium";
 import type { IEncryptionService, TEncryptionKey } from "../types";
 import { Algorithm } from "../types";
 import {
+  assertBytes,
   decodeEnvelope,
+  decryptPayload,
   encodeEnvelope,
-  encodeSuppliedKeyHeader,
+  encodeHeader,
   frameAdditionalData,
 } from "./envelope";
-
-function assertBytes(bytes: unknown): asserts bytes is Uint8Array {
-  if (!(bytes instanceof Uint8Array)) {
-    throw new InvalidInputError("Expected byte array");
-  }
-}
 
 function assertEncryptionKey(key: unknown): asserts key is TEncryptionKey {
   if (
@@ -52,7 +47,7 @@ export class EncryptionService implements IEncryptionService {
     assertBytes(payload);
     assertBytes(additionalData);
     assertEncryptionKey(key);
-    const secured = encodeSuppliedKeyHeader();
+    const secured = encodeHeader();
     const aad = frameAdditionalData(secured, additionalData);
     const nonce = sodium.randombytes_buf(sodium.crypto_aead_xchacha20poly1305_ietf_NPUBBYTES);
     const ciphertext = sodium.crypto_aead_xchacha20poly1305_ietf_encrypt(
@@ -73,26 +68,11 @@ export class EncryptionService implements IEncryptionService {
     await SODIUM_READY;
     assertBytes(additionalData);
     assertEncryptionKey(key);
-    const { secured, nonce, ciphertext } = decodeEnvelope(serialized);
-    const aad = frameAdditionalData(secured, additionalData);
-    try {
-      return sodium.crypto_aead_xchacha20poly1305_ietf_decrypt(
-        null,
-        ciphertext,
-        aad,
-        nonce,
-        key.bytes,
-      );
-    } catch (error) {
-      // Sodium 0.8.4 has no typed authentication error. Preserve every other failure.
-      if (
-        error instanceof Error &&
-        error.constructor === Error &&
-        error.message === "ciphertext cannot be decrypted using that key"
-      ) {
-        throw new AuthenticationError();
-      }
-      throw error;
+    const { secured, nonce, ciphertext, derivation } = decodeEnvelope(serialized);
+    if (derivation !== null) {
+      throw new InvalidInputError("Expected supplied-key envelope");
     }
+    const aad = frameAdditionalData(secured, additionalData);
+    return decryptPayload(ciphertext, aad, nonce, key.bytes);
   }
 }
