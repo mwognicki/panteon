@@ -1,7 +1,7 @@
 import type { IQueryHandler } from "@nestjs/cqrs";
 import { QueryHandler } from "@nestjs/cqrs";
 import { LanguagesService } from "@panteon/gateway/app/languages/services/languages.service";
-import type { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
+import { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
 import type { ILanguage } from "@panteon/gateway/app/languages/types/language.types";
 import { Operation } from "@panteon/gateway/shared/cqrs/operation";
 
@@ -17,7 +17,7 @@ export class GetAvailableLanguagesHandler
 {
   constructor(private readonly languagesService: LanguagesService) {}
 
-  execute({ dto }: GetAvailableLanguages): Promise<readonly ILanguage[]> {
-    return this.languagesService.getAvailableLanguages(dto.order);
+  async execute({ dto }: GetAvailableLanguages): Promise<readonly ILanguage[]> {
+    return this.languagesService.getAvailableLanguages(dto.order ?? LanguageSortOrder.ASC);
   }
 }

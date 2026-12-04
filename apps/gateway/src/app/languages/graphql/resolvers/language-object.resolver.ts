@@ -9,13 +9,13 @@ export class LanguageObjectResolver {
   constructor(private readonly queryBus: QueryBus) {}
 
   @Query(() => [LanguageObject], { description: "Available translation languages." })
-  availableLanguages(
+  async availableLanguages(
     @Args("getAvailableLanguagesInput", {
       type: () => GetAvailableLanguagesInput,
-      defaultValue: {},
+      nullable: true,
     })
-    dto: GetAvailableLanguagesInput,
+    dto?: GetAvailableLanguagesInput,
   ): Promise<readonly LanguageObject[]> {
-    return this.queryBus.execute(new GetAvailableLanguages(dto));
+    return this.queryBus.execute(new GetAvailableLanguages(dto ?? {}));
   }
 }

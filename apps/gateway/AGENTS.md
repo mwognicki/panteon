@@ -33,6 +33,8 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 - `health.service.ts` — service logic
 - `health.types.ts` — structural artifacts
 
+Methods that return promises must be declared `async`.
+
 ## GraphQL object fields
 
 Bind object resolvers to their owning object class with `@Resolver(() => ObjectClass)`.

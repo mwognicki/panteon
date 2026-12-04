@@ -10,7 +10,7 @@ registerEnumType(LanguageSortOrder, {
 
 @InputType()
 export class GetAvailableLanguagesInput implements IGetAvailableLanguagesDto {
-  @Field(() => LanguageSortOrder, { nullable: true, defaultValue: LanguageSortOrder.ASC })
+  @Field(() => LanguageSortOrder, { nullable: true })
   @IsOptional()
   @IsEnum(LanguageSortOrder)
   order?: LanguageSortOrder;

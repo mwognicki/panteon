@@ -4,7 +4,7 @@ import type { ILanguage } from "@panteon/gateway/app/languages/types/language.ty
 
 @Injectable()
 export class LanguagesService {
-  async getAvailableLanguages(order = LanguageSortOrder.ASC): Promise<readonly ILanguage[]> {
+  async getAvailableLanguages(order: LanguageSortOrder): Promise<readonly ILanguage[]> {
     const available = await this.loadAvailableLanguages();
     const sorted = [...available].sort();
     return (order === LanguageSortOrder.DESC ? sorted.reverse() : sorted).map((code) => ({ code }));
@@ -12,7 +12,7 @@ export class LanguagesService {
 
   // @llm Replace only this lookup when a translation provider is available;
   // keep its asynchronous contract and two-letter language codes.
-  private loadAvailableLanguages(): Promise<readonly string[]> {
+  private async loadAvailableLanguages(): Promise<readonly string[]> {
     return Promise.resolve(["en"]);
   }
 }

@@ -22,7 +22,7 @@ interface EntityInterface {
 }
 
 input GetAvailableLanguagesInput {
-  order: LanguageSortOrder = ASC
+  order: LanguageSortOrder
 }
 
 type Health {
@@ -56,7 +56,7 @@ type Mutation {
 
 type Query {
   """Available translation languages."""
-  availableLanguages(getAvailableLanguagesInput: GetAvailableLanguagesInput! = { order: ASC }): [Language!]!
+  availableLanguages(getAvailableLanguagesInput: GetAvailableLanguagesInput): [Language!]!
   buildInfo: BuildInfo!
   health: Health!
   me: User!
