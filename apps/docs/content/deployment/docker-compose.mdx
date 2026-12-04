@@ -112,40 +112,70 @@ it require a working connection.
 
 ## Start the deployment
 
-Run from `infra/docker-compose/`:
+Run the following sequence from `infra/docker-compose/` for both installation
+and updates. For updates, first follow the backup and configuration advice in
+[Updates](#updates).
+
+Validate the configuration and pull the required images before stopping any
+application services:
 
 ```sh
-docker compose config --quiet
-./deploy.sh
+docker compose config --quiet && \
+docker compose pull postgres migrate gateway web
+```
+
+If configuration validation or a required image pull fails, resolve the error
+before continuing. When using images already loaded on the host, omit the pull
+commands; still validate the configuration and perform every remaining step.
+
+If `COMPOSE_PROFILES=queue` enables the bundled backend, pull and start it
+separately:
+
+```sh
+docker compose pull queue && \
+docker compose up -d --no-deps queue
+```
+
+This does not wait for backend health. If the optional pull or startup fails,
+diagnose it separately and continue the required deployment below. Redis
+availability does not gate Gateway startup.
+
+Stop application services, wait for PostgreSQL, enable pgvector, and run
+migrations before starting the applications:
+
+```sh
+docker compose stop web gateway && \
+docker compose up -d --wait --wait-timeout 120 postgres && \
+docker compose exec -T postgres sh -ec \
+  'exec psql --set ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --file /deployment/enable-vector.sql' && \
+docker compose run --rm --no-deps -T migrate && \
+docker compose up -d --wait --wait-timeout 120 --no-deps gateway && \
+docker compose up -d --wait --wait-timeout 120 --no-deps web
+```
+
+The `&&` chain stops on the first failure. In particular, a failed extension
+setup or migration leaves the applications stopped. The PostgreSQL image runs
+`enable-vector.sql` automatically when initializing an empty data volume; the
+explicit `psql` command repeats its idempotent extension setup for an existing
+database as well.
+
+The one-shot `migrate` service applies the gateway image's bundled migrations on
+every deployment, even when the image reference has not changed. `--no-deps`
+keeps these explicit steps from starting dependencies again: PostgreSQL is
+already ready, migrations must succeed before Gateway starts, and Gateway must
+be healthy before web starts. The migration container is removed when it exits;
+the required long-running services are `postgres`, `gateway`, and `web`.
+
+Inspect the resulting service state:
+
+```sh
 docker compose ps
 ```
 
-`deploy.sh` pulls the selected images before stopping application services. It
-then waits for PostgreSQL, enables pgvector in the configured database, runs the
-gateway image's bundled migrations as a one-shot `migrate` service, and starts
-the gateway followed by the web UI. These required steps must succeed before
-the next runs. Migration failures leave the application services stopped.
-When the `queue` profile is enabled, the script also attempts to pull and start
-the backend without waiting for its health check. Backend pull/start failures
-are reported without blocking the applications.
-
-The PostgreSQL image also enables pgvector during fresh database initialization.
-The deployment script repeats the idempotent extension step for an existing
-volume. Application migrations run on every deployment, even when the image
-reference has not changed. The `migrate` service is temporary; the three
-required long-running services are `postgres`, `gateway`, and `web`. The optional
-`queue` service runs when its profile is enabled.
-
-Use the deployment script for installs and updates. A plain `docker compose up`
-has startup dependency gates, but does not perform the full update procedure or
-reconcile pgvector on an existing database. `docker compose restart` restarts
-existing containers; it does not apply image or configuration changes.
-
-When using images already loaded on the host, skip the pull explicitly:
-
-```sh
-./deploy.sh --no-pull
-```
+A plain `docker compose up` has startup dependency gates, but does not perform
+the full update sequence or reconcile pgvector on an existing database.
+`docker compose restart` restarts existing containers; it does not apply image
+or configuration changes.
 
 ## Access
 
@@ -170,15 +200,14 @@ queue` when switching to an external service or disabling it.
 ## Updates
 
 Back up the database before updating. Change the application image references in
-`.env` as needed, then run:
-
-```sh
-./deploy.sh
-```
+`.env` as needed, then repeat the full [deployment sequence](#start-the-deployment),
+including image pulls, any enabled queue backend, database readiness, pgvector
+setup, migrations, and application startup.
 
 Updates include downtime while the applications stop and migrations run. If a
-step fails, fix the reported cause and rerun the script. It does not
-automatically restart the previous application version after a migration
+required step fails, fix the reported cause and repeat the sequence. Do not start
+the applications until extension setup and migrations succeed. The commands do
+not automatically restart the previous application version after a migration
 failure. Returning to an older image does not reverse database migrations;
 check schema compatibility or restore the pre-update backup.
 

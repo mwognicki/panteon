@@ -1,3 +1,9 @@
+---
+sidebar_position: 0
+sidebar_label: Introduction
+title: Panteon
+---
+
 # Panteon
 
 Panteon is a personal agentic AI application and harness for personal and professional support. It is intended to provide a place to work with AI agents that can carry out tasks using the tools and services available in a private environment.
@@ -11,6 +17,18 @@ Panteon has three central parts:
 - **Gateway:** a self-hosted gateway running on Kubernetes, with agent work carried out inside Kubernetes workloads.
 - **Web UI:** a browser-based interface for managing the platform and interacting with agents.
 - **iPhone application:** a mobile application for interacting with agents and accessing their work from an iPhone.
+
+## How the parts fit together
+
+The web and mobile clients present the interface and call the Gateway's GraphQL
+API. The [Gateway](./gateway/) owns application logic and persistence;
+PostgreSQL stores application data, with pgvector available for vector search.
+The [web application](./web/configuration) proxies browser API requests to the
+Gateway, so the browser uses the same address for the interface and its API.
+
+Agent work is intended to run in Kubernetes workloads, with access to the
+connected tools and MCP services available in the private environment. Clients
+provide the interaction surface; the hosted services carry out the work.
 
 ## Private access
 

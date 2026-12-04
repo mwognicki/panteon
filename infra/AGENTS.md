@@ -6,12 +6,13 @@ Start at the root [AGENTS.md](../AGENTS.md) for workspace boundaries and working
 
 `docker-compose/docker-compose.yaml` owns the gateway, web UI, PostgreSQL, and an optional
 Redis-compatible backend named `queue`, under the `queue` profile. Its
-`migrate` service uses the gateway image as a one-shot command. `docker-compose/deploy.sh`
-owns install/update ordering: pull images, stop application services, wait for the
-database, enable pgvector, run migrations, and start the gateway followed by web.
-It stops on required-service failure; optional backend pull/start failures are
-reported without blocking the applications. Redis has no Gateway startup
-dependency. Preserve this ordering when changing the flow.
+`migrate` service uses the gateway image as a one-shot command. The operator guide
+owns install/update commands using ordinary Docker Compose. Preserve database
+readiness, pgvector setup on new and existing volumes, and successful migrations
+before application startup. Updates stop web and gateway before schema changes;
+start gateway followed by web only after migrations succeed. Required-service
+failures block subsequent steps; optional backend pull/start failures do not.
+Redis has no Gateway startup dependency.
 
 Run `docker compose config --quiet` from `docker-compose/` with the required environment
 configured. Validate runtime changes in an isolated Docker Compose project and volume;

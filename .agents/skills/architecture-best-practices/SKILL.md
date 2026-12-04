@@ -42,6 +42,10 @@ Optimize for:
 - incremental delivery — never break the build. Ship the smallest change that keeps the existing behavior intact and layer improvements on top.
 - strict reuse of existing code — before introducing a new helper, type, or module, search the codebase for an existing equivalent. Duplication is a tax; reuse is the default. Only create new when nothing fits.
 
+### Prefer Opinionated Frameworks
+
+Prefer opinionated frameworks that provide coherent conventions and supported solutions for common application concerns over assembling or handwriting equivalent infrastructure. Use the chosen framework's lifecycle, integration points, and built-in capabilities before introducing custom plumbing. Write custom code for project-specific behavior or requirements the framework does not cover; do not recreate framework features without a concrete requirement.
+
 ### Foundational Principles
 
 Three principles underpin every rule in this skill and every language-specific restatement. They are not decorative — they are the root discipline. Whenever a decision is not otherwise guided by explicit maintainer instruction or a more specific rule in this skill or a language skill, default to these:
@@ -484,14 +488,19 @@ When a requirement calls for a flow that depends on infrastructure not yet avail
 
 The anti-pattern: stubbing the whole flow. A verification flow that should generate a code, persist it, dispatch it, and verify it on callback gets collapsed into a single hard-coded check. To the end user the behavior looks identical. But when the real infrastructure arrives, the replacement is a multi-file audit — every file that touched the stubbed flow needs review, cleanup, and re-testing. The more files carry stub markers, the higher the risk of missing one.
 
+**Mock data, never semantics.** Placeholder data substitutes known values for an unavailable source. Placeholder semantics substitutes a different dependency boundary, call flow, caller contract, or resolution logic. Reading an in-memory array directly instead of calling the service method that will query a provider mocks both: connecting the provider later requires caller refactoring as well as implementing the lookup.
+
 The correct pattern:
 
 - **Build the full flow.** Generate the code, store it (cache, DB), dispatch it through a post-commit action, retrieve it on verification, compare, and mark the result. Every step exists as real logic.
 - **Stub only the external seam.** The code generator returns a hard-coded value instead of a random one. The SMS sender logs to the console instead of calling a provider. These are one-function replacements at the infrastructure boundary.
-- **Isolate the stub to one location.** The stub lives in one function or one service. No other file knows the flow is stubbed. When the real implementation arrives, exactly one function changes.
+- **Preserve the intended boundary from the start.** Isolate placeholder data behind the method or adapter that will obtain real data. Callers must use that boundary, never bypass it through constants, arrays, or direct fixture access.
+- **Preserve asynchronous semantics.** If the real source will be asynchronous, the placeholder already exposes an asynchronous contract. Callers await or return its result; resolution and failure handling follow the intended call flow.
+- **Keep replacement local to the boundary.** Replacing the placeholder changes the implementation that obtains data, without caller refactoring or changes to the caller contract.
+- **Test real resolution logic.** Replace the data-source boundary in tests, not the resolution logic consuming it. Exercise meaningful asynchronous failures, such as authored error translation, fallback decisions, or preventing dependent work after a failed lookup. Do not add tests merely to prove promise passthrough behavior.
 - **Do not spread "stubbed" annotations across files.** No "stubbed — always accepts 111111" in GraphQL descriptions, DTO comments, or input validation messages. The stub is an implementation detail of the infrastructure seam, not a contract surfaced to the API consumer.
 
-The discriminator: when the stub is replaced, how many files change? One is correct. More than one is the anti-pattern.
+The discriminator: can the real source replace the placeholder entirely behind its boundary while callers and real resolution logic stay unchanged? If callers need refactoring, placeholder semantics leaked beyond the data source.
 
 ### Naming: Booleans Are States, Not Adjectives
 
