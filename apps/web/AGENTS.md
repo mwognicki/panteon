@@ -103,6 +103,10 @@ changes. `_guest` and `_authenticated` are pathless route layouts guarding
 Views live under `components/`; the login form receives data and submit callbacks
 while auth hooks own requests and navigation. Presentation uses the semantic
 `app.*` color tokens in `src/theme.ts` and Lucide icons from `react-icons/lu`.
+Brand/logo icons may use another React Icons subset, such as `react-icons/fa6`.
+Shared spacing roles use `app.*` spacing tokens; login and error headings reuse
+`app.headingGap`. The theme owns card/input shadows and the shared input recipe.
+Reuse these tokens and recipes rather than repeating their values in views.
 
 ## Entry Points
 

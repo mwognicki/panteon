@@ -8,7 +8,14 @@ export function LoginHelp() {
   return (
     <Popover.Root positioning={{ placement: "bottom" }}>
       <Popover.Trigger asChild>
-        <Button variant="plain" size="sm" color="app.muted" alignSelf="center">
+        <Button
+          variant="plain"
+          size="sm"
+          fontSize="xs"
+          fontWeight="normal"
+          color="app.subtle"
+          alignSelf="center"
+        >
           <LuCircleHelp />
           <Trans>Where do I find my sign-in details?</Trans>
         </Button>
@@ -24,11 +31,11 @@ export function LoginHelp() {
             <Popover.Arrow>
               <Popover.ArrowTip />
             </Popover.Arrow>
-            <Popover.Body p="5">
-              <Popover.Title fontWeight="semibold" mb="4" pr="6">
+            <Popover.Body p="app.popoverInset">
+              <Popover.Title fontWeight="semibold" mb="app.itemGap" pr="app.cardInsetCompact">
                 <Trans>Find your sign-in details</Trans>
               </Popover.Title>
-              <Stack gap="4" fontSize="sm" color="app.muted">
+              <Stack gap="app.itemGap" fontSize="sm" color="app.muted">
                 <Text>
                   <Trans>
                     Your initial email is set by <Code>USERS_DEFAULT_EMAIL</Code> in the Gateway
@@ -47,8 +54,8 @@ export function LoginHelp() {
             <Popover.CloseTrigger asChild>
               <IconButton
                 position="absolute"
-                top="2"
-                right="2"
+                top="app.headingGap"
+                right="app.headingGap"
                 variant="ghost"
                 size="xs"
                 aria-label={t`Close sign-in help`}

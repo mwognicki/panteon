@@ -40,8 +40,8 @@ export function AccountView() {
   const name = [profile.firstname, profile.lastname].filter(Boolean).join(" ");
 
   return (
-    <Stack gap="8">
-      <Stack gap="2">
+    <Stack gap="app.sectionGap">
+      <Stack gap="app.headingGap">
         <Heading as="h1" size="2xl" letterSpacing="tight">
           <Trans>Your account</Trans>
         </Heading>
@@ -54,13 +54,13 @@ export function AccountView() {
         borderWidth="1px"
         borderColor="app.border"
         borderRadius="2xl"
-        p={{ base: "6", md: "8" }}
+        p={{ base: "app.cardInsetCompact", md: "app.sectionGap" }}
       >
-        <HStack gap="4" mb="7">
+        <HStack gap="app.itemGap" mb="app.contentGap">
           <Avatar.Root colorPalette="purple" size="lg">
             <Avatar.Fallback name={name || profile.email} />
           </Avatar.Root>
-          <Stack gap="1" minW="0">
+          <Stack gap="app.compactGap" minW="0">
             <Heading as="h2" size="lg">
               {name || <Trans>Your profile</Trans>}
             </Heading>
@@ -69,7 +69,7 @@ export function AccountView() {
             </Text>
           </Stack>
         </HStack>
-        <DataList.Root orientation="horizontal" gap="5">
+        <DataList.Root orientation="horizontal" gap="app.controlGap">
           <DataList.Item flexDirection={{ base: "column", sm: "row" }} alignItems="flex-start">
             <DataList.ItemLabel>
               <Trans>First name</Trans>

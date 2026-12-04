@@ -3,8 +3,8 @@ import { Trans } from "@lingui/react/macro";
 
 export function RoutePending() {
   return (
-    <Center minH="100dvh" p="6" role="status">
-      <Stack align="center" gap="4">
+    <Center minH="100dvh" p="app.cardInsetCompact" role="status">
+      <Stack align="center" gap="app.itemGap">
         <Spinner color="app.accent" size="lg" />
         <Text color="app.muted">
           <Trans>Opening your workspace…</Trans>

@@ -82,6 +82,11 @@ operation and the existing GraphQL query helper. An authentication rejection
 invalidates routing to recheck the session; a connection failure keeps the retry
 path available.
 
+Login controls become interactive after TanStack Router reports hydration.
+The form declares a POST fallback to the login endpoint so credentials cannot
+be submitted in a query string before JavaScript is ready. A failed submission
+clears the password and visibility state while retaining the email address.
+
 The initial sign-in help uses a browser-local boolean recording successful
 authentication. The authenticated layout sets it; the login view reads it after
 mount and reacts to storage changes from other tabs. This preference survives

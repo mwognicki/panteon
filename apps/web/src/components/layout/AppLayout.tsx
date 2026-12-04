@@ -22,11 +22,11 @@ export function AppLayout() {
   return (
     <Box minH="100dvh">
       <Box as="header" bg="app.surface" borderBottomWidth="1px" borderColor="app.border">
-        <Container maxW="6xl" py="5">
-          <Flex align="center" justify="space-between" gap="4" wrap="wrap">
+        <Container maxW="6xl" py="app.controlGap">
+          <Flex align="center" justify="space-between" gap="app.itemGap" wrap="wrap">
             <Brand />
-            <HStack gap={{ base: "2", md: "5" }}>
-              <Link asChild color="app.accent" fontWeight="medium" fontSize="sm">
+            <HStack gap={{ base: "app.headingGap", md: "app.controlGap" }}>
+              <Link asChild variant="plain" color="app.accent" fontWeight="medium" fontSize="sm">
                 <RouterLink to="/account">
                   <LuUserRound />
                   <Trans>Account</Trans>
@@ -46,9 +46,9 @@ export function AppLayout() {
           </Flex>
         </Container>
       </Box>
-      <Container as="main" maxW="4xl" py={{ base: "9", md: "14" }}>
+      <Container as="main" maxW="4xl" py={{ base: "app.pageContent", md: "app.pageContentWide" }}>
         {logout.isError && (
-          <Alert.Root status="error" mb="6" borderRadius="lg">
+          <Alert.Root status="error" mb="app.cardInsetCompact" borderRadius="lg">
             <Alert.Indicator />
             <Alert.Content>
               <Trans>We couldn’t sign you out. Please try again.</Trans>
@@ -57,7 +57,13 @@ export function AppLayout() {
         )}
         <Outlet />
       </Container>
-      <Text as="footer" color="app.muted" fontSize="sm" textAlign="center" py="6">
+      <Text
+        as="footer"
+        color="app.muted"
+        fontSize="sm"
+        textAlign="center"
+        py="app.cardInsetCompact"
+      >
         Panteon
       </Text>
     </Box>

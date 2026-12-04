@@ -1,31 +1,56 @@
-import { Alert, Button, Field, IconButton, Input, InputGroup, Stack } from "@chakra-ui/react";
+import {
+  Alert,
+  Button,
+  Field,
+  HStack,
+  Icon,
+  IconButton,
+  Input,
+  InputGroup,
+  Link,
+  Stack,
+} from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { ILoginFormProps } from "@panteon/web/types/auth";
-import type { FormEvent } from "react";
+import { useHydrated } from "@tanstack/react-router";
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import { LuArrowRight, LuEye, LuEyeOff, LuLockKeyhole, LuMail } from "react-icons/lu";
 
 export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormProps>) {
   const { t } = useLingui();
+  const isHydrated = useHydrated();
   const [showPassword, setShowPassword] = useState(false);
+  const [password, setPassword] = useState("");
+  const hasPassword = password.length > 0;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isPending) return;
     const data = new FormData(event.currentTarget);
-    await onSubmit({
-      email: String(data.get("email") ?? ""),
-      password: String(data.get("password") ?? ""),
-    });
+    try {
+      await onSubmit({
+        email: String(data.get("email") ?? ""),
+        password: String(data.get("password") ?? ""),
+      });
+    } catch {
+      setPassword("");
+      setShowPassword(false);
+    }
   }
 
   function togglePassword() {
     setShowPassword((value) => !value);
   }
 
+  function updatePassword(event: ChangeEvent<HTMLInputElement>) {
+    setPassword(event.target.value);
+    if (!event.target.value) setShowPassword(false);
+  }
+
   return (
-    <form onSubmit={submit}>
-      <Stack gap="5">
+    <form method="post" action="/api/auth/login" onSubmit={submit}>
+      <Stack gap="app.controlGap">
         <Field.Root required>
           <Field.Label>
             <Trans>Email address</Trans>
@@ -37,42 +62,47 @@ export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormPro
               autoComplete="username"
               placeholder={t`you@example.com`}
               required
-              disabled={isPending}
+              disabled={!isHydrated || isPending}
               size="lg"
-              bg="app.surface"
-              borderRadius="lg"
             />
           </InputGroup>
         </Field.Root>
         <Field.Root required>
-          <Field.Label>
-            <Trans>Password</Trans>
-          </Field.Label>
+          <HStack width="full" justify="space-between" gap="app.inlineGap">
+            <Field.Label>
+              <Trans>Password</Trans>
+            </Field.Label>
+            <Link as="button" type="button" fontSize="xs" fontWeight="normal">
+              <Trans>Reset password</Trans>
+            </Link>
+          </HStack>
           <InputGroup
             startElement={<LuLockKeyhole />}
             endElement={
-              <IconButton
-                type="button"
-                variant="ghost"
-                size="xs"
-                disabled={isPending}
-                aria-label={showPassword ? t`Hide password` : t`Show password`}
-                aria-pressed={showPassword}
-                onClick={togglePassword}
-              >
-                {showPassword ? <LuEyeOff /> : <LuEye />}
-              </IconButton>
+              hasPassword && (
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  size="xs"
+                  disabled={isPending}
+                  aria-label={showPassword ? t`Hide password` : t`Show password`}
+                  aria-pressed={showPassword}
+                  onClick={togglePassword}
+                >
+                  {showPassword ? <LuEyeOff /> : <LuEye />}
+                </IconButton>
+              )
             }
           >
             <Input
               name="password"
+              value={password}
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
+              onChange={updatePassword}
               required
-              disabled={isPending}
+              disabled={!isHydrated || isPending}
               size="lg"
-              bg="app.surface"
-              borderRadius="lg"
             />
           </InputGroup>
         </Field.Root>
@@ -86,13 +116,18 @@ export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormPro
           type="submit"
           size="lg"
           colorPalette="purple"
+          bgGradient="to-b"
+          gradientFrom="app.accentHighlight"
+          gradientTo="app.accent"
+          _hover={{ gradientFrom: "app.accent", gradientTo: "app.accentDeep" }}
           borderRadius="lg"
-          mt="1"
+          mt="app.compactGap"
+          disabled={!isHydrated || isPending}
           loading={isPending}
           loadingText={t`Signing in…`}
         >
           <Trans>Sign in</Trans>
-          <LuArrowRight />
+          <Icon as={LuArrowRight} boxSize="3.5" />
         </Button>
       </Stack>
     </form>
