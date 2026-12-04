@@ -28,6 +28,9 @@ export function SidebarUserMenu({
             justifyContent={isCollapsed ? "center" : "flex-start"}
             gap="app.inlineGap"
             fontWeight="normal"
+            color="app.sidebar.ink"
+            _hover={{ bg: "app.sidebar.hover" }}
+            _open={{ bg: "app.sidebar.selected" }}
             aria-label={t`Open user menu`}
             title={isCollapsed ? identification : undefined}
             disabled={isSigningOut}
@@ -42,7 +45,7 @@ export function SidebarUserMenu({
                     {identification}
                   </Text>
                   {name && user?.email && (
-                    <Text truncate maxW="full" fontSize="xs" color="app.muted">
+                    <Text truncate maxW="full" fontSize="xs" color="app.sidebar.muted">
                       {user.email}
                     </Text>
                   )}
@@ -53,12 +56,19 @@ export function SidebarUserMenu({
           </Button>
         </Menu.Trigger>
         <Menu.Positioner>
-          <Menu.Content bg="app.surface" borderColor="app.border" borderRadius="xl" minW="48">
+          <Menu.Content
+            bg="app.surface"
+            color="app.sidebar.ink"
+            borderColor="app.border"
+            borderRadius="xl"
+            minW="48"
+          >
             <Menu.Item
               value="sign-out"
               onSelect={onSignOut}
               disabled={isSigningOut}
               fontWeight="normal"
+              _highlighted={{ bg: "app.sidebar.selected", color: "app.sidebar.ink" }}
             >
               <LuLogOut />
               <Menu.ItemText>

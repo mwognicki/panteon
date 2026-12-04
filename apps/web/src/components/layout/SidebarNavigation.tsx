@@ -21,9 +21,9 @@ export function SidebarNavigation({
         variant="ghost"
         justifyContent={isCollapsed ? "center" : "flex-start"}
         fontWeight="normal"
-        bg="app.tint"
-        color="app.accent"
-        _hover={{ bg: "app.tint", color: "app.accentDeep" }}
+        bg="app.sidebar.selected"
+        color="app.sidebar.ink"
+        _hover={{ bg: "app.sidebar.selected", color: "app.sidebar.ink" }}
         aria-label={t`Account`}
         title={isCollapsed ? t`Account` : undefined}
       >

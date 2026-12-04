@@ -17,7 +17,7 @@ msgstr "Account"
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
 
-#: src/components/layout/AppSidebar.tsx:91
+#: src/components/layout/AppSidebar.tsx:113
 msgid "Close sidebar"
 msgstr "Close sidebar"
 
@@ -70,7 +70,7 @@ msgstr "Hide password"
 msgid "Last name"
 msgstr "Last name"
 
-#: src/components/layout/AppSidebar.tsx:75
+#: src/components/layout/AppSidebar.tsx:79
 #: src/components/layout/SidebarNavigation.tsx:18
 msgid "Main navigation"
 msgstr "Main navigation"
@@ -84,12 +84,12 @@ msgstr "Not set"
 msgid "Oops! The workspace is gone."
 msgstr "Oops! The workspace is gone."
 
-#: src/components/layout/AppSidebar.tsx:79
-#: src/components/layout/AppSidebar.tsx:79
+#: src/components/layout/AppSidebar.tsx:88
+#: src/components/layout/AppSidebar.tsx:89
 msgid "Open sidebar"
 msgstr "Open sidebar"
 
-#: src/components/layout/SidebarUserMenu.tsx:31
+#: src/components/layout/SidebarUserMenu.tsx:34
 msgid "Open user menu"
 msgstr "Open user menu"
 
@@ -121,7 +121,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/SidebarUserMenu.tsx:65
+#: src/components/layout/SidebarUserMenu.tsx:75
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -129,7 +129,7 @@ msgstr "Sign out"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/SidebarUserMenu.tsx:65
+#: src/components/layout/SidebarUserMenu.tsx:75
 msgid "Signing out…"
 msgstr "Signing out…"
 

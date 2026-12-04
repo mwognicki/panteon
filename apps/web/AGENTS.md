@@ -110,6 +110,7 @@ Shared spacing roles use `app.*` spacing tokens; login and error headings reuse
 Reuse these tokens and recipes rather than repeating their values in views.
 Use only `normal`, `bold`, and `extrabold` font weights. The theme maps inherited
 component weights into this palette.
+Keep sidebar styling neutral; only its logo and user avatar use color.
 
 ## Entry Points
 

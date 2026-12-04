@@ -37,6 +37,8 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
         flexShrink="0"
         overflowY="auto"
         bg="app.surface"
+        color="app.sidebar.ink"
+        colorPalette="gray"
         borderRightWidth="1px"
         borderColor="app.border"
       >
@@ -49,6 +51,8 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
             {!isCollapsed && <Brand />}
             <IconButton
               variant="plain"
+              color="app.sidebar.muted"
+              _hover={{ color: "app.sidebar.ink" }}
               size="sm"
               boxSize={isCollapsed ? "11" : undefined}
               p={isCollapsed ? "0" : undefined}
@@ -76,7 +80,14 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
       >
         <Box hideFrom="md" px="app.pageGutter" pt="app.controlGap">
           <Drawer.Trigger asChild>
-            <IconButton variant="plain" aria-label={t`Open sidebar`} title={t`Open sidebar`}>
+            <IconButton
+              variant="plain"
+              colorPalette="gray"
+              color="app.sidebar.muted"
+              _hover={{ color: "app.sidebar.ink" }}
+              aria-label={t`Open sidebar`}
+              title={t`Open sidebar`}
+            >
               <LuPanelLeftOpen />
             </IconButton>
           </Drawer.Trigger>
@@ -84,11 +95,23 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
         <Portal>
           <Drawer.Backdrop />
           <Drawer.Positioner>
-            <Drawer.Content bg="app.surface" w="app.sidebar" maxW="90vw">
+            <Drawer.Content
+              bg="app.surface"
+              color="app.sidebar.ink"
+              colorPalette="gray"
+              w="app.sidebar"
+              maxW="90vw"
+            >
               <Drawer.Header justifyContent="space-between" px="app.inlineGap" py="app.controlGap">
                 <Brand />
                 <Drawer.CloseTrigger asChild position="static">
-                  <IconButton variant="plain" size="sm" aria-label={t`Close sidebar`}>
+                  <IconButton
+                    variant="plain"
+                    color="app.sidebar.muted"
+                    _hover={{ color: "app.sidebar.ink" }}
+                    size="sm"
+                    aria-label={t`Close sidebar`}
+                  >
                     <LuX />
                   </IconButton>
                 </Drawer.CloseTrigger>

@@ -54,6 +54,12 @@ export const system = createSystem(
             accentHighlight: { value: "#70558a" },
             accentDeep: { value: "#53376f" },
             tint: { value: "#f2ecfa" },
+            sidebar: {
+              ink: { value: "{colors.gray.800}" },
+              muted: { value: "{colors.gray.600}" },
+              selected: { value: "{colors.gray.100}" },
+              hover: { value: "{colors.gray.50}" },
+            },
           },
           purple: {
             solid: { value: "{colors.app.accent}" },
