@@ -17,7 +17,8 @@ export class UserObjectResolver {
 
   @Query(() => UserObject)
   async me(): Promise<UserObject> {
-    return this.queryBus.execute(new GetMe());
+    const user: UserEntity = await this.queryBus.execute(new GetMe());
+    return this.mapToUserObject(user);
   }
 
   @ResolveField(() => UserLanguageObject, { nullable: false })
@@ -25,8 +26,7 @@ export class UserObjectResolver {
     return this.usersService.resolveLanguage(user.language);
   }
 
-  @ResolveField(() => String, { nullable: true })
-  signalAppIdentifier(@Parent() user: UserEntity): string | undefined {
-    return user.signalApp?.identifier;
+  private mapToUserObject(user: UserEntity): UserObject {
+    return { ...user, signalAppIdentifier: user.signalApp?.identifier };
   }
 }

@@ -3,7 +3,7 @@ import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
-import { UserSignalAppEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal-app.embeddable";
+import type { UserSignalAppEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal-app.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
@@ -152,7 +152,7 @@ export class UsersService {
   updateSignalAppIdentifier(user: UserEntity, identifier?: string | null) {
     this.usersRepository.assign(user, {
       signalApp: nullOr(
-        typeof identifier === "string" ? new UserSignalAppEmbeddable(identifier) : identifier,
+        typeof identifier === "string" ? this.prepareSignalAppIdentifier(identifier) : identifier,
         user.signalApp,
       ),
     });
@@ -173,6 +173,23 @@ export class UsersService {
     this.usersRepository.assign(user, {
       email: newEmail,
     });
+  }
+
+  private prepareSignalAppIdentifier(identifier: string): UserSignalAppEmbeddable {
+    const trimmed = identifier.trim();
+    const linkPrefix = trimmed.match(/^[a-z][a-z\d+.-]*:\/\/[^/?#]+/i)?.[0];
+    const normalized = linkPrefix
+      ? linkPrefix.toLowerCase() + trimmed.slice(linkPrefix.length)
+      : trimmed.toLowerCase();
+
+    return { identifier: this.validateSignalAppIdentifier(normalized) };
+  }
+
+  private validateSignalAppIdentifier(identifier: string): string {
+    this.logger.warn(
+      "SignalApp identifier validation is deferred until the SignalApp module is implemented.",
+    );
+    return identifier;
   }
 
   private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {

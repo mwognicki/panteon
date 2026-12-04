@@ -23,4 +23,7 @@ export class UserObject extends EntityInterface {
 
   @Field({ nullable: true })
   timezone?: string;
+
+  @Field({ nullable: true })
+  signalAppIdentifier?: string;
 }
