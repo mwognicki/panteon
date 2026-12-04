@@ -51,11 +51,15 @@ msgstr "Collapse sidebar"
 msgid "Collapse sidebar overlay"
 msgstr "Collapse sidebar overlay"
 
+#: src/components/shared/ToastProvider.tsx:29
+msgid "Dismiss notification"
+msgstr "Dismiss notification"
+
 #: src/components/layout/GuestLayout.tsx:15
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:85
+#: src/components/account/AccountView.tsx:84
 #: src/components/account/EmailForm.tsx:60
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
@@ -82,7 +86,7 @@ msgstr "Find your sign-in details"
 msgid "Finish signing out"
 msgstr "Finish signing out"
 
-#: src/components/account/ProfileForm.tsx:67
+#: src/components/account/ProfileForm.tsx:66
 msgid "First name"
 msgstr "First name"
 
@@ -94,7 +98,7 @@ msgstr "GitHub repository"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: src/components/account/ProfileForm.tsx:86
+#: src/components/account/ProfileForm.tsx:85
 msgid "Last name"
 msgstr "Last name"
 
@@ -130,7 +134,7 @@ msgstr "Retry"
 msgid "Save"
 msgstr "Save"
 
-#: src/components/account/ProfileForm.tsx:111
+#: src/components/account/ProfileForm.tsx:110
 msgid "Save changes"
 msgstr "Save changes"
 
@@ -174,13 +178,13 @@ msgstr "The email or password is incorrect."
 msgid "Try again"
 msgstr "Try again"
 
-#: src/components/account/ProfileForm.tsx:73
-#: src/components/account/ProfileForm.tsx:92
+#: src/components/account/ProfileForm.tsx:72
+#: src/components/account/ProfileForm.tsx:91
 msgid "Use at least 3 characters or leave this blank."
 msgstr "Use at least 3 characters or leave this blank."
 
-#: src/components/account/ProfileForm.tsx:75
-#: src/components/account/ProfileForm.tsx:94
+#: src/components/account/ProfileForm.tsx:74
+#: src/components/account/ProfileForm.tsx:93
 msgid "Use no more than 128 characters."
 msgstr "Use no more than 128 characters."
 
@@ -188,11 +192,11 @@ msgstr "Use no more than 128 characters."
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 msgstr "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 
-#: src/components/account/AccountView.tsx:97
+#: src/components/account/AccountView.tsx:96
 msgid "We couldn’t change your email address. Please try again."
 msgstr "We couldn’t change your email address. Please try again."
 
-#: src/components/account/AccountView.tsx:101
+#: src/components/account/AccountView.tsx:100
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "We couldn’t finish signing out. Please try again."
 
@@ -200,7 +204,7 @@ msgstr "We couldn’t finish signing out. Please try again."
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
-#: src/components/account/AccountView.tsx:78
+#: src/components/account/AccountView.tsx:77
 msgid "We couldn’t save your profile. Please try again."
 msgstr "We couldn’t save your profile. Please try again."
 
@@ -230,6 +234,7 @@ msgid "Your account"
 msgstr "Your account"
 
 #: src/components/account/EmailForm.tsx:96
+#: src/hooks/use-account.ts:56
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."
 
@@ -237,9 +242,9 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/components/account/ProfileForm.tsx:127
-msgid "Your profile has been saved."
-msgstr "Your profile has been saved."
+#: src/hooks/use-account.ts:39
+msgid "Your profile has been updated."
+msgstr "Your profile has been updated."
 
 #: src/components/layout/GuestLayout.tsx:100
 msgid "Your space to work with AI."

@@ -37,7 +37,6 @@ function renderForm(props: Partial<IProfileFormProps> = {}) {
             onSubmit={onSubmit}
             isPending={false}
             isDisabled={false}
-            isSuccess={false}
             {...props}
             {...overrides}
           />

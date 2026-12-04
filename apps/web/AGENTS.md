@@ -120,6 +120,10 @@ store. Narrow screens retain a collapsed rail; expansion overlays the content
 without changing its width. Route navigation and resolution collapse the narrow
 sidebar, while opening the user menu preserves its state.
 
+`ToastProvider` owns a Chakra toaster per rendered app tree above route content,
+so notifications survive navigation. Use `useToaster` for closable success
+notifications at the bottom right; the shared duration is five seconds.
+
 ## Entry Points
 
 | File | Purpose |

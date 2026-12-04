@@ -26,7 +26,6 @@ export interface IProfileFormProps {
   onSubmit: (input: TUpdateUserInput) => Promise<void>;
   isPending: boolean;
   isDisabled: boolean;
-  isSuccess: boolean;
   error?: string;
 }
 

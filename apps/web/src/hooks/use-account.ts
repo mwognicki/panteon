@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   MeDocument,
   UpdateUserDocument,
@@ -5,12 +6,15 @@ import {
 } from "@panteon/web/generated/graphql";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
+import { useToaster } from "@panteon/web/hooks/use-toaster";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 
 export function useAccountMutations() {
+  const { t } = useLingui();
+  const toaster = useToaster();
   const queryClient = useQueryClient();
   const router = useRouter();
   const signOut = useLogout();
@@ -30,6 +34,11 @@ export function useAccountMutations() {
       onError,
       onSuccess: async ({ updateUser }) => {
         if (!updateUser) throw new GraphqlError("Profile update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your profile has been updated.`,
+          closable: true,
+        });
         await queryClient.invalidateQueries({
           queryKey: graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
         });
@@ -42,6 +51,11 @@ export function useAccountMutations() {
       onError,
       onSuccess: ({ updateUserEmail }) => {
         if (!updateUserEmail) throw new GraphqlError("Email update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your email address has been saved. Sign in again with the new address.`,
+          closable: true,
+        });
         // Logout has its own lifecycle: a cleanup failure must not retry a saved email.
         signOut.mutate();
       },

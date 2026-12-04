@@ -12,7 +12,6 @@ export function ProfileForm({
   onSubmit,
   isPending,
   isDisabled,
-  isSuccess,
   error,
 }: Readonly<IProfileFormProps>) {
   const { t } = useLingui();
@@ -118,14 +117,6 @@ export function ProfileForm({
           <Alert.Root status="error" borderRadius="lg" role="alert">
             <Alert.Indicator />
             <Alert.Content>{error}</Alert.Content>
-          </Alert.Root>
-        )}
-        {isSuccess && !hasEdits && (
-          <Alert.Root status="success" borderRadius="lg" role="status">
-            <Alert.Indicator />
-            <Alert.Content>
-              <Trans>Your profile has been saved.</Trans>
-            </Alert.Content>
           </Alert.Root>
         )}
       </Stack>

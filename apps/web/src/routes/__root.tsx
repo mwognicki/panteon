@@ -3,6 +3,7 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { RouteFailure } from "@panteon/web/components/shared/RouteFailure";
 import { RoutePending } from "@panteon/web/components/shared/RoutePending";
+import { ToastProvider } from "@panteon/web/components/shared/ToastProvider";
 import { loadAuthentication } from "@panteon/web/lib/load-authentication";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
@@ -56,7 +57,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <body>
         <I18nProvider i18n={i18n}>
           <ChakraProvider value={system}>
-            <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+            <ToastProvider>
+              <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+            </ToastProvider>
           </ChakraProvider>
         </I18nProvider>
         <Scripts />

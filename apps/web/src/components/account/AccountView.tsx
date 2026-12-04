@@ -72,7 +72,6 @@ export function AccountView() {
             onSubmit={saveProfile}
             isPending={updateProfile.isPending}
             isDisabled={updateEmail.isPending || updateEmail.isSuccess || signOut.isPending}
-            isSuccess={updateProfile.isSuccess}
             error={
               updateProfile.isError
                 ? t`We couldn’t save your profile. Please try again.`

@@ -1,5 +1,9 @@
+import type { ToastOptions } from "@chakra-ui/react";
+import { setupI18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { MeDocument } from "@panteon/web/generated/graphql";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
+import { messages } from "@panteon/web/locales/en/messages.po";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -7,11 +11,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { useAccountMutations } from "./use-account";
 
-const { navigate, invalidate } = vi.hoisted(() => ({
+const { navigate, invalidate, createToast } = vi.hoisted(() => ({
   navigate: vi.fn().mockResolvedValue(undefined),
   invalidate: vi.fn().mockResolvedValue(undefined),
+  createToast: vi.fn<(options: ToastOptions) => string>().mockReturnValue("success"),
 }));
 vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ navigate, invalidate }) }));
+vi.mock("@panteon/web/hooks/use-toaster", () => ({ useToaster: () => ({ create: createToast }) }));
 
 afterEach(() => {
   cleanup();
@@ -21,8 +27,13 @@ afterEach(() => {
 
 function renderMutations() {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+  const i18n = setupI18n({ locale: "en", messages: { en: messages } });
   function wrapper({ children }: Readonly<{ children: ReactNode }>) {
-    return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+    return (
+      <I18nProvider i18n={i18n}>
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      </I18nProvider>
+    );
   }
   return { ...renderHook(useAccountMutations, { wrapper }), client };
 }
@@ -43,6 +54,11 @@ describe("useAccountMutations", () => {
     });
     expect(client.getQueryState(key)?.isInvalidated).toBe(true);
     expect(client.getQueryState(["unrelated"])?.isInvalidated).toBe(false);
+    expect(createToast).toHaveBeenCalledWith({
+      type: "success",
+      title: "Your profile has been updated.",
+      closable: true,
+    });
   });
 
   it("keeps email success separate from failed logout and clears caches after a cleanup retry", async () => {
@@ -72,5 +88,17 @@ describe("useAccountMutations", () => {
     ]);
     expect(client.getQueryData(["private-data"])).toBeUndefined();
     expect(navigate).toHaveBeenCalledWith({ to: "/login", replace: true });
+    expect(createToast).toHaveBeenCalledOnce();
+  });
+
+  it("does not announce success when the profile update fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
+    const { result } = renderMutations();
+    await act(async () => {
+      await expect(
+        result.current.profile.mutateAsync({ input: { firstname: "Grace" } }),
+      ).rejects.toThrow();
+    });
+    expect(createToast).not.toHaveBeenCalled();
   });
 });
