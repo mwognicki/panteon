@@ -56,6 +56,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/main.ts` | HTTP bootstrap with configured CORS and port binding |
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
+| `src/app/languages/` | Supported translation-language catalog and language-code ordering, independent of user locale preferences |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
