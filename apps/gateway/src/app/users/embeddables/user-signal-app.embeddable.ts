@@ -2,8 +2,8 @@ import { Embeddable, Property } from "@mikro-orm/decorators/legacy";
 import { Logger } from "@nestjs/common";
 
 @Embeddable()
-export class UserSignalEmbeddable {
-  private static readonly logger = new Logger(UserSignalEmbeddable.name);
+export class UserSignalAppEmbeddable {
+  private static readonly logger = new Logger(UserSignalAppEmbeddable.name);
 
   @Property({ type: "text" })
   identifier: string;
@@ -22,8 +22,8 @@ export class UserSignalEmbeddable {
   }
 
   private validateIdentifier(identifier: string): string {
-    UserSignalEmbeddable.logger.warn(
-      "Signal identifier validation is deferred until the Signal module is implemented.",
+    UserSignalAppEmbeddable.logger.warn(
+      "SignalApp identifier validation is deferred until the SignalApp module is implemented.",
     );
     return identifier;
   }

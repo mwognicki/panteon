@@ -3,7 +3,7 @@ import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
-import { UserSignalEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal.embeddable";
+import { UserSignalAppEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal-app.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
@@ -148,9 +148,10 @@ export class UsersService {
     this.usersRepository.assign(user, { timezone }, { ignoreUndefined: true });
   }
 
-  updateSignalIdentifier(user: UserEntity, identifier?: string | null) {
-    const signal = typeof identifier === "string" ? new UserSignalEmbeddable(identifier) : identifier;
-    this.usersRepository.assign(user, { signal }, { ignoreUndefined: true });
+  updateSignalAppIdentifier(user: UserEntity, identifier?: string | null) {
+    const signalApp =
+      typeof identifier === "string" ? new UserSignalAppEmbeddable(identifier) : identifier;
+    this.usersRepository.assign(user, { signalApp }, { ignoreUndefined: true });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
