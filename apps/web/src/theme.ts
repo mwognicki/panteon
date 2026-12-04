@@ -15,7 +15,7 @@ export const system = createSystem(
             borderWidth: "1px",
             borderColor: "app.border",
             borderRadius: "2xl",
-            p: { base: "app.itemGap", md: "app.controlGap" },
+            p: { base: "app.contentCardInsetCompact", md: "app.contentCardInset" },
           },
         },
         accountSave: {
@@ -143,6 +143,8 @@ export const system = createSystem(
             compactGap: { value: "{spacing.1}" },
             sectionGap: { value: "{spacing.8}" },
             cardGap: { value: "calc({spacing.app.sectionGap} * 2 / 3)" },
+            contentCardInsetCompact: { value: "20px" },
+            contentCardInset: { value: "26px" },
             cardInset: { value: "{spacing.9}" },
             cardInsetCompact: { value: "{spacing.6}" },
             cardTopInset: { value: "{spacing.11}" },
