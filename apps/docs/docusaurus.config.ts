@@ -6,8 +6,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Panteon Docs',
-  tagline: 'Documentation for Panteon AI platform',
-  favicon: 'img/favicon.ico',
+  tagline: 'A personal agentic AI application',
+  favicon: 'img/favicon.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -48,21 +48,7 @@ const config: Config = {
           editUrl:
             'https://github.com/mwognicki/panteon/edit/main/apps/docs/',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/mwognicki/panteon/edit/main/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -71,17 +57,11 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Panteon Docs',
-      logo: {
-        alt: 'Panteon Logo',
-        src: 'img/logo.svg',
-      },
+      title: 'Panteon',
       items: [
         {
           type: 'docSidebar',
@@ -89,10 +69,10 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
         {
           href: 'https://github.com/mwognicki/panteon',
-          label: 'GitHub',
+          className: 'navbar-github-link',
+          'aria-label': 'Panteon on GitHub',
           position: 'right',
         },
       ],
@@ -104,35 +84,18 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
+              label: 'Introduction',
               to: '/docs/intro',
             },
-          ],
-        },
-        {
-          title: 'Community',
-          items: [
             {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
+              label: 'Deployment',
+              to: '/docs/deployment/',
             },
           ],
         },
         {
-          title: 'More',
+          title: 'Project',
           items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
             {
               label: 'GitHub',
               href: 'https://github.com/mwognicki/panteon',
@@ -140,7 +103,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Panteon. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Panteon.`,
     },
     prism: {
       theme: prismThemes.github,
