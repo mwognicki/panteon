@@ -52,6 +52,7 @@ type Mutation {
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
   updateUserLanguage(updateUserLanguageInput: UpdateUserLanguageInput!): Boolean!
   updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
+  updateUserTimezone(updateUserTimezoneInput: UpdateUserTimezoneInput!): Boolean!
 }
 
 type Query {
@@ -86,6 +87,10 @@ input UpdateUserPasswordInput {
   newPasswordConfirmation: String!
 }
 
+input UpdateUserTimezoneInput {
+  timezone: String!
+}
+
 type User implements EntityInterface {
   createdAt: DateTime!
   email: String!
@@ -94,6 +99,7 @@ type User implements EntityInterface {
   isPrimary: Boolean!
   language: UserLanguage!
   lastname: String
+  timezone: String
   updatedAt: DateTime!
 }
 

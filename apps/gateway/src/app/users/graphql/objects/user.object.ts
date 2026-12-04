@@ -20,4 +20,7 @@ export class UserObject extends EntityInterface {
     nullable: true,
   })
   lastname?: string;
+
+  @Field({ nullable: true })
+  timezone?: string;
 }
