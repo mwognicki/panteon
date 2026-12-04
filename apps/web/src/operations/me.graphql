@@ -7,5 +7,6 @@ query Me {
     isPrimary
     firstname
     lastname
+    timezone
   }
 }

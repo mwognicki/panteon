@@ -143,6 +143,10 @@ export class UsersService {
     this.usersRepository.assign(user, { language }, { ignoreUndefined: true });
   }
 
+  updateTimezone(user: UserEntity, timezone?: string | null) {
+    this.usersRepository.assign(user, { timezone }, { ignoreUndefined: true });
+  }
+
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
     const isMatch = await StringUtils.verify(oldPassword, user.password);
     if (!isMatch) {

@@ -17,19 +17,21 @@ import * as types from './graphql';
 type TDocuments = {
     "query Health {\n  health {\n    status\n  }\n}": typeof types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": typeof types.LoginWithPasswordDocument,
-    "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n  }\n}": typeof types.MeDocument,
+    "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n    timezone\n  }\n}": typeof types.MeDocument,
     "mutation RefreshAccessToken($input: RefreshAccessTokenInput!) {\n  refreshAccessToken(refreshAccessTokenInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": typeof types.RefreshAccessTokenDocument,
     "mutation UpdateUserEmail($input: UpdateUserEmailInput!) {\n  updateUserEmail(updateUserEmailInput: $input)\n}": typeof types.UpdateUserEmailDocument,
     "mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {\n  updateUserPassword(updateUserPasswordInput: $input)\n}": typeof types.UpdateUserPasswordDocument,
+    "mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {\n  updateUserTimezone(updateUserTimezoneInput: $input)\n}": typeof types.UpdateUserTimezoneDocument,
     "mutation UpdateUser($input: UpdateUserInput!) {\n  updateUser(updateUserInput: $input)\n}": typeof types.UpdateUserDocument,
 };
 const documents: TDocuments = {
     "query Health {\n  health {\n    status\n  }\n}": types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": types.LoginWithPasswordDocument,
-    "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n  }\n}": types.MeDocument,
+    "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n    timezone\n  }\n}": types.MeDocument,
     "mutation RefreshAccessToken($input: RefreshAccessTokenInput!) {\n  refreshAccessToken(refreshAccessTokenInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": types.RefreshAccessTokenDocument,
     "mutation UpdateUserEmail($input: UpdateUserEmailInput!) {\n  updateUserEmail(updateUserEmailInput: $input)\n}": types.UpdateUserEmailDocument,
     "mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {\n  updateUserPassword(updateUserPasswordInput: $input)\n}": types.UpdateUserPasswordDocument,
+    "mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {\n  updateUserTimezone(updateUserTimezoneInput: $input)\n}": types.UpdateUserTimezoneDocument,
     "mutation UpdateUser($input: UpdateUserInput!) {\n  updateUser(updateUserInput: $input)\n}": types.UpdateUserDocument,
 };
 
@@ -44,7 +46,7 @@ export function graphql(source: "mutation LoginWithPassword($input: LoginWithPas
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n  }\n}"): typeof import('./graphql').MeDocument;
+export function graphql(source: "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n    timezone\n  }\n}"): typeof import('./graphql').MeDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -57,6 +59,10 @@ export function graphql(source: "mutation UpdateUserEmail($input: UpdateUserEmai
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {\n  updateUserPassword(updateUserPasswordInput: $input)\n}"): typeof import('./graphql').UpdateUserPasswordDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {\n  updateUserTimezone(updateUserTimezoneInput: $input)\n}"): typeof import('./graphql').UpdateUserTimezoneDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
