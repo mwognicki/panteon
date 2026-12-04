@@ -41,7 +41,7 @@ describe("AppSidebar", () => {
       let dialog = await screen.findByRole("alertdialog");
       expect(onSignOut).not.toHaveBeenCalled();
 
-      fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+      fireEvent.click(within(dialog).getByRole("button", { name: /^Cancel/ }));
       expect(onSignOut).not.toHaveBeenCalled();
 
       fireEvent.click(await screen.findByRole("button", { name: trigger }));

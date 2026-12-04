@@ -7,15 +7,19 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/components/shared/CountdownButton.tsx:52
+msgid "({secondsRemaining})"
+msgstr "({secondsRemaining})"
+
 #: src/components/layout/sidebar/SidebarNavigation.tsx:22
 msgid "Account"
 msgstr "Account"
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:44
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:45
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:49
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:57
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -126,12 +130,12 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:52
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:61
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:73
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:39
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:40
 msgid "Sign out?"
 msgstr "Sign out?"
 

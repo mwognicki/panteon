@@ -1,5 +1,6 @@
 import { Button, Dialog, Portal } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
+import { CountdownButton } from "@panteon/web/components/shared/CountdownButton";
 import type { ISidebarSignOutDialogProps } from "@panteon/web/types/sidebar";
 import { useRef } from "react";
 
@@ -45,10 +46,18 @@ export function SidebarSignOutDialog({
               </Dialog.Description>
             </Dialog.Body>
             <Dialog.Footer p="app.cardInsetCompact" gap="app.inlineGap">
-              <Button ref={cancelRef} type="button" variant="outline" onClick={onCancel}>
-                <Trans>Cancel</Trans>
-              </Button>
-              <Button type="button" colorPalette="purple" onClick={onConfirm}>
+              {isOpen && (
+                <CountdownButton
+                  ref={cancelRef}
+                  seconds={5}
+                  colorPalette="purple"
+                  onClick={onCancel}
+                  onTimeout={onCancel}
+                >
+                  <Trans>Cancel</Trans>
+                </CountdownButton>
+              )}
+              <Button type="button" variant="outline" onClick={onConfirm}>
                 <Trans>Sign out</Trans>
               </Button>
             </Dialog.Footer>

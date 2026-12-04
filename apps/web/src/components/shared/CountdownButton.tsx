@@ -1,0 +1,56 @@
+import { Button } from "@chakra-ui/react";
+import { Trans } from "@lingui/react/macro";
+import type { ICountdownButtonProps } from "@panteon/web/types/countdown-button";
+import type { MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+
+export function CountdownButton({
+  seconds = 5,
+  onTimeout,
+  onClick,
+  children,
+  ...props
+}: Readonly<ICountdownButtonProps>) {
+  const [secondsRemaining, setSecondsRemaining] = useState(seconds);
+  const timeoutCallback = useRef(onTimeout);
+  const stopCountdown = useRef<() => void>(() => undefined);
+
+  useEffect(() => {
+    timeoutCallback.current = onTimeout;
+  }, [onTimeout]);
+
+  useEffect(() => {
+    setSecondsRemaining(seconds);
+    const deadline = Date.now() + seconds * 1000;
+    const interval = setInterval(() => {
+      setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    }, 1000);
+    const timeout = setTimeout(() => {
+      clearInterval(interval);
+      setSecondsRemaining(0);
+      timeoutCallback.current();
+    }, seconds * 1000);
+
+    function stop() {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    }
+
+    stopCountdown.current = stop;
+    return stop;
+  }, [seconds]);
+
+  function click(event: MouseEvent<HTMLButtonElement>) {
+    stopCountdown.current();
+    onClick?.(event);
+  }
+
+  return (
+    <Button type="button" {...props} onClick={click}>
+      {children}
+      <span>
+        <Trans>({secondsRemaining})</Trans>
+      </span>
+    </Button>
+  );
+}
