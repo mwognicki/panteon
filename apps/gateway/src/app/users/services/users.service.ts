@@ -153,7 +153,7 @@ export class UsersService {
     const signalApp =
       typeof identifier === "string" ? new UserSignalAppEmbeddable(identifier) : identifier;
     const resolved = nullOr(signalApp, user.signalApp);
-    this.usersRepository.assign(user, { signalApp: resolved ?? null }, { ignoreUndefined: true });
+    this.usersRepository.assign(user, { signalApp: resolved });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
