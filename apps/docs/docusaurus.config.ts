@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Panteon Docs',
   tagline: 'A personal agentic AI application',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/panteon-logo.jpg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -57,11 +57,16 @@ const config: Config = {
   ],
 
   themeConfig: {
+    image: 'img/panteon-logo.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
     },
     navbar: {
       title: 'Panteon',
+      logo: {
+        alt: 'Panteon logo',
+        src: 'img/panteon-logo.jpg',
+      },
       items: [
         {
           type: 'docSidebar',
