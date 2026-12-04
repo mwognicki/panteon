@@ -10,8 +10,8 @@ export function SidebarControl({ label, ...props }: Readonly<ISidebarControlProp
       boxSize="app.sidebarIconSlot"
       p="0"
       colorPalette="gray"
-      color="app.sidebar.muted"
-      _hover={{ color: "app.sidebar.ink" }}
+      color="app.sidebar.control"
+      _hover={{ color: "app.sidebar.muted" }}
       aria-label={label}
       title={label}
       {...props}

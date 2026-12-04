@@ -1,16 +1,6 @@
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  DataList,
-  Heading,
-  HStack,
-  Skeleton,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
+import { Alert, Box, Button, DataList, Heading, Skeleton, Stack, Text } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
+import { AccountHeading } from "@panteon/web/components/account/AccountHeading";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { LuRefreshCw } from "react-icons/lu";
 
@@ -37,18 +27,10 @@ export function AccountView() {
     );
 
   const profile = user.data.me;
-  const name = [profile.firstname, profile.lastname].filter(Boolean).join(" ");
 
   return (
     <Stack gap="app.sectionGap">
-      <Stack gap="app.headingGap">
-        <Heading as="h1" size="2xl" letterSpacing="tight">
-          <Trans>Your account</Trans>
-        </Heading>
-        <Text color="app.muted">
-          <Trans>Your personal details and account information.</Trans>
-        </Text>
-      </Stack>
+      <AccountHeading profile={profile} />
       <Box
         bg="app.surface"
         borderWidth="1px"
@@ -56,19 +38,9 @@ export function AccountView() {
         borderRadius="2xl"
         p={{ base: "app.cardInsetCompact", md: "app.sectionGap" }}
       >
-        <HStack gap="app.itemGap" mb="app.contentGap">
-          <Avatar.Root colorPalette="purple" size="lg">
-            <Avatar.Fallback name={name || profile.email} />
-          </Avatar.Root>
-          <Stack gap="app.compactGap" minW="0">
-            <Heading as="h2" size="lg">
-              {name || <Trans>Your profile</Trans>}
-            </Heading>
-            <Text color="app.muted" fontSize="sm" overflowWrap="anywhere">
-              {profile.email}
-            </Text>
-          </Stack>
-        </HStack>
+        <Heading as="h2" size="md" mb="app.contentGap">
+          <Trans>Basic information</Trans>
+        </Heading>
         <DataList.Root orientation="horizontal" gap="app.controlGap">
           <DataList.Item flexDirection={{ base: "column", sm: "row" }} alignItems="flex-start">
             <DataList.ItemLabel>

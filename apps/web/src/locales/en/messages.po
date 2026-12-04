@@ -19,6 +19,10 @@ msgstr "Account"
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
+#: src/components/account/AccountView.tsx:42
+msgid "Basic information"
+msgstr "Basic information"
+
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Cancel"
 msgstr "Cancel"
@@ -43,7 +47,7 @@ msgstr "Collapse sidebar"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:99
+#: src/components/account/AccountView.tsx:71
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
@@ -64,7 +68,7 @@ msgstr "Expand sidebar"
 msgid "Find your sign-in details"
 msgstr "Find your sign-in details"
 
-#: src/components/account/AccountView.tsx:75
+#: src/components/account/AccountView.tsx:47
 msgid "First name"
 msgstr "First name"
 
@@ -76,7 +80,7 @@ msgstr "GitHub repository"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: src/components/account/AccountView.tsx:87
+#: src/components/account/AccountView.tsx:59
 msgid "Last name"
 msgstr "Last name"
 
@@ -85,8 +89,8 @@ msgstr "Last name"
 msgid "Main navigation"
 msgstr "Main navigation"
 
-#: src/components/account/AccountView.tsx:80
-#: src/components/account/AccountView.tsx:92
+#: src/components/account/AccountView.tsx:52
+#: src/components/account/AccountView.tsx:64
 msgid "Not set"
 msgstr "Not set"
 
@@ -114,7 +118,7 @@ msgstr "Password"
 msgid "Reset password"
 msgstr "Reset password"
 
-#: src/components/account/AccountView.tsx:34
+#: src/components/account/AccountView.tsx:24
 msgid "Retry"
 msgstr "Retry"
 
@@ -159,7 +163,7 @@ msgstr "Try again"
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 msgstr "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 
-#: src/components/account/AccountView.tsx:30
+#: src/components/account/AccountView.tsx:20
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
@@ -167,7 +171,7 @@ msgstr "We couldn’t load your account. Please try again."
 msgid "We couldn’t sign you in. Please try again."
 msgstr "We couldn’t sign you in. Please try again."
 
-#: src/components/layout/AppLayout.tsx:31
+#: src/components/layout/AppLayout.tsx:36
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 
@@ -183,7 +187,6 @@ msgstr "Where do I find my sign-in details?"
 msgid "you@example.com"
 msgstr "you@example.com"
 
-#: src/components/account/AccountView.tsx:46
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:17
 msgid "Your account"
 msgstr "Your account"
@@ -192,11 +195,7 @@ msgstr "Your account"
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/components/account/AccountView.tsx:49
-msgid "Your personal details and account information."
-msgstr "Your personal details and account information."
-
-#: src/components/account/AccountView.tsx:65
+#: src/components/account/AccountHeading.tsx:15
 msgid "Your profile"
 msgstr "Your profile"
 

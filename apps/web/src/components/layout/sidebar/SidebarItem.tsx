@@ -28,11 +28,7 @@ export function SidebarItem({
     >
       <RouterLink to={to} onClick={onNavigate}>
         <SidebarItemIcon>{icon}</SidebarItemIcon>
-        {!isCollapsed && (
-          <Text as="span" ml="app.inlineGap">
-            {label}
-          </Text>
-        )}
+        {!isCollapsed && <Text as="span">{label}</Text>}
       </RouterLink>
     </Button>
   );

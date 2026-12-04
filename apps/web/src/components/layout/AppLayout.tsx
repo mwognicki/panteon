@@ -23,7 +23,12 @@ export function AppLayout() {
     <Flex minH="100dvh" direction={{ base: "column", md: "row" }} align="stretch">
       <AppSidebar isSigningOut={logout.isPending} onSignOut={signOut} user={user.data?.me} />
       <Box flex="1" minW="0">
-        <Container as="main" maxW="4xl" py={{ base: "app.pageContent", md: "app.pageContentWide" }}>
+        <Container
+          as="main"
+          maxW="4xl"
+          py={{ base: "app.pageContent", md: "app.pageContentWide" }}
+          px={{ base: "app.pageInline", md: "app.pageInlineWide" }}
+        >
           {logout.isError && (
             <Alert.Root status="error" mb="app.cardInsetCompact" borderRadius="lg">
               <Alert.Indicator />
