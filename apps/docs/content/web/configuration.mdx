@@ -27,6 +27,17 @@ entries. Keep using `/api/graphql` in the browser; `GATEWAY_GRAPHQL_URL` is a
 server-side setting. See [Gateway CORS configuration](../gateway/configuration#cors)
 for clients that connect to the gateway directly.
 
+## Browser session cookies
+
+The web server stores browser authentication tokens in an httpOnly cookie and
+forwards bearer authorization directly to Gateway. The browser only connects to
+the web application's same-origin endpoints.
+
+Production cookies are Secure and require HTTPS at the browser-facing address.
+They use SameSite Strict and remain available across browser restarts for up to
+seven days after login or refresh. Gateway's token expiry and validation still
+apply; an expired or rejected refresh token requires signing in again.
+
 ## Docker Compose
 
 Use the [Docker Compose deployment guide](../deployment/docker-compose). Its

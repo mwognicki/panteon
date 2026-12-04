@@ -16,17 +16,19 @@ function isResponseError(value: unknown): value is TGraphqlResponseError {
 
 export async function graphqlRequest<TResult, TVariables>(
   request: TGraphqlRequest<TResult, TVariables>,
+  endpoint = "/api/graphql",
 ): Promise<TResult> {
   const { credentials, headers } = graphqlCredentials(request.accessToken);
   headers.set("Content-Type", "application/json");
 
   let response: Response;
   try {
-    response = await fetch("/api/graphql", {
+    response = await fetch(endpoint, {
       body: JSON.stringify({ query: request.query.toString(), variables: request.variables }),
       credentials,
       headers,
       method: "POST",
+      redirect: "error",
       signal: request.signal,
     });
   } catch (cause) {

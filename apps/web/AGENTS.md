@@ -71,15 +71,25 @@ and preserves upstream HTTP statuses and GraphQL payloads. Environment setup and
 production configuration are covered in the
 [web configuration guide](../docs/content/web/configuration.mdx).
 
+`server/api/auth/` owns login, session checks, and logout. Gateway tokens stay in
+an httpOnly cookie; `server/lib/authentication.ts` validates sessions through
+`me` and refreshes expired access tokens. The GraphQL endpoint resolves the
+cookie's access token and forwards it directly to Gateway as bearer authorization.
+See the [authentication contributor guide](../docs/content/internals/web/authentication.mdx)
+for endpoint contracts, expiry, and failure handling.
+
 Use `graphqlRequest` for typed requests and `graphqlQueryOptions` /
 `graphqlMutationOptions` with TanStack Query. `useGraphqlQuery` and
 `useGraphqlMutation` wrap these options for components under the root's existing
 QueryClientProvider. Query keys include the operation and variables; mutation
-keys exclude submitted variables. Callers own mutation invalidation and supply
-access tokens explicitly. The transport preserves cancellation and reports
+keys exclude submitted variables. Callers own mutation invalidation. Browser
+callers use the same-origin cookie boundary without supplying access tokens.
+The transport preserves cancellation and reports
 network, HTTP, GraphQL, and protocol failures through `GraphqlError`.
-Keep credential composition in `src/lib/graphql-credentials.ts`, separate from
-the GraphQL transport.
+Server auth requests reuse `graphqlRequest` with the configured Gateway endpoint
+and explicitly supplied access tokens where needed. Keep bearer credential
+composition in `src/lib/graphql-credentials.ts` and cookie handling in
+`server/lib/session-cookie.ts`, separate from the GraphQL transport.
 
 ## Entry Points
 

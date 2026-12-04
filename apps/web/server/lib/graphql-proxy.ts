@@ -1,16 +1,12 @@
-import "dotenv/config";
-
+import { graphqlCredentials } from "@panteon/web/lib/graphql-credentials";
+import { gatewayGraphqlEndpoint } from "@panteon/web/server/lib/gateway-endpoint";
 import { HTTPError } from "nitro/h3";
 
-export async function proxyGraphqlRequest(request: Request): Promise<Response> {
-  const endpoint = process.env.GATEWAY_GRAPHQL_URL;
-  if (
-    !endpoint ||
-    !URL.canParse(endpoint) ||
-    !["http:", "https:"].includes(new URL(endpoint).protocol)
-  ) {
-    throw new HTTPError({ status: 500, message: "Gateway is not configured." });
-  }
+export async function proxyGraphqlRequest(
+  request: Request,
+  accessToken?: string,
+): Promise<Response> {
+  const endpoint = gatewayGraphqlEndpoint();
 
   let body: unknown;
   try {
@@ -29,12 +25,11 @@ export async function proxyGraphqlRequest(request: Request): Promise<Response> {
     throw new HTTPError({ status: 400, message: "Missing GraphQL query." });
   }
 
-  const headers = new Headers({
-    Accept: "application/graphql-response+json, application/json",
-    "Content-Type": "application/json",
-  });
+  const { headers } = graphqlCredentials(accessToken);
+  headers.set("Accept", "application/graphql-response+json, application/json");
+  headers.set("Content-Type", "application/json");
   const authorization = request.headers.get("authorization");
-  if (authorization) headers.set("Authorization", authorization);
+  if (!accessToken && authorization) headers.set("Authorization", authorization);
 
   let response: Response;
   try {
