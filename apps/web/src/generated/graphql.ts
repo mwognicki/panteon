@@ -28,6 +28,10 @@ export type TUpdateUserPasswordInput = {
   newPasswordConfirmation: string;
 };
 
+export type TUpdateUserSignalAppIdentifierInput = {
+  signalAppIdentifier?: string | null | undefined;
+};
+
 export type TUpdateUserTimezoneInput = {
   timezone?: string | null | undefined;
 };
@@ -47,7 +51,7 @@ export type TLoginWithPasswordMutation = { loginWithPassword: { accessToken: str
 export type TMeQueryVariables = TExact<{ [key: string]: never; }>;
 
 
-export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null, timezone: string | null } };
+export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null, timezone: string | null, signalAppIdentifier: string | null } };
 
 export type TRefreshAccessTokenMutationVariables = TExact<{
   input: TRefreshAccessTokenInput;
@@ -69,6 +73,13 @@ export type TUpdateUserPasswordMutationVariables = TExact<{
 
 
 export type TUpdateUserPasswordMutation = { updateUserPassword: boolean };
+
+export type TUpdateUserSignalAppIdentifierMutationVariables = TExact<{
+  input: TUpdateUserSignalAppIdentifierInput;
+}>;
+
+
+export type TUpdateUserSignalAppIdentifierMutation = { updateUserSignalAppIdentifier: boolean };
 
 export type TUpdateUserTimezoneMutationVariables = TExact<{
   input: TUpdateUserTimezoneInput;
@@ -131,6 +142,7 @@ export const MeDocument = new TypedDocumentString(`
     firstname
     lastname
     timezone
+    signalAppIdentifier
   }
 }
     `) as unknown as TypedDocumentString<TMeQuery, TMeQueryVariables>;
@@ -154,6 +166,11 @@ export const UpdateUserPasswordDocument = new TypedDocumentString(`
   updateUserPassword(updateUserPasswordInput: $input)
 }
     `) as unknown as TypedDocumentString<TUpdateUserPasswordMutation, TUpdateUserPasswordMutationVariables>;
+export const UpdateUserSignalAppIdentifierDocument = new TypedDocumentString(`
+    mutation UpdateUserSignalAppIdentifier($input: UpdateUserSignalAppIdentifierInput!) {
+  updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: $input)
+}
+    `) as unknown as TypedDocumentString<TUpdateUserSignalAppIdentifierMutation, TUpdateUserSignalAppIdentifierMutationVariables>;
 export const UpdateUserTimezoneDocument = new TypedDocumentString(`
     mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {
   updateUserTimezone(updateUserTimezoneInput: $input)

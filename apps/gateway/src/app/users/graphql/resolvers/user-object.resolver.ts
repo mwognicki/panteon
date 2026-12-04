@@ -24,4 +24,9 @@ export class UserObjectResolver {
   language(@Parent() user: UserEntity): Promise<UserLanguageObject> {
     return this.usersService.resolveLanguage(user.language);
   }
+
+  @ResolveField(() => String, { nullable: true })
+  signalAppIdentifier(@Parent() user: UserEntity): string | undefined {
+    return user.signalApp?.identifier;
+  }
 }
