@@ -20,11 +20,6 @@ export function SidebarDrawer({
     onOpenChange(false);
   }
 
-  function signOut() {
-    close();
-    onSignOut();
-  }
-
   return (
     <Drawer.Root
       placement="start"
@@ -61,7 +56,7 @@ export function SidebarDrawer({
               <SidebarNavigation
                 isSigningOut={isSigningOut}
                 onNavigate={close}
-                onSignOut={signOut}
+                onSignOut={onSignOut}
                 user={user}
               />
             </Drawer.Body>

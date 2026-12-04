@@ -7,10 +7,25 @@ import { useStore } from "zustand";
 import { SidebarDrawer } from "./SidebarDrawer";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarNavigation } from "./SidebarNavigation";
+import { SidebarSignOutDialog } from "./SidebarSignOutDialog";
 
 export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSidebarProps>) {
   const [sidebarStore] = useState(createSidebarStore);
-  const { isCollapsed, isMobileOpen, toggleCollapsed, setMobileOpen } = useStore(sidebarStore);
+  const {
+    isCollapsed,
+    isMobileOpen,
+    isSignOutConfirmationOpen,
+    toggleCollapsed,
+    setMobileOpen,
+    requestSignOut,
+    closeSignOutConfirmation,
+  } = useStore(sidebarStore);
+
+  function confirmSignOut() {
+    if (isSigningOut) return;
+    closeSignOutConfirmation();
+    onSignOut();
+  }
 
   return (
     <>
@@ -34,7 +49,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
           <SidebarNavigation
             isCollapsed={isCollapsed}
             isSigningOut={isSigningOut}
-            onSignOut={onSignOut}
+            onSignOut={requestSignOut}
             user={user}
           />
         </Stack>
@@ -43,8 +58,13 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
         isOpen={isMobileOpen}
         onOpenChange={setMobileOpen}
         isSigningOut={isSigningOut}
-        onSignOut={onSignOut}
+        onSignOut={requestSignOut}
         user={user}
+      />
+      <SidebarSignOutDialog
+        isOpen={isSignOutConfirmationOpen}
+        onCancel={closeSignOutConfirmation}
+        onConfirm={confirmSignOut}
       />
     </>
   );

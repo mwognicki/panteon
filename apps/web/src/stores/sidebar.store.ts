@@ -3,9 +3,12 @@ import { createStore } from "zustand/vanilla";
 
 export function createSidebarStore() {
   return createStore<ISidebarState>()((set) => ({
+    closeSignOutConfirmation: () => set({ isSignOutConfirmationOpen: false }),
     isCollapsed: false,
     isMobileOpen: false,
-    toggleCollapsed: () => set((state) => ({ isCollapsed: !state.isCollapsed })),
+    isSignOutConfirmationOpen: false,
+    requestSignOut: () => set({ isMobileOpen: false, isSignOutConfirmationOpen: true }),
     setMobileOpen: (isMobileOpen) => set({ isMobileOpen }),
+    toggleCollapsed: () => set((state) => ({ isCollapsed: !state.isCollapsed })),
   }));
 }

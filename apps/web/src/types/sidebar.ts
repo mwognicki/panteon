@@ -48,9 +48,18 @@ export interface ISidebarAvatarProps {
   name?: string;
 }
 
+export interface ISidebarSignOutDialogProps {
+  isOpen: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
 export interface ISidebarState {
   isCollapsed: boolean;
   isMobileOpen: boolean;
+  isSignOutConfirmationOpen: boolean;
   toggleCollapsed: () => void;
   setMobileOpen: (isMobileOpen: boolean) => void;
+  requestSignOut: () => void;
+  closeSignOutConfirmation: () => void;
 }
