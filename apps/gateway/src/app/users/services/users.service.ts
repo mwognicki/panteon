@@ -8,6 +8,7 @@ import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
 import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
+import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 const DEFAULT_LOCALE = "en-US";
@@ -151,7 +152,8 @@ export class UsersService {
   updateSignalAppIdentifier(user: UserEntity, identifier?: string | null) {
     const signalApp =
       typeof identifier === "string" ? new UserSignalAppEmbeddable(identifier) : identifier;
-    this.usersRepository.assign(user, { signalApp }, { ignoreUndefined: true });
+    const resolved = nullOr(signalApp, user.signalApp);
+    this.usersRepository.assign(user, { signalApp: resolved ?? null }, { ignoreUndefined: true });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {
