@@ -62,13 +62,7 @@ export function AccountView() {
           </Alert.Content>
         </Alert.Root>
       )}
-      <Box
-        bg="app.surface"
-        borderWidth="1px"
-        borderColor="app.border"
-        borderRadius="2xl"
-        p={{ base: "app.cardInsetCompact", md: "app.sectionGap" }}
-      >
+      <Box layerStyle="contentCard">
         <Heading as="h2" size="md" mb="app.contentGap">
           <Trans>Basic information</Trans>
         </Heading>
@@ -83,13 +77,7 @@ export function AccountView() {
           }
         />
       </Box>
-      <Box
-        bg="app.surface"
-        borderWidth="1px"
-        borderColor="app.border"
-        borderRadius="2xl"
-        p={{ base: "app.cardInsetCompact", md: "app.sectionGap" }}
-      >
+      <Box layerStyle="contentCard">
         <Heading as="h2" size="md" mb="app.contentGap">
           <Trans>Email address</Trans>
         </Heading>

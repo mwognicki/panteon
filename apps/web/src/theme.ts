@@ -9,6 +9,15 @@ export const system = createSystem(
     },
     theme: {
       layerStyles: {
+        contentCard: {
+          value: {
+            bg: "app.surface",
+            borderWidth: "1px",
+            borderColor: "app.border",
+            borderRadius: "2xl",
+            p: { base: "app.itemGap", md: "app.controlGap" },
+          },
+        },
         accountSave: {
           value: {
             bg: "transparent",
