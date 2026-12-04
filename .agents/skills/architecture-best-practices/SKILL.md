@@ -42,6 +42,10 @@ Optimize for:
 - incremental delivery — never break the build. Ship the smallest change that keeps the existing behavior intact and layer improvements on top.
 - strict reuse of existing code — before introducing a new helper, type, or module, search the codebase for an existing equivalent. Duplication is a tax; reuse is the default. Only create new when nothing fits.
 
+### Prefer Opinionated Frameworks
+
+Prefer opinionated frameworks that provide coherent conventions and supported solutions for common application concerns over assembling or handwriting equivalent infrastructure. Use the chosen framework's lifecycle, integration points, and built-in capabilities before introducing custom plumbing. Write custom code for project-specific behavior or requirements the framework does not cover; do not recreate framework features without a concrete requirement.
+
 ### Foundational Principles
 
 Three principles underpin every rule in this skill and every language-specific restatement. They are not decorative — they are the root discipline. Whenever a decision is not otherwise guided by explicit maintainer instruction or a more specific rule in this skill or a language skill, default to these:
