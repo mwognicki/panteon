@@ -23,7 +23,7 @@ msgstr "After changing your email address, sign in again with the new address."
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/account/AccountView.tsx:67
+#: src/components/account/AccountView.tsx:68
 msgid "Basic information"
 msgstr "Basic information"
 
@@ -56,7 +56,7 @@ msgstr "Collapse sidebar"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:82
+#: src/components/account/AccountView.tsx:85
 #: src/components/account/EmailForm.tsx:65
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
@@ -191,11 +191,11 @@ msgstr "Use no more than 128 characters."
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 msgstr "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 
-#: src/components/account/AccountView.tsx:94
+#: src/components/account/AccountView.tsx:97
 msgid "We couldn’t change your email address. Please try again."
 msgstr "We couldn’t change your email address. Please try again."
 
-#: src/components/account/AccountView.tsx:98
+#: src/components/account/AccountView.tsx:101
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "We couldn’t finish signing out. Please try again."
 
@@ -203,7 +203,7 @@ msgstr "We couldn’t finish signing out. Please try again."
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
-#: src/components/account/AccountView.tsx:76
+#: src/components/account/AccountView.tsx:78
 msgid "We couldn’t save your profile. Please try again."
 msgstr "We couldn’t save your profile. Please try again."
 

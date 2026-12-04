@@ -62,43 +62,47 @@ export function AccountView() {
           </Alert.Content>
         </Alert.Root>
       )}
-      <Box layerStyle="contentCard">
-        <Heading as="h2" size="md" mb="app.contentGap">
-          <Trans>Basic information</Trans>
-        </Heading>
-        <ProfileForm
-          profile={profile}
-          onSubmit={saveProfile}
-          isPending={updateProfile.isPending}
-          isDisabled={updateEmail.isPending || updateEmail.isSuccess || signOut.isPending}
-          isSuccess={updateProfile.isSuccess}
-          error={
-            updateProfile.isError ? t`We couldn’t save your profile. Please try again.` : undefined
-          }
-        />
-      </Box>
-      <Box layerStyle="contentCard">
-        <Heading as="h2" size="md" mb="app.contentGap">
-          <Trans>Email address</Trans>
-        </Heading>
-        <EmailForm
-          email={profile.email}
-          onSubmit={saveEmail}
-          onSignOut={finishSignOut}
-          isPending={updateEmail.isPending}
-          isDisabled={updateProfile.isPending || signOut.isPending}
-          isSaved={updateEmail.isSuccess}
-          isSigningOut={signOut.isPending}
-          error={
-            updateEmail.isError
-              ? t`We couldn’t change your email address. Please try again.`
-              : undefined
-          }
-          signOutError={
-            signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
-          }
-        />
-      </Box>
+      <Stack gap="app.cardGap">
+        <Box layerStyle="contentCard">
+          <Heading as="h2" size="md" mb="app.contentGap">
+            <Trans>Basic information</Trans>
+          </Heading>
+          <ProfileForm
+            profile={profile}
+            onSubmit={saveProfile}
+            isPending={updateProfile.isPending}
+            isDisabled={updateEmail.isPending || updateEmail.isSuccess || signOut.isPending}
+            isSuccess={updateProfile.isSuccess}
+            error={
+              updateProfile.isError
+                ? t`We couldn’t save your profile. Please try again.`
+                : undefined
+            }
+          />
+        </Box>
+        <Box layerStyle="contentCard">
+          <Heading as="h2" size="md" mb="app.contentGap">
+            <Trans>Email address</Trans>
+          </Heading>
+          <EmailForm
+            email={profile.email}
+            onSubmit={saveEmail}
+            onSignOut={finishSignOut}
+            isPending={updateEmail.isPending}
+            isDisabled={updateProfile.isPending || signOut.isPending}
+            isSaved={updateEmail.isSuccess}
+            isSigningOut={signOut.isPending}
+            error={
+              updateEmail.isError
+                ? t`We couldn’t change your email address. Please try again.`
+                : undefined
+            }
+            signOutError={
+              signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
+            }
+          />
+        </Box>
+      </Stack>
     </Stack>
   );
 }

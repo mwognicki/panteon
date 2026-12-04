@@ -142,6 +142,7 @@ export const system = createSystem(
             inlineGap: { value: "{spacing.3}" },
             compactGap: { value: "{spacing.1}" },
             sectionGap: { value: "{spacing.8}" },
+            cardGap: { value: "calc({spacing.app.sectionGap} * 2 / 3)" },
             cardInset: { value: "{spacing.9}" },
             cardInsetCompact: { value: "{spacing.6}" },
             cardTopInset: { value: "{spacing.11}" },
