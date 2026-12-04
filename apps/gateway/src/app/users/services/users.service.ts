@@ -10,6 +10,8 @@ import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils"
 import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
+import { createValidationException } from "@panteon/gateway/shared/validation/create-validation-exception";
+import { isPhoneNumber, isURL, isUUID, ValidationError } from "class-validator";
 
 const DEFAULT_LOCALE = "en-US";
 const DEFAULT_LOCALE_PARTS = splitLocale(DEFAULT_LOCALE);
@@ -186,10 +188,27 @@ export class UsersService {
   }
 
   private validateSignalAppIdentifier(identifier: string): string {
-    this.logger.warn(
-      "SignalApp identifier validation is deferred until the SignalApp module is implemented.",
-    );
-    return identifier;
+    if (
+      (identifier.startsWith("+") && isPhoneNumber(identifier)) ||
+      isUUID(identifier, "loose") ||
+      /^[a-z_][a-z\d_]{2,31}\.(?:0[1-9]|[1-9]\d+)$/.test(identifier) ||
+      isURL(identifier, {
+        disallow_auth: true,
+        host_whitelist: ["signal.me"],
+        protocols: ["https", "sgnl"],
+        require_protocol: true,
+      })
+    ) {
+      return identifier;
+    }
+
+    const error = new ValidationError();
+    error.property = "signalAppIdentifier";
+    error.constraints = {
+      isSignalAppIdentifier:
+        "signalAppIdentifier must be a valid phone number, Signal username, ACI UUID, or Signal contact link",
+    };
+    throw createValidationException([error]);
   }
 
   private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {
