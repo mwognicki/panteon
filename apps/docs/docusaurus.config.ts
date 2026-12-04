@@ -1,6 +1,7 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+
+import themeConfig from './theme-config';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -56,64 +57,7 @@ const config: Config = {
     ],
   ],
 
-  themeConfig: {
-    image: 'img/panteon-logo.jpg',
-    colorMode: {
-      respectPrefersColorScheme: true,
-    },
-    navbar: {
-      title: 'Panteon',
-      logo: {
-        alt: 'Panteon logo',
-        src: 'img/panteon-logo.jpg',
-      },
-      items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'panteonSidebar',
-          position: 'left',
-          label: 'Docs',
-        },
-        {
-          type: 'custom-github',
-          href: 'https://github.com/mwognicki/panteon',
-          position: 'right',
-        },
-      ],
-    },
-    footer: {
-      style: 'dark',
-      links: [
-        {
-          title: 'Docs',
-          items: [
-            {
-              label: 'Introduction',
-              to: '/docs/intro',
-            },
-            {
-              label: 'Deployment',
-              to: '/docs/deployment/',
-            },
-          ],
-        },
-        {
-          title: 'Project',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/mwognicki/panteon',
-            },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} Panteon.`,
-    },
-    prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
-    },
-  } satisfies Preset.ThemeConfig,
+  themeConfig,
 };
 
 export default config;
