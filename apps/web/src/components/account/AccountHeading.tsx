@@ -10,7 +10,7 @@ export function AccountHeading({ profile }: Readonly<IAccountHeadingProps>) {
       <Avatar.Root colorPalette="purple" size="lg">
         <Avatar.Fallback name={name || profile.email} />
       </Avatar.Root>
-      <Stack gap="app.headingGap" minW="0">
+      <Stack gap="app.compactGap" minW="0">
         <Heading as="h1" size="2xl" letterSpacing="tight">
           {name || <Trans>Your profile</Trans>}
         </Heading>
