@@ -1,5 +1,34 @@
-import type { TMeQuery } from "@panteon/web/generated/graphql";
+import type {
+  TMeQuery,
+  TUpdateUserEmailInput,
+  TUpdateUserInput,
+} from "@panteon/web/generated/graphql";
 
 export interface IAccountHeadingProps {
   profile: TMeQuery["me"];
+}
+
+export interface IProfileFormValues {
+  firstname: string;
+  lastname: string;
+}
+
+export interface IProfileFormProps extends IAccountHeadingProps {
+  onSubmit: (input: TUpdateUserInput) => Promise<void>;
+  isPending: boolean;
+  isDisabled: boolean;
+  isSuccess: boolean;
+  error?: string;
+}
+
+export interface IEmailFormProps {
+  email: string;
+  onSubmit: (input: TUpdateUserEmailInput) => Promise<void>;
+  onSignOut: () => void;
+  isPending: boolean;
+  isDisabled: boolean;
+  isSaved: boolean;
+  isSigningOut: boolean;
+  error?: string;
+  signOutError?: string;
 }
