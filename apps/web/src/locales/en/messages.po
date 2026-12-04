@@ -98,7 +98,7 @@ msgstr "Oops! The workspace is gone."
 msgid "Open sidebar"
 msgstr "Open sidebar"
 
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:32
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:34
 msgid "Open user menu"
 msgstr "Open user menu"
 
@@ -131,7 +131,7 @@ msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:61
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:73
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:75
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -143,7 +143,7 @@ msgstr "Sign out?"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:73
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:75
 msgid "Signing out…"
 msgstr "Signing out…"
 

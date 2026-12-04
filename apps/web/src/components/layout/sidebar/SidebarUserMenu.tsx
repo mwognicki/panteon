@@ -17,7 +17,7 @@ export function SidebarUserMenu({
   const identification = name || user?.email || t`Your account`;
 
   return (
-    <Box mt="auto" minW="0">
+    <Box mt="auto" minW="0" w="full">
       <Menu.Root
         positioning={{ placement: "top-start", strategy: "fixed", hideWhenDetached: true }}
       >
@@ -25,7 +25,9 @@ export function SidebarUserMenu({
           <Button
             variant="plain"
             layerStyle="sidebarControl"
-            w="full"
+            w={isCollapsed ? "app.sidebarIconSlot" : "full"}
+            minW="app.sidebarIconSlot"
+            h="app.sidebarIconSlot"
             color="app.sidebar.ink"
             _hover={{ bg: "app.sidebar.hover" }}
             _open={{ bg: "app.sidebar.selected" }}
