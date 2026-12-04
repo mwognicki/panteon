@@ -13,6 +13,7 @@ import {
   writeSession,
 } from "@panteon/web/server/lib/session-cookie";
 import type { IAuthenticationSession } from "@panteon/web/server/types/auth";
+import type { TAuthenticationState } from "@panteon/web/types/auth";
 import type { H3Event } from "nitro/h3";
 import { HTTPError, readBody } from "nitro/h3";
 
@@ -109,7 +110,7 @@ export async function resolveSession(event: H3Event): Promise<IAuthenticationSes
   }
 }
 
-export async function checkSession(event: H3Event) {
+export async function checkSession(event: H3Event): Promise<TAuthenticationState> {
   try {
     const session = await resolveSession(event);
     if (!session) return { isAuthenticated: false as const };
@@ -121,7 +122,7 @@ export async function checkSession(event: H3Event) {
     if (!result.me?.id) {
       throw new HTTPError({ status: 502, message: "Gateway returned an invalid user." });
     }
-    return { isAuthenticated: true as const, expiresAt: session.expiresAt };
+    return { isAuthenticated: true, expiresAt: session.expiresAt, user: result.me };
   } catch (error) {
     if (isUnauthenticated(error)) {
       clearSession(event);

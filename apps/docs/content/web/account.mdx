@@ -1,0 +1,27 @@
+---
+sidebar_position: 2
+title: Sign in and account access
+---
+
+# Sign in and account access
+
+Open the web application and sign in with the email address and password of your
+Gateway account. The password visibility button lets you check what you entered.
+If the email or password is rejected, the form retains your entries for retry.
+
+Before this browser has signed in, **Where do I find my sign-in details?** opens
+help for locating the initial account credentials in the Gateway configuration
+or first-start container logs. The help stays hidden in this browser after its
+first successful sign-in, including after signing out or reopening the browser.
+
+After signing in, **Account** displays your first name, last name, and email
+address. Names that have not been set appear as **Not set**. Reloading the page
+keeps your session while it remains valid.
+
+Use **Sign out** in the header to end the browser session. Opening a protected
+page without a session takes you to the sign-in screen; opening the sign-in page
+while signed in takes you to your account.
+
+An unavailable Gateway or connection problem shows an error with a retry path.
+If your session can no longer be renewed, sign in again. Production browser
+access requires HTTPS; see [Web configuration](./configuration#browser-session-cookies).

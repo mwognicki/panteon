@@ -7,7 +7,136 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#. Application tagline on the home screen.
-#: src/routes/index.tsx:16
-msgid "Agentic AI application"
-msgstr "Agentic AI application"
+#: src/components/layout/AppLayout.tsx:32
+msgid "Account"
+msgstr "Account"
+
+#: src/components/login/LoginHelp.tsx:54
+msgid "Close sign-in help"
+msgstr "Close sign-in help"
+
+#: src/components/account/AccountView.tsx:99
+#: src/components/login/LoginForm.tsx:31
+msgid "Email address"
+msgstr "Email address"
+
+#: src/components/login/LoginHelp.tsx:29
+msgid "Find your sign-in details"
+msgstr "Find your sign-in details"
+
+#: src/components/account/AccountView.tsx:75
+msgid "First name"
+msgstr "First name"
+
+#: src/components/login/LoginForm.tsx:59
+msgid "Hide password"
+msgstr "Hide password"
+
+#: src/components/account/AccountView.tsx:87
+msgid "Last name"
+msgstr "Last name"
+
+#: src/components/account/AccountView.tsx:80
+#: src/components/account/AccountView.tsx:92
+msgid "Not set"
+msgstr "Not set"
+
+#: src/components/shared/RoutePending.tsx:10
+msgid "Opening your workspace…"
+msgstr "Opening your workspace…"
+
+#: src/components/login/LoginForm.tsx:49
+msgid "Password"
+msgstr "Password"
+
+#: src/components/shared/RouteFailure.tsx:22
+msgid "Please check your connection and try again."
+msgstr "Please check your connection and try again."
+
+#: src/components/account/AccountView.tsx:34
+msgid "Retry"
+msgstr "Retry"
+
+#: src/components/login/LoginForm.tsx:59
+msgid "Show password"
+msgstr "Show password"
+
+#: src/components/login/LoginForm.tsx:94
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/components/login/LoginView.tsx:37
+msgid "Sign in to your Panteon workspace."
+msgstr "Sign in to your Panteon workspace."
+
+#: src/components/layout/AppLayout.tsx:43
+msgid "Sign out"
+msgstr "Sign out"
+
+#: src/components/login/LoginForm.tsx:92
+msgid "Signing in…"
+msgstr "Signing in…"
+
+#: src/components/layout/AppLayout.tsx:40
+msgid "Signing out…"
+msgstr "Signing out…"
+
+#: src/components/login/LoginView.tsx:18
+msgid "The email or password is incorrect."
+msgstr "The email or password is incorrect."
+
+#: src/components/shared/RouteFailure.tsx:26
+msgid "Try again"
+msgstr "Try again"
+
+#: src/components/login/LoginHelp.tsx:39
+msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
+msgstr "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
+
+#: src/components/account/AccountView.tsx:30
+msgid "We couldn’t load your account. Please try again."
+msgstr "We couldn’t load your account. Please try again."
+
+#: src/components/shared/RouteFailure.tsx:19
+msgid "We couldn’t open your workspace"
+msgstr "We couldn’t open your workspace"
+
+#: src/components/login/LoginView.tsx:19
+msgid "We couldn’t sign you in. Please try again."
+msgstr "We couldn’t sign you in. Please try again."
+
+#: src/components/layout/AppLayout.tsx:54
+msgid "We couldn’t sign you out. Please try again."
+msgstr "We couldn’t sign you out. Please try again."
+
+#: src/components/login/LoginView.tsx:34
+msgid "Welcome back"
+msgstr "Welcome back"
+
+#: src/components/login/LoginHelp.tsx:13
+msgid "Where do I find my sign-in details?"
+msgstr "Where do I find my sign-in details?"
+
+#: src/components/login/LoginForm.tsx:38
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#: src/components/account/AccountView.tsx:46
+msgid "Your account"
+msgstr "Your account"
+
+#: src/components/login/LoginHelp.tsx:33
+msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
+msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
+
+#: src/components/account/AccountView.tsx:49
+msgid "Your personal details and account information."
+msgstr "Your personal details and account information."
+
+#: src/components/account/AccountView.tsx:65
+msgid "Your profile"
+msgstr "Your profile"
+
+#: src/components/layout/GuestLayout.tsx:33
+msgid "Your space to work with AI."
+msgstr "Your space to work with AI."

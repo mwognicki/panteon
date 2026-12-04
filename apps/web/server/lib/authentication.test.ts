@@ -90,6 +90,7 @@ describe("cookie authentication boundary", () => {
     expect(await response.json()).toEqual({
       isAuthenticated: true,
       expiresAt: expect.any(Number),
+      user: { id: "user-id" },
     });
     const refreshRequest = gatewayFetch.mock.calls[0]!;
     const meRequest = gatewayFetch.mock.calls[1]!;

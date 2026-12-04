@@ -1,14 +1,25 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import { RouteFailure } from "@panteon/web/components/shared/RouteFailure";
+import { RoutePending } from "@panteon/web/components/shared/RoutePending";
+import { loadAuthentication } from "@panteon/web/lib/load-authentication";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import type { IRouterContext } from "@panteon/web/types/router";
+import { QueryClientProvider } from "@tanstack/react-query";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useRouter,
+} from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<IRouterContext>()({
+  beforeLoad: ({ context }) => loadAuthentication(context.queryClient),
   head: () => ({
     meta: [
       { charSet: "UTF-8" },
@@ -28,45 +39,26 @@ export const Route = createRootRoute({
       },
     ],
   }),
-  component: RootComponent,
+  component: Outlet,
+  shellComponent: RootDocument,
+  pendingComponent: RoutePending,
+  errorComponent: RouteFailure,
 });
 
-function RootComponent() {
-  const [i18n] = useState(() => setupI18n({ locale: "en", messages: { en: messages } }));
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            retry: false,
-            staleTime: 1000 * 60 * 5,
-            refetchOnWindowFocus: false,
-          },
-        },
-      }),
-  );
-
-  return (
-    <I18nProvider i18n={i18n}>
-      <RootDocument>
-        <ChakraProvider value={system}>
-          <QueryClientProvider client={queryClient}>
-            <Outlet />
-          </QueryClientProvider>
-        </ChakraProvider>
-      </RootDocument>
-    </I18nProvider>
-  );
-}
-
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const [i18n] = useState(() => setupI18n({ locale: "en", messages: { en: messages } }));
+  const { queryClient } = useRouter().options.context;
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <I18nProvider i18n={i18n}>
+          <ChakraProvider value={system}>
+            <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+          </ChakraProvider>
+        </I18nProvider>
         <Scripts />
       </body>
     </html>

@@ -91,13 +91,26 @@ and explicitly supplied access tokens where needed. Keep bearer credential
 composition in `src/lib/graphql-credentials.ts` and cookie handling in
 `server/lib/session-cookie.ts`, separate from the GraphQL transport.
 
+## Authentication and presentation
+
+The root route checks sessions through `getAuthenticationState`, a TanStack Start
+server function that invokes the Nitro session handler in-process and propagates
+cookie updates. The router owns a QueryClient per instance; the root seeds `me`
+from the session's user and clears cached data when the authenticated identity
+changes. `_guest` and `_authenticated` are pathless route layouts guarding
+`/login` and `/account`. Login and logout also clear the query cache.
+
+Views live under `components/`; the login form receives data and submit callbacks
+while auth hooks own requests and navigation. Presentation uses the semantic
+`app.*` color tokens in `src/theme.ts` and Lucide icons from `react-icons/lu`.
+
 ## Entry Points
 
 | File | Purpose |
 |---|---|
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
-| `src/router.tsx` | TanStack Router bootstrap with generated route tree |
-| `src/routes/__root.tsx` | Root route with Lingui, Chakra, and Query providers |
+| `src/router.tsx` | TanStack Router bootstrap, per-instance QueryClient, and generated route tree |
+| `src/routes/__root.tsx` | Session loading and the HTML shell with Lingui, Chakra, and Query providers |
 | `lingui.config.ts` | Source locale and catalog extraction configuration |
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
 | `server/api/graphql.post.ts` | Nitro GraphQL proxy route |

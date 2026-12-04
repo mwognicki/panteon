@@ -15,7 +15,7 @@ bearer authorization.
 | Endpoint                | Contract                                                                                                                                                                                                               |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `POST /api/auth/login`  | Accepts JSON containing `email` and `password`, calls `loginWithPassword`, sets the cookie, and returns `{"ok": true}`.                                                                                                |
-| `GET /api/auth/session` | Returns `{"isAuthenticated": false}` without a valid session, or `{"isAuthenticated": true, "expiresAt": 1234567890000}` after validating through `me`. `expiresAt` is the access token's expiry in Unix milliseconds. |
+| `GET /api/auth/session` | Returns `{"isAuthenticated": false}` without a valid session. Authenticated responses contain `isAuthenticated: true`, `expiresAt` (the access token's expiry in Unix milliseconds), and `user` (the generated `Me` operation's user projection). |
 | `POST /api/auth/logout` | Clears the cookie and returns `{"ok": true}`. It does not revoke tokens at Gateway.                                                                                                                                    |
 | `POST /api/graphql`     | Resolves cookie credentials and forwards the GraphQL request to Gateway. Cookie credentials take precedence over an explicit bearer header; requests without a cookie retain explicit bearer support.                  |
 
@@ -56,3 +56,33 @@ successful responses, so rejected refresh still clears the browser's cookie.
 Browser query and mutation hooks continue to use `/api/graphql`. They do not read
 tokens or persist credentials in browser storage. Regeneration commands are in
 [Web development](./development).
+
+## Routing and client state
+
+The root route checks the session before loading guest or authenticated content.
+`src/lib/auth-session.ts` bridges the session handler into a TanStack Start server
+function. It invokes the Nitro handler in-process, forwards the incoming cookie,
+and propagates response cookies and cache headers through Start's response APIs.
+No loopback HTTP request is needed during server rendering.
+
+`src/router.tsx` creates a QueryClient for each router instance. The root route
+seeds its `me` query from the authenticated session and clears caches when the
+user changes or is no longer authenticated. The current-user hook also uses the
+session's user as initial data during client hydration. Login and logout clear
+cached queries before navigating.
+
+`_guest` and `_authenticated` are pathless route layouts. Guests requesting
+`/account` are redirected to `/login`; authenticated users requesting `/login`
+are redirected to `/account`. `/` chooses the corresponding destination. Session
+check failures show a retry screen rather than treating an outage as logout.
+
+The login form delegates submission to the authentication hook, which uses the
+same-origin login endpoint. The current-user hook uses the generated `Me`
+operation and the existing GraphQL query helper. An authentication rejection
+invalidates routing to recheck the session; a connection failure keeps the retry
+path available.
+
+The initial sign-in help uses a browser-local boolean recording successful
+authentication. The authenticated layout sets it; the login view reads it after
+mount and reacts to storage changes from other tabs. This preference survives
+logout and later browser sessions. It stores no user details or credentials.
