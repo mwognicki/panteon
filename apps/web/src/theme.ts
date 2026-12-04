@@ -40,6 +40,14 @@ export const system = createSystem(
         },
       },
       recipes: {
+        kbd: defineRecipe({
+          variants: {
+            variant: {
+              raised: { borderWidth: "0", borderBottomWidth: "0" },
+              outline: { borderWidth: "0" },
+            },
+          },
+        }),
         link: defineRecipe({
           base: { _hover: { color: "app.muted" } },
           variants: {
@@ -109,6 +117,7 @@ export const system = createSystem(
         sizes: {
           app: {
             formInput: { value: "{sizes.11}" },
+            passwordStrengthTrack: { value: "calc({sizes.2} * 2 / 3)" },
             sidebar: { value: "16rem" },
             sidebarRail: {
               value: "calc({sizes.app.sidebarIconSlot} + 2 * {spacing.app.inlineGap})",

@@ -1,4 +1,4 @@
-import { Progress } from "@chakra-ui/react";
+import { Box, Progress } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
 import type { IPasswordFieldProps } from "@panteon/web/types/account";
 import { useMemo } from "react";
@@ -21,8 +21,21 @@ export function PasswordStrengthMeter({ value }: Readonly<Pick<IPasswordFieldPro
       aria-label={t`Password strength`}
       aria-valuetext={labels[score]}
     >
-      <Progress.Track>
+      <Progress.Track h="app.passwordStrengthTrack">
         <Progress.Range />
+        {[25, 50, 75].map((step) => (
+          <Box
+            key={step}
+            aria-hidden="true"
+            position="absolute"
+            top="0"
+            bottom="0"
+            left={`${step}%`}
+            w="1px"
+            bg="app.surface/65"
+            pointerEvents="none"
+          />
+        ))}
       </Progress.Track>
     </Progress.Root>
   );
