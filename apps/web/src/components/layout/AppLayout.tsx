@@ -1,6 +1,6 @@
 import { Alert, Box, Container, Flex } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
-import { AppSidebar } from "@panteon/web/components/layout/AppSidebar";
+import { AppSidebar } from "@panteon/web/components/layout/sidebar/AppSidebar";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { rememberAuthentication } from "@panteon/web/lib/browser-login-history";

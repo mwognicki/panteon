@@ -7,9 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/layout/SidebarNavigation.tsx:26
-#: src/components/layout/SidebarNavigation.tsx:27
-#: src/components/layout/SidebarNavigation.tsx:35
+#: src/components/layout/sidebar/SidebarNavigation.tsx:22
 msgid "Account"
 msgstr "Account"
 
@@ -17,7 +15,7 @@ msgstr "Account"
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
 
-#: src/components/layout/AppSidebar.tsx:122
+#: src/components/layout/sidebar/SidebarDrawer.tsx:55
 msgid "Close sidebar"
 msgstr "Close sidebar"
 
@@ -25,7 +23,7 @@ msgstr "Close sidebar"
 msgid "Close sign-in help"
 msgstr "Close sign-in help"
 
-#: src/components/layout/AppSidebar.tsx:13
+#: src/components/layout/sidebar/SidebarHeader.tsx:11
 msgid "Collapse sidebar"
 msgstr "Collapse sidebar"
 
@@ -46,7 +44,7 @@ msgstr "Enter your email address."
 msgid "Enter your password."
 msgstr "Enter your password."
 
-#: src/components/layout/AppSidebar.tsx:13
+#: src/components/layout/sidebar/SidebarHeader.tsx:11
 msgid "Expand sidebar"
 msgstr "Expand sidebar"
 
@@ -70,8 +68,8 @@ msgstr "Hide password"
 msgid "Last name"
 msgstr "Last name"
 
-#: src/components/layout/AppSidebar.tsx:84
-#: src/components/layout/SidebarNavigation.tsx:18
+#: src/components/layout/sidebar/SidebarDrawer.tsx:33
+#: src/components/layout/sidebar/SidebarNavigation.tsx:19
 msgid "Main navigation"
 msgstr "Main navigation"
 
@@ -84,12 +82,11 @@ msgstr "Not set"
 msgid "Oops! The workspace is gone."
 msgstr "Oops! The workspace is gone."
 
-#: src/components/layout/AppSidebar.tsx:95
-#: src/components/layout/AppSidebar.tsx:96
+#: src/components/layout/sidebar/SidebarDrawer.tsx:37
 msgid "Open sidebar"
 msgstr "Open sidebar"
 
-#: src/components/layout/SidebarUserMenu.tsx:29
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:32
 msgid "Open user menu"
 msgstr "Open user menu"
 
@@ -121,7 +118,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/SidebarUserMenu.tsx:72
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:73
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -129,7 +126,7 @@ msgstr "Sign out"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/SidebarUserMenu.tsx:72
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:73
 msgid "Signing out…"
 msgstr "Signing out…"
 
@@ -170,7 +167,7 @@ msgid "you@example.com"
 msgstr "you@example.com"
 
 #: src/components/account/AccountView.tsx:46
-#: src/components/layout/SidebarUserMenu.tsx:14
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:17
 msgid "Your account"
 msgstr "Your account"
 

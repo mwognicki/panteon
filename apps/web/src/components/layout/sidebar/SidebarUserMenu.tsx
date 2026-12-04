@@ -1,7 +1,10 @@
-import { Avatar, Box, Button, Center, Icon, Menu, Stack, Text } from "@chakra-ui/react";
+import { Box, Button, Icon, Menu, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ISidebarUserMenuProps } from "@panteon/web/types/layout";
+import type { ISidebarUserMenuProps } from "@panteon/web/types/sidebar";
 import { LuChevronsUpDown, LuLogOut } from "react-icons/lu";
+
+import { SidebarAvatar } from "./SidebarAvatar";
+import { SidebarItemIcon } from "./SidebarItemIcon";
 
 export function SidebarUserMenu({
   isCollapsed = false,
@@ -30,11 +33,9 @@ export function SidebarUserMenu({
             title={isCollapsed ? identification : undefined}
             disabled={isSigningOut}
           >
-            <Center boxSize="app.sidebarIconSlot" flexShrink="0">
-              <Avatar.Root colorPalette="purple" size="sm">
-                <Avatar.Fallback name={name || user?.email} />
-              </Avatar.Root>
-            </Center>
+            <SidebarItemIcon>
+              <SidebarAvatar name={name || user?.email} />
+            </SidebarItemIcon>
             {!isCollapsed && (
               <>
                 <Stack gap="0" align="start" minW="0" flex="1" ml="app.inlineGap">

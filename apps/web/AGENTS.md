@@ -11,6 +11,8 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 - **`routes/`** — Page-level route components. File names map to URL paths via TanStack Router conventions. Routes should primarily act as wrappers that load the corresponding view components from `components/`.
 - **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
 - **`hooks/`** — Custom React hooks.
+- **`stores/`** — Zustand store factories. The sidebar creates its store once per
+  mounted instance so server-rendered requests do not share UI state.
 - **`lib/`** — Utility functions and helpers.
 - **`locales/`** — App-owned Lingui message catalogs.
 - **`server/`** — Nitro API routes and server-only request handling.
@@ -111,6 +113,10 @@ Reuse these tokens and recipes rather than repeating their values in views.
 Use only `normal`, `bold`, and `extrabold` font weights. The theme maps inherited
 component weights into this palette.
 Keep sidebar styling neutral; only its logo and user avatar use color.
+Sidebar components live together under `components/layout/sidebar/`, including
+the header, controls, drawer, navigation items, icon slots, and user menu. These
+components receive data and callbacks; `AppSidebar` connects them to its Zustand
+store.
 
 ## Entry Points
 
