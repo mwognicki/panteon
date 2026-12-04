@@ -17,7 +17,7 @@ Operator-facing database setup is covered in [Persistence](../../gateway/persist
 
 - Migrations are TypeScript files under `apps/gateway/migrations/`, generated from the entity diff and committed.
 - `pnpm sync` generates a migration; `pnpm migrate` applies pending migrations.
-- `pnpm sync:generate:strict` generates a migration and exits with failure if one was generated. It passes `--fail-on-generation` to `sync`; the flag changes the failure exit code and error message, not the generation behavior.
+- `pnpm sync:generate:strict` generates a migration and exits with failure if one was generated. It passes `--fail-if-dirty` to `sync`; the flag changes the failure exit code and error message, not the generation behavior.
 - Both generation commands can write a migration and rewrite the schema snapshot (`migrations/.snapshot-<db>.json`). The snapshot is intentionally gitignored; the generated migrations are the durable record.
 - Migrations run in transactions; the table `mikro_orm_migrations` tracks what has been applied.
 

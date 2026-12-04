@@ -16,7 +16,7 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "sync": "ts-node -r tsconfig-paths/register src/sync.ts",
-    "sync:generate:strict": "ts-node -r tsconfig-paths/register src/sync.ts --fail-on-generation",
+    "sync:generate:strict": "ts-node -r tsconfig-paths/register src/sync.ts --fail-if-dirty",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
