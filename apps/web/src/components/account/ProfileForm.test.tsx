@@ -53,16 +53,22 @@ function renderForm(props: Partial<IProfileFormProps> = {}) {
 }
 
 describe("ProfileForm", () => {
-  it("sends null to clear a name, omits unchanged names, and prevents resubmitting saved values", async () => {
-    const { onSubmit } = renderForm();
-    const save = screen.getByRole<HTMLButtonElement>("button", { name: "Save changes" });
-    expect(save.disabled).toBe(true);
+  it.each(["metaKey", "ctrlKey"])(
+    "submits changed names with %s+Enter and blocks resubmitting saved values",
+    async (modifier) => {
+      const { onSubmit } = renderForm();
+      const save = screen.getByRole<HTMLButtonElement>("button", { name: "Save changes" });
+      expect(save.disabled).toBe(true);
 
-    fireEvent.change(screen.getByLabelText("First name"), { target: { value: "" } });
-    fireEvent.click(save);
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ firstname: null }));
-    await waitFor(() => expect(save.disabled).toBe(true));
-  });
+      const first = screen.getByLabelText("First name");
+      fireEvent.change(first, { target: { value: "" } });
+      fireEvent.keyDown(first, { key: "Enter", [modifier]: true });
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ firstname: null }));
+      await waitFor(() => expect(save.disabled).toBe(true));
+      fireEvent.keyDown(first, { key: "Enter", [modifier]: true });
+      expect(onSubmit).toHaveBeenCalledOnce();
+    },
+  );
 
   it("keeps dirty input while refreshing pristine fields and retains drafts after mutation failure", async () => {
     const onSubmit = vi.fn<IProfileFormProps["onSubmit"]>().mockRejectedValue(new Error("Offline"));

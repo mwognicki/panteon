@@ -1,6 +1,7 @@
 import { Alert, Field, Flex, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
+import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
@@ -53,7 +54,7 @@ export function ProfileForm({
   }
 
   return (
-    <form method="post" onSubmit={handleSubmit(submit)}>
+    <form method="post" onSubmit={handleSubmit(submit)} onKeyDown={handleFormSubmitShortcut}>
       <Stack gap="app.controlGap">
         <Stack gap="app.inlineGap">
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">

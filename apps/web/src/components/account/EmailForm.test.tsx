@@ -43,7 +43,7 @@ describe("EmailForm", () => {
     ).toBe(true);
 
     fireEvent.change(email, { target: { value: "new@example.com" } });
-    fireEvent.click(screen.getByRole("button", { name: "Change email address" }));
+    fireEvent.keyDown(email, { key: "Enter", metaKey: true });
     let dialog = await screen.findByRole("alertdialog");
     expect(onSubmit).not.toHaveBeenCalled();
     expect(within(dialog).getByText("new@example.com")).toBeDefined();

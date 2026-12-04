@@ -1,6 +1,7 @@
 import { Alert, Button, Field, Flex, Input, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
+import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import type { IEmailFormProps } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
@@ -64,7 +65,7 @@ export function EmailForm({
 
   return (
     <>
-      <form method="post" onSubmit={handleSubmit(submit)}>
+      <form method="post" onSubmit={handleSubmit(submit)} onKeyDown={handleFormSubmitShortcut}>
         <Stack gap="app.controlGap">
           <Text color="app.muted" fontSize="sm">
             <Trans>After changing your email address, sign in again with the new address.</Trans>
