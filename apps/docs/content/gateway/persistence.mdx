@@ -11,10 +11,6 @@ Panteon stores application data in PostgreSQL.
 
 - PostgreSQL 18, with the `pgvector` extension available. Vector search is used for agent memory, so a plain PostgreSQL instance without `pgvector` is not sufficient for full functionality.
 
-:::note[Development on Neon]
-The gateway is currently developed against [Neon](https://neon.tech/)'s managed PostgreSQL. Neon works, but without the `pgvector` extension. A self-hosted PostgreSQL 18 with `pgvector` remains the reference setup.
-:::
-
 ## Docker Compose deployment
 
 The [Docker Compose guide](../deployment/docker-compose) provides the deployment
