@@ -64,6 +64,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
             p="0"
             borderRadius="0"
             bg="transparent"
+            cursor="default"
             _hover={{ bg: "transparent" }}
             _active={{ bg: "transparent" }}
             zIndex="docked"

@@ -47,7 +47,7 @@ msgstr "Close sign-in help"
 msgid "Collapse sidebar"
 msgstr "Collapse sidebar"
 
-#: src/components/layout/sidebar/AppSidebar.tsx:71
+#: src/components/layout/sidebar/AppSidebar.tsx:72
 msgid "Collapse sidebar overlay"
 msgstr "Collapse sidebar overlay"
 
