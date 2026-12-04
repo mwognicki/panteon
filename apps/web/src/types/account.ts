@@ -6,6 +6,8 @@ import type {
 
 export interface IAccountHeadingProps {
   profile: TMeQuery["me"];
+  onSignOut: () => void;
+  isSigningOut: boolean;
 }
 
 export interface IProfileFormValues {
@@ -13,7 +15,8 @@ export interface IProfileFormValues {
   lastname: string;
 }
 
-export interface IProfileFormProps extends IAccountHeadingProps {
+export interface IProfileFormProps {
+  profile: TMeQuery["me"];
   onSubmit: (input: TUpdateUserInput) => Promise<void>;
   isPending: boolean;
   isDisabled: boolean;

@@ -48,8 +48,20 @@ export function AccountView() {
 
   return (
     <Stack gap="app.sectionGap">
-      <AccountHeading profile={profile} />
+      <AccountHeading
+        profile={profile}
+        onSignOut={finishSignOut}
+        isSigningOut={signOut.isPending}
+      />
       {loadError}
+      {signOut.isError && !updateEmail.isSuccess && (
+        <Alert.Root status="error" borderRadius="lg">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Trans>We couldn’t sign you out. Please try again.</Trans>
+          </Alert.Content>
+        </Alert.Root>
+      )}
       <Box
         bg="app.surface"
         borderWidth="1px"
@@ -64,7 +76,7 @@ export function AccountView() {
           profile={profile}
           onSubmit={saveProfile}
           isPending={updateProfile.isPending}
-          isDisabled={updateEmail.isPending || updateEmail.isSuccess}
+          isDisabled={updateEmail.isPending || updateEmail.isSuccess || signOut.isPending}
           isSuccess={updateProfile.isSuccess}
           error={
             updateProfile.isError ? t`We couldn’t save your profile. Please try again.` : undefined
@@ -86,7 +98,7 @@ export function AccountView() {
           onSubmit={saveEmail}
           onSignOut={finishSignOut}
           isPending={updateEmail.isPending}
-          isDisabled={updateProfile.isPending}
+          isDisabled={updateProfile.isPending || signOut.isPending}
           isSaved={updateEmail.isSuccess}
           isSigningOut={signOut.isPending}
           error={

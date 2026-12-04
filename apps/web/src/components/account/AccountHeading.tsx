@@ -1,23 +1,66 @@
-import { Avatar, Heading, HStack, Stack, Text } from "@chakra-ui/react";
-import { Trans } from "@lingui/react/macro";
+import { Avatar, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { SidebarSignOutDialog } from "@panteon/web/components/layout/sidebar/SidebarSignOutDialog";
 import type { IAccountHeadingProps } from "@panteon/web/types/account";
+import { useState } from "react";
+import { LuLogOut } from "react-icons/lu";
 
-export function AccountHeading({ profile }: Readonly<IAccountHeadingProps>) {
+export function AccountHeading({
+  profile,
+  onSignOut,
+  isSigningOut,
+}: Readonly<IAccountHeadingProps>) {
+  const { t } = useLingui();
+  const [isConfirmationOpen, setConfirmationOpen] = useState(false);
   const name = [profile.firstname, profile.lastname].filter(Boolean).join(" ");
 
+  function requestSignOut() {
+    setConfirmationOpen(true);
+  }
+
+  function cancelSignOut() {
+    setConfirmationOpen(false);
+  }
+
+  function confirmSignOut() {
+    if (isSigningOut) return;
+    setConfirmationOpen(false);
+    onSignOut();
+  }
+
   return (
-    <HStack gap="app.itemGap">
-      <Avatar.Root colorPalette="purple" size="lg">
-        <Avatar.Fallback name={name || profile.email} />
-      </Avatar.Root>
-      <Stack gap="app.compactGap" minW="0">
-        <Heading as="h1" size="2xl" letterSpacing="tight">
-          {name || <Trans>Your profile</Trans>}
-        </Heading>
-        <Text color="app.muted" fontSize="sm" overflowWrap="anywhere">
-          {profile.email}
-        </Text>
-      </Stack>
-    </HStack>
+    <>
+      <HStack gap="app.itemGap">
+        <Avatar.Root colorPalette="purple" size="lg">
+          <Avatar.Fallback name={name || profile.email} />
+        </Avatar.Root>
+        <Stack gap="app.compactGap" minW="0" flex="1">
+          <Heading as="h1" size="2xl" letterSpacing="tight">
+            {name || <Trans>Your profile</Trans>}
+          </Heading>
+          <Text color="app.muted" fontSize="sm" overflowWrap="anywhere">
+            {profile.email}
+          </Text>
+        </Stack>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          flexShrink="0"
+          onClick={requestSignOut}
+          disabled={isSigningOut}
+          loading={isSigningOut}
+          loadingText={t`Signing out…`}
+        >
+          <LuLogOut />
+          <Trans>Sign out</Trans>
+        </Button>
+      </HStack>
+      <SidebarSignOutDialog
+        isOpen={isConfirmationOpen}
+        onCancel={cancelSignOut}
+        onConfirm={confirmSignOut}
+      />
+    </>
   );
 }

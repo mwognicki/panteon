@@ -1,4 +1,14 @@
-import { Alert, Button, Field, HStack, IconButton, Input, Stack, Text } from "@chakra-ui/react";
+import {
+  Alert,
+  Button,
+  Field,
+  Flex,
+  HStack,
+  IconButton,
+  Input,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
 import type { IEmailFormProps } from "@panteon/web/types/account";
@@ -49,7 +59,7 @@ export function EmailForm({
         <Text color="app.muted" fontSize="sm">
           <Trans>After changing your email address, sign in again with the new address.</Trans>
         </Text>
-        <HStack align="center" gap="app.inlineGap">
+        <HStack align="end" gap="app.inlineGap">
           <Field.Root required flex="1" minW="0">
             <Field.Label>
               <Trans>Email address</Trans>
@@ -64,18 +74,20 @@ export function EmailForm({
             />
           </Field.Root>
           {!isSaved && (
-            <IconButton
-              type="submit"
-              variant="plain"
-              size="xs"
-              layerStyle="accountSave"
-              aria-label={t`Change email address`}
-              title={t`Change email address`}
-              disabled={isInactive || !isChanged}
-              loading={isBusy}
-            >
-              <LuCheck />
-            </IconButton>
+            <Flex h="app.formInput" align="center" flexShrink="0">
+              <IconButton
+                type="submit"
+                variant="plain"
+                size="xs"
+                layerStyle="accountSave"
+                aria-label={t`Change email address`}
+                title={t`Change email address`}
+                disabled={isInactive || !isChanged}
+                loading={isBusy}
+              >
+                <LuCheck />
+              </IconButton>
+            </Flex>
           )}
         </HStack>
         {error && !isSaved && (

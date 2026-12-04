@@ -1,4 +1,4 @@
-import { Alert, Field, HStack, IconButton, Input, SimpleGrid, Stack } from "@chakra-ui/react";
+import { Alert, Field, Flex, HStack, IconButton, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
 import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
@@ -55,7 +55,7 @@ export function ProfileForm({
   return (
     <form method="post" onSubmit={handleSubmit(submit)}>
       <Stack gap="app.controlGap">
-        <HStack align="center" gap="app.inlineGap">
+        <HStack align="end" gap="app.inlineGap">
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">
             <Field.Root>
               <Field.Label>
@@ -96,18 +96,20 @@ export function ProfileForm({
               />
             </Field.Root>
           </SimpleGrid>
-          <IconButton
-            type="submit"
-            variant="plain"
-            size="xs"
-            layerStyle="accountSave"
-            aria-label={t`Save changes`}
-            title={t`Save changes`}
-            disabled={isInactive || !isChanged}
-            loading={isBusy}
-          >
-            <LuCheck />
-          </IconButton>
+          <Flex h="app.formInput" align="center" flexShrink="0">
+            <IconButton
+              type="submit"
+              variant="plain"
+              size="xs"
+              layerStyle="accountSave"
+              aria-label={t`Save changes`}
+              title={t`Save changes`}
+              disabled={isInactive || !isChanged}
+              loading={isBusy}
+            >
+              <LuCheck />
+            </IconButton>
+          </Flex>
         </HStack>
         {error && (
           <Alert.Root status="error" borderRadius="lg" role="alert">

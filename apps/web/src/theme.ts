@@ -63,7 +63,7 @@ export const system = createSystem(
         input: defineRecipe({
           base: { bg: "app.surface", borderRadius: "lg", boxShadow: "inputInset" },
           variants: {
-            size: { lg: { textStyle: "sm" } },
+            size: { lg: { textStyle: "sm", "--input-height": "sizes.app.formInput" } },
             variant: {
               // Overlap the outline and border so focus remains one pixel wide.
               outline: { _focusVisible: { outlineWidth: "1px", outlineOffset: "-1px" } },
@@ -113,6 +113,7 @@ export const system = createSystem(
         },
         sizes: {
           app: {
+            formInput: { value: "{sizes.11}" },
             sidebar: { value: "16rem" },
             sidebarRail: {
               value: "calc({sizes.app.sidebarIconSlot} + 2 * {spacing.app.inlineGap})",
