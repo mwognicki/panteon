@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_panteon_docs=self.webpackChunk_panteon_docs||[]).push([["952"],{5921(e){e.exports=JSON.parse('{"metadata":{"permalink":"/panteon/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

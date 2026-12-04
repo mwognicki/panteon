@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_panteon_docs=self.webpackChunk_panteon_docs||[]).push([["833"],{5513(e){e.exports=JSON.parse('{"title":"Recent posts","items":[]}')}}]);
