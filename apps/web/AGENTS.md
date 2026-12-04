@@ -108,8 +108,8 @@ Brand/logo icons may use another React Icons subset, such as `react-icons/fa6`.
 Shared spacing roles use `app.*` spacing tokens; login and error headings reuse
 `app.headingGap`. The theme owns card/input shadows and the shared input recipe.
 Reuse these tokens and recipes rather than repeating their values in views.
-Do not use semibold text; the theme maps Chakra's inherited semibold defaults to
-regular weight.
+Use only `normal`, `bold`, and `extrabold` font weights. The theme maps inherited
+component weights into this palette.
 
 ## Entry Points
 

@@ -64,8 +64,13 @@ export const system = createSystem(
       },
       tokens: {
         fontWeights: {
-          // Keep Chakra's inherited semibold component styles at regular weight.
+          // Keep inherited component styles within the app's three-weight palette.
+          thin: { value: "{fontWeights.normal}" },
+          extralight: { value: "{fontWeights.normal}" },
+          light: { value: "{fontWeights.normal}" },
+          medium: { value: "{fontWeights.normal}" },
           semibold: { value: "{fontWeights.normal}" },
+          black: { value: "{fontWeights.extrabold}" },
         },
         sizes: {
           app: {

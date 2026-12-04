@@ -7,7 +7,7 @@ export function Brand({ compact = false }: Readonly<{ compact?: boolean }>) {
       {compact ? (
         <VisuallyHidden>Panteon</VisuallyHidden>
       ) : (
-        <Text fontSize="xl" fontWeight="700" letterSpacing="tight">
+        <Text fontSize="xl" fontWeight="bold" letterSpacing="tight">
           Panteon
         </Text>
       )}
