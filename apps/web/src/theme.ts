@@ -63,6 +63,10 @@ export const system = createSystem(
         },
       },
       tokens: {
+        fontWeights: {
+          // Keep Chakra's inherited semibold component styles at regular weight.
+          semibold: { value: "{fontWeights.normal}" },
+        },
         sizes: {
           app: {
             sidebar: { value: "16rem" },

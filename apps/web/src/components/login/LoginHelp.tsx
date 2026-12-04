@@ -32,7 +32,7 @@ export function LoginHelp() {
               <Popover.ArrowTip />
             </Popover.Arrow>
             <Popover.Body p="app.popoverInset">
-              <Popover.Title fontWeight="semibold" mb="app.itemGap" pr="app.cardInsetCompact">
+              <Popover.Title fontWeight="normal" mb="app.itemGap" pr="app.cardInsetCompact">
                 <Trans>Find your sign-in details</Trans>
               </Popover.Title>
               <Stack gap="app.itemGap" fontSize="sm" color="app.muted">
