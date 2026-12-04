@@ -33,7 +33,7 @@ export function AccountSaveButton({
       <Trans>Save</Trans>
       {isApple !== undefined && (
         <Kbd hideBelow="md" aria-label={isApple ? t`Command + Enter` : t`Ctrl + Enter`}>
-          {isApple ? "⌘" : t`Ctrl`} {t`Enter`}
+          {isApple ? "⌘" : t`Ctrl`} ↵
         </Kbd>
       )}
     </Button>

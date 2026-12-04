@@ -87,10 +87,6 @@ msgstr "Documentation"
 msgid "Email address"
 msgstr "Email address"
 
-#: src/components/account/AccountSaveButton.tsx:36
-msgid "Enter"
-msgstr "Enter"
-
 #: src/components/account/EmailForm.tsx:79
 #: src/components/login/LoginForm.tsx:67
 msgid "Enter your email address."
