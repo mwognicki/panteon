@@ -6,7 +6,7 @@ import type { IAppSidebarProps } from "@panteon/web/types/layout";
 import { useState } from "react";
 import { LuPanelLeftClose, LuPanelLeftOpen, LuX } from "react-icons/lu";
 
-export function AppSidebar({ isSigningOut, onSignOut }: Readonly<IAppSidebarProps>) {
+export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSidebarProps>) {
   const { t } = useLingui();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -43,26 +43,28 @@ export function AppSidebar({ isSigningOut, onSignOut }: Readonly<IAppSidebarProp
         <Stack h="full" minH="64" px="app.inlineGap" py="app.controlGap" gap="app.contentGap">
           <Flex
             align="center"
-            justify="space-between"
-            direction={isCollapsed ? "column" : "row"}
+            justify={isCollapsed ? "center" : "space-between"}
             gap="app.headingGap"
           >
-            <Brand compact={isCollapsed} />
+            {!isCollapsed && <Brand />}
             <IconButton
-              variant="ghost"
+              variant="plain"
               size="sm"
+              boxSize={isCollapsed ? "11" : undefined}
+              p={isCollapsed ? "0" : undefined}
               aria-label={toggleLabel}
               aria-expanded={!isCollapsed}
               title={toggleLabel}
               onClick={toggleSidebar}
             >
-              {isCollapsed ? <LuPanelLeftOpen /> : <LuPanelLeftClose />}
+              {isCollapsed ? <Brand compact /> : <LuPanelLeftClose />}
             </IconButton>
           </Flex>
           <SidebarNavigation
             isCollapsed={isCollapsed}
             isSigningOut={isSigningOut}
             onSignOut={onSignOut}
+            user={user}
           />
         </Stack>
       </Box>
@@ -74,7 +76,7 @@ export function AppSidebar({ isSigningOut, onSignOut }: Readonly<IAppSidebarProp
       >
         <Box hideFrom="md" px="app.pageGutter" pt="app.controlGap">
           <Drawer.Trigger asChild>
-            <IconButton variant="ghost" aria-label={t`Open sidebar`} title={t`Open sidebar`}>
+            <IconButton variant="plain" aria-label={t`Open sidebar`} title={t`Open sidebar`}>
               <LuPanelLeftOpen />
             </IconButton>
           </Drawer.Trigger>
@@ -86,7 +88,7 @@ export function AppSidebar({ isSigningOut, onSignOut }: Readonly<IAppSidebarProp
               <Drawer.Header justifyContent="space-between" px="app.inlineGap" py="app.controlGap">
                 <Brand />
                 <Drawer.CloseTrigger asChild position="static">
-                  <IconButton variant="ghost" size="sm" aria-label={t`Close sidebar`}>
+                  <IconButton variant="plain" size="sm" aria-label={t`Close sidebar`}>
                     <LuX />
                   </IconButton>
                 </Drawer.CloseTrigger>
@@ -96,6 +98,7 @@ export function AppSidebar({ isSigningOut, onSignOut }: Readonly<IAppSidebarProp
                   isSigningOut={isSigningOut}
                   onNavigate={closeMobileSidebar}
                   onSignOut={signOutFromMobile}
+                  user={user}
                 />
               </Drawer.Body>
             </Drawer.Content>
