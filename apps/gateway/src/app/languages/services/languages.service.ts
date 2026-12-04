@@ -1,14 +1,17 @@
 import { Injectable } from "@nestjs/common";
-import { LanguagesCatalogService } from "@panteon/gateway/app/languages/services/languages-catalog.service";
 import { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
 
 @Injectable()
 export class LanguagesService {
-  constructor(private readonly catalog: LanguagesCatalogService) {}
-
   async getAvailableLanguages(order = LanguageSortOrder.ASC): Promise<readonly string[]> {
-    const available = await this.catalog.getAvailableLanguages();
+    const available = await this.loadAvailableLanguages();
     const sorted = [...available].sort();
     return order === LanguageSortOrder.DESC ? sorted.reverse() : sorted;
+  }
+
+  // @llm Replace only this lookup when a translation provider is available;
+  // keep its asynchronous contract and two-letter language codes.
+  private loadAvailableLanguages(): Promise<readonly string[]> {
+    return Promise.resolve(["en"]);
   }
 }
