@@ -48,6 +48,7 @@ export function AccountHeading({
           type="button"
           variant="outline"
           size="sm"
+          borderRadius="lg"
           flexShrink="0"
           onClick={requestSignOut}
           disabled={isSigningOut}
