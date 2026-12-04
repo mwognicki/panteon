@@ -63,6 +63,12 @@ export const system = createSystem(
         },
       },
       tokens: {
+        sizes: {
+          app: {
+            sidebar: { value: "16rem" },
+            sidebarRail: { value: "5rem" },
+          },
+        },
         spacing: {
           app: {
             headingGap: { value: "{spacing.2}" },

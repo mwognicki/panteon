@@ -7,7 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/layout/AppLayout.tsx:32
+#: src/components/layout/SidebarNavigation.tsx:26
+#: src/components/layout/SidebarNavigation.tsx:27
+#: src/components/layout/SidebarNavigation.tsx:31
 msgid "Account"
 msgstr "Account"
 
@@ -15,9 +17,17 @@ msgstr "Account"
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
 
+#: src/components/layout/AppSidebar.tsx:89
+msgid "Close sidebar"
+msgstr "Close sidebar"
+
 #: src/components/login/LoginHelp.tsx:61
 msgid "Close sign-in help"
 msgstr "Close sign-in help"
+
+#: src/components/layout/AppSidebar.tsx:13
+msgid "Collapse sidebar"
+msgstr "Collapse sidebar"
 
 #: src/components/layout/GuestLayout.tsx:15
 msgid "Documentation"
@@ -35,6 +45,10 @@ msgstr "Enter your email address."
 #: src/components/login/LoginForm.tsx:106
 msgid "Enter your password."
 msgstr "Enter your password."
+
+#: src/components/layout/AppSidebar.tsx:13
+msgid "Expand sidebar"
+msgstr "Expand sidebar"
 
 #: src/components/login/LoginHelp.tsx:36
 msgid "Find your sign-in details"
@@ -56,6 +70,11 @@ msgstr "Hide password"
 msgid "Last name"
 msgstr "Last name"
 
+#: src/components/layout/AppSidebar.tsx:73
+#: src/components/layout/SidebarNavigation.tsx:17
+msgid "Main navigation"
+msgstr "Main navigation"
+
 #: src/components/account/AccountView.tsx:80
 #: src/components/account/AccountView.tsx:92
 msgid "Not set"
@@ -64,6 +83,11 @@ msgstr "Not set"
 #: src/components/shared/RouteFailure.tsx:19
 msgid "Oops! The workspace is gone."
 msgstr "Oops! The workspace is gone."
+
+#: src/components/layout/AppSidebar.tsx:77
+#: src/components/layout/AppSidebar.tsx:77
+msgid "Open sidebar"
+msgstr "Open sidebar"
 
 #: src/components/shared/RoutePending.tsx:10
 msgid "Opening your workspace…"
@@ -93,7 +117,8 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/AppLayout.tsx:43
+#: src/components/layout/SidebarNavigation.tsx:14
+#: src/components/layout/SidebarNavigation.tsx:48
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -101,7 +126,8 @@ msgstr "Sign out"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/AppLayout.tsx:40
+#: src/components/layout/SidebarNavigation.tsx:14
+#: src/components/layout/SidebarNavigation.tsx:43
 msgid "Signing out…"
 msgstr "Signing out…"
 
@@ -125,7 +151,7 @@ msgstr "We couldn’t load your account. Please try again."
 msgid "We couldn’t sign you in. Please try again."
 msgstr "We couldn’t sign you in. Please try again."
 
-#: src/components/layout/AppLayout.tsx:54
+#: src/components/layout/AppLayout.tsx:29
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 
