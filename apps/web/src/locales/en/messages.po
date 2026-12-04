@@ -19,7 +19,7 @@ msgstr "Account"
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:57
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -130,7 +130,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:61
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:59
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:75
 msgid "Sign out"
 msgstr "Sign out"

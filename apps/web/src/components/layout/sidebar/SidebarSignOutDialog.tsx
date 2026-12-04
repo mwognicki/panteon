@@ -46,20 +46,19 @@ export function SidebarSignOutDialog({
               </Dialog.Description>
             </Dialog.Body>
             <Dialog.Footer p="app.cardInsetCompact" gap="app.inlineGap">
+              <Button ref={cancelRef} type="button" colorPalette="purple" onClick={onCancel}>
+                <Trans>Cancel</Trans>
+              </Button>
               {isOpen && (
                 <CountdownButton
-                  ref={cancelRef}
                   seconds={5}
-                  colorPalette="purple"
-                  onClick={onCancel}
+                  variant="outline"
+                  onClick={onConfirm}
                   onTimeout={onCancel}
                 >
-                  <Trans>Cancel</Trans>
+                  <Trans>Sign out</Trans>
                 </CountdownButton>
               )}
-              <Button type="button" variant="outline" onClick={onConfirm}>
-                <Trans>Sign out</Trans>
-              </Button>
             </Dialog.Footer>
           </Dialog.Content>
         </Dialog.Positioner>
