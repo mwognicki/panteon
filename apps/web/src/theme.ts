@@ -28,6 +28,7 @@ export const system = createSystem(
             minW: { md: "0" },
             p: { md: "0" },
             _icon: { boxSize: "4" },
+            _disabled: { opacity: { md: "0.25" } },
             _hover: { bg: { md: "transparent" }, color: { md: "app.accent" } },
             _active: { bg: { md: "transparent" } },
           },
