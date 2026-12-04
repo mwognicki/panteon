@@ -28,6 +28,10 @@ export type TUpdateUserPasswordInput = {
   newPasswordConfirmation: string;
 };
 
+export type TUpdateUserTimezoneInput = {
+  timezone?: string | null | undefined;
+};
+
 export type THealthQueryVariables = TExact<{ [key: string]: never; }>;
 
 
@@ -43,7 +47,7 @@ export type TLoginWithPasswordMutation = { loginWithPassword: { accessToken: str
 export type TMeQueryVariables = TExact<{ [key: string]: never; }>;
 
 
-export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null } };
+export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null, timezone: string | null } };
 
 export type TRefreshAccessTokenMutationVariables = TExact<{
   input: TRefreshAccessTokenInput;
@@ -65,6 +69,13 @@ export type TUpdateUserPasswordMutationVariables = TExact<{
 
 
 export type TUpdateUserPasswordMutation = { updateUserPassword: boolean };
+
+export type TUpdateUserTimezoneMutationVariables = TExact<{
+  input: TUpdateUserTimezoneInput;
+}>;
+
+
+export type TUpdateUserTimezoneMutation = { updateUserTimezone: boolean };
 
 export type TUpdateUserMutationVariables = TExact<{
   input: TUpdateUserInput;
@@ -119,6 +130,7 @@ export const MeDocument = new TypedDocumentString(`
     isPrimary
     firstname
     lastname
+    timezone
   }
 }
     `) as unknown as TypedDocumentString<TMeQuery, TMeQueryVariables>;
@@ -142,6 +154,11 @@ export const UpdateUserPasswordDocument = new TypedDocumentString(`
   updateUserPassword(updateUserPasswordInput: $input)
 }
     `) as unknown as TypedDocumentString<TUpdateUserPasswordMutation, TUpdateUserPasswordMutationVariables>;
+export const UpdateUserTimezoneDocument = new TypedDocumentString(`
+    mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {
+  updateUserTimezone(updateUserTimezoneInput: $input)
+}
+    `) as unknown as TypedDocumentString<TUpdateUserTimezoneMutation, TUpdateUserTimezoneMutationVariables>;
 export const UpdateUserDocument = new TypedDocumentString(`
     mutation UpdateUser($input: UpdateUserInput!) {
   updateUser(updateUserInput: $input)

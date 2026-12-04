@@ -1,0 +1,3 @@
+mutation UpdateUserTimezone($input: UpdateUserTimezoneInput!) {
+  updateUserTimezone(updateUserTimezoneInput: $input)
+}
