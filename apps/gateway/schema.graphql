@@ -21,8 +21,23 @@ interface EntityInterface {
   updatedAt: DateTime!
 }
 
+input GetAvailableLanguagesInput {
+  order: LanguageSortOrder
+}
+
 type Health {
   status: String!
+}
+
+type Language {
+  """Two-letter ISO 639-1 language code."""
+  iso2: String!
+}
+
+"""Ascending or descending sort direction."""
+enum LanguageSortOrder {
+  ASC
+  DESC
 }
 
 input LoginWithPasswordInput {
@@ -40,6 +55,8 @@ type Mutation {
 }
 
 type Query {
+  """Available translation languages."""
+  availableLanguages(getAvailableLanguagesInput: GetAvailableLanguagesInput): [Language!]!
   buildInfo: BuildInfo!
   health: Health!
   me: User!
