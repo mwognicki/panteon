@@ -15,6 +15,14 @@ NestJS gateway exposing a GraphQL API over HTTP. Serves as the hosted entry poin
 
 Example: `HealthModule` lives in `infrastructure/`, not in `app/`.
 
+## CQRS operations
+
+For operations with DTOs, keep the DTO interface, `Operation<Dto>` subclass,
+and handler together in `cqrs/commands/<operation>.ts` or
+`cqrs/queries/<operation>.ts`. GraphQL input classes implement the operation's
+DTO interface and validate their fields with `class-validator`. See
+`src/app/users/cqrs/commands/update-user-language.ts` and its GraphQL input.
+
 ## Naming Conventions
 
 Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
@@ -26,6 +34,8 @@ Follow TypeScript best practices: `<purpose>.<role>.ts` for backend files.
 - `health.types.ts` — structural artifacts
 
 ## GraphQL object fields
+
+Bind object resolvers to their owning object class with `@Resolver(() => ObjectClass)`.
 
 For resolver-owned object fields, declare the return type and nullability on
 `@ResolveField()` in the object's resolver rather than duplicating the field on
@@ -56,7 +66,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/main.ts` | HTTP bootstrap with configured CORS and port binding |
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
-| `src/app/languages/` | Authenticated `availableLanguages` GraphQL query, translation-language catalog, and language-code ordering |
+| `src/app/languages/` | Public `availableLanguages` GraphQL query with validated sorting input, language objects, and translation-language catalog |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |

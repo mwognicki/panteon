@@ -21,8 +21,17 @@ interface EntityInterface {
   updatedAt: DateTime!
 }
 
+input GetAvailableLanguagesInput {
+  order: LanguageSortOrder = ASC
+}
+
 type Health {
   status: String!
+}
+
+type Language {
+  """Two-letter ISO 639-1 language code."""
+  code: String!
 }
 
 """Alphabetical ordering of language codes."""
@@ -46,8 +55,8 @@ type Mutation {
 }
 
 type Query {
-  """Available translation languages as two-letter ISO 639-1 codes."""
-  availableLanguages(order: LanguageSortOrder = ASC): [String!]!
+  """Available translation languages."""
+  availableLanguages(getAvailableLanguagesInput: GetAvailableLanguagesInput! = { order: ASC }): [Language!]!
   buildInfo: BuildInfo!
   health: Health!
   me: User!
