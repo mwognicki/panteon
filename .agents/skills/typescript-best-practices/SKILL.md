@@ -109,8 +109,11 @@ When a requirement calls for a flow that depends on infrastructure not yet avail
 
 - **Build the full flow.** Generate the code, store it in cache (Valkey, Redis), dispatch via a post-commit action, retrieve on verification, compare, and mark the result. Every step is real logic.
 - **Stub only the external seam in one function.** The code generator returns a hard-coded string instead of a random one. The SMS sender logs to the console instead of calling a provider. One function, one file.
+- **Mock data, never semantics.** Keep placeholder values private to the service method or adapter that will obtain real data. Callers use that method; they must not import or index placeholder constants, arrays, or fixtures directly. Keep the intended dependency direction and real resolution logic intact.
+- **Expose the future asynchronous contract now.** If the real source will be asynchronous, declare the placeholder method `async` with the intended `Promise<T>` return contract. Callers await or return its result instead of consuming synchronous placeholder values.
+- **Test through the data-source boundary.** Inject an asynchronous fake source while exercising the real consuming service or resolver logic. Include rejected promises where authored error handling, fallback decisions, or dependent work could regress; do not replace the logic under test or test trivial promise passthroughs.
 - **No "stubbed" annotations in GraphQL descriptions, DTO comments, or validation messages.** The stub is an implementation detail of the infrastructure seam, not a contract surfaced to the API consumer.
-- **When the real implementation arrives, exactly one function changes.** If more than one file needs editing, the stub was spread too thin.
+- **Replace the implementation at the boundary.** Connecting the real source must preserve method signatures, asynchronous behavior, and caller code. Caller refactoring signals that semantics were stubbed alongside the data.
 
 ## File And Module Organization
 
