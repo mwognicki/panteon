@@ -1,35 +1,26 @@
-import type { IBrowserEnvironment } from "@panteon/web/types/browser-environment";
-import { useSyncExternalStore } from "react";
-
-const SERVER_SNAPSHOT: IBrowserEnvironment = {};
-let browserSnapshot = SERVER_SNAPSHOT;
+import type { IBrowserEnvironment } from "@panteon/web/types/browser-environment.types";
+import { useEffect, useState } from "react";
 
 export function useBrowserEnvironment(): IBrowserEnvironment {
-  return useSyncExternalStore(subscribe, getBrowserSnapshot, getServerSnapshot);
-}
+  const [language, setLanguage] = useState<string>();
+  const [timezone, setTimezone] = useState<string>();
 
-function subscribe(onChange: () => void): () => void {
-  window.addEventListener("languagechange", onChange);
-  window.addEventListener("focus", onChange);
-  return () => {
-    window.removeEventListener("languagechange", onChange);
-    window.removeEventListener("focus", onChange);
-  };
-}
+  useEffect(() => {
+    function updateEnvironment(): void {
+      setLanguage(getBrowserLanguage());
+      setTimezone(getBrowserTimezone());
+    }
 
-function getServerSnapshot(): IBrowserEnvironment {
-  return SERVER_SNAPSHOT;
-}
+    updateEnvironment();
+    window.addEventListener("languagechange", updateEnvironment);
+    window.addEventListener("focus", updateEnvironment);
+    return () => {
+      window.removeEventListener("languagechange", updateEnvironment);
+      window.removeEventListener("focus", updateEnvironment);
+    };
+  }, []);
 
-function getBrowserSnapshot(): IBrowserEnvironment {
-  const language = getBrowserLanguage();
-  const timezone = getBrowserTimezone();
-
-  if (language !== browserSnapshot.language || timezone !== browserSnapshot.timezone) {
-    browserSnapshot = { language, timezone };
-  }
-
-  return browserSnapshot;
+  return { language, timezone };
 }
 
 function getBrowserLanguage(): string | undefined {
