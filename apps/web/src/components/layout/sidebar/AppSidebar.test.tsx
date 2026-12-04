@@ -3,51 +3,101 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
-import type { ISidebarDrawerProps, ISidebarNavigationProps } from "@panteon/web/types/sidebar";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ISidebarNavigationProps } from "@panteon/web/types/sidebar";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppSidebar } from "./AppSidebar";
+import { SidebarUserMenu } from "./SidebarUserMenu";
 
-vi.mock("./SidebarNavigation", () => ({
-  SidebarNavigation: ({ onSignOut }: Readonly<ISidebarNavigationProps>) => (
-    <button onClick={onSignOut}>Request desktop sign out</button>
-  ),
+const { viewport, subscribe } = vi.hoisted(() => ({
+  viewport: { isNarrow: false },
+  subscribe: vi
+    .fn<(event: "onResolved", listener: () => void) => () => void>()
+    .mockReturnValue(() => {}),
 }));
 
-vi.mock("./SidebarDrawer", () => ({
-  SidebarDrawer: ({ onSignOut }: Readonly<ISidebarDrawerProps>) => (
-    <button onClick={onSignOut}>Request mobile sign out</button>
+vi.mock("@chakra-ui/react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@chakra-ui/react")>()),
+  useBreakpointValue: () => viewport.isNarrow,
+}));
+vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ subscribe }) }));
+
+vi.mock("./SidebarNavigation", () => ({
+  SidebarNavigation: (props: Readonly<ISidebarNavigationProps>) => (
+    <>
+      <button onClick={props.onSignOut}>Request sign out</button>
+      <button onClick={props.onNavigate}>Navigate to account</button>
+      <SidebarUserMenu {...props} />
+    </>
   ),
 }));
 
 afterEach(cleanup);
+beforeEach(() => {
+  viewport.isNarrow = false;
+  subscribe.mockClear();
+});
+
+function renderSidebar(onSignOut = vi.fn()) {
+  const i18n = setupI18n({ locale: "en", messages: { en: messages } });
+  return render(
+    <I18nProvider i18n={i18n}>
+      <ChakraProvider value={system}>
+        <AppSidebar onSignOut={onSignOut} isSigningOut={false} />
+      </ChakraProvider>
+    </I18nProvider>,
+  );
+}
 
 describe("AppSidebar", () => {
-  it.each(["Request desktop sign out", "Request mobile sign out"])(
+  it.each([false, true])(
     "requires confirmation for %s and keeps the session when canceled",
-    async (trigger) => {
+    async (isNarrow) => {
+      viewport.isNarrow = isNarrow;
       const onSignOut = vi.fn();
-      const i18n = setupI18n({ locale: "en", messages: { en: messages } });
-      render(
-        <I18nProvider i18n={i18n}>
-          <ChakraProvider value={system}>
-            <AppSidebar onSignOut={onSignOut} isSigningOut={false} />
-          </ChakraProvider>
-        </I18nProvider>,
-      );
+      renderSidebar(onSignOut);
 
-      fireEvent.click(screen.getByRole("button", { name: trigger }));
+      fireEvent.click(screen.getByRole("button", { name: "Request sign out" }));
       let dialog = await screen.findByRole("alertdialog");
       expect(onSignOut).not.toHaveBeenCalled();
 
       fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
       expect(onSignOut).not.toHaveBeenCalled();
 
-      fireEvent.click(await screen.findByRole("button", { name: trigger }));
+      fireEvent.click(await screen.findByRole("button", { name: "Request sign out" }));
       dialog = await screen.findByRole("alertdialog");
       fireEvent.click(within(dialog).getByRole("button", { name: /^Sign out/ }));
       expect(onSignOut).toHaveBeenCalledOnce();
     },
   );
+
+  it("starts narrow screens collapsed, preserves expansion for the user menu, and collapses after navigation", async () => {
+    viewport.isNarrow = true;
+    renderSidebar();
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open user menu" }));
+    await screen.findByRole("menu");
+    expect(screen.getByRole("button", { name: "Collapse sidebar" })).toBeDefined();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+
+    fireEvent.click(screen.getByRole("button", { name: "Navigate to account" }));
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeDefined();
+  });
+
+  it("collapses narrow expansion on route resolution while retaining the desktop collapse state", () => {
+    viewport.isNarrow = true;
+    const view = renderSidebar();
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    act(() => subscribe.mock.calls.at(-1)?.[1]());
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeDefined();
+    view.unmount();
+
+    viewport.isNarrow = false;
+    renderSidebar();
+    fireEvent.click(screen.getByRole("button", { name: "Navigate to account" }));
+    act(() => subscribe.mock.calls.at(-1)?.[1]());
+    expect(screen.getByRole("button", { name: "Collapse sidebar" })).toBeDefined();
+  });
 });

@@ -15,6 +15,12 @@ export interface IProfileFormValues {
   lastname: string;
 }
 
+export interface IAccountSaveButtonProps {
+  label: string;
+  isDisabled: boolean;
+  isPending: boolean;
+}
+
 export interface IProfileFormProps {
   profile: TMeQuery["me"];
   onSubmit: (input: TUpdateUserInput) => Promise<void>;

@@ -26,11 +26,6 @@ export interface ISidebarHeaderProps {
   onToggle: () => void;
 }
 
-export interface ISidebarDrawerProps extends IAppSidebarProps {
-  isOpen: boolean;
-  onOpenChange: (isOpen: boolean) => void;
-}
-
 export interface ISidebarItemProps {
   icon: ReactNode;
   label: string;
@@ -56,10 +51,11 @@ export interface ISidebarSignOutDialogProps {
 
 export interface ISidebarState {
   isCollapsed: boolean;
-  isMobileOpen: boolean;
+  isMobileCollapsed: boolean;
   isSignOutConfirmationOpen: boolean;
   toggleCollapsed: () => void;
-  setMobileOpen: (isMobileOpen: boolean) => void;
+  toggleMobileCollapsed: () => void;
+  collapseMobile: () => void;
   requestSignOut: () => void;
   closeSignOutConfirmation: () => void;
 }

@@ -15,7 +15,7 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Account"
 
-#: src/components/account/EmailForm.tsx:60
+#: src/components/account/EmailForm.tsx:51
 msgid "After changing your email address, sign in again with the new address."
 msgstr "After changing your email address, sign in again with the new address."
 
@@ -31,18 +31,13 @@ msgstr "Basic information"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/account/EmailForm.tsx:83
-#: src/components/account/EmailForm.tsx:84
+#: src/components/account/EmailForm.tsx:79
 msgid "Change email address"
 msgstr "Change email address"
 
 #: src/components/shared/RouteFailure.tsx:22
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
-
-#: src/components/layout/sidebar/SidebarDrawer.tsx:50
-msgid "Close sidebar"
-msgstr "Close sidebar"
 
 #: src/components/login/LoginHelp.tsx:61
 msgid "Close sign-in help"
@@ -57,12 +52,12 @@ msgid "Documentation"
 msgstr "Documentation"
 
 #: src/components/account/AccountView.tsx:85
-#: src/components/account/EmailForm.tsx:65
+#: src/components/account/EmailForm.tsx:60
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
 
-#: src/components/account/EmailForm.tsx:68
+#: src/components/account/EmailForm.tsx:63
 #: src/components/login/LoginForm.tsx:67
 msgid "Enter your email address."
 msgstr "Enter your email address."
@@ -79,11 +74,11 @@ msgstr "Expand sidebar"
 msgid "Find your sign-in details"
 msgstr "Find your sign-in details"
 
-#: src/components/account/EmailForm.tsx:118
+#: src/components/account/EmailForm.tsx:111
 msgid "Finish signing out"
 msgstr "Finish signing out"
 
-#: src/components/account/ProfileForm.tsx:62
+#: src/components/account/ProfileForm.tsx:67
 msgid "First name"
 msgstr "First name"
 
@@ -95,11 +90,10 @@ msgstr "GitHub repository"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: src/components/account/ProfileForm.tsx:81
+#: src/components/account/ProfileForm.tsx:86
 msgid "Last name"
 msgstr "Last name"
 
-#: src/components/layout/sidebar/SidebarDrawer.tsx:28
 #: src/components/layout/sidebar/SidebarNavigation.tsx:19
 msgid "Main navigation"
 msgstr "Main navigation"
@@ -107,10 +101,6 @@ msgstr "Main navigation"
 #: src/components/shared/RouteFailure.tsx:19
 msgid "Oops! The workspace is gone."
 msgstr "Oops! The workspace is gone."
-
-#: src/components/layout/sidebar/SidebarDrawer.tsx:32
-msgid "Open sidebar"
-msgstr "Open sidebar"
 
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:34
 msgid "Open user menu"
@@ -132,8 +122,11 @@ msgstr "Reset password"
 msgid "Retry"
 msgstr "Retry"
 
-#: src/components/account/ProfileForm.tsx:105
-#: src/components/account/ProfileForm.tsx:106
+#: src/components/account/AccountSaveButton.tsx:24
+msgid "Save"
+msgstr "Save"
+
+#: src/components/account/ProfileForm.tsx:111
 msgid "Save changes"
 msgstr "Save changes"
 
@@ -164,7 +157,7 @@ msgid "Signing in…"
 msgstr "Signing in…"
 
 #: src/components/account/AccountHeading.tsx:55
-#: src/components/account/EmailForm.tsx:116
+#: src/components/account/EmailForm.tsx:109
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Signing out…"
 msgstr "Signing out…"
@@ -177,13 +170,13 @@ msgstr "The email or password is incorrect."
 msgid "Try again"
 msgstr "Try again"
 
-#: src/components/account/ProfileForm.tsx:68
-#: src/components/account/ProfileForm.tsx:87
+#: src/components/account/ProfileForm.tsx:73
+#: src/components/account/ProfileForm.tsx:92
 msgid "Use at least 3 characters or leave this blank."
 msgstr "Use at least 3 characters or leave this blank."
 
-#: src/components/account/ProfileForm.tsx:70
-#: src/components/account/ProfileForm.tsx:89
+#: src/components/account/ProfileForm.tsx:75
+#: src/components/account/ProfileForm.tsx:94
 msgid "Use no more than 128 characters."
 msgstr "Use no more than 128 characters."
 
@@ -232,7 +225,7 @@ msgstr "you@example.com"
 msgid "Your account"
 msgstr "Your account"
 
-#: src/components/account/EmailForm.tsx:103
+#: src/components/account/EmailForm.tsx:96
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."
 
@@ -240,7 +233,7 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/components/account/ProfileForm.tsx:124
+#: src/components/account/ProfileForm.tsx:127
 msgid "Your profile has been saved."
 msgstr "Your profile has been saved."
 

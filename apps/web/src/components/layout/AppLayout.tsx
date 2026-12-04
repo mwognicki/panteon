@@ -20,7 +20,7 @@ export function AppLayout() {
   }
 
   return (
-    <Flex minH="100dvh" direction={{ base: "column", md: "row" }} align="stretch">
+    <Flex minH="100dvh" direction="row" align="stretch">
       <AppSidebar isSigningOut={logout.isPending} onSignOut={signOut} user={user.data?.me} />
       <Box flex="1" minW="0">
         <Container

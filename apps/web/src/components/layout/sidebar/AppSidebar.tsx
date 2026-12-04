@@ -1,25 +1,36 @@
-import { Box, Stack } from "@chakra-ui/react";
+import { Box, Stack, useBreakpointValue } from "@chakra-ui/react";
 import { createSidebarStore } from "@panteon/web/stores/sidebar.store";
 import type { IAppSidebarProps } from "@panteon/web/types/sidebar";
-import { useState } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useStore } from "zustand";
 
-import { SidebarDrawer } from "./SidebarDrawer";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarNavigation } from "./SidebarNavigation";
 import { SidebarSignOutDialog } from "./SidebarSignOutDialog";
 
 export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSidebarProps>) {
   const [sidebarStore] = useState(createSidebarStore);
+  const isNarrow = useBreakpointValue({ base: true, md: false }) ?? true;
+  const router = useRouter();
   const {
-    isCollapsed,
-    isMobileOpen,
+    isCollapsed: isDesktopCollapsed,
+    isMobileCollapsed,
     isSignOutConfirmationOpen,
     toggleCollapsed,
-    setMobileOpen,
+    toggleMobileCollapsed,
+    collapseMobile,
     requestSignOut,
     closeSignOutConfirmation,
   } = useStore(sidebarStore);
+  const isCollapsed = isNarrow ? isMobileCollapsed : isDesktopCollapsed;
+
+  useEffect(() => router.subscribe("onResolved", collapseMobile), [router, collapseMobile]);
+
+  function toggle() {
+    if (isNarrow) toggleMobileCollapsed();
+    else toggleCollapsed();
+  }
 
   function confirmSignOut() {
     if (isSigningOut) return;
@@ -31,36 +42,40 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
     <>
       <Box
         as="aside"
-        hideBelow="md"
         position="sticky"
         top="0"
         h="100dvh"
-        w={isCollapsed ? "app.sidebarRail" : "app.sidebar"}
+        w={{ base: "app.sidebarRail", md: isDesktopCollapsed ? "app.sidebarRail" : "app.sidebar" }}
         flexShrink="0"
-        overflowY="auto"
-        bg="app.surface"
-        color="app.sidebar.ink"
-        colorPalette="gray"
-        borderRightWidth="1px"
-        borderColor="app.border"
+        alignSelf="flex-start"
       >
-        <Stack h="full" minH="64" px="app.inlineGap" py="app.controlGap" gap="app.contentGap">
-          <SidebarHeader isCollapsed={isCollapsed} onToggle={toggleCollapsed} />
-          <SidebarNavigation
-            isCollapsed={isCollapsed}
-            isSigningOut={isSigningOut}
-            onSignOut={requestSignOut}
-            user={user}
-          />
-        </Stack>
+        <Box
+          position={{ base: "absolute", md: "static" }}
+          top="0"
+          left="0"
+          h="full"
+          w={isCollapsed ? "app.sidebarRail" : "app.sidebar"}
+          zIndex={{ base: "sticky", md: "auto" }}
+          shadow={isNarrow && !isCollapsed ? "surface" : "none"}
+          overflowY="auto"
+          bg="app.surface"
+          color="app.sidebar.ink"
+          colorPalette="gray"
+          borderRightWidth="1px"
+          borderColor="app.border"
+        >
+          <Stack h="full" minH="64" px="app.inlineGap" py="app.controlGap" gap="app.contentGap">
+            <SidebarHeader isCollapsed={isCollapsed} onToggle={toggle} />
+            <SidebarNavigation
+              isCollapsed={isCollapsed}
+              isSigningOut={isSigningOut}
+              onNavigate={collapseMobile}
+              onSignOut={requestSignOut}
+              user={user}
+            />
+          </Stack>
+        </Box>
       </Box>
-      <SidebarDrawer
-        isOpen={isMobileOpen}
-        onOpenChange={setMobileOpen}
-        isSigningOut={isSigningOut}
-        onSignOut={requestSignOut}
-        user={user}
-      />
       <SidebarSignOutDialog
         isOpen={isSignOutConfirmationOpen}
         onCancel={closeSignOutConfirmation}

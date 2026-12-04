@@ -1,10 +1,11 @@
-import { Alert, Field, Flex, HStack, IconButton, Input, SimpleGrid, Stack } from "@chakra-ui/react";
+import { Alert, Field, Flex, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
 import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
-import { LuCheck } from "react-icons/lu";
+
+import { AccountSaveButton } from "./AccountSaveButton";
 
 export function ProfileForm({
   profile,
@@ -55,7 +56,11 @@ export function ProfileForm({
   return (
     <form method="post" onSubmit={handleSubmit(submit)}>
       <Stack gap="app.controlGap">
-        <HStack align="end" gap="app.inlineGap">
+        <Stack
+          direction={{ base: "column", md: "row" }}
+          align={{ base: "stretch", md: "end" }}
+          gap="app.inlineGap"
+        >
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">
             <Field.Root>
               <Field.Label>
@@ -96,21 +101,19 @@ export function ProfileForm({
               />
             </Field.Root>
           </SimpleGrid>
-          <Flex h="app.formInput" align="center" flexShrink="0">
-            <IconButton
-              type="submit"
-              variant="plain"
-              size="xs"
-              layerStyle="accountSave"
-              aria-label={t`Save changes`}
-              title={t`Save changes`}
-              disabled={isInactive || !isChanged}
-              loading={isBusy}
-            >
-              <LuCheck />
-            </IconButton>
+          <Flex
+            h={{ base: "auto", md: "app.formInput" }}
+            align="center"
+            justify="flex-end"
+            flexShrink="0"
+          >
+            <AccountSaveButton
+              label={t`Save changes`}
+              isDisabled={isInactive || !isChanged}
+              isPending={isBusy}
+            />
           </Flex>
-        </HStack>
+        </Stack>
         {error && (
           <Alert.Root status="error" borderRadius="lg" role="alert">
             <Alert.Indicator />

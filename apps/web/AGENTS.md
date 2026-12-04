@@ -114,9 +114,11 @@ Use only `normal`, `bold`, and `extrabold` font weights. The theme maps inherite
 component weights into this palette.
 Keep sidebar styling neutral; only its logo and user avatar use color.
 Sidebar components live together under `components/layout/sidebar/`, including
-the header, controls, drawer, navigation items, icon slots, and user menu. These
+the header, controls, navigation items, icon slots, and user menu. These
 components receive data and callbacks; `AppSidebar` connects them to its Zustand
-store.
+store. Narrow screens retain a collapsed rail; expansion overlays the content
+without changing its width. Route navigation and resolution collapse the narrow
+sidebar, while opening the user menu preserves its state.
 
 ## Entry Points
 
