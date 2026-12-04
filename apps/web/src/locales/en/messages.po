@@ -15,7 +15,7 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Account"
 
-#: src/components/account/EmailForm.tsx:51
+#: src/components/account/EmailForm.tsx:70
 msgid "After changing your email address, sign in again with the new address."
 msgstr "After changing your email address, sign in again with the new address."
 
@@ -27,13 +27,23 @@ msgstr "Are you sure you want to sign out of your workspace?"
 msgid "Basic information"
 msgstr "Basic information"
 
+#: src/components/account/EmailChangeDialog.tsx:62
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/account/EmailForm.tsx:79
+#: src/components/account/EmailChangeDialog.tsx:65
+#: src/components/account/EmailForm.tsx:98
 msgid "Change email address"
 msgstr "Change email address"
+
+#: src/components/account/EmailChangeDialog.tsx:40
+msgid "Change email address?"
+msgstr "Change email address?"
+
+#: src/components/account/EmailChangeDialog.tsx:45
+msgid "Change your email address to <0>{email}</0>? You’ll be signed out and need to sign in again with the new address."
+msgstr "Change your email address to <0>{email}</0>? You’ll be signed out and need to sign in again with the new address."
 
 #: src/components/shared/RouteFailure.tsx:22
 msgid "Check your connection and make sure the Gateway is running."
@@ -60,12 +70,12 @@ msgid "Documentation"
 msgstr "Documentation"
 
 #: src/components/account/AccountView.tsx:84
-#: src/components/account/EmailForm.tsx:60
+#: src/components/account/EmailForm.tsx:79
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
 
-#: src/components/account/EmailForm.tsx:63
+#: src/components/account/EmailForm.tsx:82
 #: src/components/login/LoginForm.tsx:67
 msgid "Enter your email address."
 msgstr "Enter your email address."
@@ -82,7 +92,7 @@ msgstr "Expand sidebar"
 msgid "Find your sign-in details"
 msgstr "Find your sign-in details"
 
-#: src/components/account/EmailForm.tsx:111
+#: src/components/account/EmailForm.tsx:136
 msgid "Finish signing out"
 msgstr "Finish signing out"
 
@@ -165,7 +175,7 @@ msgid "Signing in…"
 msgstr "Signing in…"
 
 #: src/components/account/AccountHeading.tsx:56
-#: src/components/account/EmailForm.tsx:109
+#: src/components/account/EmailForm.tsx:134
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Signing out…"
 msgstr "Signing out…"
@@ -233,7 +243,7 @@ msgstr "you@example.com"
 msgid "Your account"
 msgstr "Your account"
 
-#: src/components/account/EmailForm.tsx:96
+#: src/components/account/EmailForm.tsx:119
 #: src/hooks/use-account.ts:56
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."

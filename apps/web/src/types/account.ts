@@ -40,3 +40,10 @@ export interface IEmailFormProps {
   error?: string;
   signOutError?: string;
 }
+
+export interface IEmailChangeDialogProps {
+  email?: string;
+  isPending: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}

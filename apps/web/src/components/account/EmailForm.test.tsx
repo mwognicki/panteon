@@ -4,7 +4,7 @@ import { I18nProvider } from "@lingui/react";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
 import type { IEmailFormProps } from "@panteon/web/types/account";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { EmailForm } from "./EmailForm";
@@ -14,7 +14,7 @@ vi.mock("@tanstack/react-router", () => ({ useHydrated: () => true }));
 afterEach(cleanup);
 
 describe("EmailForm", () => {
-  it("blocks an identical email and retries only logout after an email has been saved", async () => {
+  it("requires email confirmation, preserves the draft on cancel, and retries only logout after saving", async () => {
     const i18n = setupI18n({ locale: "en", messages: { en: messages } });
     const onSubmit = vi.fn<IEmailFormProps["onSubmit"]>().mockResolvedValue(undefined);
     const onSignOut = vi.fn();
@@ -44,6 +44,22 @@ describe("EmailForm", () => {
 
     fireEvent.change(email, { target: { value: "new@example.com" } });
     fireEvent.click(screen.getByRole("button", { name: "Change email address" }));
+    let dialog = await screen.findByRole("alertdialog");
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(within(dialog).getByText("new@example.com")).toBeDefined();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(email.value).toBe("new@example.com");
+    await waitFor(() => expect(email.disabled).toBe(false));
+    fireEvent.click(screen.getByRole("button", { name: "Change email address" }));
+    dialog = await screen.findByRole("alertdialog");
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole<HTMLButtonElement>("button", { name: "Change email address" })
+          .disabled,
+      ).toBe(false),
+    );
+    fireEvent.click(within(dialog).getByRole("button", { name: "Change email address" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ email: "new@example.com" }));
 
     rerender(form(true));
