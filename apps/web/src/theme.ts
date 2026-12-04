@@ -18,21 +18,6 @@ export const system = createSystem(
             p: { base: "app.contentCardInsetCompact", md: "app.contentCardInset" },
           },
         },
-        accountSave: {
-          value: {
-            bg: { md: "transparent" },
-            borderWidth: { md: "0" },
-            boxSize: { md: "4" },
-            color: { md: "app.subtle" },
-            flexShrink: "0",
-            minW: { md: "0" },
-            p: { md: "0" },
-            _icon: { boxSize: "4" },
-            _disabled: { opacity: { md: "0.25" } },
-            _hover: { bg: { md: "transparent" }, color: { md: "app.accent" } },
-            _active: { bg: { md: "transparent" } },
-          },
-        },
         sidebarControl: {
           value: {
             h: "app.sidebarIconSlot",

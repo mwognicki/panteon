@@ -69,11 +69,7 @@ export function EmailForm({
           <Text color="app.muted" fontSize="sm">
             <Trans>After changing your email address, sign in again with the new address.</Trans>
           </Text>
-          <Stack
-            direction={{ base: "column", md: "row" }}
-            align={{ base: "stretch", md: "end" }}
-            gap="app.inlineGap"
-          >
+          <Stack gap="app.inlineGap">
             <Field.Root required flex="1" minW="0">
               <Field.Label>
                 <Trans>Email address</Trans>
@@ -88,12 +84,7 @@ export function EmailForm({
               />
             </Field.Root>
             {!isSaved && (
-              <Flex
-                h={{ base: "auto", md: "app.formInput" }}
-                align="center"
-                justify="flex-end"
-                flexShrink="0"
-              >
+              <Flex justify="flex-end">
                 <AccountSaveButton
                   label={t`Change email address`}
                   isDisabled={isInactive || !isChanged}

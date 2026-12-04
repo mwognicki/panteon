@@ -55,11 +55,7 @@ export function ProfileForm({
   return (
     <form method="post" onSubmit={handleSubmit(submit)}>
       <Stack gap="app.controlGap">
-        <Stack
-          direction={{ base: "column", md: "row" }}
-          align={{ base: "stretch", md: "end" }}
-          gap="app.inlineGap"
-        >
+        <Stack gap="app.inlineGap">
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">
             <Field.Root>
               <Field.Label>
@@ -100,12 +96,7 @@ export function ProfileForm({
               />
             </Field.Root>
           </SimpleGrid>
-          <Flex
-            h={{ base: "auto", md: "app.formInput" }}
-            align="center"
-            justify="flex-end"
-            flexShrink="0"
-          >
+          <Flex justify="flex-end">
             <AccountSaveButton
               label={t`Save changes`}
               isDisabled={isInactive || !isChanged}
