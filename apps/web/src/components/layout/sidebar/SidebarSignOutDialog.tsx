@@ -36,7 +36,7 @@ export function SidebarSignOutDialog({
             maxW="calc(100vw - 2rem)"
           >
             <Dialog.Header px="app.cardInsetCompact" pt="app.cardInsetCompact" pb="app.headingGap">
-              <Dialog.Title>
+              <Dialog.Title fontWeight="bold">
                 <Trans>Sign out?</Trans>
               </Dialog.Title>
             </Dialog.Header>
