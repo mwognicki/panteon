@@ -3,15 +3,13 @@ import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
-import type { UserSignalAppEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal-app.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
 import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
+import { normalizeSignalAppIdentifier } from "@panteon/gateway/shared/utils/signal-app-identifier.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
-import { createValidationException } from "@panteon/gateway/shared/validation/create-validation-exception";
-import { isPhoneNumber, isURL, isUUID, ValidationError } from "class-validator";
 
 const DEFAULT_LOCALE = "en-US";
 const DEFAULT_LOCALE_PARTS = splitLocale(DEFAULT_LOCALE);
@@ -154,7 +152,9 @@ export class UsersService {
   updateSignalAppIdentifier(user: UserEntity, identifier?: string | null) {
     this.usersRepository.assign(user, {
       signalApp: nullOr(
-        typeof identifier === "string" ? this.prepareSignalAppIdentifier(identifier) : identifier,
+        typeof identifier === "string"
+          ? { identifier: normalizeSignalAppIdentifier(identifier) }
+          : identifier,
         user.signalApp,
       ),
     });
@@ -175,40 +175,6 @@ export class UsersService {
     this.usersRepository.assign(user, {
       email: newEmail,
     });
-  }
-
-  private prepareSignalAppIdentifier(identifier: string): UserSignalAppEmbeddable {
-    const trimmed = identifier.trim();
-    const linkPrefix = trimmed.match(/^[a-z][a-z\d+.-]*:\/\/[^/?#]+/i)?.[0];
-    const normalized = linkPrefix
-      ? linkPrefix.toLowerCase() + trimmed.slice(linkPrefix.length)
-      : trimmed.toLowerCase();
-
-    return { identifier: this.validateSignalAppIdentifier(normalized) };
-  }
-
-  private validateSignalAppIdentifier(identifier: string): string {
-    if (
-      (identifier.startsWith("+") && isPhoneNumber(identifier)) ||
-      isUUID(identifier, "loose") ||
-      /^[a-z_][a-z\d_]{2,31}\.(?:0[1-9]|[1-9]\d+)$/.test(identifier) ||
-      isURL(identifier, {
-        disallow_auth: true,
-        host_whitelist: ["signal.me"],
-        protocols: ["https", "sgnl"],
-        require_protocol: true,
-      })
-    ) {
-      return identifier;
-    }
-
-    const error = new ValidationError();
-    error.property = "signalAppIdentifier";
-    error.constraints = {
-      isSignalAppIdentifier:
-        "signalAppIdentifier must be a valid phone number, Signal username, ACI UUID, or Signal contact link",
-    };
-    throw createValidationException([error]);
   }
 
   private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {
