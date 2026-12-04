@@ -25,6 +25,12 @@ type Health {
   status: String!
 }
 
+"""Alphabetical ordering of language codes."""
+enum LanguageSortOrder {
+  ASC
+  DESC
+}
+
 input LoginWithPasswordInput {
   email: String!
   password: String!
@@ -40,6 +46,8 @@ type Mutation {
 }
 
 type Query {
+  """Available translation languages as two-letter ISO 639-1 codes."""
+  availableLanguages(order: LanguageSortOrder = ASC): [String!]!
   buildInfo: BuildInfo!
   health: Health!
   me: User!
