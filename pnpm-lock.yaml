@@ -217,6 +217,9 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      react-icons:
+        specifier: ^5.7.0
+        version: 5.7.0(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: 3.10.2

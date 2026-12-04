@@ -75,9 +75,8 @@ const config: Config = {
           label: 'Docs',
         },
         {
+          type: 'custom-github',
           href: 'https://github.com/mwognicki/panteon',
-          className: 'navbar-github-link',
-          'aria-label': 'Panteon on GitHub',
           position: 'right',
         },
       ],

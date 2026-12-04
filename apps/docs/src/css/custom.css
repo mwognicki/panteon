@@ -48,10 +48,3 @@
   align-items: center;
 }
 
-.navbar-github-link::before {
-  content: '';
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: currentColor;
-  mask: url('@site/static/img/github.svg') center / contain no-repeat;
-}
