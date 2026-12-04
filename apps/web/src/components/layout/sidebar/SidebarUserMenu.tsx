@@ -50,7 +50,14 @@ export function SidebarUserMenu({
                     </Text>
                   )}
                 </Stack>
-                <Icon as={LuChevronsUpDown} boxSize="4" flexShrink="0" mx="app.headingGap" />
+                <Icon
+                  as={LuChevronsUpDown}
+                  boxSize="3.5"
+                  strokeWidth="1.5"
+                  color="app.sidebar.control"
+                  flexShrink="0"
+                  mx="app.headingGap"
+                />
               </>
             )}
           </Button>

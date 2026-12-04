@@ -135,7 +135,7 @@ msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:59
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:75
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -147,7 +147,7 @@ msgstr "Sign out?"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:75
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Signing out…"
 msgstr "Signing out…"
 
