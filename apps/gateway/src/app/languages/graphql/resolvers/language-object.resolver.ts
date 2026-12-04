@@ -15,7 +15,7 @@ export class LanguageObjectResolver {
       nullable: true,
     })
     dto?: GetAvailableLanguagesInput,
-  ): Promise<readonly LanguageObject[]> {
+  ): Promise<LanguageObject[]> {
     return this.queryBus.execute(new GetAvailableLanguages(dto ?? {}));
   }
 }

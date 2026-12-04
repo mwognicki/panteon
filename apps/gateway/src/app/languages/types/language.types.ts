@@ -1,3 +1,3 @@
 export interface ILanguage {
-  code: string;
+  iso2: string;
 }

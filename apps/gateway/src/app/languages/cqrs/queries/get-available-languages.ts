@@ -13,11 +13,11 @@ export class GetAvailableLanguages extends Operation<IGetAvailableLanguagesDto> 
 
 @QueryHandler(GetAvailableLanguages)
 export class GetAvailableLanguagesHandler
-  implements IQueryHandler<GetAvailableLanguages, readonly ILanguage[]>
+  implements IQueryHandler<GetAvailableLanguages, ILanguage[]>
 {
   constructor(private readonly languagesService: LanguagesService) {}
 
-  async execute({ dto }: GetAvailableLanguages): Promise<readonly ILanguage[]> {
+  async execute({ dto }: GetAvailableLanguages): Promise<ILanguage[]> {
     return this.languagesService.getAvailableLanguages(dto.order ?? LanguageSortOrder.ASC);
   }
 }

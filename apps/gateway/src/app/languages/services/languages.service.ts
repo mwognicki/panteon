@@ -4,10 +4,17 @@ import type { ILanguage } from "@panteon/gateway/app/languages/types/language.ty
 
 @Injectable()
 export class LanguagesService {
-  async getAvailableLanguages(order: LanguageSortOrder): Promise<readonly ILanguage[]> {
+  async getAvailableLanguages(order: LanguageSortOrder): Promise<ILanguage[]> {
     const available = await this.loadAvailableLanguages();
+    return this.sortAndMapToResponse(available, order);
+  }
+
+  private sortAndMapToResponse(
+    available: readonly string[],
+    order: LanguageSortOrder,
+  ): ILanguage[] {
     const sorted = [...available].sort();
-    return (order === LanguageSortOrder.DESC ? sorted.reverse() : sorted).map((code) => ({ code }));
+    return (order === LanguageSortOrder.DESC ? sorted.reverse() : sorted).map((iso2) => ({ iso2 }));
   }
 
   // @llm Replace only this lookup when a translation provider is available;

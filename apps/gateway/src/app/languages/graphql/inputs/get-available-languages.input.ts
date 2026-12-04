@@ -5,7 +5,7 @@ import { IsEnum, IsOptional } from "class-validator";
 
 registerEnumType(LanguageSortOrder, {
   name: "LanguageSortOrder",
-  description: "Alphabetical ordering of language codes.",
+  description: "Ascending or descending sort direction.",
 });
 
 @InputType()

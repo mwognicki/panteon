@@ -4,5 +4,5 @@ import type { ILanguage } from "@panteon/gateway/app/languages/types/language.ty
 @ObjectType("Language")
 export class LanguageObject implements ILanguage {
   @Field({ description: "Two-letter ISO 639-1 language code." })
-  code: string;
+  iso2: string;
 }

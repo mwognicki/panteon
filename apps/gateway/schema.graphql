@@ -31,10 +31,10 @@ type Health {
 
 type Language {
   """Two-letter ISO 639-1 language code."""
-  code: String!
+  iso2: String!
 }
 
-"""Alphabetical ordering of language codes."""
+"""Ascending or descending sort direction."""
 enum LanguageSortOrder {
   ASC
   DESC
