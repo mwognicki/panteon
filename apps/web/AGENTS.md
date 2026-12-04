@@ -101,7 +101,8 @@ changes. `_guest` and `_authenticated` are pathless route layouts guarding
 `/login` and `/account`. Login and logout also clear the query cache.
 
 Views live under `components/`; the login form receives data and submit callbacks
-while auth hooks own requests and navigation. Presentation uses the semantic
+while auth hooks own requests and navigation. Use React Hook Form for form state,
+validation, and submission handling. Presentation uses the semantic
 `app.*` color tokens in `src/theme.ts` and Lucide icons from `react-icons/lu`.
 Brand/logo icons may use another React Icons subset, such as `react-icons/fa6`.
 Shared spacing roles use `app.*` spacing tokens; login and error headings reuse

@@ -24,9 +24,17 @@ msgid "Documentation"
 msgstr "Documentation"
 
 #: src/components/account/AccountView.tsx:99
-#: src/components/login/LoginForm.tsx:56
+#: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
+
+#: src/components/login/LoginForm.tsx:67
+msgid "Enter your email address."
+msgstr "Enter your email address."
+
+#: src/components/login/LoginForm.tsx:106
+msgid "Enter your password."
+msgstr "Enter your password."
 
 #: src/components/login/LoginHelp.tsx:36
 msgid "Find your sign-in details"
@@ -40,7 +48,7 @@ msgstr "First name"
 msgid "GitHub repository"
 msgstr "GitHub repository"
 
-#: src/components/login/LoginForm.tsx:88
+#: src/components/login/LoginForm.tsx:95
 msgid "Hide password"
 msgstr "Hide password"
 
@@ -61,11 +69,11 @@ msgstr "Oops! The workspace is gone."
 msgid "Opening your workspace…"
 msgstr "Opening your workspace…"
 
-#: src/components/login/LoginForm.tsx:73
+#: src/components/login/LoginForm.tsx:80
 msgid "Password"
 msgstr "Password"
 
-#: src/components/login/LoginForm.tsx:76
+#: src/components/login/LoginForm.tsx:83
 msgid "Reset password"
 msgstr "Reset password"
 
@@ -73,11 +81,11 @@ msgstr "Reset password"
 msgid "Retry"
 msgstr "Retry"
 
-#: src/components/login/LoginForm.tsx:88
+#: src/components/login/LoginForm.tsx:95
 msgid "Show password"
 msgstr "Show password"
 
-#: src/components/login/LoginForm.tsx:129
+#: src/components/login/LoginForm.tsx:137
 msgid "Sign in"
 msgstr "Sign in"
 
@@ -89,7 +97,7 @@ msgstr "Sign in to your Panteon workspace."
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/components/login/LoginForm.tsx:127
+#: src/components/login/LoginForm.tsx:135
 msgid "Signing in…"
 msgstr "Signing in…"
 
@@ -129,7 +137,7 @@ msgstr "Welcome back"
 msgid "Where do I find my sign-in details?"
 msgstr "Where do I find my sign-in details?"
 
-#: src/components/login/LoginForm.tsx:63
+#: src/components/login/LoginForm.tsx:70
 msgid "you@example.com"
 msgstr "you@example.com"
 

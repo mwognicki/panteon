@@ -76,11 +76,13 @@ cached queries before navigating.
 are redirected to `/account`. `/` chooses the corresponding destination. Session
 check failures show a retry screen rather than treating an outage as logout.
 
-The login form delegates submission to the authentication hook, which uses the
-same-origin login endpoint. The current-user hook uses the generated `Me`
-operation and the existing GraphQL query helper. An authentication rejection
-invalidates routing to recheck the session; a connection failure keeps the retry
-path available.
+The login form uses React Hook Form for field state and submission, with
+required-field messages shown through native browser validation. The email input
+also retains native format validation. It delegates requests to the authentication
+hook, which uses the same-origin login endpoint. The current-user hook uses the
+generated `Me` operation and the existing GraphQL query helper. An authentication
+rejection invalidates routing to recheck the session; a connection failure keeps
+the retry path available.
 
 Login controls become interactive after TanStack Router reports hydration.
 The form declares a POST fallback to the login endpoint so credentials cannot
