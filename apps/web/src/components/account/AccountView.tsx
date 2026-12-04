@@ -64,7 +64,7 @@ export function AccountView() {
       )}
       <Stack gap="app.cardGap">
         <Box layerStyle="contentCard">
-          <Heading as="h2" size="md" mb="app.contentGap">
+          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
             <Trans>Basic information</Trans>
           </Heading>
           <ProfileForm
@@ -81,7 +81,7 @@ export function AccountView() {
           />
         </Box>
         <Box layerStyle="contentCard">
-          <Heading as="h2" size="md" mb="app.contentGap">
+          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
             <Trans>Email address</Trans>
           </Heading>
           <EmailForm
