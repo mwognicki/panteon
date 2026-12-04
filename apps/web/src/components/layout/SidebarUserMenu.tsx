@@ -21,12 +21,8 @@ export function SidebarUserMenu({
         <Menu.Trigger asChild>
           <Button
             variant="plain"
+            layerStyle="sidebarControl"
             w="full"
-            h="app.sidebarIconSlot"
-            p="0"
-            justifyContent="flex-start"
-            gap="0"
-            fontWeight="normal"
             color="app.sidebar.ink"
             _hover={{ bg: "app.sidebar.hover" }}
             _open={{ bg: "app.sidebar.selected" }}

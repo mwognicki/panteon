@@ -51,6 +51,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
             {!isCollapsed && <Brand iconSlotSize="app.sidebarIconSlot" />}
             <IconButton
               variant="plain"
+              borderWidth="0"
               color="app.sidebar.muted"
               _hover={{ color: "app.sidebar.ink" }}
               size="sm"
@@ -86,6 +87,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
           <Drawer.Trigger asChild>
             <IconButton
               variant="plain"
+              borderWidth="0"
               boxSize="app.sidebarIconSlot"
               colorPalette="gray"
               color="app.sidebar.muted"
@@ -112,6 +114,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
                 <Drawer.CloseTrigger asChild position="static">
                   <IconButton
                     variant="plain"
+                    borderWidth="0"
                     boxSize="app.sidebarIconSlot"
                     color="app.sidebar.muted"
                     _hover={{ color: "app.sidebar.ink" }}

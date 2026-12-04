@@ -7,9 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/layout/SidebarNavigation.tsx:30
-#: src/components/layout/SidebarNavigation.tsx:31
-#: src/components/layout/SidebarNavigation.tsx:39
+#: src/components/layout/SidebarNavigation.tsx:26
+#: src/components/layout/SidebarNavigation.tsx:27
+#: src/components/layout/SidebarNavigation.tsx:35
 msgid "Account"
 msgstr "Account"
 
@@ -17,7 +17,7 @@ msgstr "Account"
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
 
-#: src/components/layout/AppSidebar.tsx:119
+#: src/components/layout/AppSidebar.tsx:122
 msgid "Close sidebar"
 msgstr "Close sidebar"
 
@@ -70,7 +70,7 @@ msgstr "Hide password"
 msgid "Last name"
 msgstr "Last name"
 
-#: src/components/layout/AppSidebar.tsx:83
+#: src/components/layout/AppSidebar.tsx:84
 #: src/components/layout/SidebarNavigation.tsx:18
 msgid "Main navigation"
 msgstr "Main navigation"
@@ -84,12 +84,12 @@ msgstr "Not set"
 msgid "Oops! The workspace is gone."
 msgstr "Oops! The workspace is gone."
 
-#: src/components/layout/AppSidebar.tsx:93
-#: src/components/layout/AppSidebar.tsx:94
+#: src/components/layout/AppSidebar.tsx:95
+#: src/components/layout/AppSidebar.tsx:96
 msgid "Open sidebar"
 msgstr "Open sidebar"
 
-#: src/components/layout/SidebarUserMenu.tsx:33
+#: src/components/layout/SidebarUserMenu.tsx:29
 msgid "Open user menu"
 msgstr "Open user menu"
 
@@ -121,7 +121,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/layout/SidebarUserMenu.tsx:76
+#: src/components/layout/SidebarUserMenu.tsx:72
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -129,7 +129,7 @@ msgstr "Sign out"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/layout/SidebarUserMenu.tsx:76
+#: src/components/layout/SidebarUserMenu.tsx:72
 msgid "Signing out…"
 msgstr "Signing out…"
 

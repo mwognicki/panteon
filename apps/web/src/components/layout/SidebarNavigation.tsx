@@ -19,11 +19,7 @@ export function SidebarNavigation({
       <Button
         asChild
         variant="ghost"
-        justifyContent="flex-start"
-        h="app.sidebarIconSlot"
-        px="0"
-        gap="0"
-        fontWeight="normal"
+        layerStyle="sidebarControl"
         bg="app.sidebar.selected"
         color="app.sidebar.ink"
         _hover={{ bg: "app.sidebar.selected", color: "app.sidebar.ink" }}

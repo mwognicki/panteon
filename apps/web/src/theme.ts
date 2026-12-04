@@ -9,6 +9,17 @@ export const system = createSystem(
     },
     theme: {
       layerStyles: {
+        sidebarControl: {
+          value: {
+            h: "app.sidebarIconSlot",
+            borderWidth: "0",
+            p: "0",
+            gap: "0",
+            alignItems: "center",
+            justifyContent: "flex-start",
+            fontWeight: "normal",
+          },
+        },
         footerIcon: {
           value: {
             bg: "transparent",
