@@ -1,4 +1,4 @@
-import { Button, Stack } from "@chakra-ui/react";
+import { Button, Center, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { SidebarUserMenu } from "@panteon/web/components/layout/SidebarUserMenu";
 import type { ISidebarNavigationProps } from "@panteon/web/types/layout";
@@ -19,7 +19,10 @@ export function SidebarNavigation({
       <Button
         asChild
         variant="ghost"
-        justifyContent={isCollapsed ? "center" : "flex-start"}
+        justifyContent="flex-start"
+        h="app.sidebarIconSlot"
+        px="0"
+        gap="0"
         fontWeight="normal"
         bg="app.sidebar.selected"
         color="app.sidebar.ink"
@@ -28,8 +31,14 @@ export function SidebarNavigation({
         title={isCollapsed ? t`Account` : undefined}
       >
         <RouterLink to="/account" onClick={onNavigate}>
-          <LuUserRound />
-          {!isCollapsed && <Trans>Account</Trans>}
+          <Center boxSize="app.sidebarIconSlot" flexShrink="0">
+            <LuUserRound />
+          </Center>
+          {!isCollapsed && (
+            <Text as="span" ml="app.inlineGap">
+              <Trans>Account</Trans>
+            </Text>
+          )}
         </RouterLink>
       </Button>
       <SidebarUserMenu

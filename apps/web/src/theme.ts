@@ -81,7 +81,12 @@ export const system = createSystem(
         sizes: {
           app: {
             sidebar: { value: "16rem" },
-            sidebarRail: { value: "5rem" },
+            sidebarRail: {
+              value: "calc({sizes.app.sidebarIconSlot} + 2 * {spacing.app.inlineGap})",
+            },
+            sidebarIconSlot: {
+              value: "44px",
+            },
           },
         },
         spacing: {

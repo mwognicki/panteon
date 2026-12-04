@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, Menu, Stack, Text } from "@chakra-ui/react";
+import { Avatar, Box, Button, Center, Icon, Menu, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { ISidebarUserMenuProps } from "@panteon/web/types/layout";
 import { LuChevronsUpDown, LuLogOut } from "react-icons/lu";
@@ -22,11 +22,10 @@ export function SidebarUserMenu({
           <Button
             variant="plain"
             w="full"
-            h="auto"
-            minH="11"
-            p={isCollapsed ? "0" : "app.headingGap"}
-            justifyContent={isCollapsed ? "center" : "flex-start"}
-            gap="app.inlineGap"
+            h="app.sidebarIconSlot"
+            p="0"
+            justifyContent="flex-start"
+            gap="0"
             fontWeight="normal"
             color="app.sidebar.ink"
             _hover={{ bg: "app.sidebar.hover" }}
@@ -35,12 +34,14 @@ export function SidebarUserMenu({
             title={isCollapsed ? identification : undefined}
             disabled={isSigningOut}
           >
-            <Avatar.Root colorPalette="purple" size="sm" flexShrink="0">
-              <Avatar.Fallback name={name || user?.email} />
-            </Avatar.Root>
+            <Center boxSize="app.sidebarIconSlot" flexShrink="0">
+              <Avatar.Root colorPalette="purple" size="sm">
+                <Avatar.Fallback name={name || user?.email} />
+              </Avatar.Root>
+            </Center>
             {!isCollapsed && (
               <>
-                <Stack gap="0" align="start" minW="0" flex="1">
+                <Stack gap="0" align="start" minW="0" flex="1" ml="app.inlineGap">
                   <Text truncate maxW="full" fontSize="sm">
                     {identification}
                   </Text>
@@ -50,7 +51,7 @@ export function SidebarUserMenu({
                     </Text>
                   )}
                 </Stack>
-                <LuChevronsUpDown />
+                <Icon as={LuChevronsUpDown} boxSize="4" flexShrink="0" mx="app.headingGap" />
               </>
             )}
           </Button>

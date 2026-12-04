@@ -48,20 +48,24 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
             justify={isCollapsed ? "center" : "space-between"}
             gap="app.headingGap"
           >
-            {!isCollapsed && <Brand />}
+            {!isCollapsed && <Brand iconSlotSize="app.sidebarIconSlot" />}
             <IconButton
               variant="plain"
               color="app.sidebar.muted"
               _hover={{ color: "app.sidebar.ink" }}
               size="sm"
-              boxSize={isCollapsed ? "11" : undefined}
+              boxSize="app.sidebarIconSlot"
               p={isCollapsed ? "0" : undefined}
               aria-label={toggleLabel}
               aria-expanded={!isCollapsed}
               title={toggleLabel}
               onClick={toggleSidebar}
             >
-              {isCollapsed ? <Brand compact /> : <LuPanelLeftClose />}
+              {isCollapsed ? (
+                <Brand compact iconSlotSize="app.sidebarIconSlot" />
+              ) : (
+                <LuPanelLeftClose />
+              )}
             </IconButton>
           </Flex>
           <SidebarNavigation
@@ -82,6 +86,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
           <Drawer.Trigger asChild>
             <IconButton
               variant="plain"
+              boxSize="app.sidebarIconSlot"
               colorPalette="gray"
               color="app.sidebar.muted"
               _hover={{ color: "app.sidebar.ink" }}
@@ -103,10 +108,11 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
               maxW="90vw"
             >
               <Drawer.Header justifyContent="space-between" px="app.inlineGap" py="app.controlGap">
-                <Brand />
+                <Brand iconSlotSize="app.sidebarIconSlot" />
                 <Drawer.CloseTrigger asChild position="static">
                   <IconButton
                     variant="plain"
+                    boxSize="app.sidebarIconSlot"
                     color="app.sidebar.muted"
                     _hover={{ color: "app.sidebar.ink" }}
                     size="sm"
