@@ -49,7 +49,7 @@ export function EmailForm({
         <Text color="app.muted" fontSize="sm">
           <Trans>After changing your email address, sign in again with the new address.</Trans>
         </Text>
-        <HStack align="end" gap="app.inlineGap">
+        <HStack align="center" gap="app.inlineGap">
           <Field.Root required flex="1" minW="0">
             <Field.Label>
               <Trans>Email address</Trans>
@@ -67,7 +67,7 @@ export function EmailForm({
             <IconButton
               type="submit"
               variant="plain"
-              size="lg"
+              size="xs"
               layerStyle="accountSave"
               aria-label={t`Change email address`}
               title={t`Change email address`}

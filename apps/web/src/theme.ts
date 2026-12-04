@@ -12,8 +12,13 @@ export const system = createSystem(
         accountSave: {
           value: {
             bg: "transparent",
+            borderWidth: "0",
+            boxSize: "4",
             color: "app.subtle",
             flexShrink: "0",
+            minW: "0",
+            p: "0",
+            _icon: { boxSize: "4" },
             _hover: { bg: "transparent", color: "app.accent" },
             _active: { bg: "transparent" },
           },
@@ -120,7 +125,7 @@ export const system = createSystem(
         spacing: {
           app: {
             headingGap: { value: "{spacing.2}" },
-            contentGap: { value: "{spacing.7}" },
+            contentGap: { value: "{spacing.4}" },
             helperGap: { value: "calc({spacing.app.contentGap} / 2)" },
             controlGap: { value: "{spacing.5}" },
             itemGap: { value: "{spacing.4}" },

@@ -55,7 +55,7 @@ export function ProfileForm({
   return (
     <form method="post" onSubmit={handleSubmit(submit)}>
       <Stack gap="app.controlGap">
-        <HStack align="end" gap="app.inlineGap">
+        <HStack align="center" gap="app.inlineGap">
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">
             <Field.Root>
               <Field.Label>
@@ -99,7 +99,7 @@ export function ProfileForm({
           <IconButton
             type="submit"
             variant="plain"
-            size="lg"
+            size="xs"
             layerStyle="accountSave"
             aria-label={t`Save changes`}
             title={t`Save changes`}
