@@ -1,4 +1,5 @@
-import { Box, Stack, useBreakpointValue } from "@chakra-ui/react";
+import { Box, Button, Stack, useBreakpointValue } from "@chakra-ui/react";
+import { useLingui } from "@lingui/react/macro";
 import { createSidebarStore } from "@panteon/web/stores/sidebar.store";
 import type { IAppSidebarProps } from "@panteon/web/types/sidebar";
 import { useRouter } from "@tanstack/react-router";
@@ -10,6 +11,7 @@ import { SidebarNavigation } from "./SidebarNavigation";
 import { SidebarSignOutDialog } from "./SidebarSignOutDialog";
 
 export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSidebarProps>) {
+  const { t } = useLingui();
   const [sidebarStore] = useState(createSidebarStore);
   const isNarrow = useBreakpointValue({ base: true, md: false }) ?? true;
   const router = useRouter();
@@ -24,6 +26,7 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
     closeSignOutConfirmation,
   } = useStore(sidebarStore);
   const isCollapsed = isNarrow ? isMobileCollapsed : isDesktopCollapsed;
+  const isOverlayOpen = isNarrow && !isCollapsed;
 
   useEffect(() => router.subscribe("onResolved", collapseMobile), [router, collapseMobile]);
 
@@ -48,7 +51,27 @@ export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSideb
         w={{ base: "app.sidebarRail", md: isDesktopCollapsed ? "app.sidebarRail" : "app.sidebar" }}
         flexShrink="0"
         alignSelf="flex-start"
+        zIndex={{ base: isOverlayOpen ? "overlay" : "sticky", md: "auto" }}
       >
+        {isOverlayOpen && (
+          <Button
+            type="button"
+            variant="plain"
+            position="fixed"
+            inset="0"
+            w="100vw"
+            h="100dvh"
+            p="0"
+            borderRadius="0"
+            bg="transparent"
+            _hover={{ bg: "transparent" }}
+            _active={{ bg: "transparent" }}
+            zIndex="docked"
+            tabIndex={-1}
+            aria-label={t`Collapse sidebar overlay`}
+            onClick={collapseMobile}
+          />
+        )}
         <Box
           position={{ base: "absolute", md: "static" }}
           top="0"

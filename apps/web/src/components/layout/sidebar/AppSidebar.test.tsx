@@ -100,4 +100,14 @@ describe("AppSidebar", () => {
     act(() => subscribe.mock.calls.at(-1)?.[1]());
     expect(screen.getByRole("button", { name: "Collapse sidebar" })).toBeDefined();
   });
+
+  it("collapses the narrow sidebar when the area outside its overlay is clicked", () => {
+    viewport.isNarrow = true;
+    renderSidebar();
+    expect(screen.queryByRole("button", { name: "Collapse sidebar overlay" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar overlay" }));
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeDefined();
+    expect(screen.queryByRole("button", { name: "Collapse sidebar overlay" })).toBeNull();
+  });
 });
