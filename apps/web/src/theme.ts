@@ -9,6 +9,15 @@ export const system = createSystem(
     },
     theme: {
       layerStyles: {
+        accountSave: {
+          value: {
+            bg: "transparent",
+            color: "app.subtle",
+            flexShrink: "0",
+            _hover: { bg: "transparent", color: "app.accent" },
+            _active: { bg: "transparent" },
+          },
+        },
         sidebarControl: {
           value: {
             h: "app.sidebarIconSlot",
@@ -48,7 +57,14 @@ export const system = createSystem(
         }),
         input: defineRecipe({
           base: { bg: "app.surface", borderRadius: "lg", boxShadow: "inputInset" },
-          variants: { size: { lg: { textStyle: "sm" } } },
+          variants: {
+            size: { lg: { textStyle: "sm" } },
+            variant: {
+              // Overlap the outline and border so focus remains one pixel wide.
+              outline: { _focusVisible: { outlineWidth: "1px", outlineOffset: "-1px" } },
+              subtle: { _focusVisible: { outlineWidth: "1px", outlineOffset: "-1px" } },
+            },
+          },
         }),
       },
       semanticTokens: {

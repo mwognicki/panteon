@@ -1,9 +1,10 @@
-import { Alert, Button, Field, Input, Stack, Text } from "@chakra-ui/react";
+import { Alert, Button, Field, HStack, IconButton, Input, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
 import type { IEmailFormProps } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
+import { LuCheck } from "react-icons/lu";
 
 export function EmailForm({
   email,
@@ -48,19 +49,35 @@ export function EmailForm({
         <Text color="app.muted" fontSize="sm">
           <Trans>After changing your email address, sign in again with the new address.</Trans>
         </Text>
-        <Field.Root required>
-          <Field.Label>
-            <Trans>Email address</Trans>
-          </Field.Label>
-          <Input
-            {...register("email", { required: t`Enter your email address.` })}
-            type="email"
-            autoComplete="email"
-            required
-            disabled={isInactive}
-            size="lg"
-          />
-        </Field.Root>
+        <HStack align="end" gap="app.inlineGap">
+          <Field.Root required flex="1" minW="0">
+            <Field.Label>
+              <Trans>Email address</Trans>
+            </Field.Label>
+            <Input
+              {...register("email", { required: t`Enter your email address.` })}
+              type="email"
+              autoComplete="email"
+              required
+              disabled={isInactive}
+              size="lg"
+            />
+          </Field.Root>
+          {!isSaved && (
+            <IconButton
+              type="submit"
+              variant="plain"
+              size="lg"
+              layerStyle="accountSave"
+              aria-label={t`Change email address`}
+              title={t`Change email address`}
+              disabled={isInactive || !isChanged}
+              loading={isBusy}
+            >
+              <LuCheck />
+            </IconButton>
+          )}
+        </HStack>
         {error && !isSaved && (
           <Alert.Root status="error" borderRadius="lg" role="alert">
             <Alert.Indicator />
@@ -76,7 +93,7 @@ export function EmailForm({
             </Alert.Content>
           </Alert.Root>
         )}
-        {isSaved ? (
+        {isSaved && (
           <Button
             type="button"
             variant="outline"
@@ -87,17 +104,6 @@ export function EmailForm({
             loadingText={t`Signing out…`}
           >
             <Trans>Finish signing out</Trans>
-          </Button>
-        ) : (
-          <Button
-            type="submit"
-            colorPalette="purple"
-            alignSelf="start"
-            disabled={isInactive || !isChanged}
-            loading={isBusy}
-            loadingText={t`Saving…`}
-          >
-            <Trans>Change email address</Trans>
           </Button>
         )}
       </Stack>

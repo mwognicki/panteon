@@ -1,9 +1,10 @@
-import { Alert, Button, Field, Input, SimpleGrid, Stack } from "@chakra-ui/react";
+import { Alert, Field, HStack, IconButton, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
 import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
+import { LuCheck } from "react-icons/lu";
 
 export function ProfileForm({
   profile,
@@ -54,40 +55,60 @@ export function ProfileForm({
   return (
     <form method="post" onSubmit={handleSubmit(submit)}>
       <Stack gap="app.controlGap">
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap">
-          <Field.Root>
-            <Field.Label>
-              <Trans>First name</Trans>
-            </Field.Label>
-            <Input
-              {...register("firstname", {
-                minLength: { value: 3, message: t`Use at least 3 characters or leave this blank.` },
-                maxLength: { value: 128, message: t`Use no more than 128 characters.` },
-              })}
-              autoComplete="given-name"
-              minLength={3}
-              maxLength={128}
-              disabled={isInactive}
-              size="lg"
-            />
-          </Field.Root>
-          <Field.Root>
-            <Field.Label>
-              <Trans>Last name</Trans>
-            </Field.Label>
-            <Input
-              {...register("lastname", {
-                minLength: { value: 3, message: t`Use at least 3 characters or leave this blank.` },
-                maxLength: { value: 128, message: t`Use no more than 128 characters.` },
-              })}
-              autoComplete="family-name"
-              minLength={3}
-              maxLength={128}
-              disabled={isInactive}
-              size="lg"
-            />
-          </Field.Root>
-        </SimpleGrid>
+        <HStack align="end" gap="app.inlineGap">
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap" flex="1" minW="0">
+            <Field.Root>
+              <Field.Label>
+                <Trans>First name</Trans>
+              </Field.Label>
+              <Input
+                {...register("firstname", {
+                  minLength: {
+                    value: 3,
+                    message: t`Use at least 3 characters or leave this blank.`,
+                  },
+                  maxLength: { value: 128, message: t`Use no more than 128 characters.` },
+                })}
+                autoComplete="given-name"
+                minLength={3}
+                maxLength={128}
+                disabled={isInactive}
+                size="lg"
+              />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>
+                <Trans>Last name</Trans>
+              </Field.Label>
+              <Input
+                {...register("lastname", {
+                  minLength: {
+                    value: 3,
+                    message: t`Use at least 3 characters or leave this blank.`,
+                  },
+                  maxLength: { value: 128, message: t`Use no more than 128 characters.` },
+                })}
+                autoComplete="family-name"
+                minLength={3}
+                maxLength={128}
+                disabled={isInactive}
+                size="lg"
+              />
+            </Field.Root>
+          </SimpleGrid>
+          <IconButton
+            type="submit"
+            variant="plain"
+            size="lg"
+            layerStyle="accountSave"
+            aria-label={t`Save changes`}
+            title={t`Save changes`}
+            disabled={isInactive || !isChanged}
+            loading={isBusy}
+          >
+            <LuCheck />
+          </IconButton>
+        </HStack>
         {error && (
           <Alert.Root status="error" borderRadius="lg" role="alert">
             <Alert.Indicator />
@@ -102,16 +123,6 @@ export function ProfileForm({
             </Alert.Content>
           </Alert.Root>
         )}
-        <Button
-          type="submit"
-          colorPalette="purple"
-          alignSelf="start"
-          disabled={isInactive || !isChanged}
-          loading={isBusy}
-          loadingText={t`Saving…`}
-        >
-          <Trans>Save changes</Trans>
-        </Button>
       </Stack>
     </form>
   );
