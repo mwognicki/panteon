@@ -15,7 +15,7 @@ export function GuestLayout() {
       />
       <Center as="main" flex="1" px="5" py={{ base: "8", md: "12" }} position="relative">
         <Stack width="full" maxW="420px" gap="7">
-          <Center as="header">
+          <Center as="header" pointerEvents="none" userSelect="none">
             <Brand />
           </Center>
           <Box
@@ -38,6 +38,8 @@ export function GuestLayout() {
         pb="7"
         px="5"
         position="relative"
+        pointerEvents="none"
+        userSelect="none"
       >
         <Trans>Your space to work with AI.</Trans>
       </Text>
