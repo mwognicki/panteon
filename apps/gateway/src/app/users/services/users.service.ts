@@ -7,6 +7,7 @@ import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
 import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
+import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 const DEFAULT_LOCALE = "en-US";
@@ -145,6 +146,15 @@ export class UsersService {
 
   updateTimezone(user: UserEntity, timezone?: string | null) {
     this.usersRepository.assign(user, { timezone }, { ignoreUndefined: true });
+  }
+
+  updateSignalAppIdentifier(user: UserEntity, identifier?: string | null) {
+    this.usersRepository.assign(user, {
+      signalApp: nullOr(
+        typeof identifier === "string" ? { identifier } : identifier,
+        user.signalApp,
+      ),
+    });
   }
 
   async updatePassword(user: UserEntity, oldPassword: string, newPassword: string) {

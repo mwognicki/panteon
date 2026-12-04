@@ -1,0 +1,67 @@
+---
+sidebar_position: 5
+title: SignalApp identifier
+---
+
+# SignalApp identifier
+
+Your Panteon user can store one optional Signal contact identifier. Read it through
+`me.signalAppIdentifier` and change it with `updateUserSignalAppIdentifier`.
+
+Panteon accepts the formats below. These checks validate formatting; they do not
+confirm that a Signal account or recipient exists.
+
+## Phone number
+
+Use an international phone number beginning with `+` and its country calling
+code. The number must have a valid length and number pattern for its country.
+
+- Accepted example: `+14155552671`.
+- Rejected examples: `4155552671` (no international prefix), `+123` (invalid number).
+
+## Username
+
+Use a nickname followed by a dot and a numeric suffix, such as `alice.42`.
+
+- The nickname contains 3–32 ASCII letters, digits, or underscores.
+- Its first character must be a letter or underscore.
+- The suffix contains at least two digits and cannot be zero.
+- Only a two-digit suffix may begin with zero: `01` through `09` are accepted,
+  while `00` and `001` are rejected.
+
+Accepted examples include `alice.42`, `_alice.01`, and `Alice_123.456`.
+Rejected examples include `alice` (missing suffix), `al.42` (short nickname),
+`1alice.42` (starts with a digit), and `alice.1` (single-digit suffix).
+
+## Account identifier (ACI)
+
+Use a UUID written as five groups of hexadecimal digits with lengths
+8–4–4–4–12, separated by hyphens.
+
+- Accepted example: `8c78cd2a-16ff-427d-83dc-1a5e36ce713d`.
+- Rejected examples: `8c78cd2a16ff427d83dc1a5e36ce713d` (missing hyphens),
+  `ACI:8c78cd2a-16ff-427d-83dc-1a5e36ce713d` (prefixed instead of a bare UUID).
+
+## Signal link
+
+Use an absolute URL with the `https` or `sgnl` scheme and exactly the hostname
+`signal.me`. The URL must not contain a username or password.
+
+- Accepted format examples: `https://signal.me/#eu/AbC_dEf-09`,
+  `sgnl://signal.me/#p/+14155552671`.
+- Rejected examples: `http://signal.me/#eu/AbC_dEf-09` (unsupported scheme),
+  `https://example.com/#eu/AbC_dEf-09` (different hostname),
+  `https://user:password@signal.me/` (embedded credentials).
+
+Link validation checks URL syntax, scheme, and hostname. It does not check the
+recipient token or require a particular path or fragment.
+
+## Normalization and clearing
+
+Surrounding whitespace is removed. Usernames and UUIDs are stored in lowercase.
+For links, only the scheme and hostname are lowercased; path, query, and fragment
+casing is preserved. Phone-number formatting is otherwise retained.
+
+An empty or whitespace-only string is invalid. To remove an identifier, pass
+`signalAppIdentifier: null`. Omitting `signalAppIdentifier` preserves the current
+value; supplying a valid string replaces it.

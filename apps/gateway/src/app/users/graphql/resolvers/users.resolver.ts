@@ -4,11 +4,13 @@ import { UpdateUser } from "@panteon/gateway/app/users/cqrs/commands/update-user
 import { UpdateUserEmail } from "@panteon/gateway/app/users/cqrs/commands/update-user-email";
 import { UpdateUserLanguage } from "@panteon/gateway/app/users/cqrs/commands/update-user-language";
 import { UpdateUserPassword } from "@panteon/gateway/app/users/cqrs/commands/update-user-password";
+import { UpdateUserSignalAppIdentifier } from "@panteon/gateway/app/users/cqrs/commands/update-user-signal-app-identifier";
 import { UpdateUserTimezone } from "@panteon/gateway/app/users/cqrs/commands/update-user-timezone";
 import { UpdateUserInput } from "@panteon/gateway/app/users/graphql/inputs/update-user.input";
 import { UpdateUserEmailInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-email.input";
 import { UpdateUserLanguageInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-language.input";
 import { UpdateUserPasswordInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-password.input";
+import { UpdateUserSignalAppIdentifierInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-signal-app-identifier.input";
 import { UpdateUserTimezoneInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-timezone.input";
 import { AuthUser } from "@panteon/gateway/infrastructure/auth/decorators/auth-user";
 
@@ -58,6 +60,16 @@ export class UsersResolver {
     dto: UpdateUserTimezoneInput,
   ) {
     return this.commandBus.execute(new UpdateUserTimezone(dto));
+  }
+
+  @Mutation(() => Boolean)
+  async updateUserSignalAppIdentifier(
+    @Args(`updateUserSignalAppIdentifierInput`, {
+      type: () => UpdateUserSignalAppIdentifierInput,
+    })
+    dto: UpdateUserSignalAppIdentifierInput,
+  ) {
+    return this.commandBus.execute(new UpdateUserSignalAppIdentifier(dto));
   }
 
   @Mutation(() => Boolean)

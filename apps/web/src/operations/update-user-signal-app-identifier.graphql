@@ -1,0 +1,3 @@
+mutation UpdateUserSignalAppIdentifier($input: UpdateUserSignalAppIdentifierInput!) {
+  updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: $input)
+}

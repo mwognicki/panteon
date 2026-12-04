@@ -52,6 +52,7 @@ type Mutation {
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
   updateUserLanguage(updateUserLanguageInput: UpdateUserLanguageInput!): Boolean!
   updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
+  updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: UpdateUserSignalAppIdentifierInput!): Boolean!
   updateUserTimezone(updateUserTimezoneInput: UpdateUserTimezoneInput!): Boolean!
 }
 
@@ -87,6 +88,10 @@ input UpdateUserPasswordInput {
   newPasswordConfirmation: String!
 }
 
+input UpdateUserSignalAppIdentifierInput {
+  signalAppIdentifier: String
+}
+
 input UpdateUserTimezoneInput {
   timezone: String
 }
@@ -99,6 +104,7 @@ type User implements EntityInterface {
   isPrimary: Boolean!
   language: UserLanguage!
   lastname: String
+  signalAppIdentifier: String
   timezone: String
   updatedAt: DateTime!
 }

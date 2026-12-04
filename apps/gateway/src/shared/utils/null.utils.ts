@@ -2,6 +2,7 @@ export type TNullMap<T extends Record<string, unknown>> = Partial<{
   [K in keyof T]: T[K] | null;
 }>;
 
+// @todo Consider a resolver overload for remapping values.
 export function nullOr<T>(source?: T | null, target?: T): T | undefined {
   if (source) {
     return source;

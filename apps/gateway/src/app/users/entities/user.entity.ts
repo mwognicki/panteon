@@ -1,6 +1,7 @@
 import { Opt } from "@mikro-orm/core";
 import { Embedded, Entity, Property } from "@mikro-orm/decorators/legacy";
 import { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
+import { UserSignalAppEmbeddable } from "@panteon/gateway/app/users/embeddables/user-signal-app.embeddable";
 import { BaseEntity } from "@panteon/gateway/shared/postgres/base.entity";
 
 @Entity({
@@ -32,6 +33,9 @@ export class UserEntity extends BaseEntity {
 
   @Property({ nullable: true })
   timezone?: string;
+
+  @Embedded(() => UserSignalAppEmbeddable, { nullable: true })
+  signalApp?: UserSignalAppEmbeddable;
 
   @Property({
     type: "boolean",

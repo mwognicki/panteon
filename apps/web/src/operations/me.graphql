@@ -8,5 +8,6 @@ query Me {
     firstname
     lastname
     timezone
+    signalAppIdentifier
   }
 }
