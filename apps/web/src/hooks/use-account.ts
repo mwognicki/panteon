@@ -3,6 +3,7 @@ import {
   MeDocument,
   UpdateUserDocument,
   UpdateUserEmailDocument,
+  UpdateUserPasswordDocument,
 } from "@panteon/web/generated/graphql";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
@@ -62,5 +63,21 @@ export function useAccountMutations() {
     },
   );
 
-  return { profile, email, signOut };
+  const password = useGraphqlMutation(
+    { query: UpdateUserPasswordDocument },
+    {
+      onError,
+      onSuccess: ({ updateUserPassword }) => {
+        if (!updateUserPassword)
+          throw new GraphqlError("Password update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your password has been updated.`,
+          closable: true,
+        });
+      },
+    },
+  );
+
+  return { profile, email, password, signOut };
 }

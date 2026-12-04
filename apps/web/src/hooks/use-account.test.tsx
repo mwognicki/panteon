@@ -46,7 +46,19 @@ describe("useAccountMutations", () => {
     );
     const { result, client } = renderMutations();
     const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
-    client.setQueryData(key, { me: { firstname: "Ada" } });
+    client.setQueryData(key, {
+      me: {
+        id: "profile-1",
+        createdAt: "2026-12-01T00:00:00Z",
+        updatedAt: "2026-12-01T00:00:00Z",
+        email: "person@example.com",
+        isPrimary: true,
+        firstname: "Ada",
+        lastname: null,
+        timezone: null,
+        signalAppIdentifier: null,
+      },
+    });
     client.setQueryData(["unrelated"], "unchanged");
 
     await act(async () => {
@@ -100,5 +112,29 @@ describe("useAccountMutations", () => {
       ).rejects.toThrow();
     });
     expect(createToast).not.toHaveBeenCalled();
+  });
+
+  it("announces a password update without logging out or refreshing identity", async () => {
+    const fetch = vi
+      .fn<typeof globalThis.fetch>()
+      .mockResolvedValue(Response.json({ data: { updateUserPassword: true } }));
+    vi.stubGlobal("fetch", fetch);
+    const { result } = renderMutations();
+    await act(async () => {
+      await result.current.password.mutateAsync({
+        input: {
+          currentPassword: "Old-password1!",
+          newPassword: "New-password2!",
+          newPasswordConfirmation: "New-password2!",
+        },
+      });
+    });
+    expect(createToast).toHaveBeenCalledWith({
+      type: "success",
+      title: "Your password has been updated.",
+      closable: true,
+    });
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(navigate).not.toHaveBeenCalled();
   });
 });

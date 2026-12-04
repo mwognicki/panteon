@@ -47,7 +47,7 @@ export function ProfileForm({
     if (Object.keys(input).length === 0) return;
     try {
       await onSubmit(input);
-      reset(getValues());
+      reset(getValues(), { keepDirtyValues: false, keepDirty: false });
     } catch {
       // The parent displays mutation errors; retain the values for correction or retry.
     }

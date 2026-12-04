@@ -38,9 +38,8 @@ describe("EmailForm", () => {
     }
     const { rerender } = render(form());
     const email = screen.getByLabelText<HTMLInputElement>(/Email address/);
-    expect(
-      screen.getByRole<HTMLButtonElement>("button", { name: "Change email address" }).disabled,
-    ).toBe(true);
+    const save = screen.getByRole<HTMLButtonElement>("button", { name: "Change email address" });
+    expect(save.disabled).toBe(true);
 
     fireEvent.change(email, { target: { value: "new@example.com" } });
     fireEvent.keyDown(email, { key: "Enter", metaKey: true });
@@ -51,8 +50,14 @@ describe("EmailForm", () => {
     expect(onSubmit).not.toHaveBeenCalled();
     expect(email.value).toBe("new@example.com");
     await waitFor(() => expect(email.disabled).toBe(false));
-    fireEvent.click(screen.getByRole("button", { name: "Change email address" }));
-    dialog = await screen.findByRole("alertdialog");
+    fireEvent.click(save);
+    dialog = await waitFor(() => {
+      const openDialog = screen
+        .getAllByRole("alertdialog")
+        .find((item) => item.dataset.state === "open");
+      if (!openDialog) throw new Error("Email confirmation has not opened.");
+      return openDialog;
+    });
     await waitFor(() =>
       expect(
         within(dialog).getByRole<HTMLButtonElement>("button", { name: "Change email address" })
@@ -64,9 +69,9 @@ describe("EmailForm", () => {
 
     rerender(form(true));
     expect(email.disabled).toBe(true);
-    expect(screen.queryByRole("button", { name: "Change email address" })).toBeNull();
+    expect(save.isConnected).toBe(false);
     expect(screen.getByText(/Your email address has been saved/)).toBeDefined();
-    fireEvent.click(screen.getByRole("button", { name: "Finish signing out" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Finish signing out" }));
     expect(onSignOut).toHaveBeenCalledOnce();
     expect(onSubmit).toHaveBeenCalledOnce();
   });

@@ -2,7 +2,10 @@ import type {
   TMeQuery,
   TUpdateUserEmailInput,
   TUpdateUserInput,
+  TUpdateUserPasswordInput,
 } from "@panteon/web/generated/graphql";
+import type { ReactNode } from "react";
+import type { UseFormRegisterReturn } from "react-hook-form";
 
 export interface IAccountHeadingProps {
   profile: TMeQuery["me"];
@@ -46,4 +49,21 @@ export interface IEmailChangeDialogProps {
   isPending: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+}
+
+export interface IPasswordFormProps {
+  onSubmit: (input: TUpdateUserPasswordInput) => Promise<void>;
+  isPending: boolean;
+  isDisabled: boolean;
+  error?: string;
+}
+
+export interface IPasswordFieldProps {
+  label: string;
+  value: string;
+  registration: UseFormRegisterReturn<keyof TUpdateUserPasswordInput>;
+  autoComplete: "current-password" | "new-password";
+  isDisabled: boolean;
+  minLength?: number;
+  children?: ReactNode;
 }

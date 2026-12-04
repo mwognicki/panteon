@@ -23,7 +23,7 @@ msgstr "After changing your email address, sign in again with the new address."
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/account/AccountView.tsx:68
+#: src/components/account/AccountView.tsx:82
 msgid "Basic information"
 msgstr "Basic information"
 
@@ -65,6 +65,14 @@ msgstr "Collapse sidebar overlay"
 msgid "Command + Enter"
 msgstr "Command + Enter"
 
+#: src/components/account/password/PasswordForm.tsx:85
+msgid "Confirm new password"
+msgstr "Confirm new password"
+
+#: src/components/account/password/PasswordForm.tsx:88
+msgid "Confirm your new password."
+msgstr "Confirm your new password."
+
 #: src/components/account/AccountSaveButton.tsx:36
 msgid "Ctrl"
 msgstr "Ctrl"
@@ -72,6 +80,10 @@ msgstr "Ctrl"
 #: src/components/account/AccountSaveButton.tsx:35
 msgid "Ctrl + Enter"
 msgstr "Ctrl + Enter"
+
+#: src/components/account/password/PasswordForm.tsx:55
+msgid "Current password"
+msgstr "Current password"
 
 #: src/components/shared/ToastProvider.tsx:33
 msgid "Dismiss notification"
@@ -81,11 +93,19 @@ msgstr "Dismiss notification"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:84
+#: src/components/account/AccountView.tsx:103
 #: src/components/account/EmailForm.tsx:76
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
+
+#: src/components/account/password/PasswordForm.tsx:66
+msgid "Enter a new password."
+msgstr "Enter a new password."
+
+#: src/components/account/password/PasswordForm.tsx:57
+msgid "Enter your current password."
+msgstr "Enter your current password."
 
 #: src/components/account/EmailForm.tsx:79
 #: src/components/login/LoginForm.tsx:67
@@ -99,6 +119,10 @@ msgstr "Enter your password."
 #: src/components/layout/sidebar/SidebarHeader.tsx:11
 msgid "Expand sidebar"
 msgstr "Expand sidebar"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:12
+msgid "Fair"
+msgstr "Fair"
 
 #: src/components/login/LoginHelp.tsx:36
 msgid "Find your sign-in details"
@@ -116,6 +140,7 @@ msgstr "First name"
 msgid "GitHub repository"
 msgstr "GitHub repository"
 
+#: src/components/account/password/PasswordField.tsx:45
 #: src/components/login/LoginForm.tsx:95
 msgid "Hide password"
 msgstr "Hide password"
@@ -127,6 +152,10 @@ msgstr "Last name"
 #: src/components/layout/sidebar/SidebarNavigation.tsx:19
 msgid "Main navigation"
 msgstr "Main navigation"
+
+#: src/components/account/password/PasswordForm.tsx:63
+msgid "New password"
+msgstr "New password"
 
 #: src/components/shared/RouteFailure.tsx:19
 msgid "Oops! The workspace is gone."
@@ -140,15 +169,24 @@ msgstr "Open user menu"
 msgid "Opening your workspace…"
 msgstr "Opening your workspace…"
 
+#: src/components/account/AccountView.tsx:125
 #: src/components/login/LoginForm.tsx:80
 msgid "Password"
 msgstr "Password"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:21
+msgid "Password strength"
+msgstr "Password strength"
+
+#: src/components/account/password/PasswordForm.tsx:89
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
 
 #: src/components/login/LoginForm.tsx:83
 msgid "Reset password"
 msgstr "Reset password"
 
-#: src/components/account/AccountView.tsx:41
+#: src/components/account/AccountView.tsx:55
 msgid "Retry"
 msgstr "Retry"
 
@@ -160,6 +198,7 @@ msgstr "Save"
 msgid "Save changes"
 msgstr "Save changes"
 
+#: src/components/account/password/PasswordField.tsx:45
 #: src/components/login/LoginForm.tsx:95
 msgid "Show password"
 msgstr "Show password"
@@ -192,6 +231,10 @@ msgstr "Signing in…"
 msgid "Signing out…"
 msgstr "Signing out…"
 
+#: src/components/account/password/PasswordStrengthMeter.tsx:12
+msgid "Strong"
+msgstr "Strong"
+
 #: src/components/login/LoginView.tsx:17
 msgid "The email or password is incorrect."
 msgstr "The email or password is incorrect."
@@ -200,10 +243,19 @@ msgstr "The email or password is incorrect."
 msgid "Try again"
 msgstr "Try again"
 
+#: src/components/account/password/PasswordForm.tsx:103
+msgid "Update password"
+msgstr "Update password"
+
 #: src/components/account/ProfileForm.tsx:69
 #: src/components/account/ProfileForm.tsx:88
 msgid "Use at least 3 characters or leave this blank."
 msgstr "Use at least 3 characters or leave this blank."
+
+#: src/components/account/password/PasswordForm.tsx:69
+#: src/components/account/password/PasswordForm.tsx:78
+msgid "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
+msgstr "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 
 #: src/components/account/ProfileForm.tsx:71
 #: src/components/account/ProfileForm.tsx:90
@@ -214,19 +266,27 @@ msgstr "Use no more than 128 characters."
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 msgstr "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 
-#: src/components/account/AccountView.tsx:96
+#: src/components/account/password/PasswordStrengthMeter.tsx:12
+msgid "Very strong"
+msgstr "Very strong"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:12
+msgid "Very weak"
+msgstr "Very weak"
+
+#: src/components/account/AccountView.tsx:115
 msgid "We couldn’t change your email address. Please try again."
 msgstr "We couldn’t change your email address. Please try again."
 
-#: src/components/account/AccountView.tsx:100
+#: src/components/account/AccountView.tsx:119
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "We couldn’t finish signing out. Please try again."
 
-#: src/components/account/AccountView.tsx:37
+#: src/components/account/AccountView.tsx:51
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
-#: src/components/account/AccountView.tsx:77
+#: src/components/account/AccountView.tsx:96
 msgid "We couldn’t save your profile. Please try again."
 msgstr "We couldn’t save your profile. Please try again."
 
@@ -234,10 +294,18 @@ msgstr "We couldn’t save your profile. Please try again."
 msgid "We couldn’t sign you in. Please try again."
 msgstr "We couldn’t sign you in. Please try again."
 
-#: src/components/account/AccountView.tsx:61
+#: src/components/account/AccountView.tsx:75
 #: src/components/layout/AppLayout.tsx:36
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
+
+#: src/components/account/AccountView.tsx:138
+msgid "We couldn’t update your password. Please try again."
+msgstr "We couldn’t update your password. Please try again."
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:12
+msgid "Weak"
+msgstr "Weak"
 
 #: src/components/login/LoginView.tsx:25
 msgid "Welcome back"
@@ -256,7 +324,7 @@ msgid "Your account"
 msgstr "Your account"
 
 #: src/components/account/EmailForm.tsx:111
-#: src/hooks/use-account.ts:56
+#: src/hooks/use-account.ts:57
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."
 
@@ -264,7 +332,11 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/hooks/use-account.ts:39
+#: src/hooks/use-account.ts:75
+msgid "Your password has been updated."
+msgstr "Your password has been updated."
+
+#: src/hooks/use-account.ts:40
 msgid "Your profile has been updated."
 msgstr "Your profile has been updated."
 

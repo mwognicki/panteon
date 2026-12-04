@@ -3,7 +3,12 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountHeading } from "@panteon/web/components/account/AccountHeading";
 import { EmailForm } from "@panteon/web/components/account/EmailForm";
 import { ProfileForm } from "@panteon/web/components/account/ProfileForm";
-import type { TUpdateUserEmailInput, TUpdateUserInput } from "@panteon/web/generated/graphql";
+import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
+import type {
+  TUpdateUserEmailInput,
+  TUpdateUserInput,
+  TUpdateUserPasswordInput,
+} from "@panteon/web/generated/graphql";
 import { useAccountMutations } from "@panteon/web/hooks/use-account";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { LuRefreshCw } from "react-icons/lu";
@@ -11,7 +16,12 @@ import { LuRefreshCw } from "react-icons/lu";
 export function AccountView() {
   const { t } = useLingui();
   const user = useCurrentUser();
-  const { profile: updateProfile, email: updateEmail, signOut } = useAccountMutations();
+  const {
+    profile: updateProfile,
+    email: updateEmail,
+    password: updatePassword,
+    signOut,
+  } = useAccountMutations();
 
   async function saveProfile(input: TUpdateUserInput) {
     await updateProfile.mutateAsync({ input });
@@ -19,6 +29,10 @@ export function AccountView() {
 
   async function saveEmail(input: TUpdateUserEmailInput) {
     await updateEmail.mutateAsync({ input });
+  }
+
+  async function savePassword(input: TUpdateUserPasswordInput) {
+    await updatePassword.mutateAsync({ input });
   }
 
   function finishSignOut() {
@@ -71,7 +85,12 @@ export function AccountView() {
             profile={profile}
             onSubmit={saveProfile}
             isPending={updateProfile.isPending}
-            isDisabled={updateEmail.isPending || updateEmail.isSuccess || signOut.isPending}
+            isDisabled={
+              updateEmail.isPending ||
+              updateEmail.isSuccess ||
+              updatePassword.isPending ||
+              signOut.isPending
+            }
             error={
               updateProfile.isError
                 ? t`We couldn’t save your profile. Please try again.`
@@ -88,7 +107,7 @@ export function AccountView() {
             onSubmit={saveEmail}
             onSignOut={finishSignOut}
             isPending={updateEmail.isPending}
-            isDisabled={updateProfile.isPending || signOut.isPending}
+            isDisabled={updateProfile.isPending || updatePassword.isPending || signOut.isPending}
             isSaved={updateEmail.isSuccess}
             isSigningOut={signOut.isPending}
             error={
@@ -98,6 +117,26 @@ export function AccountView() {
             }
             signOutError={
               signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
+            }
+          />
+        </Box>
+        <Box layerStyle="contentCard">
+          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+            <Trans>Password</Trans>
+          </Heading>
+          <PasswordForm
+            onSubmit={savePassword}
+            isPending={updatePassword.isPending}
+            isDisabled={
+              updateProfile.isPending ||
+              updateEmail.isPending ||
+              updateEmail.isSuccess ||
+              signOut.isPending
+            }
+            error={
+              updatePassword.isError
+                ? t`We couldn’t update your password. Please try again.`
+                : undefined
             }
           />
         </Box>
