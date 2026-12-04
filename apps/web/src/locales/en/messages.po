@@ -51,7 +51,7 @@ msgstr "Collapse sidebar"
 msgid "Collapse sidebar overlay"
 msgstr "Collapse sidebar overlay"
 
-#: src/components/shared/ToastProvider.tsx:29
+#: src/components/shared/ToastProvider.tsx:33
 msgid "Dismiss notification"
 msgstr "Dismiss notification"
 

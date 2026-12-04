@@ -23,10 +23,15 @@ export function ToastProvider({ children }: Readonly<PropsWithChildren>) {
           {(toast) => (
             <Toast.Root width="sm" maxW="calc(100vw - 2rem)" borderRadius="xl">
               <Icon as={LuCircleCheck} boxSize="5" flexShrink="0" />
-              <Toast.Title flex="1" pr="app.itemGap" fontWeight="normal">
+              <Toast.Title flex="1" fontWeight="normal">
                 {toast.title}
               </Toast.Title>
-              <Toast.CloseTrigger aria-label={t`Dismiss notification`}>
+              <Toast.CloseTrigger
+                position="static"
+                alignSelf="center"
+                flexShrink="0"
+                aria-label={t`Dismiss notification`}
+              >
                 <LuX />
               </Toast.CloseTrigger>
             </Toast.Root>
