@@ -1,4 +1,4 @@
-import { Box, Heading, Stack, Text } from "@chakra-ui/react";
+import { Heading, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { LoginForm } from "@panteon/web/components/login/LoginForm";
 import { LoginHelp } from "@panteon/web/components/login/LoginHelp";
@@ -37,16 +37,7 @@ export function LoginView() {
           <Trans>Sign in to your Panteon workspace.</Trans>
         </Text>
       </Stack>
-      <Box
-        bg="app.surface"
-        borderWidth="1px"
-        borderColor="app.border"
-        borderRadius="2xl"
-        p={{ base: "6", md: "9" }}
-        shadow="0 12px 40px -16px rgba(67, 38, 104, 0.18)"
-      >
-        <LoginForm onSubmit={submit} isPending={login.isPending} error={error} />
-      </Box>
+      <LoginForm onSubmit={submit} isPending={login.isPending} error={error} />
       {isHelpVisible && <LoginHelp />}
     </Stack>
   );

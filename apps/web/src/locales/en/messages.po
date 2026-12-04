@@ -137,6 +137,6 @@ msgstr "Your personal details and account information."
 msgid "Your profile"
 msgstr "Your profile"
 
-#: src/components/layout/GuestLayout.tsx:33
+#: src/components/layout/GuestLayout.tsx:42
 msgid "Your space to work with AI."
 msgstr "Your space to work with AI."
