@@ -43,7 +43,6 @@
   --ifm-footer-background-color: #140f27;
 }
 
-.navbar-github-link {
-  display: inline-flex;
-  align-items: center;
+.navbar-github-link svg {
+  display: block;
 }
