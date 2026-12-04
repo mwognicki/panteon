@@ -158,7 +158,7 @@ export const system = createSystem(
           },
         },
         shadows: {
-          inputInset: { value: "inset 0 2px 6px rgba(0, 0, 0, 0.07)" },
+          inputInset: { value: "inset 0 2px 6px rgba(0, 0, 0, 0.05)" },
           surface: { value: "0 12px 40px -16px rgba(30, 30, 35, 0.14)" },
         },
         fonts: {

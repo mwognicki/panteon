@@ -35,12 +35,14 @@ export function AccountHeading({
           <Avatar.Fallback name={name || profile.email} />
         </Avatar.Root>
         <Stack gap="app.compactGap" minW="0" flex="1">
-          <Heading as="h1" size="2xl" letterSpacing="tight">
-            {name || <Trans>Your profile</Trans>}
+          <Heading as="h1" size="2xl" letterSpacing="tight" overflowWrap="anywhere">
+            {name || profile.email}
           </Heading>
-          <Text color="app.muted" fontSize="sm" overflowWrap="anywhere">
-            {profile.email}
-          </Text>
+          {name && (
+            <Text color="app.muted" fontSize="sm" overflowWrap="anywhere">
+              {profile.email}
+            </Text>
+          )}
         </Stack>
         <Button
           type="button"

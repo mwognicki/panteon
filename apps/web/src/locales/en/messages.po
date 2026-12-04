@@ -149,7 +149,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/account/AccountHeading.tsx:56
+#: src/components/account/AccountHeading.tsx:58
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:59
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Sign out"
@@ -163,7 +163,7 @@ msgstr "Sign out?"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/account/AccountHeading.tsx:53
+#: src/components/account/AccountHeading.tsx:55
 #: src/components/account/EmailForm.tsx:116
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Signing out…"
@@ -239,10 +239,6 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 #: src/components/login/LoginHelp.tsx:40
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
-
-#: src/components/account/AccountHeading.tsx:39
-msgid "Your profile"
-msgstr "Your profile"
 
 #: src/components/account/ProfileForm.tsx:124
 msgid "Your profile has been saved."
