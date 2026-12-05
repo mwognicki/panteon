@@ -15,7 +15,7 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Account"
 
-#: src/components/account/EmailForm.tsx:71
+#: src/components/account/email/EmailForm.tsx:71
 msgid "After changing your email address, sign in again with the new address."
 msgstr "After changing your email address, sign in again with the new address."
 
@@ -27,21 +27,21 @@ msgstr "Are you sure you want to sign out of your workspace?"
 msgid "Basic information"
 msgstr "Basic information"
 
-#: src/components/account/EmailChangeDialog.tsx:62
+#: src/components/account/email/EmailChangeDialog.tsx:62
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/account/EmailChangeDialog.tsx:65
-#: src/components/account/EmailForm.tsx:90
+#: src/components/account/email/EmailChangeDialog.tsx:65
+#: src/components/account/email/EmailForm.tsx:90
 msgid "Change email address"
 msgstr "Change email address"
 
-#: src/components/account/EmailChangeDialog.tsx:40
+#: src/components/account/email/EmailChangeDialog.tsx:40
 msgid "Change email address?"
 msgstr "Change email address?"
 
-#: src/components/account/EmailChangeDialog.tsx:45
+#: src/components/account/email/EmailChangeDialog.tsx:45
 msgid "Change your email address to <0>{email}</0>? You’ll be signed out and need to sign in again with the new address."
 msgstr "Change your email address to <0>{email}</0>? You’ll be signed out and need to sign in again with the new address."
 
@@ -94,7 +94,7 @@ msgid "Documentation"
 msgstr "Documentation"
 
 #: src/components/account/AccountView.tsx:103
-#: src/components/account/EmailForm.tsx:76
+#: src/components/account/email/EmailForm.tsx:76
 #: src/components/login/LoginForm.tsx:63
 msgid "Email address"
 msgstr "Email address"
@@ -107,7 +107,7 @@ msgstr "Enter a new password."
 msgid "Enter your current password."
 msgstr "Enter your current password."
 
-#: src/components/account/EmailForm.tsx:79
+#: src/components/account/email/EmailForm.tsx:79
 #: src/components/login/LoginForm.tsx:67
 msgid "Enter your email address."
 msgstr "Enter your email address."
@@ -128,11 +128,11 @@ msgstr "Fair"
 msgid "Find your sign-in details"
 msgstr "Find your sign-in details"
 
-#: src/components/account/EmailForm.tsx:128
+#: src/components/account/email/EmailForm.tsx:128
 msgid "Finish signing out"
 msgstr "Finish signing out"
 
-#: src/components/account/ProfileForm.tsx:63
+#: src/components/account/profile/ProfileForm.tsx:62
 msgid "First name"
 msgstr "First name"
 
@@ -145,7 +145,7 @@ msgstr "GitHub repository"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: src/components/account/ProfileForm.tsx:82
+#: src/components/account/profile/ProfileForm.tsx:81
 msgid "Last name"
 msgstr "Last name"
 
@@ -198,7 +198,7 @@ msgstr "Retry"
 msgid "Save"
 msgstr "Save"
 
-#: src/components/account/ProfileForm.tsx:102
+#: src/components/account/profile/ProfileForm.tsx:101
 msgid "Save changes"
 msgstr "Save changes"
 
@@ -215,7 +215,7 @@ msgstr "Sign in"
 msgid "Sign in to your Panteon workspace."
 msgstr "Sign in to your Panteon workspace."
 
-#: src/components/account/AccountHeading.tsx:59
+#: src/components/account/profile/AccountHeading.tsx:59
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:59
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Sign out"
@@ -229,8 +229,8 @@ msgstr "Sign out?"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/components/account/AccountHeading.tsx:56
-#: src/components/account/EmailForm.tsx:126
+#: src/components/account/email/EmailForm.tsx:126
+#: src/components/account/profile/AccountHeading.tsx:56
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:82
 msgid "Signing out…"
 msgstr "Signing out…"
@@ -251,8 +251,8 @@ msgstr "Try again"
 msgid "Update password"
 msgstr "Update password"
 
-#: src/components/account/ProfileForm.tsx:69
-#: src/components/account/ProfileForm.tsx:88
+#: src/components/account/profile/ProfileForm.tsx:68
+#: src/components/account/profile/ProfileForm.tsx:87
 msgid "Use at least 3 characters or leave this blank."
 msgstr "Use at least 3 characters or leave this blank."
 
@@ -261,8 +261,8 @@ msgstr "Use at least 3 characters or leave this blank."
 msgid "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 msgstr "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 
-#: src/components/account/ProfileForm.tsx:71
-#: src/components/account/ProfileForm.tsx:90
+#: src/components/account/profile/ProfileForm.tsx:70
+#: src/components/account/profile/ProfileForm.tsx:89
 msgid "Use no more than 128 characters."
 msgstr "Use no more than 128 characters."
 
@@ -327,7 +327,7 @@ msgstr "you@example.com"
 msgid "Your account"
 msgstr "Your account"
 
-#: src/components/account/EmailForm.tsx:111
+#: src/components/account/email/EmailForm.tsx:111
 #: src/hooks/use-account.ts:57
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."

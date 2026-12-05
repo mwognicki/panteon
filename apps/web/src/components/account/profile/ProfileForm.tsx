@@ -1,12 +1,11 @@
 import { Alert, Field, Flex, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
-
-import { AccountSaveButton } from "./AccountSaveButton";
 
 export function ProfileForm({
   profile,

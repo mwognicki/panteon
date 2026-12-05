@@ -1,9 +1,9 @@
 import { Alert, Box, Button, Heading, Skeleton, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { AccountHeading } from "@panteon/web/components/account/AccountHeading";
-import { EmailForm } from "@panteon/web/components/account/EmailForm";
-import { ProfileForm } from "@panteon/web/components/account/ProfileForm";
+import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
+import { AccountHeading } from "@panteon/web/components/account/profile/AccountHeading";
+import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
 import type {
   TUpdateUserEmailInput,
   TUpdateUserInput,

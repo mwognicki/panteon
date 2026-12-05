@@ -1,5 +1,6 @@
 import { Alert, Button, Field, Flex, Input, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import type { IEmailFormProps } from "@panteon/web/types/account";
@@ -7,7 +8,6 @@ import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
-import { AccountSaveButton } from "./AccountSaveButton";
 import { EmailChangeDialog } from "./EmailChangeDialog";
 
 export function EmailForm({
