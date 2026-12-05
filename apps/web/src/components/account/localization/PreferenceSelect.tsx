@@ -77,7 +77,7 @@ export function PreferenceSelect({
   const isInactive = !isHydrated || isPending || isDisabled || options.length === 0;
   const query = search.trim().toLowerCase();
   const filtered = options.filter((option) =>
-    `${option.label} ${option.value}`.toLowerCase().includes(query),
+    `${option.label} ${option.value} ${option.detail ?? ""}`.toLowerCase().includes(query),
   );
   const selected = options.find((option) => option.value === value);
   const hasClear = Boolean(clearLabel && value);
@@ -157,9 +157,16 @@ export function PreferenceSelect({
                 textAlign="start"
               >
                 {selected && renderIcon?.(selected.value)}
-                <Text as="span" flex="1" minW="0" truncate>
-                  {selected?.label ?? value}
-                </Text>
+                <Flex as="span" flex="1" minW="0" align="center" gap="app.headingGap">
+                  <Text as="span" truncate>
+                    {selected?.label ?? value}
+                  </Text>
+                  {selected?.detail && (
+                    <Text as="span" color="app.muted" flexShrink="0">
+                      {selected.detail}
+                    </Text>
+                  )}
+                </Flex>
                 {(hasClear || hasDetection) && (
                   <Box w={hasClear && hasDetection ? "16" : "8"} flexShrink="0" />
                 )}
@@ -171,46 +178,47 @@ export function PreferenceSelect({
                 </Box>
               </chakra.button>
             </Popover.Trigger>
-            {hasDetection && (
-              <IconButton
-                position="absolute"
-                insetEnd={hasClear ? "18" : "10"}
-                top="50%"
-                transform="translateY(-50%)"
-                type="button"
-                variant="ghost"
-                size="xs"
-                aria-label={detectLabel}
-                title={detectLabel}
-                color="app.muted"
-                disabled={isInactive}
-                onClick={() => {
-                  if (detectedValue) void select(detectedValue);
-                }}
-              >
-                <LuLocateFixed />
-              </IconButton>
-            )}
-            {clearLabel && value && (
-              <IconButton
-                position="absolute"
-                insetEnd="10"
-                top="50%"
-                transform="translateY(-50%)"
-                type="button"
-                variant="ghost"
-                size="xs"
-                aria-label={clearLabel}
-                color="app.muted"
-                disabled={isInactive}
-                onClick={() => {
-                  void select("");
-                  triggerRef.current?.focus();
-                }}
-              >
-                <LuEraser />
-              </IconButton>
-            )}
+            <Flex
+              position="absolute"
+              insetEnd="10"
+              top="50%"
+              transform="translateY(-50%)"
+              align="center"
+              gap="1"
+            >
+              {hasDetection && (
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  size="xs"
+                  aria-label={detectLabel}
+                  title={detectLabel}
+                  color="app.muted"
+                  disabled={isInactive}
+                  onClick={() => {
+                    if (detectedValue) void select(detectedValue);
+                  }}
+                >
+                  <LuLocateFixed />
+                </IconButton>
+              )}
+              {clearLabel && value && (
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  size="xs"
+                  aria-label={clearLabel}
+                  color="app.muted"
+                  disabled={isInactive}
+                  onClick={() => {
+                    void select("");
+                    triggerRef.current?.focus();
+                  }}
+                >
+                  <LuEraser />
+                </IconButton>
+              )}
+            </Flex>
           </Box>
           <Field.HelperText>{description}</Field.HelperText>
         </Field.Root>
@@ -226,7 +234,7 @@ export function PreferenceSelect({
               borderColor="app.border"
               bg="app.surface"
             >
-              <Popover.Body p="0" py={searchLabel ? "0" : "app.inlineGap"}>
+              <Popover.Body p="0" py={searchLabel ? "0" : "app.headingGap"}>
                 <Stack gap="0">
                   {searchLabel && (
                     <Flex borderBottomWidth="1px" borderColor="app.border">
@@ -347,9 +355,9 @@ export function PreferenceSelect({
                           <Flex align="center" gap="app.inlineGap" minW="0">
                             {renderIcon?.(option.value)}
                             <Text truncate>{option.label}</Text>
-                            {showCodes && (
+                            {(showCodes || option.detail) && (
                               <Text as="span" textStyle="sm" color="app.muted" flexShrink="0">
-                                {option.value}
+                                {showCodes ? option.value : option.detail}
                               </Text>
                             )}
                           </Flex>

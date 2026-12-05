@@ -14,4 +14,5 @@ export interface ICldrTerritory {
 export interface ILocalizationOption {
   value: string;
   label: string;
+  detail?: string;
 }

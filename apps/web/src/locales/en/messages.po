@@ -114,7 +114,7 @@ msgstr "Ctrl + Enter"
 msgid "Current password"
 msgstr "Current password"
 
-#: src/components/account/localization/PreferenceSelect.tsx:266
+#: src/components/account/localization/PreferenceSelect.tsx:291
 msgid "Detect"
 msgstr "Detect"
 

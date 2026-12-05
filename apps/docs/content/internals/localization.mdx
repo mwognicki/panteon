@@ -93,6 +93,10 @@ language option. Country and time-zone lists support search and scroll to the
 current selection on opening. Country ISO codes appear only in the list, beside
 the name and flag.
 
+Time-zone labels include their current UTC offset in both the trigger and list.
+Offsets refresh every minute and on window focus to follow daylight-saving
+changes; mutation values remain the original IANA identifiers.
+
 `useAccountLocalization` owns the catalog request and independent mutation
 lifecycles. Language selection sends only `language.preferred`; country sends
 only `country`, both through `updateUserLocalization`. Time zone uses

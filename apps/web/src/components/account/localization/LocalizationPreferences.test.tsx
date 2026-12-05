@@ -162,7 +162,7 @@ describe("LocalizationPreferences", () => {
     fireEvent.click(screen.getByRole("button", { name: "Poland PL" }));
     await waitFor(() => expect(onSaveCountry).toHaveBeenCalledWith("PL"));
     await open("Time zone", "Search time zones", "UTC");
-    fireEvent.click(screen.getByRole("button", { name: "UTC" }));
+    fireEvent.click(screen.getByRole("button", { name: "UTC +00:00" }));
     await waitFor(() => expect(onSaveTimezone).toHaveBeenCalledWith("UTC"));
   });
 
@@ -180,7 +180,7 @@ describe("LocalizationPreferences", () => {
     // Detection waits for the server projection rather than replacing the saved field optimistically.
     refresh({ timezone: "Pacific/Auckland" });
     await open("Time zone", "Search time zones", "New York");
-    fireEvent.click(screen.getByRole("button", { name: "America/New York" }));
+    fireEvent.click(screen.getByRole("button", { name: /^America\/New York [-+]\d{2}:\d{2}$/ }));
     await waitFor(() => expect(onSaveTimezone).toHaveBeenCalledWith("America/New_York"));
     refresh({ timezone: "America/New_York" });
     fireEvent.click(screen.getByRole("button", { name: "Clear time zone" }));
