@@ -73,11 +73,18 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
+| `src/infrastructure/smtp/` | Global SMTP service with lazy transport, on-demand connectivity checks, and undeliverable-email storage in its own forked MikroORM transaction |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
 
 Environment variables loaded via `@nestjs/config`. See `.env.example` for the current set; extend the sample when adding new configuration options.
+
+## Migrations
+
+A PR must eventually introduce no more than one migration file. Before merging,
+consolidate its schema changes into that migration. Do not rewrite migrations
+already on `main`.
 
 ## Container runtime
 
