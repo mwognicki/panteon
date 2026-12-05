@@ -9,10 +9,19 @@ Open the web application and sign in with the email address and password of your
 Gateway account. The password visibility button lets you check what you entered.
 If sign-in fails, the form keeps your email address and clears the password.
 
-Before this browser has signed in, **Where do I find my sign-in details?** opens
-help for locating the initial account credentials in the Gateway configuration
-or first-start container logs. The help stays hidden in this browser after its
-first successful sign-in, including after signing out or reopening the browser.
+Select **Reset password** beside the **Password** label to open the sign-in help
+popover. Before this browser has signed in, it also explains how to locate the
+initial account credentials in the Gateway configuration or first-start
+container logs. These initial-credential details stay hidden in this browser
+after its first successful sign-in, including after signing out or reopening the
+browser. Recovery instructions remain available to returning users.
+
+The help popover explains how an operator with access to the Gateway container
+can run `/app/reset-password.sh`, including Docker and Kubernetes examples. The
+helper saves a newly generated random password and prints it to the operator's
+terminal. Sign in with your current email address and that password; your
+account data is preserved. See [Password recovery](../gateway/users#recover-a-forgotten-password)
+for the complete operator workflow.
 
 After signing in, open **Account**. The **General** tab contains your basic
 information, email address, and localization forms. Open **Security** to change

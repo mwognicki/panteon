@@ -16,6 +16,7 @@ import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
 const DEFAULT_LANGUAGE = "en";
 const DEFAULT_COUNTRY = "US";
+const RECOVERY_PASSWORD_LENGTH = 24;
 
 @Injectable()
 export class UsersService {
@@ -157,16 +158,42 @@ export class UsersService {
     if (!isMatch) {
       throw new Error(`Invalid credentials`);
     }
-    const newPasswordHash = await StringUtils.hash(newPassword);
-    this.usersRepository.assign(user, {
-      password: newPasswordHash,
-    });
+    await this.setPassword(user, newPassword);
+  }
+
+  async regeneratePrimaryPassword(): Promise<string> {
+    const fork = this.usersRepository.getEntityManager().fork();
+    await fork.begin();
+
+    try {
+      const repository = fork.getRepository(UserEntity);
+      const user = await repository.findOne({ isPrimary: true });
+      if (!user) {
+        throw new Error("Primary user does not exist. Start the Gateway to create it first.");
+      }
+
+      const password = StringUtils.random(RECOVERY_PASSWORD_LENGTH, true, true, true, true);
+      await this.setPassword(user, password, repository);
+      await fork.commit();
+      return password;
+    } catch (error) {
+      await fork.rollback();
+      throw error;
+    }
   }
 
   updateEmail(user: UserEntity, newEmail: string) {
     this.usersRepository.assign(user, {
       email: newEmail,
     });
+  }
+
+  private async setPassword(
+    user: UserEntity,
+    password: string,
+    repository: EntityRepository<UserEntity> = this.usersRepository,
+  ): Promise<void> {
+    repository.assign(user, { password: await StringUtils.hash(password) });
   }
 
   private async aggregateByIsPrimary(repository?: EntityRepository<UserEntity>) {
