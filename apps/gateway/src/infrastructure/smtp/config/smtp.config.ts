@@ -5,6 +5,7 @@ import { z } from "zod";
 
 const SMTP_SCHEMA = z.object({
   SMTP_FROM: z.string().trim().min(1),
+  SMTP_FROM_NAME: z.string().trim().optional(),
   SMTP_HOST: z.string().trim().min(1),
   SMTP_PASSWORD: z.string().trim().min(1),
   SMTP_PORT: z
@@ -18,7 +19,10 @@ const SMTP_SCHEMA = z.object({
 });
 
 export default registerAs("smtp", (): ISmtpConfig => {
-  const from = process.env.SMTP_FROM?.trim() || undefined;
+  const address = process.env.SMTP_FROM?.trim();
+  const from = address
+    ? { address, name: process.env.SMTP_FROM_NAME?.trim() || undefined }
+    : undefined;
   if (Object.keys(SMTP_SCHEMA.shape).every((key) => !process.env[key]?.trim())) return {};
 
   const parsed = SMTP_SCHEMA.safeParse(process.env);
@@ -30,7 +34,7 @@ export default registerAs("smtp", (): ISmtpConfig => {
 
   const env = parsed.data;
   return {
-    from: env.SMTP_FROM,
+    from: { address: env.SMTP_FROM, name: env.SMTP_FROM_NAME || undefined },
     connection: {
       host: env.SMTP_HOST,
       isSecure: env.SMTP_SECURE,

@@ -41,13 +41,13 @@ describe.skipIf(!DATABASE_URL)("SMTP transaction ownership", () => {
         em.create(UndeliverableEmailEntity, {
           reason: "CALLER_TRANSACTION",
           subject: "Caller-only record",
-          to: ["caller@example.com"],
+          to: [{ address: "caller@example.com" }],
         });
         await em.flush();
         await service.sendMail({
           subject: "Retained message",
           text: "Hello",
-          to: "recipient@example.com",
+          to: { address: "recipient@example.com", name: "Recipient, Example" },
         });
         throw error;
       }),
@@ -59,7 +59,7 @@ describe.skipIf(!DATABASE_URL)("SMTP transaction ownership", () => {
       reason: "SMTP_NOT_CONFIGURED",
       subject: "Retained message",
       text: "Hello\n\nSent by Panteon.",
-      to: ["recipient@example.com"],
+      to: [{ address: "recipient@example.com", name: "Recipient, Example" }],
     });
   });
 });

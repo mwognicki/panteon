@@ -108,14 +108,16 @@ and [Helm](../deployment/helm#optional-queue-backend) guides for deployment sett
 
 ## SMTP email
 
-Email sending is optional. Leave all six variables empty to disable it, or supply
-the complete group. Missing or invalid settings disable sending without preventing
-gateway startup; invalid settings produce a warning naming the affected fields.
+Email sending is optional. Leave the six required variables empty to disable it,
+or supply all six; `SMTP_FROM_NAME` is optional. Missing or invalid settings
+disable sending without preventing gateway startup; invalid settings produce a
+warning naming the affected fields.
 Configuration comes only from the environment and takes effect after restart.
 
-When configured, the gateway checks SMTP connectivity in the background at
-startup without sending a test email or delaying startup. An unsuccessful check
-produces a warning; later send attempts can still connect normally.
+The gateway creates the SMTP transport on demand. Startup does not create an
+SMTP connection or run a connectivity check. Consumers can request a bounded
+check without sending a test email; its result includes a reason and description
+when SMTP is unavailable. A failed check does not disable later send attempts.
 
 | Variable | Meaning |
 |---|---|
@@ -124,7 +126,8 @@ produces a warning; later send attempts can still connect normally.
 | `SMTP_USERNAME` | Provider-issued SMTP username |
 | `SMTP_PASSWORD` | Provider-issued SMTP password; leading/trailing whitespace is trimmed, with no maximum length or truncation |
 | `SMTP_SECURE` | Exactly `true` for TLS from connection start, or `false` to use STARTTLS when supported |
-| `SMTP_FROM` | Default sender address, optionally including a display name such as `Panteon <sender@example.com>` |
+| `SMTP_FROM` | Default sender email address, such as `sender@example.com` |
+| `SMTP_FROM_NAME` | Optional display name for the default sender, such as `Panteon` |
 
 Long provider-generated passwords, including Brevo SMTP keys, are supported.
 Use the provider's SMTP credentials rather than its account password when the

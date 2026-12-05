@@ -4,20 +4,23 @@ title: SMTP email
 
 # SMTP email
 
-`SmtpModule` exports `SmtpService` from gateway infrastructure. It uses Nodemailer's
-SMTP transport and loads its configuration through `@nestjs/config`.
+`SmtpModule` globally exports `SmtpService` from gateway infrastructure. It uses
+Nodemailer's SMTP transport and loads its configuration through `@nestjs/config`.
 See [SMTP configuration](../../gateway/configuration#smtp-email) for environment
 variables and operator-visible behavior.
 
 ## Sending
 
-Import `SmtpModule` into a consumer module and inject `SmtpService`.
+`InfrastructureModule` imports `SmtpModule` once; consumers inject `SmtpService`
+without importing the module again.
 `sendMail` accepts recipients, subject, optional text/HTML bodies, and an optional
 sender override. The configured sender is used when the message omits one.
+Senders and recipients are objects with an `address` and optional `name`;
+recipients can be one object or an array of them.
 
 ```ts
 const isSent = await smtpService.sendMail({
-  to: "recipient@example.com",
+  to: { address: "recipient@example.com", name: "Recipient" },
   subject: "Notification",
   text: "Your update is ready.",
 });
@@ -38,22 +41,23 @@ change without changing sending or persistence.
 ## Connectivity
 
 `checkConnectivity()` uses Nodemailer's `verify()` to check connection setup and
-authentication without sending an email. It returns `false` when SMTP is disabled
-or verification fails, and `true` when verification succeeds. Failures are logged
-without provider error details or credentials.
+authentication without sending an email. It returns `{ isConnected: true }` on
+success. When SMTP is disabled or verification fails, it returns
+`{ isConnected: false, reason: { code, description } }`. Descriptions identify the
+failure category without exposing raw provider errors or credentials.
 
-The module starts this check from `onModuleInit()` without returning its promise,
-so Nest does not await SMTP before completing startup. Verification uses the
-transport's five-second DNS, connection-setup, and greeting timeouts, plus its
-ten-second socket inactivity timeout. Its result is diagnostic and never gates
+The transport is created lazily and reused. The module does not run verification
+at startup; consumers call `checkConnectivity()` when needed. Verification uses
+the transport's five-second DNS, connection-setup, and greeting timeouts, plus
+its ten-second socket inactivity timeout. Its result is diagnostic and never gates
 `sendMail()`: a pending or failed check cannot disable later attempts to send.
 Health probes do not invoke this check.
 
 ## Undeliverable storage
 
-`UndeliverableEmailEntity` maps to `undeliverable_emails`. It retains the sender
-when available, recipient list, subject, final text/HTML bodies, reason, and the
-shared base entity's UUID and timestamps. It contains no SMTP credentials.
+`UndeliverableEmailEntity` maps to `undeliverable_emails`. It retains structured
+recipients, subject, final text/HTML bodies, reason, and the shared base entity's
+UUID and timestamps. It contains no sender field or SMTP credentials.
 
 Missing configuration is recorded as `SMTP_NOT_CONFIGURED`. Nodemailer
 authentication, connection, DNS, socket, timeout, and TLS errors are recorded by

@@ -7,14 +7,27 @@ export interface ISmtpConnectionConfig {
 }
 
 export interface ISmtpConfig {
-  from?: string;
+  from?: ISmtpAddress;
   connection?: ISmtpConnectionConfig;
 }
 
 export interface ISmtpMail {
-  from?: string;
-  to: string | string[];
+  from?: ISmtpAddress;
+  to: ISmtpAddress | ISmtpAddress[];
   subject: string;
   text?: string;
   html?: string;
+}
+
+export interface ISmtpAddress {
+  address: string;
+  name?: string;
+}
+
+export interface ISmtpConnectivityResult {
+  isConnected: boolean;
+  reason?: {
+    code: string;
+    description: string;
+  };
 }

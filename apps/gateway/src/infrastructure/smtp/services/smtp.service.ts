@@ -1,28 +1,40 @@
 import { MikroORM } from "@mikro-orm/core";
-import type { OnModuleInit } from "@nestjs/common";
-import { Inject, Injectable, Logger } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import smtpConfig from "@panteon/gateway/infrastructure/smtp/config/smtp.config";
 import { UndeliverableEmailEntity } from "@panteon/gateway/infrastructure/smtp/entities/undeliverable-email.entity";
-import type { ISmtpConfig, ISmtpMail } from "@panteon/gateway/infrastructure/smtp/types/smtp.types";
+import type {
+  ISmtpConfig,
+  ISmtpConnectivityResult,
+  ISmtpMail,
+} from "@panteon/gateway/infrastructure/smtp/types/smtp.types";
 import nodemailer from "nodemailer";
 import type { Transporter } from "nodemailer";
 import type { SentMessageInfo } from "nodemailer/lib/smtp-transport";
 
-const CONNECTION_ERRORS = new Set(["EAUTH", "ECONNECTION", "EDNS", "ESOCKET", "ETIMEDOUT", "ETLS"]);
+const CONNECTION_ERRORS = new Map([
+  ["EAUTH", "SMTP authentication failed."],
+  ["ECONNECTION", "The SMTP connection could not be established or was closed."],
+  ["EDNS", "The SMTP server address could not be resolved."],
+  ["ESOCKET", "An SMTP socket error occurred."],
+  ["ETIMEDOUT", "The SMTP connection timed out."],
+  ["ETLS", "SMTP TLS negotiation failed."],
+]);
 
 @Injectable()
-export class SmtpService implements OnModuleInit {
-  private readonly logger = new Logger(SmtpService.name);
-  private readonly transporter?: Transporter<SentMessageInfo>;
+export class SmtpService {
+  private _transporter?: Transporter<SentMessageInfo>;
 
   constructor(
     @Inject(smtpConfig.KEY) private readonly config: ISmtpConfig,
     private readonly orm: MikroORM,
-  ) {
-    const connection = config.connection;
+  ) {}
+
+  private get transporter(): Transporter<SentMessageInfo> | undefined {
+    if (this._transporter) return this._transporter;
+    const connection = this.config.connection;
     if (!connection) return;
 
-    this.transporter = nodemailer.createTransport({
+    this._transporter = nodemailer.createTransport({
       auth: { user: connection.username, pass: connection.password },
       connectionTimeout: 5000,
       dnsTimeout: 5000,
@@ -32,32 +44,44 @@ export class SmtpService implements OnModuleInit {
       secure: connection.isSecure,
       socketTimeout: 10000,
     });
+    return this._transporter;
   }
 
-  onModuleInit(): void {
-    void this.checkConnectivity();
-  }
-
-  async checkConnectivity(): Promise<boolean> {
-    if (!this.transporter) return false;
+  async checkConnectivity(): Promise<ISmtpConnectivityResult> {
+    const transporter = this.transporter;
+    if (!transporter) {
+      return {
+        isConnected: false,
+        reason: { code: "SMTP_NOT_CONFIGURED", description: "SMTP is not configured." },
+      };
+    }
 
     try {
-      await this.transporter.verify();
-      this.logger.log("SMTP connection ready.");
-      return true;
-    } catch {
-      this.logger.warn("SMTP connection unavailable; sending will retry on demand.");
-      return false;
+      await transporter.verify();
+      return { isConnected: true };
+    } catch (error) {
+      const code =
+        error instanceof Error && "code" in error && typeof error.code === "string"
+          ? error.code
+          : "SMTP_UNAVAILABLE";
+      return {
+        isConnected: false,
+        reason: {
+          code,
+          description: CONNECTION_ERRORS.get(code) ?? "SMTP connectivity verification failed.",
+        },
+      };
     }
   }
 
   async sendMail(mail: ISmtpMail): Promise<boolean> {
     const message = this.appendFooter({ ...mail, from: mail.from ?? this.config.from });
     let reason = "SMTP_NOT_CONFIGURED";
+    const transporter = this.transporter;
 
-    if (this.transporter) {
+    if (transporter) {
       try {
-        await this.transporter.sendMail(message);
+        await transporter.sendMail(message);
         return true;
       } catch (error) {
         if (
@@ -81,9 +105,11 @@ export class SmtpService implements OnModuleInit {
     const fork = this.orm.em.fork({ disableContextResolution: true });
     await fork.transactional(async (em) => {
       em.create(UndeliverableEmailEntity, {
-        ...mail,
-        to: Array.isArray(mail.to) ? mail.to : [mail.to],
+        html: mail.html,
         reason,
+        subject: mail.subject,
+        text: mail.text,
+        to: Array.isArray(mail.to) ? mail.to : [mail.to],
       });
     });
   }
