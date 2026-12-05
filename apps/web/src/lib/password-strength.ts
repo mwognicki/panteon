@@ -6,5 +6,6 @@ export function getPasswordStrength(value: string) {
   const isValid = isPasswordStrongEnough(value);
   const color =
     score === 0 ? "red" : score === 1 ? "orange" : score === 2 || !isValid ? "yellow" : "green";
-  return { score, color, isValid };
+  const percentage = (Math.min(score, isValid ? 4 : 3) / 4) * 100;
+  return { score, color, isValid, percentage };
 }

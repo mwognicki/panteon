@@ -4,14 +4,17 @@ import { I18nProvider } from "@lingui/react";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
 import type { IPasswordFormProps } from "@panteon/web/types/account";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PasswordForm } from "./PasswordForm";
 
 vi.mock("@tanstack/react-router", () => ({ useHydrated: () => true }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 function renderForm(onSubmit: IPasswordFormProps["onSubmit"]) {
   const i18n = setupI18n({ locale: "en", messages: { en: messages } });
@@ -37,8 +40,31 @@ describe("PasswordForm", () => {
     fireEvent.change(password, { target: { value: "New-password2!" } });
     fireEvent.change(confirmation, { target: { value: "Different-password3!" } });
     fireEvent.click(screen.getByRole("button", { name: "Update password" }));
-    await waitFor(() => expect(confirmation.validationMessage).toBe("Passwords do not match."));
+    await screen.findByText("Passwords do not match.");
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("keeps focus in the new-password input while revalidating its confirmation", async () => {
+    const reportValidity = vi
+      .spyOn(HTMLInputElement.prototype, "reportValidity")
+      .mockImplementation(function (this: HTMLInputElement) {
+        if (!this.validity.valid) this.focus();
+        return this.validity.valid;
+      });
+    const { current, password, confirmation } = renderForm(vi.fn());
+    fireEvent.change(current, { target: { value: "Old-password1!" } });
+    fireEvent.change(password, { target: { value: "New-password2!" } });
+    fireEvent.change(confirmation, { target: { value: "Different-password3!" } });
+    fireEvent.click(screen.getByRole("button", { name: "Update password" }));
+    await screen.findByText("Passwords do not match.");
+
+    password.focus();
+    await act(async () => {
+      fireEvent.change(password, { target: { value: "Different-password3!" } });
+    });
+    await waitFor(() => expect(screen.queryByText("Passwords do not match.")).toBeNull());
+    expect(document.activeElement).toBe(password);
+    expect(reportValidity).not.toHaveBeenCalled();
   });
 
   it.each([false, true])(

@@ -65,5 +65,6 @@ export interface IPasswordFieldProps {
   autoComplete: "current-password" | "new-password";
   isDisabled: boolean;
   minLength?: number;
+  error?: string;
   children?: ReactNode;
 }

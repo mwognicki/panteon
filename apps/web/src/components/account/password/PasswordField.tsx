@@ -12,6 +12,7 @@ export function PasswordField({
   autoComplete,
   isDisabled,
   minLength,
+  error,
   children,
 }: Readonly<IPasswordFieldProps>) {
   const { t } = useLingui();
@@ -32,7 +33,7 @@ export function PasswordField({
   }
 
   return (
-    <Field.Root required>
+    <Field.Root required invalid={Boolean(error)}>
       <Field.Label>{label}</Field.Label>
       <InputGroup
         endElement={
@@ -62,6 +63,7 @@ export function PasswordField({
           size="lg"
         />
       </InputGroup>
+      <Field.ErrorText>{error}</Field.ErrorText>
       {children}
     </Field.Root>
   );

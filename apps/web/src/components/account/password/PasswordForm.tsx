@@ -25,10 +25,9 @@ export function PasswordForm({
     getValues,
     handleSubmit,
     reset,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = useForm<TUpdateUserPasswordInput>({
     defaultValues: { currentPassword: "", newPassword: "", newPasswordConfirmation: "" },
-    shouldUseNativeValidation: true,
   });
   const values = useWatch({ control });
   const isBusy = isPending || isSubmitting;
@@ -49,18 +48,25 @@ export function PasswordForm({
   }
 
   return (
-    <form method="post" onSubmit={handleSubmit(submit)} onKeyDown={handleFormSubmitShortcut}>
+    <form
+      method="post"
+      noValidate
+      onSubmit={handleSubmit(submit)}
+      onKeyDown={handleFormSubmitShortcut}
+    >
       <Stack gap="app.controlGap">
         <PasswordField
           label={t`Current password`}
           value={values.currentPassword ?? ""}
           registration={register("currentPassword", { required: t`Enter your current password.` })}
+          error={errors.currentPassword?.message}
           autoComplete="current-password"
           isDisabled={isInactive}
         />
         <SimpleGrid columns={{ base: 1, md: 2 }} gap="app.controlGap">
           <PasswordField
             label={t`New password`}
+            error={errors.newPassword?.message}
             value={values.newPassword ?? ""}
             registration={register("newPassword", {
               required: t`Enter a new password.`,
@@ -83,6 +89,7 @@ export function PasswordForm({
           </PasswordField>
           <PasswordField
             label={t`Confirm new password`}
+            error={errors.newPasswordConfirmation?.message}
             value={values.newPasswordConfirmation ?? ""}
             registration={register("newPasswordConfirmation", {
               required: t`Confirm your new password.`,

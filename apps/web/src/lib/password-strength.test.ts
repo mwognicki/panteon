@@ -15,7 +15,12 @@ describe("getPasswordStrength", () => {
     "LengthyPasswordWithoutNumbers!",
     "LengthyPasswordWithoutSymbols123",
   ])("does not turn green for a highly scored password that misses requirements: %s", (value) => {
-    expect(getPasswordStrength(value)).toEqual({ score: 4, color: "yellow", isValid: false });
+    expect(getPasswordStrength(value)).toEqual({
+      score: 4,
+      color: "yellow",
+      isValid: false,
+      percentage: 75,
+    });
   });
 
   it("turns green when the score is high and all requirements are met", () => {
@@ -23,11 +28,17 @@ describe("getPasswordStrength", () => {
       score: 4,
       color: "green",
       isValid: true,
+      percentage: 100,
     });
   });
 
   it("keeps a valid but moderately scored password yellow", () => {
     estimate.score = 2;
-    expect(getPasswordStrength("Valid123!")).toEqual({ score: 2, color: "yellow", isValid: true });
+    expect(getPasswordStrength("Valid123!")).toEqual({
+      score: 2,
+      color: "yellow",
+      isValid: true,
+      percentage: 50,
+    });
   });
 });

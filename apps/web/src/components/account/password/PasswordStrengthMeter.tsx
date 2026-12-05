@@ -6,13 +6,13 @@ import { useMemo } from "react";
 
 export function PasswordStrengthMeter({ value }: Readonly<Pick<IPasswordFieldProps, "value">>) {
   const { t } = useLingui();
-  const { score, color, isValid } = useMemo(() => getPasswordStrength(value), [value]);
+  const { score, color, isValid, percentage } = useMemo(() => getPasswordStrength(value), [value]);
   if (!value) return null;
   const labels = [t`Very weak`, t`Weak`, t`Fair`, t`Strong`, t`Very strong`];
 
   return (
     <Progress.Root
-      value={(score / 4) * 100}
+      value={percentage}
       size="sm"
       colorPalette={color}
       width="full"
