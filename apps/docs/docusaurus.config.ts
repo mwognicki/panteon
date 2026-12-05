@@ -8,7 +8,7 @@ import themeConfig from './theme-config';
 const config: Config = {
   title: 'Panteon Docs',
   tagline: 'A personal agentic AI application',
-  favicon: 'img/panteon-logo.jpg',
+  favicon: 'img/panteon-logo.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {

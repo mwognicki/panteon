@@ -1,46 +1,58 @@
-/* Temporary styling drawn from the supplied logo while the identity develops. */
+/* Content uses desaturated navy; the logo keeps the artwork's saturated sky. */
 :root {
   --ifm-font-family-base: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-  --ifm-color-primary: #a21caf;
-  --ifm-color-primary-dark: #86198f;
-  --ifm-color-primary-darker: #701a75;
-  --ifm-color-primary-darkest: #581c87;
-  --ifm-color-primary-light: #c026d3;
-  --ifm-color-primary-lighter: #d946ef;
-  --ifm-color-primary-lightest: #e879f9;
-  --ifm-background-color: #fffbf5;
+  --ifm-color-primary: #536a79;
+  --ifm-color-primary-dark: #4b606d;
+  --ifm-color-primary-darker: #475a67;
+  --ifm-color-primary-darkest: #3a4a55;
+  --ifm-color-primary-light: #5b7585;
+  --ifm-color-primary-lighter: #607b8b;
+  --ifm-color-primary-lightest: #728d9e;
+  --ifm-background-color: #fafafa;
   --ifm-background-surface-color: #ffffff;
-  --ifm-navbar-background-color: #fffbf5;
-  --ifm-font-color-base: #2b2040;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-font-color-base: #333333;
+  --ifm-heading-color: #333333;
+  --ifm-color-emphasis-600: #666666;
+  --ifm-color-emphasis-300: #dfe2e4;
+  --ifm-menu-color-background-active: #edf1f3;
+  --ifm-menu-color-background-hover: #f1f3f4;
+  --ifm-code-background: #edf1f3;
+  --ifm-breadcrumb-item-background-active: #edf1f3;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-}
-
-[data-theme='dark'] {
-  --ifm-color-primary: #f472b6;
-  --ifm-color-primary-dark: #ec4899;
-  --ifm-color-primary-darker: #db2777;
-  --ifm-color-primary-darkest: #be185d;
-  --ifm-color-primary-light: #f9a8d4;
-  --ifm-color-primary-lighter: #fbcfe8;
-  --ifm-color-primary-lightest: #fce7f3;
-  --ifm-background-color: #140f27;
-  --ifm-background-surface-color: #1c1534;
-  --ifm-navbar-background-color: #1c1534;
-  --ifm-font-color-base: #fff0df;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --docusaurus-highlighted-code-line-bg: rgb(83 106 121 / 10%);
 }
 
 .hero--primary {
-  --ifm-hero-background-color: #21143b;
-  --ifm-hero-text-color: #ffe4c7;
-  --ifm-color-secondary: #ffe1bf;
-  --ifm-color-secondary-dark: #f1c99f;
-  --ifm-color-secondary-contrast-foreground: #21143b;
+  --ifm-hero-background-color: #edf1f3;
+  --ifm-hero-text-color: #333333;
+  --ifm-color-secondary: #536a79;
+  --ifm-color-secondary-dark: #405463;
+  --ifm-color-secondary-contrast-foreground: #ffffff;
+  background-image: linear-gradient(145deg, #edf1f3, #dfe6ea);
 }
 
 .footer--dark {
-  --ifm-footer-background-color: #140f27;
+  --ifm-footer-background-color: #405463;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2e536b 0%, #152d48 50%, #0c1c31 100%);
+}
+
+.navbar__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .navbar-github-link svg {
