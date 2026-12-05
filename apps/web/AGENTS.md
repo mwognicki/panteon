@@ -52,7 +52,9 @@ Nitro's server bundler also registers the server scope.
 
 See the [localization contributor guide](../docs/content/internals/localization.mdx)
 for authoring messages, catalog ownership, browser-language reporting, preference
-transport, and the extraction/build workflow.
+transport, country formatting, and the extraction/build workflow. Use
+`useCountryFormatting` for displayed user numbers and dates; keep Lingui and
+Chakra locale contexts tied to the UI language.
 
 ## GraphQL operations
 
@@ -134,12 +136,15 @@ notifications at the bottom right; the shared duration is five seconds.
 |---|---|
 | `vite.config.ts` | Vite + TanStack Start plugin configuration |
 | `src/router.tsx` | TanStack Router bootstrap, per-instance QueryClient, and generated route tree |
-| `src/routes/__root.tsx` | Session loading and the HTML shell with Lingui, Chakra, and Query providers |
+| `src/routes/__root.tsx` | Session loading and the per-router Query provider |
+| `src/components/layout/AppDocument.tsx` | Reactive localization and the HTML shell with Chakra and toast providers |
+| `src/components/shared/LocalizationProvider.tsx` | Per-tree translation instances and independent country-formatting context |
 | `lingui.config.ts` | Source locale and catalog extraction configuration |
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
 | `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
 | `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |
-| `src/hooks/use-user-localization.ts` | Localization mutation with identity-scoped current-user refresh |
+| `src/hooks/use-user-localization.ts` | Session-seeded active preferences and mutation with identity-scoped current-user refresh |
+| `src/hooks/use-country-formatting.ts` | Country-driven number and date formatting for user data |
 | `src/hooks/use-report-browser-language.ts` | Authenticated browser-language reporting lifecycle |
 
 ## Container runtime

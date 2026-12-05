@@ -1,6 +1,7 @@
 import type { ButtonProps } from "@chakra-ui/react";
 import { Button } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
+import { useCountryFormatting } from "@panteon/web/hooks/use-country-formatting";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -16,7 +17,8 @@ export function CountdownButton({
   children,
   ...props
 }: Readonly<ICountdownButtonProps>) {
-  const [secondsRemaining, setSecondsRemaining] = useState(seconds);
+  const [remainingSeconds, setSecondsRemaining] = useState(seconds);
+  const secondsRemaining = useCountryFormatting().number(remainingSeconds);
   const timeoutCallback = useRef(onTimeout);
   const stopCountdown = useRef<() => void>(() => undefined);
 

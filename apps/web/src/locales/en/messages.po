@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/shared/CountdownButton.tsx:57
+#: src/components/shared/CountdownButton.tsx:59
 msgid "({secondsRemaining})"
 msgstr "({secondsRemaining})"
 
@@ -396,7 +396,7 @@ msgid "We couldn’t sign you in. Please try again."
 msgstr "We couldn’t sign you in. Please try again."
 
 #: src/components/account/AccountView.tsx:62
-#: src/components/layout/AppLayout.tsx:35
+#: src/components/layout/AppLayout.tsx:37
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 

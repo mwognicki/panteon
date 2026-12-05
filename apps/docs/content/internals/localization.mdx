@@ -7,8 +7,9 @@ title: Frontend localization
 This guide is for maintainers and contributors changing frontend source code.
 
 The web and mobile applications use [Lingui](https://lingui.dev) with English
-(`en`) as their source and active language. Each app owns its configuration in
-`lingui.config.ts` and its message catalog in `src/locales/en/messages.po`.
+(`en`) as their source language. Web supplies English and Polish (`pl`) catalogs;
+mobile uses English. Each app owns its configuration in `lingui.config.ts` and
+its message catalogs under `src/locales/`.
 
 ## Gateway catalogs
 
@@ -79,12 +80,21 @@ same-origin cookie boundary and does not display account-save notifications.
 
 ## Runtime and builds
 
-The web root route and mobile client entry each initialize a Lingui instance
-inside their React tree and provide it through `I18nProvider`. The web instance
-is scoped to a render tree rather than shared across server requests. English
-messages load synchronously so server rendering and client hydration start with
-the same catalog; the mobile bundle includes its catalog for use in a native
-shell without a translation service.
+The web root route supplies the per-router QueryClient to `AppDocument`.
+`useUserLocalization` subscribes to the current-user projection and seeds an
+empty cache from the serialized session, so server rendering and client
+hydration start with the same preferences. Cached data from another identity
+cannot supply the active preferences. Anonymous pages use English and United
+States defaults.
+
+`LocalizationProvider` creates a Lingui instance per rendered app tree and loads
+the English and Polish catalogs synchronously. `language.app` selects the
+catalog and the document's `lang` attribute. A current-user refresh updates the
+providers without remounting route content or discarding unfinished edits.
+Country changes rebuild only the country formatter; language changes replace
+only the translation instance. Chakra's locale context follows the UI language
+to keep widget direction independent of the country. The mobile entry keeps its
+own bundled English catalog.
 
 Vite's Lingui plugin transforms macros and compiles imported `.po` catalogs in
 development and production. Vitest uses the same Lingui plugin for source imports.
@@ -116,6 +126,42 @@ Avoid the global Lingui singleton in server-rendered application code.
 
 Keep the product name `Panteon` unchanged in headings and document titles; localize
 the surrounding UI copy.
+
+## Format web user data
+
+Use `useCountryFormatting()` for numeric and date values displayed to the user:
+
+```tsx
+import { useCountryFormatting } from "@panteon/web/hooks/use-country-formatting";
+
+function UpdatedAt({ timestamp, timeZone }: { timestamp: Date; timeZone: string }) {
+  const formatting = useCountryFormatting();
+  return <time>{formatting.date(timestamp, { timeZone, dateStyle: "medium" })}</time>;
+}
+```
+
+`number(value, options?)` and `date(value, options)` use a private formatting
+profile derived only from country. CLDR's likely country language is tried
+first, followed by territory languages in descending population order. A
+candidate must be supported by native Intl for both numbers and dates, and
+both resolved profiles must retain the selected country. Equatorial Guinea,
+for example, uses `es-GQ` regardless of the UI language. When no supported
+country profile exists, formatting explicitly uses international English
+(`en-001`), rather than the runtime's default locale. This fallback never
+changes the stored country. Available profiles follow the runtime's Intl data;
+CLDR supplies country-language selection data rather than a formatting polyfill.
+
+Do not compose a locale from the user's language and country. Do not use Lingui
+`locales` overrides for country formatting: they also change plural selection.
+Keep plural rules tied to the translated language. Preformat data values before
+interpolating them into translated messages, rather than using Lingui's number
+or date formatters, ICU numeric/date formats, or Chakra's language-based numeric
+and date components for user data. The countdown button demonstrates numeric
+interpolation with country-specific digits.
+
+Date formatting requires an explicit `timeZone`; the formatter does not infer a
+zone from country. Currency formatting likewise requires an explicit currency
+code. Formatting never updates language, country, or time-zone preferences.
 
 ## Update catalogs
 

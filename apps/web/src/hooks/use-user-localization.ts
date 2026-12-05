@@ -2,8 +2,24 @@ import { MeDocument, UpdateUserLocalizationDocument } from "@panteon/web/generat
 import type { TMeQuery } from "@panteon/web/generated/graphql";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { graphqlMutationOptions, graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouteContext, useRouter } from "@tanstack/react-router";
+
+export function useUserLocalization() {
+  const { session } = useRouteContext({ from: "__root__" });
+  const current = useQuery({
+    ...graphqlQueryOptions(["me"], { query: MeDocument }),
+    enabled: false,
+    initialData: session?.isAuthenticated ? { me: session.user } : undefined,
+  });
+  const user = session?.isAuthenticated
+    ? current.data?.me.id === session.user.id
+      ? current.data.me
+      : session.user
+    : undefined;
+
+  return { language: user?.language.app ?? "en", country: user?.country ?? "US" };
+}
 
 export function useUpdateUserLocalization() {
   const queryClient = useQueryClient();
