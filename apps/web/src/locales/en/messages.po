@@ -181,7 +181,7 @@ msgstr "Open user menu"
 msgid "Opening your workspace…"
 msgstr "Opening your workspace…"
 
-#: src/components/account/AccountView.tsx:149
+#: src/components/account/AccountView.tsx:152
 #: src/components/login/LoginForm.tsx:85
 msgid "Password"
 msgstr "Password"
@@ -319,7 +319,7 @@ msgstr "We couldn’t sign you in. Please try again."
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 
-#: src/components/account/AccountView.tsx:162
+#: src/components/account/AccountView.tsx:165
 msgid "We couldn’t update your password. Please try again."
 msgstr "We couldn’t update your password. Please try again."
 

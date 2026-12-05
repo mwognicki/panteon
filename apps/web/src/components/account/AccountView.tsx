@@ -90,7 +90,7 @@ export function AccountView() {
           <Tabs.Trigger value="general">
             <Trans>General</Trans>
           </Tabs.Trigger>
-          <Tabs.Trigger value="security" disabled>
+          <Tabs.Trigger value="security">
             <Trans>Security</Trans>
           </Tabs.Trigger>
           <Tabs.Trigger value="messaging" disabled>
@@ -144,27 +144,29 @@ export function AccountView() {
                 }
               />
             </Box>
-            <Box layerStyle="contentCard">
-              <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
-                <Trans>Password</Trans>
-              </Heading>
-              <PasswordForm
-                onSubmit={savePassword}
-                isPending={updatePassword.isPending}
-                isDisabled={
-                  updateProfile.isPending ||
-                  updateEmail.isPending ||
-                  updateEmail.isSuccess ||
-                  signOut.isPending
-                }
-                error={
-                  updatePassword.isError
-                    ? t`We couldn’t update your password. Please try again.`
-                    : undefined
-                }
-              />
-            </Box>
           </Stack>
+        </Tabs.Content>
+        <Tabs.Content value="security" px="0" pt="app.cardGap" pb="0">
+          <Box layerStyle="contentCard">
+            <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+              <Trans>Password</Trans>
+            </Heading>
+            <PasswordForm
+              onSubmit={savePassword}
+              isPending={updatePassword.isPending}
+              isDisabled={
+                updateProfile.isPending ||
+                updateEmail.isPending ||
+                updateEmail.isSuccess ||
+                signOut.isPending
+              }
+              error={
+                updatePassword.isError
+                  ? t`We couldn’t update your password. Please try again.`
+                  : undefined
+              }
+            />
+          </Box>
         </Tabs.Content>
       </Tabs.Root>
     </Stack>
