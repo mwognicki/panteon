@@ -3,12 +3,23 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
-import type { IEmailFormProps } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { EmailChangeDialog } from "./EmailChangeDialog";
+
+export interface IEmailFormProps {
+  email: string;
+  onSubmit: (input: TUpdateUserEmailInput) => Promise<void>;
+  onSignOut: () => void;
+  isPending: boolean;
+  isDisabled: boolean;
+  isSaved: boolean;
+  isSigningOut: boolean;
+  error?: string;
+  signOutError?: string;
+}
 
 export function EmailForm({
   email,

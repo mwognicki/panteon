@@ -12,12 +12,17 @@ import {
 } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TLoginWithPasswordMutationVariables } from "@panteon/web/generated/graphql";
-import type { ILoginFormProps } from "@panteon/web/types/auth";
 import { useHydrated } from "@tanstack/react-router";
 import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { LuArrowRight, LuEye, LuEyeOff, LuLockKeyhole, LuMail } from "react-icons/lu";
+
+export interface ILoginFormProps {
+  onSubmit: (input: TLoginWithPasswordMutationVariables["input"]) => Promise<void>;
+  isPending: boolean;
+  error?: string;
+}
 
 export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormProps>) {
   const { t } = useLingui();

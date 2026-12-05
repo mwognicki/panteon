@@ -1,9 +1,15 @@
 import { Avatar, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { SidebarSignOutDialog } from "@panteon/web/components/layout/sidebar/SidebarSignOutDialog";
-import type { IAccountHeadingProps } from "@panteon/web/types/account";
+import type { TMeQuery } from "@panteon/web/generated/graphql";
 import { useState } from "react";
 import { LuLogOut } from "react-icons/lu";
+
+interface IAccountHeadingProps {
+  profile: TMeQuery["me"];
+  onSignOut: () => void;
+  isSigningOut: boolean;
+}
 
 export function AccountHeading({
   profile,

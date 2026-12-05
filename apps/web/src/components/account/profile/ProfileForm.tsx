@@ -1,11 +1,19 @@
 import { Alert, Field, Flex, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
-import type { TUpdateUserInput } from "@panteon/web/generated/graphql";
+import type { TMeQuery, TUpdateUserInput } from "@panteon/web/generated/graphql";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
-import type { IProfileFormProps, IProfileFormValues } from "@panteon/web/types/account";
+import type { IProfileFormValues } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
+
+export interface IProfileFormProps {
+  profile: TMeQuery["me"];
+  onSubmit: (input: TUpdateUserInput) => Promise<void>;
+  isPending: boolean;
+  isDisabled: boolean;
+  error?: string;
+}
 
 export function ProfileForm({
   profile,

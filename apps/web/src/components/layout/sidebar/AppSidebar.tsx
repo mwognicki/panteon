@@ -1,7 +1,7 @@
 import { Box, Button, Stack, useBreakpointValue } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
+import type { TMeQuery } from "@panteon/web/generated/graphql";
 import { createSidebarStore } from "@panteon/web/stores/sidebar.store";
-import type { IAppSidebarProps } from "@panteon/web/types/sidebar";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useStore } from "zustand";
@@ -9,6 +9,12 @@ import { useStore } from "zustand";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarNavigation } from "./SidebarNavigation";
 import { SidebarSignOutDialog } from "./SidebarSignOutDialog";
+
+export interface IAppSidebarProps {
+  isSigningOut: boolean;
+  onSignOut: () => void;
+  user?: TMeQuery["me"];
+}
 
 export function AppSidebar({ isSigningOut, onSignOut, user }: Readonly<IAppSidebarProps>) {
   const { t } = useLingui();

@@ -1,9 +1,9 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import type { ISidebarNavigationProps } from "@panteon/web/components/layout/sidebar/SidebarNavigation";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
-import type { ISidebarNavigationProps } from "@panteon/web/types/sidebar";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

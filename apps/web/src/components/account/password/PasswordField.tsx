@@ -1,9 +1,21 @@
 import { Field, IconButton, Input, InputGroup } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
-import type { IPasswordFieldProps } from "@panteon/web/types/account";
-import type { ChangeEvent } from "react";
+import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
+import type { ChangeEvent, ReactNode } from "react";
 import { useEffect, useState } from "react";
+import type { UseFormRegisterReturn } from "react-hook-form";
 import { LuEye, LuEyeOff } from "react-icons/lu";
+
+interface IPasswordFieldProps {
+  label: string;
+  value: string;
+  registration: UseFormRegisterReturn<keyof TUpdateUserPasswordInput>;
+  autoComplete: "current-password" | "new-password";
+  isDisabled: boolean;
+  minLength?: number;
+  error?: string;
+  children?: ReactNode;
+}
 
 export function PasswordField({
   label,

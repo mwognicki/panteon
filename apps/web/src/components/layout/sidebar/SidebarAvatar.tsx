@@ -1,5 +1,8 @@
 import { Avatar } from "@chakra-ui/react";
-import type { ISidebarAvatarProps } from "@panteon/web/types/sidebar";
+
+interface ISidebarAvatarProps {
+  name?: string;
+}
 
 export function SidebarAvatar({ name }: Readonly<ISidebarAvatarProps>) {
   return (

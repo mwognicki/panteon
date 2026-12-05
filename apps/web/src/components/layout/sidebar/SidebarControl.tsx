@@ -1,5 +1,9 @@
+import type { IconButtonProps } from "@chakra-ui/react";
 import { IconButton } from "@chakra-ui/react";
-import type { ISidebarControlProps } from "@panteon/web/types/sidebar";
+
+interface ISidebarControlProps extends IconButtonProps {
+  label: string;
+}
 
 export function SidebarControl({ label, ...props }: Readonly<ISidebarControlProps>) {
   return (

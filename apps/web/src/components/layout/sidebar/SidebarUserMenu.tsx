@@ -1,10 +1,14 @@
 import { Box, Button, Icon, Menu, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ISidebarUserMenuProps } from "@panteon/web/types/sidebar";
+import type { IAppSidebarProps } from "@panteon/web/components/layout/sidebar/AppSidebar";
 import { LuChevronsUpDown, LuLogOut } from "react-icons/lu";
 
 import { SidebarAvatar } from "./SidebarAvatar";
 import { SidebarItemIcon } from "./SidebarItemIcon";
+
+export interface ISidebarUserMenuProps extends IAppSidebarProps {
+  isCollapsed?: boolean;
+}
 
 export function SidebarUserMenu({
   isCollapsed = false,

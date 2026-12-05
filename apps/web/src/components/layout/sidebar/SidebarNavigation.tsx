@@ -1,10 +1,14 @@
 import { Stack } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
-import type { ISidebarNavigationProps } from "@panteon/web/types/sidebar";
+import type { ISidebarUserMenuProps } from "@panteon/web/components/layout/sidebar/SidebarUserMenu";
 import { LuUserRound } from "react-icons/lu";
 
 import { SidebarItem } from "./SidebarItem";
 import { SidebarUserMenu } from "./SidebarUserMenu";
+
+export interface ISidebarNavigationProps extends ISidebarUserMenuProps {
+  onNavigate?: () => void;
+}
 
 export function SidebarNavigation({
   isCollapsed = false,

@@ -1,8 +1,13 @@
+import type { ButtonProps } from "@chakra-ui/react";
 import { Button } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
-import type { ICountdownButtonProps } from "@panteon/web/types/countdown-button";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+
+export interface ICountdownButtonProps extends ButtonProps {
+  seconds?: number;
+  onTimeout: () => void;
+}
 
 export function CountdownButton({
   seconds = 5,

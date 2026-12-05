@@ -1,8 +1,13 @@
 import { Button, Icon, Kbd } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IAccountSaveButtonProps } from "@panteon/web/types/account";
 import { useEffect, useState } from "react";
 import { LuCheck } from "react-icons/lu";
+
+interface IAccountSaveButtonProps {
+  label: string;
+  isDisabled: boolean;
+  isPending: boolean;
+}
 
 export function AccountSaveButton({
   label,

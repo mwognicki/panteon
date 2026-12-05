@@ -1,9 +1,9 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import type { ICountdownButtonProps } from "@panteon/web/components/shared/CountdownButton";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
-import type { ICountdownButtonProps } from "@panteon/web/types/countdown-button";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

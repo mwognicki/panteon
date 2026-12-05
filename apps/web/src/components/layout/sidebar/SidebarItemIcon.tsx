@@ -1,5 +1,9 @@
 import { Center } from "@chakra-ui/react";
-import type { ISidebarItemIconProps } from "@panteon/web/types/sidebar";
+import type { ReactNode } from "react";
+
+interface ISidebarItemIconProps {
+  children: ReactNode;
+}
 
 export function SidebarItemIcon({ children }: Readonly<ISidebarItemIconProps>) {
   return (

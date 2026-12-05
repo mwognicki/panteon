@@ -4,12 +4,18 @@ import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveBu
 import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import { isPasswordStrongEnough } from "@panteon/web/lib/password-validation";
-import type { IPasswordFormProps } from "@panteon/web/types/account";
 import { useHydrated } from "@tanstack/react-router";
 import { useForm, useWatch } from "react-hook-form";
 
 import { PasswordField } from "./PasswordField";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
+
+export interface IPasswordFormProps {
+  onSubmit: (input: TUpdateUserPasswordInput) => Promise<void>;
+  isPending: boolean;
+  isDisabled: boolean;
+  error?: string;
+}
 
 export function PasswordForm({
   onSubmit,

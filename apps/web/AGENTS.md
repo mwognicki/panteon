@@ -20,6 +20,9 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 ## Naming Conventions
 
 Follow TypeScript best practices. Use kebab-case for directories and PascalCase for React component files.
+React component props interfaces live in the component's TSX file, as an exception
+to the shared structural-type placement rule. Export them only when another
+module needs them; keep other contracts under `src/types/`.
 Use `@panteon/web/*` for client imports and `@panteon/web/server/*` for server
 imports. Keep the server scope before the client scope in Vite and Vitest aliases;
 Nitro's server bundler also registers the server scope.

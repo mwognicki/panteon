@@ -1,9 +1,9 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import type { IEmailFormProps } from "@panteon/web/components/account/email/EmailForm";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
-import type { IEmailFormProps } from "@panteon/web/types/account";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

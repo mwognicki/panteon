@@ -1,8 +1,17 @@
 import { Button, Text } from "@chakra-ui/react";
-import type { ISidebarItemProps } from "@panteon/web/types/sidebar";
 import { Link as RouterLink } from "@tanstack/react-router";
+import type { ComponentProps, ReactNode } from "react";
 
 import { SidebarItemIcon } from "./SidebarItemIcon";
+
+interface ISidebarItemProps {
+  icon: ReactNode;
+  label: string;
+  to: ComponentProps<typeof RouterLink>["to"];
+  isCollapsed?: boolean;
+  isSelected?: boolean;
+  onNavigate?: () => void;
+}
 
 export function SidebarItem({
   icon,

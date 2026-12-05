@@ -1,8 +1,13 @@
 import { Button, Dialog, Portal } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
 import { CountdownButton } from "@panteon/web/components/shared/CountdownButton";
-import type { ISidebarSignOutDialogProps } from "@panteon/web/types/sidebar";
 import { useRef } from "react";
+
+interface ISidebarSignOutDialogProps {
+  isOpen: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
 
 export function SidebarSignOutDialog({
   isOpen,

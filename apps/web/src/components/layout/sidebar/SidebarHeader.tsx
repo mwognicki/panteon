@@ -1,10 +1,14 @@
 import { Flex } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
 import { Brand } from "@panteon/web/components/shared/Brand";
-import type { ISidebarHeaderProps } from "@panteon/web/types/sidebar";
 import { LuPanelLeftClose } from "react-icons/lu";
 
 import { SidebarControl } from "./SidebarControl";
+
+interface ISidebarHeaderProps {
+  isCollapsed: boolean;
+  onToggle: () => void;
+}
 
 export function SidebarHeader({ isCollapsed, onToggle }: Readonly<ISidebarHeaderProps>) {
   const { t } = useLingui();

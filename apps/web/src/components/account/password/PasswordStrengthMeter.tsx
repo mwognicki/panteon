@@ -1,10 +1,13 @@
 import { Box, Progress } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
 import { getPasswordStrength } from "@panteon/web/lib/password-strength";
-import type { IPasswordFieldProps } from "@panteon/web/types/account";
 import { useMemo } from "react";
 
-export function PasswordStrengthMeter({ value }: Readonly<Pick<IPasswordFieldProps, "value">>) {
+interface IPasswordStrengthMeterProps {
+  value: string;
+}
+
+export function PasswordStrengthMeter({ value }: Readonly<IPasswordStrengthMeterProps>) {
   const { t } = useLingui();
   const { score, color, isValid, percentage } = useMemo(() => getPasswordStrength(value), [value]);
   if (!value) return null;

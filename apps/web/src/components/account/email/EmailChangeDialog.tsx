@@ -1,7 +1,13 @@
 import { Button, Dialog, Portal, Text } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
-import type { IEmailChangeDialogProps } from "@panteon/web/types/account";
 import { useRef } from "react";
+
+interface IEmailChangeDialogProps {
+  email?: string;
+  isPending: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
 
 export function EmailChangeDialog({
   email,
