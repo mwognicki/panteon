@@ -90,6 +90,12 @@ already on `main`.
 
 The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
 
+The Linux AMD64 image also packages the upstream native `signal-cli` executable.
+Its upstream OCI image tag and immutable digest are pinned in the Dockerfile. See the
+[Signal client internals](../docs/content/internals/gateway/signal.mdx) for
+packaging and upgrade guidance, and the [dependency reference](../../docs/references/signal-cli.md)
+for version-specific integration details.
+
 `src/reset-primary-password.ts` is the operator recovery entry point. The image
 ships `/app/reset-password.sh` to invoke it; the users service owns the
 recovery transaction outside HTTP request handling. See the

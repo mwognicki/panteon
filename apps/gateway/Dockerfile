@@ -1,3 +1,5 @@
+FROM ghcr.io/asamk/signal-cli:0.14.10-native@sha256:5a9a2a10db8ef3351bb713804e82f6ca7eb0a82340148839c2681720bc825d61 AS signal-cli
+
 FROM node:26.13.1-bookworm-slim AS build
 RUN npm install --global pnpm@12.19.0
 WORKDIR /workspace
@@ -16,6 +18,12 @@ RUN pnpm --filter @panteon/gateway deploy --prod /runtime
 FROM node:26.13.1-bookworm-slim AS runtime
 ENV NODE_ENV=production
 ENV PORT=3000
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends ca-certificates zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=signal-cli --chmod=755 /usr/bin/signal-cli /usr/local/bin/signal-cli
+RUN install -d -m 755 /usr/local/share/doc/signal-cli
+COPY --from=signal-cli --chmod=644 /usr/share/common-licenses/GPL-3 /usr/local/share/doc/signal-cli/LICENSE
 WORKDIR /app
 COPY --from=build --chown=node:node /runtime/package.json ./
 COPY --from=build --chown=node:node /runtime/node_modules ./node_modules

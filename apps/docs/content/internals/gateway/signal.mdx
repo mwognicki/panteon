@@ -1,0 +1,42 @@
+---
+title: Signal client packaging
+---
+
+# Signal client packaging
+
+The Gateway Linux AMD64 image includes the upstream native `signal-cli`
+executable at `/usr/local/bin/signal-cli`. It runs as the image's `node` user
+and does not require a JRE. The container still starts the Gateway through
+`node dist/main.js`.
+
+## Image contents
+
+`apps/gateway/Dockerfile` pins the tag and immutable digest of the
+[upstream native OCI image](https://github.com/AsamK/signal-cli/pkgs/container/signal-cli).
+A separate build stage supplies `/usr/bin/signal-cli`, which is copied into
+the Gateway's existing Node runtime. The runtime includes `zlib1g` and CA
+certificates.
+
+The executable extracts bundled native libraries into its temporary directory.
+Keep that directory writable and allow executable mappings; a `noexec` mount
+can prevent the cryptographic library from loading despite a successful
+version command.
+
+The image includes the GPLv3 license text at
+`/usr/local/share/doc/signal-cli/LICENSE`. Source is maintained in the
+[upstream repository](https://github.com/AsamK/signal-cli).
+
+## Upgrading the client
+
+Update the native image's version tag and digest together using the
+[upstream package listing](https://github.com/AsamK/signal-cli/pkgs/container/signal-cli).
+Use an explicit release and digest; do not resolve `latest` during the image
+build. Upstream warns that releases older than roughly three months may stop
+working with Signal server changes.
+
+Validate the new executable in the final Gateway image as its non-root user.
+Check native-library loading as well as the version command, using an isolated
+data directory and networking disabled for packaging checks. The native build
+is experimental, so executable startup alone does not establish that its
+cryptographic library can load. Review changes to command output, exit codes,
+and runtime-library requirements before adopting a release.

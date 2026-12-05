@@ -12,3 +12,4 @@ Keep one `<dependency>.md` document per non-obvious dependency finding, with rel
 - [React Hook Form](react-hook-form.md) — explicit resets inherit form-level reset options.
 - [Lingui](lingui.md) — formatting locale overrides also affect plural grammar.
 - [Native Intl](intl.md) — inferred scripts and locale lookup can discard a country region.
+- [signal-cli](signal-cli.md) — native runtime dependencies and receive behavior in the pinned release.
