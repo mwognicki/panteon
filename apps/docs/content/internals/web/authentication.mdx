@@ -1,0 +1,109 @@
+---
+title: Web authentication
+---
+
+# Web authentication
+
+The web server owns browser sessions. Login stores Gateway's access and refresh
+tokens in the `panteon_session` httpOnly cookie. Browser application code receives
+session status, never the cookie's tokens, and uses same-origin endpoints.
+The server calls Gateway directly and translates the session's access token to
+bearer authorization.
+
+## Endpoints
+
+| Endpoint                | Contract                                                                                                                                                                                                               |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/auth/login`  | Accepts JSON containing `email` and `password`, calls `loginWithPassword`, sets the cookie, and returns `{"ok": true}`.                                                                                                |
+| `GET /api/auth/session` | Returns `{"isAuthenticated": false}` without a valid session. Authenticated responses contain `isAuthenticated: true`, `expiresAt` (the access token's expiry in Unix milliseconds), and `user` (the generated `Me` operation's user projection). |
+| `POST /api/auth/logout` | Clears the cookie and returns `{"ok": true}`. It does not revoke tokens at Gateway.                                                                                                                                    |
+| `POST /api/graphql`     | Resolves cookie credentials and forwards the GraphQL request to Gateway. Cookie credentials take precedence over an explicit bearer header; requests without a cookie retain explicit bearer support.                  |
+
+Authentication responses and proxied GraphQL responses use `Cache-Control:
+no-store`. Login failures distinguish invalid input (400), rejected credentials
+(401), and unavailable or invalid upstream responses (502). Missing or invalid
+Gateway configuration remains a server configuration error (500).
+
+## Expiry and failure handling
+
+The cookie has a seven-day maximum age, SameSite Strict, and path `/`. It is
+Secure in production. Each successful login or refresh sets its lifetime again.
+Access-token expiry is calculated from Gateway's `expiresIn` response. The server
+does not treat cookie presence or expiry metadata as proof of authentication:
+Gateway validates bearer tokens, and the session endpoint calls `me`.
+
+Session checks and GraphQL requests refresh an expired access token before the
+dependent request. Refresh replaces the cookie with the returned tokens. Rejected
+refresh clears the cookie; the session endpoint reports unauthenticated, while
+the GraphQL endpoint returns 401 without forwarding the original operation.
+Mutations are not automatically replayed after an upstream response.
+
+Rejected `me` authentication also clears the cookie. Gateway connection failures
+and unexpected responses return an error while retaining credentials for retry.
+Malformed cookies are discarded. Changing email invalidates tokens containing the
+previous email, so clients must sign in again after that change.
+
+## Code ownership
+
+`server/lib/session-cookie.ts` owns cookie serialization and options;
+`server/lib/authentication.ts` owns login, refresh, session checks, and logout.
+The route files remain thin. Auth requests reuse the generated login, refresh,
+and `me` operations with `graphqlRequest` and an explicit server-side Gateway URL.
+`src/lib/graphql-credentials.ts` composes bearer headers independently of transport.
+Cookie updates and cache headers are preserved on error responses as well as
+successful responses, so rejected refresh still clears the browser's cookie.
+
+Browser query and mutation hooks continue to use `/api/graphql`. They do not read
+tokens or persist credentials in browser storage. Regeneration commands are in
+[Web development](./development).
+
+## Routing and client state
+
+The root route checks the session before loading guest or authenticated content.
+`src/lib/auth-session.ts` bridges the session handler into a TanStack Start server
+function. It invokes the Nitro handler in-process, forwards the incoming cookie,
+and propagates response cookies and cache headers through Start's response APIs.
+No loopback HTTP request is needed during server rendering.
+
+`src/router.tsx` creates a QueryClient for each router instance. The root route
+seeds its `me` query from the authenticated session and clears caches when the
+user changes or is no longer authenticated. The current-user hook also uses the
+session's user as initial data during client hydration. Login and logout clear
+cached queries before navigating.
+
+`_guest` and `_authenticated` are pathless route layouts. Guests requesting
+`/account` are redirected to `/login`; authenticated users requesting `/login`
+are redirected to `/account`. `/` chooses the corresponding destination. Session
+check failures show a retry screen rather than treating an outage as logout.
+
+The login form uses React Hook Form for field state and submission, with
+required-field messages shown through native browser validation. The email input
+also retains native format validation. It delegates requests to the authentication
+hook, which uses the same-origin login endpoint. The current-user hook uses the
+generated `Me` operation and the existing GraphQL query helper. An authentication
+rejection invalidates routing to recheck the session; a connection failure keeps
+the retry path available.
+
+Login controls become interactive after TanStack Router reports hydration.
+The form declares a POST fallback to the login endpoint so credentials cannot
+be submitted in a query string before JavaScript is ready. A failed submission
+clears the password and visibility state while retaining the email address.
+
+The initial sign-in help uses a browser-local boolean recording successful
+authentication. The authenticated layout sets it; the login view reads it after
+mount and reacts to storage changes from other tabs. This preference survives
+logout and later browser sessions. It stores no user details or credentials.
+
+## Account editing
+
+The account view composes separate React Hook Form forms for profile names and
+email. Background `me` refreshes update pristine values while preserving dirty
+fields; a refresh failure keeps the forms mounted with the last known user data.
+Profile submissions omit unchanged names and send `null` to clear a name.
+`useAccountMutations` refreshes `me` after a successful profile mutation so the
+account heading and sidebar use the saved identity.
+
+Email changes use the existing `UpdateUserEmail` operation. Success starts the
+logout hook without refreshing `me` with the invalidated credentials. The email
+mutation and logout retain separate states: once saved, the email form prevents
+resubmission and offers a logout retry if session cleanup or navigation fails.
