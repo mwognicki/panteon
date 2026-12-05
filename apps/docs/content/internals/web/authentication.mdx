@@ -71,6 +71,10 @@ user changes or is no longer authenticated. The current-user hook also uses the
 session's user as initial data during client hydration. Login and logout clear
 cached queries before navigating.
 
+The authenticated layout also hosts browser-language reporting. Its mutation
+and identity-scoped refresh behavior are described in
+[Localization](../localization#web-preference-transport).
+
 `_guest` and `_authenticated` are pathless route layouts. Guests requesting
 `/account` are redirected to `/login`; authenticated users requesting `/login`
 are redirected to `/account`. `/` chooses the corresponding destination. Session

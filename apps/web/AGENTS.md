@@ -51,7 +51,8 @@ Nitro's server bundler also registers the server scope.
 ## Localization
 
 See the [localization contributor guide](../docs/content/internals/localization.mdx)
-for authoring messages, catalog ownership, and the extraction/build workflow.
+for authoring messages, catalog ownership, browser-language reporting, preference
+transport, and the extraction/build workflow.
 
 ## GraphQL operations
 
@@ -138,6 +139,8 @@ notifications at the bottom right; the shared duration is five seconds.
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
 | `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
 | `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |
+| `src/hooks/use-user-localization.ts` | Localization mutation with identity-scoped current-user refresh |
+| `src/hooks/use-report-browser-language.ts` | Authenticated browser-language reporting lifecycle |
 
 ## Container runtime
 

@@ -14,6 +14,8 @@ vi.mock("@tanstack/react-router", () => ({ useHydrated: () => true }));
 afterEach(cleanup);
 
 const PROFILE: IProfileFormProps["profile"] = {
+  country: "US",
+  language: { app: "en", browser: null, preferred: null },
   id: "profile-1",
   createdAt: "2026-12-01T00:00:00Z",
   updatedAt: "2026-12-01T00:00:00Z",

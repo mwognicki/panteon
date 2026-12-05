@@ -4,6 +4,7 @@ import { AppSidebar } from "@panteon/web/components/layout/sidebar/AppSidebar";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
+import { useReportBrowserLanguage } from "@panteon/web/hooks/use-report-browser-language";
 import { rememberAuthentication } from "@panteon/web/lib/browser-login-history";
 import { Outlet } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -11,6 +12,7 @@ import { useEffect } from "react";
 export function AppLayout() {
   const logout = useLogout();
   const user = useCurrentUser();
+  useReportBrowserLanguage(user.data?.me, user.dataUpdatedAt, logout.isPending);
 
   useEffect(() => {
     rememberAuthentication();

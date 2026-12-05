@@ -53,6 +53,30 @@ Country is the selected code, defaulting to United States when unset. Any valid
 country can be selected, regardless of available translations. Country changes
 do not change language or time zone.
 
+## Web preference transport
+
+The web `Me` operation selects the country code and all three language fields.
+The server session and the shared current-user query carry that same projection.
+`useUpdateUserLocalization` sends the generated `UpdateUserLocalization`
+operation and refreshes the current-user query after a successful update.
+Refreshes and authentication-error handling are scoped to the identity that
+started the mutation; a late response from a previous account cannot refresh or
+invalidate the new account's session.
+
+The authenticated layout reports browser language through
+`useReportBrowserLanguage`. Detection uses the first browser preference with a
+two-letter base language, discarding script, region, and extensions. The report
+contains only `language.browser`; preferred language and country remain managed
+by their explicit inputs. Detection runs after mounting and reacts to browser
+language changes and window focus. An unavailable detection leaves the stored
+browser language intact.
+
+Reports skip an already matching value and wait for an in-flight report to
+finish before sending the latest detected language. A failed report is attempted
+again after a fresh current-user projection, rather than on each render.
+Reporting pauses during sign-out. Background reporting uses the existing
+same-origin cookie boundary and does not display account-save notifications.
+
 ## Runtime and builds
 
 The web root route and mobile client entry each initialize a Lingui instance

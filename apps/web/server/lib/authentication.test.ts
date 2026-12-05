@@ -80,9 +80,14 @@ describe("cookie authentication boundary", () => {
 
   it("refreshes an expired access token before validating me and exposes only session status", async () => {
     const refreshed = { ...TOKENS, accessToken: "new-access", refreshToken: "new-refresh" };
+    const user = {
+      country: "GQ",
+      id: "user-id",
+      language: { app: "pl", browser: "pl", preferred: null },
+    };
     gatewayFetch
       .mockResolvedValueOnce(gatewayData({ refreshAccessToken: refreshed }))
-      .mockResolvedValueOnce(gatewayData({ me: { id: "user-id" } }));
+      .mockResolvedValueOnce(gatewayData({ me: user }));
     const response = await app.request("http://web.test/api/auth/session", {
       headers: { Cookie: sessionCookie(Date.now() - 1_000) },
     });
@@ -90,7 +95,7 @@ describe("cookie authentication boundary", () => {
     expect(await response.json()).toEqual({
       isAuthenticated: true,
       expiresAt: expect.any(Number),
-      user: { id: "user-id" },
+      user,
     });
     const refreshRequest = gatewayFetch.mock.calls[0]!;
     const meRequest = gatewayFetch.mock.calls[1]!;

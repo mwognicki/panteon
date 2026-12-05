@@ -21,12 +21,14 @@ vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ navigate, invalid
 vi.mock("@panteon/web/hooks/use-toaster", () => ({ useToaster: () => ({ create: createToast }) }));
 
 const USER: TMeQuery["me"] = {
+  country: "GQ",
   createdAt: "2026-12-01T00:00:00Z",
   email: "person@example.com",
   firstname: "Ada",
   id: "profile-1",
   isPrimary: true,
   lastname: null,
+  language: { app: "en", browser: null, preferred: "en" },
   signalAppIdentifier: "old.01",
   timezone: "UTC",
   updatedAt: "2026-12-01T00:00:00Z",
@@ -61,6 +63,7 @@ describe("useAccountMutations", () => {
     const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
     client.setQueryData(key, {
       me: {
+        country: "GQ",
         id: "profile-1",
         createdAt: "2026-12-01T00:00:00Z",
         updatedAt: "2026-12-01T00:00:00Z",
@@ -68,6 +71,7 @@ describe("useAccountMutations", () => {
         isPrimary: true,
         firstname: "Ada",
         lastname: null,
+        language: { app: "en", browser: null, preferred: "en" },
         timezone: null,
         signalAppIdentifier: null,
       },

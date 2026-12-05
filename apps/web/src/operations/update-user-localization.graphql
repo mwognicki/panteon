@@ -1,0 +1,3 @@
+mutation UpdateUserLocalization($input: UpdateUserLocalizationInput!) {
+  updateUserLocalization(updateUserLocalizationInput: $input)
+}

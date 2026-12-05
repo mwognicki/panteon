@@ -7,6 +7,12 @@ query Me {
     isPrimary
     firstname
     lastname
+    country
+    language {
+      app
+      browser
+      preferred
+    }
     timezone
     signalAppIdentifier
   }
