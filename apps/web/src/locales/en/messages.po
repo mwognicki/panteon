@@ -15,7 +15,7 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Account"
 
-#: src/components/account/AccountView.tsx:81
+#: src/components/account/AccountView.tsx:90
 msgid "Account settings"
 msgstr "Account settings"
 
@@ -27,7 +27,11 @@ msgstr "After changing your email address, sign in again with the new address."
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/account/AccountView.tsx:104
+#: src/components/account/timezone/TimezoneForm.tsx:262
+msgid "Available time zones"
+msgstr "Available time zones"
+
+#: src/components/account/AccountView.tsx:113
 msgid "Basic information"
 msgstr "Basic information"
 
@@ -52,6 +56,22 @@ msgstr "Change your email address to <0>{email}</0>? You’ll be signed out and 
 #: src/components/shared/RouteFailure.tsx:22
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Check your connection and make sure the Gateway is running."
+
+#: src/components/account/timezone/TimezoneForm.tsx:185
+msgid "Choose a time zone or clear the field to remove it."
+msgstr "Choose a time zone or clear the field to remove it."
+
+#: src/components/account/timezone/TimezoneForm.tsx:94
+msgid "Choose a valid time zone or clear this field."
+msgstr "Choose a valid time zone or clear this field."
+
+#: src/components/account/timezone/TimezoneForm.tsx:192
+msgid "Choose time zone"
+msgstr "Choose time zone"
+
+#: src/components/account/timezone/TimezoneForm.tsx:159
+msgid "Clear time zone"
+msgstr "Clear time zone"
 
 #: src/components/login/LoginHelp.tsx:61
 msgid "Close sign-in help"
@@ -89,6 +109,14 @@ msgstr "Ctrl + Enter"
 msgid "Current password"
 msgstr "Current password"
 
+#: src/components/account/timezone/TimezoneForm.tsx:245
+msgid "Detect"
+msgstr "Detect"
+
+#: src/components/account/timezone/TimezoneForm.tsx:230
+msgid "Detect browser time zone"
+msgstr "Detect browser time zone"
+
 #: src/components/shared/ToastProvider.tsx:33
 msgid "Dismiss notification"
 msgstr "Dismiss notification"
@@ -97,7 +125,7 @@ msgstr "Dismiss notification"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:125
+#: src/components/account/AccountView.tsx:135
 #: src/components/account/email/EmailForm.tsx:87
 #: src/components/login/LoginForm.tsx:68
 msgid "Email address"
@@ -140,7 +168,7 @@ msgstr "Finish signing out"
 msgid "First name"
 msgstr "First name"
 
-#: src/components/account/AccountView.tsx:91
+#: src/components/account/AccountView.tsx:100
 msgid "General"
 msgstr "General"
 
@@ -157,17 +185,25 @@ msgstr "Hide password"
 msgid "Last name"
 msgstr "Last name"
 
+#: src/components/account/AccountView.tsx:162
+msgid "Localization"
+msgstr "Localization"
+
 #: src/components/layout/sidebar/SidebarNavigation.tsx:23
 msgid "Main navigation"
 msgstr "Main navigation"
 
-#: src/components/account/AccountView.tsx:97
+#: src/components/account/AccountView.tsx:106
 msgid "Messaging"
 msgstr "Messaging"
 
 #: src/components/account/password/PasswordForm.tsx:74
 msgid "New password"
 msgstr "New password"
+
+#: src/components/account/timezone/TimezoneForm.tsx:302
+msgid "No time zones found."
+msgstr "No time zones found."
 
 #: src/components/shared/RouteFailure.tsx:19
 msgid "Oops! The workspace is gone."
@@ -181,7 +217,7 @@ msgstr "Open user menu"
 msgid "Opening your workspace…"
 msgstr "Opening your workspace…"
 
-#: src/components/account/AccountView.tsx:152
+#: src/components/account/AccountView.tsx:188
 #: src/components/login/LoginForm.tsx:85
 msgid "Password"
 msgstr "Password"
@@ -202,7 +238,7 @@ msgstr "Passwords do not match."
 msgid "Reset password"
 msgstr "Reset password"
 
-#: src/components/account/AccountView.tsx:55
+#: src/components/account/AccountView.tsx:64
 msgid "Retry"
 msgstr "Retry"
 
@@ -214,7 +250,16 @@ msgstr "Save"
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/components/account/AccountView.tsx:94
+#: src/components/account/timezone/TimezoneForm.tsx:315
+msgid "Save time zone"
+msgstr "Save time zone"
+
+#: src/components/account/timezone/TimezoneForm.tsx:210
+#: src/components/account/timezone/TimezoneForm.tsx:211
+msgid "Search time zones"
+msgstr "Search time zones"
+
+#: src/components/account/AccountView.tsx:103
 msgid "Security"
 msgstr "Security"
 
@@ -259,6 +304,10 @@ msgstr "Strong"
 msgid "The email or password is incorrect."
 msgstr "The email or password is incorrect."
 
+#: src/components/account/timezone/TimezoneForm.tsx:150
+msgid "Time zone"
+msgstr "Time zone"
+
 #: src/components/shared/RouteFailure.tsx:27
 msgid "Try again"
 msgstr "Try again"
@@ -294,32 +343,36 @@ msgstr "Very strong"
 msgid "Very weak"
 msgstr "Very weak"
 
-#: src/components/account/AccountView.tsx:139
+#: src/components/account/AccountView.tsx:152
 msgid "We couldn’t change your email address. Please try again."
 msgstr "We couldn’t change your email address. Please try again."
 
-#: src/components/account/AccountView.tsx:143
+#: src/components/account/AccountView.tsx:156
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "We couldn’t finish signing out. Please try again."
 
-#: src/components/account/AccountView.tsx:51
+#: src/components/account/AccountView.tsx:60
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
-#: src/components/account/AccountView.tsx:118
+#: src/components/account/AccountView.tsx:128
 msgid "We couldn’t save your profile. Please try again."
 msgstr "We couldn’t save your profile. Please try again."
+
+#: src/components/account/AccountView.tsx:178
+msgid "We couldn’t save your time zone. Please try again."
+msgstr "We couldn’t save your time zone. Please try again."
 
 #: src/components/login/LoginView.tsx:18
 msgid "We couldn’t sign you in. Please try again."
 msgstr "We couldn’t sign you in. Please try again."
 
-#: src/components/account/AccountView.tsx:75
+#: src/components/account/AccountView.tsx:84
 #: src/components/layout/AppLayout.tsx:36
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 
-#: src/components/account/AccountView.tsx:165
+#: src/components/account/AccountView.tsx:202
 msgid "We couldn’t update your password. Please try again."
 msgstr "We couldn’t update your password. Please try again."
 
@@ -343,8 +396,12 @@ msgstr "you@example.com"
 msgid "Your account"
 msgstr "Your account"
 
+#: src/components/account/timezone/TimezoneForm.tsx:257
+msgid "Your browser’s time zone is unavailable."
+msgstr "Your browser’s time zone is unavailable."
+
 #: src/components/account/email/EmailForm.tsx:122
-#: src/hooks/use-account.ts:57
+#: src/hooks/use-account.ts:58
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."
 
@@ -352,14 +409,18 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/hooks/use-account.ts:75
+#: src/hooks/use-account.ts:76
 msgid "Your password has been updated."
 msgstr "Your password has been updated."
 
-#: src/hooks/use-account.ts:40
+#: src/hooks/use-account.ts:41
 msgid "Your profile has been updated."
 msgstr "Your profile has been updated."
 
 #: src/components/layout/GuestLayout.tsx:100
 msgid "Your space to work with AI."
 msgstr "Your space to work with AI."
+
+#: src/hooks/use-account.ts:92
+msgid "Your time zone has been updated."
+msgstr "Your time zone has been updated."

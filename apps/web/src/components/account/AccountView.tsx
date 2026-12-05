@@ -4,22 +4,27 @@ import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
 import { AccountHeading } from "@panteon/web/components/account/profile/AccountHeading";
 import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
+import { TimezoneForm } from "@panteon/web/components/account/timezone/TimezoneForm";
 import type {
   TUpdateUserEmailInput,
   TUpdateUserInput,
   TUpdateUserPasswordInput,
+  TUpdateUserTimezoneInput,
 } from "@panteon/web/generated/graphql";
 import { useAccountMutations } from "@panteon/web/hooks/use-account";
+import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { LuRefreshCw } from "react-icons/lu";
 
 export function AccountView() {
   const { t } = useLingui();
   const user = useCurrentUser();
+  const { timezone: browserTimezone } = useBrowserEnvironment();
   const {
     profile: updateProfile,
     email: updateEmail,
     password: updatePassword,
+    timezone: updateTimezone,
     signOut,
   } = useAccountMutations();
 
@@ -33,6 +38,10 @@ export function AccountView() {
 
   async function savePassword(input: TUpdateUserPasswordInput) {
     await updatePassword.mutateAsync({ input });
+  }
+
+  async function saveTimezone(input: TUpdateUserTimezoneInput) {
+    await updateTimezone.mutateAsync({ input });
   }
 
   function finishSignOut() {
@@ -111,6 +120,7 @@ export function AccountView() {
                   updateEmail.isPending ||
                   updateEmail.isSuccess ||
                   updatePassword.isPending ||
+                  updateTimezone.isPending ||
                   signOut.isPending
                 }
                 error={
@@ -130,7 +140,10 @@ export function AccountView() {
                 onSignOut={finishSignOut}
                 isPending={updateEmail.isPending}
                 isDisabled={
-                  updateProfile.isPending || updatePassword.isPending || signOut.isPending
+                  updateProfile.isPending ||
+                  updatePassword.isPending ||
+                  updateTimezone.isPending ||
+                  signOut.isPending
                 }
                 isSaved={updateEmail.isSuccess}
                 isSigningOut={signOut.isPending}
@@ -141,6 +154,29 @@ export function AccountView() {
                 }
                 signOutError={
                   signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
+                }
+              />
+            </Box>
+            <Box layerStyle="contentCard">
+              <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+                <Trans>Localization</Trans>
+              </Heading>
+              <TimezoneForm
+                timezone={profile.timezone}
+                browserTimezone={browserTimezone}
+                onSubmit={saveTimezone}
+                isPending={updateTimezone.isPending}
+                isDisabled={
+                  updateProfile.isPending ||
+                  updateEmail.isPending ||
+                  updateEmail.isSuccess ||
+                  updatePassword.isPending ||
+                  signOut.isPending
+                }
+                error={
+                  updateTimezone.isError
+                    ? t`We couldn’t save your time zone. Please try again.`
+                    : undefined
                 }
               />
             </Box>
@@ -158,6 +194,7 @@ export function AccountView() {
                 updateProfile.isPending ||
                 updateEmail.isPending ||
                 updateEmail.isSuccess ||
+                updateTimezone.isPending ||
                 signOut.isPending
               }
               error={

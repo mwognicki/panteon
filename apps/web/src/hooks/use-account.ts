@@ -4,6 +4,7 @@ import {
   UpdateUserDocument,
   UpdateUserEmailDocument,
   UpdateUserPasswordDocument,
+  UpdateUserTimezoneDocument,
 } from "@panteon/web/generated/graphql";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
@@ -79,5 +80,24 @@ export function useAccountMutations() {
     },
   );
 
-  return { profile, email, password, signOut };
+  const timezone = useGraphqlMutation(
+    { query: UpdateUserTimezoneDocument },
+    {
+      onError,
+      onSuccess: async ({ updateUserTimezone }) => {
+        if (!updateUserTimezone)
+          throw new GraphqlError("Time zone update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your time zone has been updated.`,
+          closable: true,
+        });
+        await queryClient.invalidateQueries({
+          queryKey: graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
+        });
+      },
+    },
+  );
+
+  return { profile, email, password, timezone, signOut };
 }
