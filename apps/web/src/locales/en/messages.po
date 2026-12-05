@@ -15,6 +15,10 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Account"
 
+#: src/components/account/AccountView.tsx:85
+msgid "Account settings"
+msgstr "Account settings"
+
 #: src/components/account/email/EmailForm.tsx:82
 msgid "After changing your email address, sign in again with the new address."
 msgstr "After changing your email address, sign in again with the new address."
@@ -23,7 +27,7 @@ msgstr "After changing your email address, sign in again with the new address."
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/account/AccountView.tsx:82
+#: src/components/account/AccountView.tsx:100
 msgid "Basic information"
 msgstr "Basic information"
 
@@ -93,7 +97,7 @@ msgstr "Dismiss notification"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/components/account/AccountView.tsx:103
+#: src/components/account/AccountView.tsx:121
 #: src/components/account/email/EmailForm.tsx:87
 #: src/components/login/LoginForm.tsx:68
 msgid "Email address"
@@ -136,6 +140,10 @@ msgstr "Finish signing out"
 msgid "First name"
 msgstr "First name"
 
+#: src/components/account/AccountView.tsx:87
+msgid "General"
+msgstr "General"
+
 #: src/components/layout/GuestLayout.tsx:14
 msgid "GitHub repository"
 msgstr "GitHub repository"
@@ -153,6 +161,10 @@ msgstr "Last name"
 msgid "Main navigation"
 msgstr "Main navigation"
 
+#: src/components/account/AccountView.tsx:93
+msgid "Messaging"
+msgstr "Messaging"
+
 #: src/components/account/password/PasswordForm.tsx:74
 msgid "New password"
 msgstr "New password"
@@ -169,7 +181,7 @@ msgstr "Open user menu"
 msgid "Opening your workspace…"
 msgstr "Opening your workspace…"
 
-#: src/components/account/AccountView.tsx:125
+#: src/components/account/AccountView.tsx:145
 #: src/components/login/LoginForm.tsx:85
 msgid "Password"
 msgstr "Password"
@@ -201,6 +213,10 @@ msgstr "Save"
 #: src/components/account/profile/ProfileForm.tsx:109
 msgid "Save changes"
 msgstr "Save changes"
+
+#: src/components/account/AccountView.tsx:90
+msgid "Security"
+msgstr "Security"
 
 #: src/components/account/password/PasswordField.tsx:58
 #: src/components/login/LoginForm.tsx:100
@@ -278,11 +294,11 @@ msgstr "Very strong"
 msgid "Very weak"
 msgstr "Very weak"
 
-#: src/components/account/AccountView.tsx:115
+#: src/components/account/AccountView.tsx:135
 msgid "We couldn’t change your email address. Please try again."
 msgstr "We couldn’t change your email address. Please try again."
 
-#: src/components/account/AccountView.tsx:119
+#: src/components/account/AccountView.tsx:139
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "We couldn’t finish signing out. Please try again."
 
@@ -290,7 +306,7 @@ msgstr "We couldn’t finish signing out. Please try again."
 msgid "We couldn’t load your account. Please try again."
 msgstr "We couldn’t load your account. Please try again."
 
-#: src/components/account/AccountView.tsx:96
+#: src/components/account/AccountView.tsx:114
 msgid "We couldn’t save your profile. Please try again."
 msgstr "We couldn’t save your profile. Please try again."
 
@@ -303,7 +319,7 @@ msgstr "We couldn’t sign you in. Please try again."
 msgid "We couldn’t sign you out. Please try again."
 msgstr "We couldn’t sign you out. Please try again."
 
-#: src/components/account/AccountView.tsx:138
+#: src/components/account/AccountView.tsx:158
 msgid "We couldn’t update your password. Please try again."
 msgstr "We couldn’t update your password. Please try again."
 

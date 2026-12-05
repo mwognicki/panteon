@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Heading, Skeleton, Stack } from "@chakra-ui/react";
+import { Alert, Box, Button, Heading, Skeleton, Stack, Tabs } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
@@ -76,71 +76,93 @@ export function AccountView() {
           </Alert.Content>
         </Alert.Root>
       )}
-      <Stack gap="app.cardGap">
-        <Box layerStyle="contentCard">
-          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
-            <Trans>Basic information</Trans>
-          </Heading>
-          <ProfileForm
-            profile={profile}
-            onSubmit={saveProfile}
-            isPending={updateProfile.isPending}
-            isDisabled={
-              updateEmail.isPending ||
-              updateEmail.isSuccess ||
-              updatePassword.isPending ||
-              signOut.isPending
-            }
-            error={
-              updateProfile.isError
-                ? t`We couldn’t save your profile. Please try again.`
-                : undefined
-            }
-          />
-        </Box>
-        <Box layerStyle="contentCard">
-          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
-            <Trans>Email address</Trans>
-          </Heading>
-          <EmailForm
-            email={profile.email}
-            onSubmit={saveEmail}
-            onSignOut={finishSignOut}
-            isPending={updateEmail.isPending}
-            isDisabled={updateProfile.isPending || updatePassword.isPending || signOut.isPending}
-            isSaved={updateEmail.isSuccess}
-            isSigningOut={signOut.isPending}
-            error={
-              updateEmail.isError
-                ? t`We couldn’t change your email address. Please try again.`
-                : undefined
-            }
-            signOutError={
-              signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
-            }
-          />
-        </Box>
-        <Box layerStyle="contentCard">
-          <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
-            <Trans>Password</Trans>
-          </Heading>
-          <PasswordForm
-            onSubmit={savePassword}
-            isPending={updatePassword.isPending}
-            isDisabled={
-              updateProfile.isPending ||
-              updateEmail.isPending ||
-              updateEmail.isSuccess ||
-              signOut.isPending
-            }
-            error={
-              updatePassword.isError
-                ? t`We couldn’t update your password. Please try again.`
-                : undefined
-            }
-          />
-        </Box>
-      </Stack>
+      <Tabs.Root
+        defaultValue="general"
+        colorPalette="purple"
+        lazyMount={false}
+        unmountOnExit={false}
+      >
+        <Tabs.List aria-label={t`Account settings`} borderColor="app.border" overflowX="auto">
+          <Tabs.Trigger value="general">
+            <Trans>General</Trans>
+          </Tabs.Trigger>
+          <Tabs.Trigger value="security" disabled>
+            <Trans>Security</Trans>
+          </Tabs.Trigger>
+          <Tabs.Trigger value="messaging" disabled>
+            <Trans>Messaging</Trans>
+          </Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="general" px="0" pt="app.cardGap" pb="0">
+          <Stack gap="app.cardGap">
+            <Box layerStyle="contentCard">
+              <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+                <Trans>Basic information</Trans>
+              </Heading>
+              <ProfileForm
+                profile={profile}
+                onSubmit={saveProfile}
+                isPending={updateProfile.isPending}
+                isDisabled={
+                  updateEmail.isPending ||
+                  updateEmail.isSuccess ||
+                  updatePassword.isPending ||
+                  signOut.isPending
+                }
+                error={
+                  updateProfile.isError
+                    ? t`We couldn’t save your profile. Please try again.`
+                    : undefined
+                }
+              />
+            </Box>
+            <Box layerStyle="contentCard">
+              <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+                <Trans>Email address</Trans>
+              </Heading>
+              <EmailForm
+                email={profile.email}
+                onSubmit={saveEmail}
+                onSignOut={finishSignOut}
+                isPending={updateEmail.isPending}
+                isDisabled={
+                  updateProfile.isPending || updatePassword.isPending || signOut.isPending
+                }
+                isSaved={updateEmail.isSuccess}
+                isSigningOut={signOut.isPending}
+                error={
+                  updateEmail.isError
+                    ? t`We couldn’t change your email address. Please try again.`
+                    : undefined
+                }
+                signOutError={
+                  signOut.isError ? t`We couldn’t finish signing out. Please try again.` : undefined
+                }
+              />
+            </Box>
+            <Box layerStyle="contentCard">
+              <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
+                <Trans>Password</Trans>
+              </Heading>
+              <PasswordForm
+                onSubmit={savePassword}
+                isPending={updatePassword.isPending}
+                isDisabled={
+                  updateProfile.isPending ||
+                  updateEmail.isPending ||
+                  updateEmail.isSuccess ||
+                  signOut.isPending
+                }
+                error={
+                  updatePassword.isError
+                    ? t`We couldn’t update your password. Please try again.`
+                    : undefined
+                }
+              />
+            </Box>
+          </Stack>
+        </Tabs.Content>
+      </Tabs.Root>
     </Stack>
   );
 }
