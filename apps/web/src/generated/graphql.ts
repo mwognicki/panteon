@@ -50,6 +50,11 @@ export type TUserLanguageInput = {
   preferred?: string | null | undefined;
 };
 
+export type TAvailableLanguagesQueryVariables = TExact<{ [key: string]: never; }>;
+
+
+export type TAvailableLanguagesQuery = { availableLanguages: Array<{ iso2: string }> };
+
 export type THealthQueryVariables = TExact<{ [key: string]: never; }>;
 
 
@@ -135,6 +140,13 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
+export const AvailableLanguagesDocument = new TypedDocumentString(`
+    query AvailableLanguages {
+  availableLanguages {
+    iso2
+  }
+}
+    `) as unknown as TypedDocumentString<TAvailableLanguagesQuery, TAvailableLanguagesQueryVariables>;
 export const HealthDocument = new TypedDocumentString(`
     query Health {
   health {

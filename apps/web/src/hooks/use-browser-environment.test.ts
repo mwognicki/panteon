@@ -12,6 +12,7 @@ describe("useBrowserEnvironment", () => {
     vi.spyOn(navigator, "languages", "get").mockReturnValue(["zh-Hant-TW", "en-US"]);
     const { result } = renderHook(useBrowserEnvironment);
     expect(result.current.language).toBe("zh");
+    expect(result.current.country).toBe("TW");
   });
 
   it("skips malformed or unsupported code shapes and observes browser preference changes", () => {
@@ -23,9 +24,22 @@ describe("useBrowserEnvironment", () => {
     languages = ["en-GB"];
     fireEvent(window, new Event("languagechange"));
     expect(result.current.language).toBe("en");
+    expect(result.current.country).toBe("GB");
 
     languages = ["de-DE"];
     fireEvent.focus(window);
     expect(result.current.language).toBe("de");
+    expect(result.current.country).toBe("DE");
+  });
+
+  it("detects only an explicitly reported assigned country, without inferring one from language", () => {
+    let languages = ["bad..tag", "en-ZZ", "en-001", "pl"];
+    vi.spyOn(navigator, "languages", "get").mockImplementation(() => languages);
+    const { result } = renderHook(useBrowserEnvironment);
+    expect(result.current.country).toBeUndefined();
+    languages = ["fil-PH", "pl-PL"];
+    fireEvent.focus(window);
+    expect(result.current.country).toBe("PH");
+    expect(result.current.language).toBe("pl");
   });
 });

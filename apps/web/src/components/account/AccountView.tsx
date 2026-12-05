@@ -1,11 +1,11 @@
 import { Box, Button, Heading, Skeleton, Stack, Tabs } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
+import { LocalizationPreferences } from "@panteon/web/components/account/localization/LocalizationPreferences";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
 import { AccountHeading } from "@panteon/web/components/account/profile/AccountHeading";
 import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
 import { SignalForm } from "@panteon/web/components/account/signal/SignalForm";
-import { TimezoneForm } from "@panteon/web/components/account/timezone/TimezoneForm";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import { useAccountView } from "@panteon/web/hooks/use-account-view";
 import { LuRefreshCw } from "react-icons/lu";
@@ -15,7 +15,9 @@ export function AccountView() {
   const { t } = useLingui();
   const {
     user,
+    localization,
     browserTimezone,
+    browserCountry,
     updateProfile,
     updateEmail,
     updatePassword,
@@ -48,6 +50,7 @@ export function AccountView() {
   if (!user.data) return loadError;
 
   const profile = user.data.me;
+  const isSavingLocalization = localization.isSaving;
 
   return (
     <Stack gap="app.sectionGap">
@@ -94,6 +97,7 @@ export function AccountView() {
                 onSubmit={saveProfile}
                 isPending={updateProfile.isPending}
                 isDisabled={
+                  isSavingLocalization ||
                   updateEmail.isPending ||
                   updateEmail.isSuccess ||
                   updatePassword.isPending ||
@@ -118,6 +122,7 @@ export function AccountView() {
                 onSignOut={finishSignOut}
                 isPending={updateEmail.isPending}
                 isDisabled={
+                  isSavingLocalization ||
                   updateProfile.isPending ||
                   updatePassword.isPending ||
                   updateTimezone.isPending ||
@@ -140,11 +145,32 @@ export function AccountView() {
               <Heading as="h2" size="md" mb="app.contentGap" fontWeight="bold">
                 <Trans>Localization</Trans>
               </Heading>
-              <TimezoneForm
+              <LocalizationPreferences
+                language={profile.language}
+                country={profile.country}
                 timezone={profile.timezone}
                 browserTimezone={browserTimezone}
-                onSubmit={saveTimezone}
-                isPending={updateTimezone.isPending}
+                browserCountry={browserCountry}
+                isSaving={localization.isSaving}
+                onSaveTimezone={(timezone) => saveTimezone({ timezone })}
+                isSavingTimezone={updateTimezone.isPending}
+                timezoneError={
+                  updateTimezone.isError
+                    ? t`We couldn’t save your time zone. Please try again.`
+                    : undefined
+                }
+                availableLanguages={
+                  localization.languages.data?.availableLanguages.map(({ iso2 }) => iso2) ?? []
+                }
+                isLoadingLanguages={localization.languages.isPending}
+                hasLanguagesError={localization.languages.isError}
+                onRetryLanguages={() => {
+                  void localization.languages.refetch();
+                }}
+                onSaveLanguage={localization.saveLanguage}
+                onSaveCountry={localization.saveCountry}
+                isSavingLanguage={localization.language.isPending}
+                isSavingCountry={localization.country.isPending}
                 isDisabled={
                   updateProfile.isPending ||
                   updateEmail.isPending ||
@@ -153,9 +179,14 @@ export function AccountView() {
                   updateSignal.isPending ||
                   signOut.isPending
                 }
-                error={
-                  updateTimezone.isError
-                    ? t`We couldn’t save your time zone. Please try again.`
+                languageError={
+                  localization.language.isError
+                    ? t`We couldn’t save your language. Please try again.`
+                    : undefined
+                }
+                countryError={
+                  localization.country.isError
+                    ? t`We couldn’t save your country. Please try again.`
                     : undefined
                 }
               />
@@ -171,6 +202,7 @@ export function AccountView() {
               onSubmit={savePassword}
               isPending={updatePassword.isPending}
               isDisabled={
+                isSavingLocalization ||
                 updateProfile.isPending ||
                 updateEmail.isPending ||
                 updateEmail.isSuccess ||
@@ -205,6 +237,7 @@ export function AccountView() {
               onSubmit={saveSignal}
               isPending={updateSignal.isPending}
               isDisabled={
+                isSavingLocalization ||
                 updateProfile.isPending ||
                 updateEmail.isPending ||
                 updateEmail.isSuccess ||

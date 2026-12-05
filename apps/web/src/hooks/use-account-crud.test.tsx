@@ -155,63 +155,6 @@ describe("useAccountMutations", () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it.each(["Europe/Warsaw", null])(
-    "saves time zone %s through the existing operation and refreshes the shared me query",
-    async (timezone) => {
-      const fetch = vi
-        .fn<typeof globalThis.fetch>()
-        .mockResolvedValue(Response.json({ data: { updateUserTimezone: true } }));
-      vi.stubGlobal("fetch", fetch);
-      const { result, client } = renderMutations();
-      const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
-      client.setQueryData(key, { me: USER });
-      client.setQueryData(["unrelated"], "unchanged");
-
-      await act(async () => {
-        await result.current.timezone.mutateAsync({ input: { timezone } });
-      });
-      expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toMatchObject({
-        variables: { input: { timezone } },
-      });
-      expect(fetch.mock.calls[0]?.[0]).toBe("/api/graphql");
-      expect(client.getQueryState(key)?.isInvalidated).toBe(true);
-      expect(client.getQueryState(["unrelated"])?.isInvalidated).toBe(false);
-      expect(createToast).toHaveBeenCalledWith({
-        type: "success",
-        title: "Your time zone has been updated.",
-        closable: true,
-      });
-      expect(navigate).not.toHaveBeenCalled();
-    },
-  );
-
-  it.each(["request failure", "rejected update"])(
-    "does not announce success or invalidate me on a time zone %s",
-    async (failure) => {
-      vi.stubGlobal(
-        "fetch",
-        vi
-          .fn()
-          .mockResolvedValue(
-            failure === "request failure"
-              ? new Response(null, { status: 503 })
-              : Response.json({ data: { updateUserTimezone: false } }),
-          ),
-      );
-      const { result, client } = renderMutations();
-      const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
-      client.setQueryData(key, { me: USER });
-
-      await act(async () => {
-        await expect(
-          result.current.timezone.mutateAsync({ input: { timezone: "Europe/Warsaw" } }),
-        ).rejects.toThrow();
-      });
-      expect(client.getQueryState(key)?.isInvalidated).toBe(false);
-      expect(createToast).not.toHaveBeenCalled();
-    },
-  );
-
   it.each([
     { submitted: " ALICE.01 ", saved: "alice.01" },
     { submitted: " HTTPS://SIGNAL.ME/#EU/AbCd ", saved: "https://signal.me/#EU/AbCd" },

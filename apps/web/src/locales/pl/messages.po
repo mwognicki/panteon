@@ -15,7 +15,8 @@ msgstr "({secondsRemaining})"
 msgid "Account"
 msgstr "Konto"
 
-#: src/components/account/AccountView.tsx:67
+#: src/components/account/AccountView.tsx:70
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:89
 msgid "Account settings"
 msgstr "Ustawienia konta"
 
@@ -27,11 +28,7 @@ msgstr "Po zmianie adresu e-mail zaloguj się ponownie, używając nowego adresu
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Czy na pewno chcesz wylogować się ze swojej przestrzeni roboczej?"
 
-#: src/components/account/timezone/TimezoneForm.tsx:180
-msgid "Available time zones"
-msgstr "Dostępne strefy czasowe"
-
-#: src/components/account/AccountView.tsx:90
+#: src/components/account/AccountView.tsx:93
 msgid "Basic information"
 msgstr "Podstawowe informacje"
 
@@ -57,23 +54,23 @@ msgstr "Zmienić adres e-mail na <0>{email}</0>? Nastąpi wylogowanie. Zaloguj s
 msgid "Check your connection and make sure the Gateway is running."
 msgstr "Sprawdź połączenie i upewnij się, że brama działa."
 
-#: src/components/account/timezone/TimezoneForm.tsx:104
+#: src/components/account/localization/LocalizationPreferences.tsx:124
 msgid "Choose a time zone or clear the field to remove it."
 msgstr "Wybierz strefę czasową lub wyczyść pole, aby ją usunąć."
 
-#: src/hooks/use-timezone-form.ts:67
-msgid "Choose a valid time zone or clear this field."
-msgstr "Wybierz prawidłową strefę czasową lub wyczyść to pole."
+#: src/components/account/localization/LocalizationPreferences.tsx:107
+msgid "Choose the country used for number and date formatting."
+msgstr "Wybierz kraj, którego ustawienia będą używane do formatowania liczb i dat."
 
-#: src/components/account/timezone/TimezoneForm.tsx:111
-msgid "Choose time zone"
-msgstr "Wybierz strefę czasową"
+#: src/components/account/localization/LocalizationPreferences.tsx:96
+msgid "Choose the language used by the application."
+msgstr "Wybierz język aplikacji."
 
 #: src/components/account/signal/SignalForm.tsx:39
 msgid "Clear Signal identifier"
 msgstr "Wyczyść identyfikator Signal"
 
-#: src/components/account/timezone/TimezoneForm.tsx:78
+#: src/components/account/localization/LocalizationPreferences.tsx:127
 msgid "Clear time zone"
 msgstr "Wyczyść strefę czasową"
 
@@ -101,6 +98,10 @@ msgstr "Potwierdź nowe hasło"
 msgid "Confirm your new password."
 msgstr "Potwierdź nowe hasło."
 
+#: src/components/account/localization/LocalizationPreferences.tsx:106
+msgid "Country"
+msgstr "Kraj"
+
 #: src/components/account/AccountSaveButton.tsx:37
 msgid "Ctrl"
 msgstr "Ctrl"
@@ -113,11 +114,15 @@ msgstr "Ctrl + Enter"
 msgid "Current password"
 msgstr "Obecne hasło"
 
-#: src/components/account/timezone/TimezoneForm.tsx:163
+#: src/components/account/localization/PreferenceSelect.tsx:266
 msgid "Detect"
 msgstr "Wykryj"
 
-#: src/components/account/timezone/TimezoneForm.tsx:148
+#: src/components/account/localization/LocalizationPreferences.tsx:119
+msgid "Detect browser country"
+msgstr "Wykryj kraj przeglądarki"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:135
 msgid "Detect browser time zone"
 msgstr "Wykryj strefę czasową przeglądarki"
 
@@ -129,7 +134,7 @@ msgstr "Zamknij powiadomienie"
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: src/components/account/AccountView.tsx:113
+#: src/components/account/AccountView.tsx:117
 #: src/components/account/email/EmailForm.tsx:49
 #: src/components/login/LoginForm.tsx:68
 msgid "Email address"
@@ -139,7 +144,7 @@ msgstr "Adres e-mail"
 msgid "Enter a new password."
 msgstr "Wprowadź nowe hasło."
 
-#: src/components/account/AccountView.tsx:220
+#: src/components/account/AccountView.tsx:253
 msgid "Enter a valid phone number, Signal username, ACI UUID, or Signal contact link."
 msgstr "Wprowadź prawidłowy numer telefonu, nazwę użytkownika Signal, identyfikator ACI UUID lub link kontaktowy Signal."
 
@@ -176,7 +181,7 @@ msgstr "Dokończ wylogowanie"
 msgid "First name"
 msgstr "Imię"
 
-#: src/components/account/AccountView.tsx:77
+#: src/components/account/AccountView.tsx:80
 msgid "General"
 msgstr "Ogólne"
 
@@ -189,11 +194,15 @@ msgstr "Repozytorium GitHub"
 msgid "Hide password"
 msgstr "Ukryj hasło"
 
+#: src/components/account/localization/LocalizationPreferences.tsx:95
+msgid "Language"
+msgstr "Język"
+
 #: src/components/account/profile/ProfileForm.tsx:48
 msgid "Last name"
 msgstr "Nazwisko"
 
-#: src/components/account/AccountView.tsx:141
+#: src/components/account/AccountView.tsx:146
 msgid "Localization"
 msgstr "Ustawienia regionalne"
 
@@ -201,15 +210,23 @@ msgstr "Ustawienia regionalne"
 msgid "Main navigation"
 msgstr "Nawigacja główna"
 
-#: src/components/account/AccountView.tsx:83
+#: src/components/account/AccountView.tsx:86
 msgid "Messaging"
-msgstr "Wiadomości"
+msgstr "Komunikacja"
 
 #: src/components/account/password/PasswordForm.tsx:47
 msgid "New password"
 msgstr "Nowe hasło"
 
-#: src/components/account/timezone/TimezoneForm.tsx:220
+#: src/components/account/localization/LocalizationPreferences.tsx:109
+msgid "No countries found."
+msgstr "Nie znaleziono krajów."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:97
+msgid "No languages found."
+msgstr "Nie znaleziono języków."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:126
 msgid "No time zones found."
 msgstr "Nie znaleziono stref czasowych."
 
@@ -217,7 +234,7 @@ msgstr "Nie znaleziono stref czasowych."
 msgid "Oops! The workspace is gone."
 msgstr "Ups! Ta przestrzeń robocza nie istnieje."
 
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:38
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:41
 msgid "Open user menu"
 msgstr "Otwórz menu użytkownika"
 
@@ -225,7 +242,7 @@ msgstr "Otwórz menu użytkownika"
 msgid "Opening your workspace…"
 msgstr "Otwieranie przestrzeni roboczej…"
 
-#: src/components/account/AccountView.tsx:168
+#: src/components/account/AccountView.tsx:199
 #: src/components/login/LoginForm.tsx:85
 msgid "Password"
 msgstr "Hasło"
@@ -246,7 +263,8 @@ msgstr "Hasła nie są identyczne."
 msgid "Reset password"
 msgstr "Zresetuj hasło"
 
-#: src/components/account/AccountView.tsx:41
+#: src/components/account/AccountView.tsx:43
+#: src/components/account/localization/LocalizationPreferences.tsx:87
 msgid "Retry"
 msgstr "Ponów"
 
@@ -262,16 +280,19 @@ msgstr "Zapisz zmiany"
 msgid "Save Signal identifier"
 msgstr "Zapisz identyfikator Signal"
 
-#: src/components/account/timezone/TimezoneForm.tsx:233
-msgid "Save time zone"
-msgstr "Zapisz strefę czasową"
+#: src/components/account/localization/LocalizationSavingDialog.tsx:25
+msgid "Saving localization settings…"
+msgstr "Zapisywanie ustawień regionalnych…"
 
-#: src/components/account/timezone/TimezoneForm.tsx:129
-#: src/components/account/timezone/TimezoneForm.tsx:130
+#: src/components/account/localization/LocalizationPreferences.tsx:108
+msgid "Search countries"
+msgstr "Szukaj krajów"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:125
 msgid "Search time zones"
 msgstr "Szukaj stref czasowych"
 
-#: src/components/account/AccountView.tsx:80
+#: src/components/account/AccountView.tsx:83
 msgid "Security"
 msgstr "Bezpieczeństwo"
 
@@ -290,7 +311,7 @@ msgstr "Zaloguj się do swojej przestrzeni roboczej Panteon."
 
 #: src/components/account/profile/AccountHeading.tsx:54
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:64
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:86
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:103
 msgid "Sign out"
 msgstr "Wyloguj się"
 
@@ -298,7 +319,7 @@ msgstr "Wyloguj się"
 msgid "Sign out?"
 msgstr "Wylogować się?"
 
-#: src/components/account/AccountView.tsx:201
+#: src/components/account/AccountView.tsx:233
 msgid "Signal"
 msgstr "Signal"
 
@@ -312,7 +333,7 @@ msgstr "Logowanie…"
 
 #: src/components/account/email/EmailForm.tsx:85
 #: src/components/account/profile/AccountHeading.tsx:51
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:86
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:103
 msgid "Signing out…"
 msgstr "Wylogowywanie…"
 
@@ -324,7 +345,7 @@ msgstr "Silne"
 msgid "The email or password is incorrect."
 msgstr "Nieprawidłowy adres e-mail lub hasło."
 
-#: src/components/account/timezone/TimezoneForm.tsx:69
+#: src/components/account/localization/LocalizationPreferences.tsx:123
 msgid "Time zone"
 msgstr "Strefa czasowa"
 
@@ -367,27 +388,39 @@ msgstr "Bardzo silne"
 msgid "Very weak"
 msgstr "Bardzo słabe"
 
-#: src/components/account/AccountView.tsx:131
+#: src/components/account/AccountView.tsx:136
 msgid "We couldn’t change your email address. Please try again."
 msgstr "Nie udało się zmienić adresu e-mail. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:135
+#: src/components/account/AccountView.tsx:140
 msgid "We couldn’t finish signing out. Please try again."
 msgstr "Nie udało się dokończyć wylogowania. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:45
+#: src/components/account/localization/LocalizationPreferences.tsx:91
+msgid "We couldn’t load the available languages. Please try again."
+msgstr "Nie udało się wczytać dostępnych języków. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:47
 msgid "We couldn’t load your account. Please try again."
 msgstr "Nie udało się wczytać konta. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:106
+#: src/components/account/AccountView.tsx:189
+msgid "We couldn’t save your country. Please try again."
+msgstr "Nie udało się zapisać kraju. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:184
+msgid "We couldn’t save your language. Please try again."
+msgstr "Nie udało się zapisać języka. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:110
 msgid "We couldn’t save your profile. Please try again."
 msgstr "Nie udało się zapisać profilu. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:221
+#: src/components/account/AccountView.tsx:254
 msgid "We couldn’t save your Signal identifier. Please try again."
 msgstr "Nie udało się zapisać identyfikatora Signal. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:158
+#: src/components/account/AccountView.tsx:159
 msgid "We couldn’t save your time zone. Please try again."
 msgstr "Nie udało się zapisać strefy czasowej. Spróbuj ponownie."
 
@@ -395,12 +428,12 @@ msgstr "Nie udało się zapisać strefy czasowej. Spróbuj ponownie."
 msgid "We couldn’t sign you in. Please try again."
 msgstr "Nie udało się zalogować. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:62
+#: src/components/account/AccountView.tsx:65
 #: src/components/layout/AppLayout.tsx:37
 msgid "We couldn’t sign you out. Please try again."
 msgstr "Nie udało się wylogować. Spróbuj ponownie."
 
-#: src/components/account/AccountView.tsx:183
+#: src/components/account/AccountView.tsx:215
 msgid "We couldn’t update your password. Please try again."
 msgstr "Nie udało się zmienić hasła. Spróbuj ponownie."
 
@@ -420,16 +453,24 @@ msgstr "Gdzie znajdę dane logowania?"
 msgid "you@example.com"
 msgstr "uzytkownik@example.com"
 
-#: src/components/layout/sidebar/SidebarUserMenu.tsx:21
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:24
 msgid "Your account"
 msgstr "Twoje konto"
 
-#: src/components/account/timezone/TimezoneForm.tsx:175
+#: src/components/account/localization/LocalizationPreferences.tsx:120
+msgid "Your browser’s country is unavailable."
+msgstr "Kraj przeglądarki jest niedostępny."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:136
 msgid "Your browser’s time zone is unavailable."
 msgstr "Strefa czasowa przeglądarki jest niedostępna."
 
+#: src/hooks/use-account-localization.ts:60
+msgid "Your country has been updated."
+msgstr "Kraj został zaktualizowany."
+
 #: src/components/account/email/EmailForm.tsx:73
-#: src/hooks/use-account-crud.ts:60
+#: src/hooks/use-account-crud.ts:59
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego adresu."
 
@@ -437,15 +478,19 @@ msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego 
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji bramy. Domyślna wartość to <1>admin@panteon.local</1>."
 
-#: src/hooks/use-account-crud.ts:78
+#: src/hooks/use-account-localization.ts:52
+msgid "Your language has been updated."
+msgstr "Język został zaktualizowany."
+
+#: src/hooks/use-account-crud.ts:77
 msgid "Your password has been updated."
 msgstr "Hasło zostało zmienione."
 
-#: src/hooks/use-account-crud.ts:43
+#: src/hooks/use-account-crud.ts:42
 msgid "Your profile has been updated."
 msgstr "Profil został zaktualizowany."
 
-#: src/hooks/use-account-crud.ts:113
+#: src/hooks/use-account-crud.ts:93
 msgid "Your Signal identifier has been updated."
 msgstr "Identyfikator Signal został zaktualizowany."
 
@@ -453,6 +498,6 @@ msgstr "Identyfikator Signal został zaktualizowany."
 msgid "Your space to work with AI."
 msgstr "Twoja przestrzeń do pracy z AI."
 
-#: src/hooks/use-account-crud.ts:94
+#: src/hooks/use-account-localization.ts:68
 msgid "Your time zone has been updated."
 msgstr "Strefa czasowa została zaktualizowana."

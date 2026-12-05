@@ -28,6 +28,11 @@ normalization accepts assigned two-letter codes case-insensitively and returns
 uppercase codes; three-letter codes, numeric codes, combined locales, and
 surrounding whitespace are rejected.
 
+Web country choices exclude Antarctica (`AQ`) and Svalbard and Jan Mayen (`SJ`).
+Country labels use the ISO library's English and Polish catalogs, with
+application-specific wording in `localization-options.ts`. Flags come from
+`country-flag-icons`; the ISO library remains the authority for available codes.
+
 ## Gateway user preferences
 
 `User.language` exposes optional `browser` and `preferred` language codes and a
@@ -77,6 +82,33 @@ finish before sending the latest detected language. A failed report is attempted
 again after a fresh current-user projection, rather than on each render.
 Reporting pauses during sign-out. Background reporting uses the existing
 same-origin cookie boundary and does not display account-save notifications.
+
+## Web account controls
+
+The Localization card groups language, country, and time zone. Its input-styled
+Chakra buttons open popovers; selecting an option persists that setting
+immediately, without a form submission. The language options come exclusively
+from `availableLanguages` and use native names, without search or a browser
+language option. Country and time-zone lists support search and scroll to the
+current selection on opening. Country ISO codes appear only in the list, beside
+the name and flag.
+
+`useAccountLocalization` owns the catalog request and independent mutation
+lifecycles. Language selection sends only `language.preferred`; country sends
+only `country`, both through `updateUserLocalization`. Time zone uses
+`updateUserTimezone`. Successful changes refresh the shared current-user query,
+which drives translation and formatting providers. Rejected changes preserve
+the saved projection and show a field error. `LocalizationSavingDialog` owns
+the spinner overlay presentation, following the combined pending state.
+
+`useBrowserEnvironment` also exposes a transient country candidate from the
+first browser preference with an explicitly assigned ISO region. It does not
+infer a country from a bare language. The Country Detect action applies this
+candidate only when it is present in the selectable country list. Browser
+updates never automatically persist country or time zone. Missing candidates
+disable Detect and expose a hint on its wrapper. Time-zone detection and the
+eraser action also persist immediately. Other account forms retain explicit
+Save actions and their dirty-draft behavior.
 
 ## Runtime and builds
 

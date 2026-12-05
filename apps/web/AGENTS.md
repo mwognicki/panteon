@@ -146,6 +146,7 @@ notifications at the bottom right; the shared duration is five seconds.
 | `src/hooks/use-user-localization.ts` | Session-seeded active preferences and mutation with identity-scoped current-user refresh |
 | `src/hooks/use-country-formatting.ts` | Country-driven number and date formatting for user data |
 | `src/hooks/use-report-browser-language.ts` | Authenticated browser-language reporting lifecycle |
+| `src/hooks/use-account-localization.ts` | Supported-language query and independent account localization autosaves |
 
 ## Container runtime
 

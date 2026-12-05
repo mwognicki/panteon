@@ -15,6 +15,7 @@ import * as types from './graphql';
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type TDocuments = {
+    "query AvailableLanguages {\n  availableLanguages {\n    iso2\n  }\n}": typeof types.AvailableLanguagesDocument,
     "query Health {\n  health {\n    status\n  }\n}": typeof types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": typeof types.LoginWithPasswordDocument,
     "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n    country\n    language {\n      app\n      browser\n      preferred\n    }\n    timezone\n    signalAppIdentifier\n  }\n}": typeof types.MeDocument,
@@ -27,6 +28,7 @@ type TDocuments = {
     "mutation UpdateUser($input: UpdateUserInput!) {\n  updateUser(updateUserInput: $input)\n}": typeof types.UpdateUserDocument,
 };
 const documents: TDocuments = {
+    "query AvailableLanguages {\n  availableLanguages {\n    iso2\n  }\n}": types.AvailableLanguagesDocument,
     "query Health {\n  health {\n    status\n  }\n}": types.HealthDocument,
     "mutation LoginWithPassword($input: LoginWithPasswordInput!) {\n  loginWithPassword(loginWithPasswordInput: $input) {\n    accessToken\n    tokenType\n    refreshToken\n    expiresIn\n  }\n}": types.LoginWithPasswordDocument,
     "query Me {\n  me {\n    id\n    createdAt\n    updatedAt\n    email\n    isPrimary\n    firstname\n    lastname\n    country\n    language {\n      app\n      browser\n      preferred\n    }\n    timezone\n    signalAppIdentifier\n  }\n}": types.MeDocument,
@@ -39,6 +41,10 @@ const documents: TDocuments = {
     "mutation UpdateUser($input: UpdateUserInput!) {\n  updateUser(updateUserInput: $input)\n}": types.UpdateUserDocument,
 };
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "query AvailableLanguages {\n  availableLanguages {\n    iso2\n  }\n}"): typeof import('./graphql').AvailableLanguagesDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

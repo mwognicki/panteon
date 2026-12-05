@@ -10,3 +10,8 @@ export interface ICldrTerritory {
   [key: string]: unknown;
   languagePopulation?: Record<string, { _populationPercent: string }>;
 }
+
+export interface ILocalizationOption {
+  value: string;
+  label: string;
+}
