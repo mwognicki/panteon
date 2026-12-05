@@ -20,6 +20,10 @@ msgstr "Konto"
 msgid "Account settings"
 msgstr "Ustawienia konta"
 
+#: src/components/account/signal/SignalForm.tsx:83
+msgid "ACI UUID"
+msgstr "ACI UUID"
+
 #: src/components/account/email/EmailForm.tsx:44
 msgid "After changing your email address, sign in again with the new address."
 msgstr "Po zmianie adresu e-mail zaloguj się ponownie, używając nowego adresu."
@@ -66,7 +70,7 @@ msgstr "Wybierz kraj, którego ustawienia będą używane do formatowania liczb 
 msgid "Choose the language used by the application."
 msgstr "Wybierz język aplikacji."
 
-#: src/components/account/signal/SignalForm.tsx:39
+#: src/components/account/signal/SignalForm.tsx:49
 msgid "Clear Signal identifier"
 msgstr "Wyczyść identyfikator Signal"
 
@@ -259,6 +263,10 @@ msgstr "Siła hasła"
 msgid "Passwords do not match."
 msgstr "Hasła nie są identyczne."
 
+#: src/components/account/signal/SignalForm.tsx:77
+msgid "Phone number"
+msgstr "Numer telefonu"
+
 #: src/components/login/LoginForm.tsx:88
 msgid "Reset password"
 msgstr "Zresetuj hasło"
@@ -276,7 +284,7 @@ msgstr "Zapisz"
 msgid "Save changes"
 msgstr "Zapisz zmiany"
 
-#: src/components/account/signal/SignalForm.tsx:64
+#: src/components/account/signal/SignalForm.tsx:100
 msgid "Save Signal identifier"
 msgstr "Zapisz identyfikator Signal"
 
@@ -323,9 +331,17 @@ msgstr "Wylogować się?"
 msgid "Signal"
 msgstr "Signal"
 
-#: src/components/account/signal/SignalForm.tsx:30
+#: src/components/account/signal/SignalForm.tsx:89
+msgid "Signal contact link"
+msgstr "Link kontaktowy Signal"
+
+#: src/components/account/signal/SignalForm.tsx:40
 msgid "Signal identifier"
 msgstr "Identyfikator Signal"
+
+#: src/components/account/signal/SignalForm.tsx:80
+msgid "Signal username"
+msgstr "Nazwa użytkownika Signal"
 
 #: src/components/login/LoginForm.tsx:140
 msgid "Signing in…"
@@ -357,7 +373,7 @@ msgstr "Spróbuj ponownie"
 msgid "Update password"
 msgstr "Zmień hasło"
 
-#: src/components/account/signal/SignalForm.tsx:59
+#: src/components/account/signal/SignalForm.tsx:71
 msgid "Use a phone number, Signal username, ACI UUID, or Signal contact link."
 msgstr "Użyj numeru telefonu, nazwy użytkownika Signal, identyfikatora ACI UUID lub linku kontaktowego Signal."
 

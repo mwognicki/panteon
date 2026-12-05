@@ -20,6 +20,10 @@ msgstr "Account"
 msgid "Account settings"
 msgstr "Account settings"
 
+#: src/components/account/signal/SignalForm.tsx:83
+msgid "ACI UUID"
+msgstr "ACI UUID"
+
 #: src/components/account/email/EmailForm.tsx:44
 msgid "After changing your email address, sign in again with the new address."
 msgstr "After changing your email address, sign in again with the new address."
@@ -66,7 +70,7 @@ msgstr "Choose the country used for number and date formatting."
 msgid "Choose the language used by the application."
 msgstr "Choose the language used by the application."
 
-#: src/components/account/signal/SignalForm.tsx:39
+#: src/components/account/signal/SignalForm.tsx:49
 msgid "Clear Signal identifier"
 msgstr "Clear Signal identifier"
 
@@ -259,6 +263,10 @@ msgstr "Password strength"
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
+#: src/components/account/signal/SignalForm.tsx:77
+msgid "Phone number"
+msgstr "Phone number"
+
 #: src/components/login/LoginForm.tsx:88
 msgid "Reset password"
 msgstr "Reset password"
@@ -276,7 +284,7 @@ msgstr "Save"
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/components/account/signal/SignalForm.tsx:64
+#: src/components/account/signal/SignalForm.tsx:100
 msgid "Save Signal identifier"
 msgstr "Save Signal identifier"
 
@@ -323,9 +331,17 @@ msgstr "Sign out?"
 msgid "Signal"
 msgstr "Signal"
 
-#: src/components/account/signal/SignalForm.tsx:30
+#: src/components/account/signal/SignalForm.tsx:89
+msgid "Signal contact link"
+msgstr "Signal contact link"
+
+#: src/components/account/signal/SignalForm.tsx:40
 msgid "Signal identifier"
 msgstr "Signal identifier"
+
+#: src/components/account/signal/SignalForm.tsx:80
+msgid "Signal username"
+msgstr "Signal username"
 
 #: src/components/login/LoginForm.tsx:140
 msgid "Signing in…"
@@ -357,7 +373,7 @@ msgstr "Try again"
 msgid "Update password"
 msgstr "Update password"
 
-#: src/components/account/signal/SignalForm.tsx:59
+#: src/components/account/signal/SignalForm.tsx:71
 msgid "Use a phone number, Signal username, ACI UUID, or Signal contact link."
 msgstr "Use a phone number, Signal username, ACI UUID, or Signal contact link."
 
