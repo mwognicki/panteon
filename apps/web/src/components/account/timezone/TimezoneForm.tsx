@@ -215,7 +215,6 @@ export function TimezoneForm({
                               autoComplete="off"
                               size="lg"
                               variant="flushed"
-                              ps="app.formInput"
                               pe="app.inlineGap"
                               bg="transparent"
                               borderWidth="0"

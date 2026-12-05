@@ -27,7 +27,7 @@ msgstr "After changing your email address, sign in again with the new address."
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Are you sure you want to sign out of your workspace?"
 
-#: src/components/account/timezone/TimezoneForm.tsx:262
+#: src/components/account/timezone/TimezoneForm.tsx:261
 msgid "Available time zones"
 msgstr "Available time zones"
 
@@ -109,11 +109,11 @@ msgstr "Ctrl + Enter"
 msgid "Current password"
 msgstr "Current password"
 
-#: src/components/account/timezone/TimezoneForm.tsx:245
+#: src/components/account/timezone/TimezoneForm.tsx:244
 msgid "Detect"
 msgstr "Detect"
 
-#: src/components/account/timezone/TimezoneForm.tsx:230
+#: src/components/account/timezone/TimezoneForm.tsx:229
 msgid "Detect browser time zone"
 msgstr "Detect browser time zone"
 
@@ -201,7 +201,7 @@ msgstr "Messaging"
 msgid "New password"
 msgstr "New password"
 
-#: src/components/account/timezone/TimezoneForm.tsx:302
+#: src/components/account/timezone/TimezoneForm.tsx:301
 msgid "No time zones found."
 msgstr "No time zones found."
 
@@ -250,7 +250,7 @@ msgstr "Save"
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/components/account/timezone/TimezoneForm.tsx:315
+#: src/components/account/timezone/TimezoneForm.tsx:314
 msgid "Save time zone"
 msgstr "Save time zone"
 
@@ -396,7 +396,7 @@ msgstr "you@example.com"
 msgid "Your account"
 msgstr "Your account"
 
-#: src/components/account/timezone/TimezoneForm.tsx:257
+#: src/components/account/timezone/TimezoneForm.tsx:256
 msgid "Your browser’s time zone is unavailable."
 msgstr "Your browser’s time zone is unavailable."
 
