@@ -21,6 +21,7 @@ COPY --from=build --chown=node:node /runtime/package.json ./
 COPY --from=build --chown=node:node /runtime/node_modules ./node_modules
 COPY --from=build --chown=node:node /workspace/apps/gateway/dist ./dist
 COPY --from=build --chown=node:node /workspace/apps/gateway/compiled-migrations ./migrations
+COPY --chown=node:node --chmod=755 apps/gateway/scripts/reset-password.sh ./reset-password.sh
 USER node
 EXPOSE 3000
 CMD ["node", "dist/main.js"]

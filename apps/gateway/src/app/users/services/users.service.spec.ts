@@ -7,6 +7,7 @@ import { LanguagesService } from "@panteon/gateway/app/languages/services/langua
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { UpdateUserLocalizationInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-localization.input";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
+import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 import { plainToInstance } from "class-transformer";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -162,5 +163,106 @@ describe("UsersService preference updates", () => {
     expect(user.language).toBeUndefined();
     expect((await service.resolveLanguage(user.language)).app).toBe("en");
     expect(user.country).toBe("GQ");
+  });
+});
+
+describe("UsersService password recovery", () => {
+  let orm: MikroORM<PostgreSqlDriver>;
+  let repository: EntityRepository<UserEntity>;
+  let service: UsersService;
+  let user: UserEntity;
+
+  beforeAll(async () => {
+    orm = await MikroORM.init({
+      dbName: "password-recovery-tests",
+      driver: PostgreSqlDriver,
+      entities: [UserEntity],
+      metadataProvider: ReflectMetadataProvider,
+    });
+  });
+
+  afterAll(async () => {
+    await orm.close(true);
+  });
+
+  beforeEach(async () => {
+    const fork = orm.em.fork();
+    repository = fork.getRepository(UserEntity);
+    const source = orm.em.fork().getRepository(UserEntity);
+    vi.spyOn(source.getEntityManager(), "fork").mockReturnValue(fork);
+    vi.spyOn(fork, "begin").mockResolvedValue(undefined);
+    vi.spyOn(fork, "commit").mockResolvedValue(undefined);
+    vi.spyOn(fork, "rollback").mockResolvedValue(undefined);
+
+    service = new UsersService(
+      new ConfigService({
+        users: { defaultPassword: "Configured-password-1!", defaultPasswordLength: 128 },
+      }),
+      source,
+      new LanguagesService(),
+    );
+    user = repository.create({
+      country: "PL",
+      email: "current-address@example.com",
+      firstname: "Primary",
+      isPrimary: true,
+      language: { browser: "en", preferred: "pl" },
+      lastname: "Administrator",
+      password: await StringUtils.hash("Previous-password-1!"),
+      signalApp: { identifier: "+48123456789" },
+      timezone: "Europe/Warsaw",
+    });
+    vi.spyOn(repository, "findOne").mockResolvedValue(user);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("replaces only the existing primary user's password with a random password", async () => {
+    const original = { ...user };
+    const password = await service.regeneratePrimaryPassword();
+
+    expect(repository.findOne).toHaveBeenCalledWith({ isPrimary: true });
+    expect(password).toHaveLength(24);
+    expect(password).not.toBe("Configured-password-1!");
+    expect(password).not.toBe("Previous-password-1!");
+    expect(user.password).not.toBe(password);
+    expect(await StringUtils.verify(password, user.password)).toBe(true);
+    expect(await StringUtils.verify("Previous-password-1!", user.password)).toBe(false);
+    expect({ ...user, password: original.password }).toEqual(original);
+    expect(repository.getEntityManager().commit).toHaveBeenCalledOnce();
+  });
+
+  it("fails without creating an account when no primary user exists", async () => {
+    vi.mocked(repository.findOne).mockResolvedValue(null);
+    const create = vi.spyOn(repository, "create");
+
+    await expect(service.regeneratePrimaryPassword()).rejects.toThrow("Primary user does not exist");
+
+    expect(create).not.toHaveBeenCalled();
+    expect(repository.getEntityManager().commit).not.toHaveBeenCalled();
+    expect(repository.getEntityManager().rollback).toHaveBeenCalledOnce();
+  });
+
+  it("rejects recovery and rolls back when persistence fails", async () => {
+    const error = new Error("Database commit failed");
+    vi.mocked(repository.getEntityManager().commit).mockRejectedValue(error);
+
+    await expect(service.regeneratePrimaryPassword()).rejects.toBe(error);
+
+    expect(repository.getEntityManager().rollback).toHaveBeenCalledOnce();
+  });
+
+  it("still requires the current password for authenticated password changes", async () => {
+    const originalHash = user.password;
+
+    await expect(
+      service.updatePassword(user, "Wrong-password-1!", "Replacement-password-1!"),
+    ).rejects.toThrow("Invalid credentials");
+    expect(user.password).toBe(originalHash);
+
+    await service.updatePassword(user, "Previous-password-1!", "Replacement-password-1!");
+    expect(await StringUtils.verify("Replacement-password-1!", user.password)).toBe(true);
   });
 });

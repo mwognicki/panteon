@@ -82,3 +82,9 @@ Environment variables loaded via `@nestjs/config`. See `.env.example` for the cu
 ## Container runtime
 
 The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
+
+`src/reset-primary-password.ts` is the operator recovery entry point. The image
+ships `/app/reset-password.sh` to invoke it; the users service owns the
+recovery transaction outside HTTP request handling. See the
+[operator guide](../docs/content/gateway/users.mdx#recover-a-forgotten-password)
+for invocation and behavior.

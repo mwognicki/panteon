@@ -18,6 +18,52 @@ Set those variables before the first start. If `USERS_DEFAULT_PASSWORD` is set i
 The generated password is printed **once**, at first startup, and is never shown again. Capture the log line when the deployment starts; if you miss it, the password cannot be retrieved again.
 :::
 
+## Recover a forgotten password
+
+An operator with access to the Gateway container can replace the existing
+primary administrator's password. The command always generates a fresh random
+24-character password, regardless of `USERS_DEFAULT_PASSWORD` or
+`USERS_DEFAULT_PASSWORD_LENGTH`. Changing those bootstrap variables alone does
+not change an existing account's password.
+
+Run the helper inside the Gateway container:
+
+```sh
+/app/reset-password.sh
+```
+
+With [Docker Compose](../deployment/docker-compose), run this from your deployment
+directory:
+
+```sh
+docker compose exec -T gateway /app/reset-password.sh
+```
+
+For a standalone Docker container, replace `GATEWAY_CONTAINER` with its name:
+
+```sh
+docker exec GATEWAY_CONTAINER /app/reset-password.sh
+```
+
+With [Helm](../deployment/helm), use your release's namespace and Gateway
+deployment. For the documented `panteon` release and namespace:
+
+```sh
+kubectl exec -n panteon deployment/panteon-gateway -c gateway -- /app/reset-password.sh
+```
+
+After the password is saved, the command prints `New primary user password:`
+followed by the generated password to your terminal. Store it securely and sign
+in with the account's current email address and this password. The old password
+will no longer work for sign-in. Existing sessions remain active.
+
+Recovery preserves the primary account, including its email address, profile,
+and preferences. It uses the container's existing database configuration, runs
+without starting another HTTP server, and exits when finished. It does not
+create an account: if no primary administrator exists, start the Gateway
+normally to bootstrap one. A failed recovery exits with a nonzero status and
+does not print a replacement password.
+
 ## Passwords
 
 Passwords are stored as Argon2 hashes, never in plain text.
