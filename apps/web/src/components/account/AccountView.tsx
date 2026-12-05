@@ -82,7 +82,15 @@ export function AccountView() {
         lazyMount={false}
         unmountOnExit={false}
       >
-        <Tabs.List aria-label={t`Account settings`} borderColor="app.border" overflowX="auto">
+        <Tabs.List
+          aria-label={t`Account settings`}
+          position="sticky"
+          top="0"
+          zIndex="docked"
+          bg="app.canvas"
+          borderColor="app.border"
+          overflowX="auto"
+        >
           <Tabs.Trigger value="general">
             <Trans>General</Trans>
           </Tabs.Trigger>
