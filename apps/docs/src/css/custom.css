@@ -1,13 +1,13 @@
 /* Content uses desaturated navy; the logo keeps the artwork's saturated sky. */
 :root {
   --ifm-font-family-base: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-  --ifm-color-primary: #536a79;
-  --ifm-color-primary-dark: #4b606d;
-  --ifm-color-primary-darker: #475a67;
-  --ifm-color-primary-darkest: #3a4a55;
-  --ifm-color-primary-light: #5b7585;
-  --ifm-color-primary-lighter: #607b8b;
-  --ifm-color-primary-lightest: #728d9e;
+  --ifm-color-primary: #405463;
+  --ifm-color-primary-dark: #3a4c59;
+  --ifm-color-primary-darker: #364754;
+  --ifm-color-primary-darkest: #2d3b45;
+  --ifm-color-primary-light: #465c6d;
+  --ifm-color-primary-lighter: #4a6172;
+  --ifm-color-primary-lightest: #536e82;
   --ifm-background-color: #fafafa;
   --ifm-background-surface-color: #ffffff;
   --ifm-navbar-background-color: #ffffff;
@@ -26,14 +26,14 @@
 .hero--primary {
   --ifm-hero-background-color: #edf1f3;
   --ifm-hero-text-color: #333333;
-  --ifm-color-secondary: #536a79;
-  --ifm-color-secondary-dark: #405463;
+  --ifm-color-secondary: #405463;
+  --ifm-color-secondary-dark: #334550;
   --ifm-color-secondary-contrast-foreground: #ffffff;
   background-image: linear-gradient(145deg, #edf1f3, #dfe6ea);
 }
 
 .footer--dark {
-  --ifm-footer-background-color: #405463;
+  --ifm-footer-background-color: #334550;
 }
 
 .navbar__logo {

@@ -127,9 +127,9 @@ export const system = createSystem(
             flare: { value: "#f64b08" },
             tint: { value: "#fff0e7" },
             overlay: { value: "rgb(37 45 52 / 55%)" },
-            secondary: { value: "#536a79" },
-            secondaryHighlight: { value: "#657e8d" },
-            secondaryDeep: { value: "#405463" },
+            secondary: { value: "#405463" },
+            secondaryHighlight: { value: "#536a79" },
+            secondaryDeep: { value: "#334550" },
             secondaryTint: { value: "#edf1f3" },
             sidebar: {
               ink: { value: "{colors.app.ink}" },
