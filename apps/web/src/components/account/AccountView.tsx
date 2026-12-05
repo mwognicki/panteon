@@ -79,7 +79,7 @@ export function AccountView() {
       <Tabs.Root defaultValue="general" lazyMount={false} unmountOnExit={false}>
         <Tabs.List
           aria-label={t`Account settings`}
-          colorPalette="purple"
+          colorPalette="gray"
           position="sticky"
           top="0"
           zIndex="docked"
