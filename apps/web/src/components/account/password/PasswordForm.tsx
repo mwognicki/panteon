@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
-import { usePasswordForm } from "@panteon/web/hooks/use-password-form";
+import { usePasswordForm } from "@panteon/web/hooks/account/use-password-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 
 import { PasswordField } from "./PasswordField";

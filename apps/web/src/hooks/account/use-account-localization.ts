@@ -6,9 +6,9 @@ import {
   UpdateUserTimezoneDocument,
 } from "@panteon/web/generated/graphql";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useGraphqlQuery } from "@panteon/web/hooks/use-graphql";
-import { useToaster } from "@panteon/web/hooks/use-toaster";
-import { useUpdateUserLocalization } from "@panteon/web/hooks/use-user-localization";
+import { useGraphqlQuery } from "@panteon/web/hooks/shared/use-graphql";
+import { useToaster } from "@panteon/web/hooks/shared/use-toaster";
+import { useUpdateUserLocalization } from "@panteon/web/hooks/localization/use-user-localization";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { graphqlMutationOptions, graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

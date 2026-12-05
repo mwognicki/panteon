@@ -3,7 +3,7 @@ import type {
   TMeQuery,
   TUpdateUserLocalizationMutationVariables,
 } from "@panteon/web/generated/graphql";
-import { useReportBrowserLanguage } from "@panteon/web/hooks/use-report-browser-language";
+import { useReportBrowserLanguage } from "@panteon/web/hooks/localization/use-report-browser-language";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, renderHook, waitFor } from "@testing-library/react";

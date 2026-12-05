@@ -1,7 +1,7 @@
 import type { ButtonProps } from "@chakra-ui/react";
 import { Button } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
-import { useCountryFormatting } from "@panteon/web/hooks/use-country-formatting";
+import { useCountryFormatting } from "@panteon/web/hooks/localization/use-country-formatting";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 

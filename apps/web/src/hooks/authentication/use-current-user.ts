@@ -1,5 +1,5 @@
 import { MeDocument } from "@panteon/web/generated/graphql";
-import { useGraphqlQuery } from "@panteon/web/hooks/use-graphql";
+import { useGraphqlQuery } from "@panteon/web/hooks/shared/use-graphql";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";

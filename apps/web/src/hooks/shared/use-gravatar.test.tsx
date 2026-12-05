@@ -1,5 +1,5 @@
 import { webcrypto } from "node:crypto";
-import { useGravatar } from "@panteon/web/hooks/use-gravatar";
+import { useGravatar } from "@panteon/web/hooks/shared/use-gravatar";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

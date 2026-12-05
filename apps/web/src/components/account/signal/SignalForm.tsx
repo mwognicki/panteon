@@ -13,7 +13,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TUpdateUserSignalAppIdentifierInput } from "@panteon/web/generated/graphql";
-import { useSignalForm } from "@panteon/web/hooks/use-signal-form";
+import { useSignalForm } from "@panteon/web/hooks/account/use-signal-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 import { LuX } from "react-icons/lu";
 

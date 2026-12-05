@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
-import { useEmailForm } from "@panteon/web/hooks/use-email-form";
+import { useEmailForm } from "@panteon/web/hooks/account/use-email-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 
 import { EmailChangeDialog } from "./EmailChangeDialog";

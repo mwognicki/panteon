@@ -7,7 +7,7 @@ import { AccountHeading } from "@panteon/web/components/account/profile/AccountH
 import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
 import { SignalForm } from "@panteon/web/components/account/signal/SignalForm";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
-import { useAccountView } from "@panteon/web/hooks/use-account-view";
+import { useAccountView } from "@panteon/web/hooks/account/use-account-view";
 import { LuRefreshCw } from "react-icons/lu";
 import { SiSignal } from "react-icons/si";
 

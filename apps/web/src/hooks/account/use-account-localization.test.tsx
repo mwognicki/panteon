@@ -1,7 +1,7 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { AvailableLanguagesDocument, MeDocument } from "@panteon/web/generated/graphql";
-import { useAccountLocalization } from "@panteon/web/hooks/use-account-localization";
+import { useAccountLocalization } from "@panteon/web/hooks/account/use-account-localization";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -14,7 +14,9 @@ const { invalidate, createToast } = vi.hoisted(() => ({
   createToast: vi.fn(),
 }));
 vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ invalidate }) }));
-vi.mock("@panteon/web/hooks/use-toaster", () => ({ useToaster: () => ({ create: createToast }) }));
+vi.mock("@panteon/web/hooks/shared/use-toaster", () => ({
+  useToaster: () => ({ create: createToast }),
+}));
 const CLIENTS = new Set<QueryClient>();
 afterEach(() => {
   cleanup();

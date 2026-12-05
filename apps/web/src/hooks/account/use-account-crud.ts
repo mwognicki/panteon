@@ -7,9 +7,9 @@ import {
   UpdateUserSignalAppIdentifierDocument,
 } from "@panteon/web/generated/graphql";
 import type { TMeQuery, TUpdateUserSignalAppIdentifierInput } from "@panteon/web/generated/graphql";
-import { useLogout } from "@panteon/web/hooks/use-authentication";
-import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
-import { useToaster } from "@panteon/web/hooks/use-toaster";
+import { useLogout } from "@panteon/web/hooks/authentication/use-authentication";
+import { useGraphqlMutation } from "@panteon/web/hooks/shared/use-graphql";
+import { useToaster } from "@panteon/web/hooks/shared/use-toaster";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { useQueryClient } from "@tanstack/react-query";

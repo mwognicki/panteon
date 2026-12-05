@@ -10,7 +10,8 @@ React web frontend for Panteon. Built with Vite and TanStack Start (file-based r
 
 - **`routes/`** — Page-level route components. File names map to URL paths via TanStack Router conventions. Routes should primarily act as wrappers that load the corresponding view components from `components/`.
 - **`components/`** — View and reusable UI components. This includes per-route views, layouts, and shared components. Design, layouting, and business logic should live here rather than directly in the route files.
-- **`hooks/`** — Custom React hooks.
+- **`hooks/`** — Custom React hooks grouped under `account/`, `authentication/`,
+  `localization/`, and `shared/`. Keep hook tests beside their implementations.
 - **`stores/`** — Zustand store factories. The sidebar creates its store once per
   mounted instance so server-rendered requests do not share UI state.
 - **`lib/`** — Utility functions and helpers.
@@ -145,11 +146,11 @@ notifications at the bottom right; the shared duration is five seconds.
 | `lingui.config.ts` | Source locale and catalog extraction configuration |
 | `codegen.ts` | GraphQL schema source and typed-operation generation |
 | `server/api/graphql.post.ts` | Nitro GraphQL proxy route |
-| `src/hooks/use-graphql.ts` | Query and mutation hooks using generated operations |
-| `src/hooks/use-user-localization.ts` | Session-seeded active preferences and mutation with identity-scoped current-user refresh |
-| `src/hooks/use-country-formatting.ts` | Country-driven number and date formatting for user data |
-| `src/hooks/use-report-browser-language.ts` | Authenticated browser-language reporting lifecycle |
-| `src/hooks/use-account-localization.ts` | Supported-language query and independent account localization autosaves |
+| `src/hooks/shared/use-graphql.ts` | Query and mutation hooks using generated operations |
+| `src/hooks/localization/use-user-localization.ts` | Session-seeded active preferences and mutation with identity-scoped current-user refresh |
+| `src/hooks/localization/use-country-formatting.ts` | Country-driven number and date formatting for user data |
+| `src/hooks/localization/use-report-browser-language.ts` | Authenticated browser-language reporting lifecycle |
+| `src/hooks/account/use-account-localization.ts` | Supported-language query and independent account localization autosaves |
 
 ## Container runtime
 

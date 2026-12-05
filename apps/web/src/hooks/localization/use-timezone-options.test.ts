@@ -1,4 +1,4 @@
-import { useTimezoneOptions } from "@panteon/web/hooks/use-timezone-options";
+import { useTimezoneOptions } from "@panteon/web/hooks/localization/use-timezone-options";
 import { cleanup, fireEvent, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

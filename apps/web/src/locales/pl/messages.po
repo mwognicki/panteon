@@ -259,7 +259,7 @@ msgstr "Hasło nie spełnia wymagań."
 msgid "Password strength"
 msgstr "Siła hasła"
 
-#: src/hooks/use-password-form.ts:47
+#: src/hooks/account/use-password-form.ts:47
 msgid "Passwords do not match."
 msgstr "Hasła nie są identyczne."
 
@@ -383,7 +383,7 @@ msgid "Use at least 3 characters or leave this blank."
 msgstr "Użyj co najmniej 3 znaków lub pozostaw to pole puste."
 
 #: src/components/account/password/PasswordForm.tsx:61
-#: src/hooks/use-password-form.ts:42
+#: src/hooks/account/use-password-form.ts:42
 msgid "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 msgstr "Użyj co najmniej 8 znaków, w tym wielkich i małych liter, cyfry oraz symbolu."
 
@@ -481,12 +481,12 @@ msgstr "Kraj przeglądarki jest niedostępny."
 msgid "Your browser’s time zone is unavailable."
 msgstr "Strefa czasowa przeglądarki jest niedostępna."
 
-#: src/hooks/use-account-localization.ts:60
+#: src/hooks/account/use-account-localization.ts:60
 msgid "Your country has been updated."
 msgstr "Kraj został zaktualizowany."
 
 #: src/components/account/email/EmailForm.tsx:73
-#: src/hooks/use-account-crud.ts:59
+#: src/hooks/account/use-account-crud.ts:59
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego adresu."
 
@@ -494,19 +494,19 @@ msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego 
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji bramy. Domyślna wartość to <1>admin@panteon.local</1>."
 
-#: src/hooks/use-account-localization.ts:52
+#: src/hooks/account/use-account-localization.ts:52
 msgid "Your language has been updated."
 msgstr "Język został zaktualizowany."
 
-#: src/hooks/use-account-crud.ts:77
+#: src/hooks/account/use-account-crud.ts:77
 msgid "Your password has been updated."
 msgstr "Hasło zostało zmienione."
 
-#: src/hooks/use-account-crud.ts:42
+#: src/hooks/account/use-account-crud.ts:42
 msgid "Your profile has been updated."
 msgstr "Profil został zaktualizowany."
 
-#: src/hooks/use-account-crud.ts:93
+#: src/hooks/account/use-account-crud.ts:93
 msgid "Your Signal identifier has been updated."
 msgstr "Identyfikator Signal został zaktualizowany."
 
@@ -514,6 +514,6 @@ msgstr "Identyfikator Signal został zaktualizowany."
 msgid "Your space to work with AI."
 msgstr "Twoja przestrzeń do pracy z AI."
 
-#: src/hooks/use-account-localization.ts:68
+#: src/hooks/account/use-account-localization.ts:68
 msgid "Your time zone has been updated."
 msgstr "Strefa czasowa została zaktualizowana."

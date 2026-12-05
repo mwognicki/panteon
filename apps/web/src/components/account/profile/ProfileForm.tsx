@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TMeQuery, TUpdateUserInput } from "@panteon/web/generated/graphql";
-import { useProfileForm } from "@panteon/web/hooks/use-profile-form";
+import { useProfileForm } from "@panteon/web/hooks/account/use-profile-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
 
 export interface IProfileFormProps {

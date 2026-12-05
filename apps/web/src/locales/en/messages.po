@@ -259,7 +259,7 @@ msgstr "Password requirements not met."
 msgid "Password strength"
 msgstr "Password strength"
 
-#: src/hooks/use-password-form.ts:47
+#: src/hooks/account/use-password-form.ts:47
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
@@ -383,7 +383,7 @@ msgid "Use at least 3 characters or leave this blank."
 msgstr "Use at least 3 characters or leave this blank."
 
 #: src/components/account/password/PasswordForm.tsx:61
-#: src/hooks/use-password-form.ts:42
+#: src/hooks/account/use-password-form.ts:42
 msgid "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 msgstr "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
 
@@ -481,12 +481,12 @@ msgstr "Your browser’s country is unavailable."
 msgid "Your browser’s time zone is unavailable."
 msgstr "Your browser’s time zone is unavailable."
 
-#: src/hooks/use-account-localization.ts:60
+#: src/hooks/account/use-account-localization.ts:60
 msgid "Your country has been updated."
 msgstr "Your country has been updated."
 
 #: src/components/account/email/EmailForm.tsx:73
-#: src/hooks/use-account-crud.ts:59
+#: src/hooks/account/use-account-crud.ts:59
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Your email address has been saved. Sign in again with the new address."
 
@@ -494,19 +494,19 @@ msgstr "Your email address has been saved. Sign in again with the new address."
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 
-#: src/hooks/use-account-localization.ts:52
+#: src/hooks/account/use-account-localization.ts:52
 msgid "Your language has been updated."
 msgstr "Your language has been updated."
 
-#: src/hooks/use-account-crud.ts:77
+#: src/hooks/account/use-account-crud.ts:77
 msgid "Your password has been updated."
 msgstr "Your password has been updated."
 
-#: src/hooks/use-account-crud.ts:42
+#: src/hooks/account/use-account-crud.ts:42
 msgid "Your profile has been updated."
 msgstr "Your profile has been updated."
 
-#: src/hooks/use-account-crud.ts:93
+#: src/hooks/account/use-account-crud.ts:93
 msgid "Your Signal identifier has been updated."
 msgstr "Your Signal identifier has been updated."
 
@@ -514,6 +514,6 @@ msgstr "Your Signal identifier has been updated."
 msgid "Your space to work with AI."
 msgstr "Your space to work with AI."
 
-#: src/hooks/use-account-localization.ts:68
+#: src/hooks/account/use-account-localization.ts:68
 msgid "Your time zone has been updated."
 msgstr "Your time zone has been updated."

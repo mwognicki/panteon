@@ -4,10 +4,10 @@ import type {
   TUpdateUserPasswordInput,
   TUpdateUserTimezoneInput,
 } from "@panteon/web/generated/graphql";
-import { useAccountMutations } from "@panteon/web/hooks/use-account-crud";
-import { useAccountLocalization } from "@panteon/web/hooks/use-account-localization";
-import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
-import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
+import { useAccountMutations } from "@panteon/web/hooks/account/use-account-crud";
+import { useAccountLocalization } from "@panteon/web/hooks/account/use-account-localization";
+import { useBrowserEnvironment } from "@panteon/web/hooks/localization/use-browser-environment";
+import { useCurrentUser } from "@panteon/web/hooks/authentication/use-current-user";
 
 export function useAccountView() {
   const user = useCurrentUser();

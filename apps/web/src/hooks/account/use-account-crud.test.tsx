@@ -18,7 +18,9 @@ const { navigate, invalidate, createToast } = vi.hoisted(() => ({
   createToast: vi.fn<(options: ToastOptions) => string>().mockReturnValue("success"),
 }));
 vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ navigate, invalidate }) }));
-vi.mock("@panteon/web/hooks/use-toaster", () => ({ useToaster: () => ({ create: createToast }) }));
+vi.mock("@panteon/web/hooks/shared/use-toaster", () => ({
+  useToaster: () => ({ create: createToast }),
+}));
 
 const USER: TMeQuery["me"] = {
   country: "GQ",

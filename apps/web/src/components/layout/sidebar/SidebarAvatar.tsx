@@ -1,5 +1,5 @@
 import { Avatar } from "@chakra-ui/react";
-import { useGravatar } from "@panteon/web/hooks/use-gravatar";
+import { useGravatar } from "@panteon/web/hooks/shared/use-gravatar";
 
 interface ISidebarAvatarProps {
   name?: string;

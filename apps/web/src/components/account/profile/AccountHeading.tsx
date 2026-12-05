@@ -2,8 +2,8 @@ import { Avatar, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { SidebarSignOutDialog } from "@panteon/web/components/layout/sidebar/SidebarSignOutDialog";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useAccountHeading } from "@panteon/web/hooks/use-account-heading";
-import { useGravatar } from "@panteon/web/hooks/use-gravatar";
+import { useAccountHeading } from "@panteon/web/hooks/account/use-account-heading";
+import { useGravatar } from "@panteon/web/hooks/shared/use-gravatar";
 import { LuLogOut } from "react-icons/lu";
 
 interface IAccountHeadingProps {

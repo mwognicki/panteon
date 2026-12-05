@@ -1,7 +1,7 @@
 import { MeDocument } from "@panteon/web/generated/graphql";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
-import { useUpdateUserLocalization } from "@panteon/web/hooks/use-user-localization";
+import { useBrowserEnvironment } from "@panteon/web/hooks/localization/use-browser-environment";
+import { useUpdateUserLocalization } from "@panteon/web/hooks/localization/use-user-localization";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import type { ILanguageReportAttempt } from "@panteon/web/types/browser-environment.types";
 import { useQueryClient } from "@tanstack/react-query";

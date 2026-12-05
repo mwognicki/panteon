@@ -1,7 +1,7 @@
 import { useLocaleContext } from "@chakra-ui/react";
 import { Plural, useLingui } from "@lingui/react/macro";
 import { LocalizationProvider } from "@panteon/web/components/shared/LocalizationProvider";
-import { useCountryFormatting } from "@panteon/web/hooks/use-country-formatting";
+import { useCountryFormatting } from "@panteon/web/hooks/localization/use-country-formatting";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";

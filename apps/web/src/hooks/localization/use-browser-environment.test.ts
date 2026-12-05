@@ -1,4 +1,4 @@
-import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
+import { useBrowserEnvironment } from "@panteon/web/hooks/localization/use-browser-environment";
 import { cleanup, fireEvent, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

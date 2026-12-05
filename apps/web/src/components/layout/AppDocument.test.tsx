@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { AppDocument } from "@panteon/web/components/layout/AppDocument";
 import { MeDocument } from "@panteon/web/generated/graphql";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useCountryFormatting } from "@panteon/web/hooks/use-country-formatting";
+import { useCountryFormatting } from "@panteon/web/hooks/localization/use-country-formatting";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import type { TAuthenticationState } from "@panteon/web/types/auth";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

@@ -5,7 +5,7 @@ import { LocalizationSavingDialog } from "@panteon/web/components/account/locali
 import { PreferenceSelect } from "@panteon/web/components/account/localization/PreferenceSelect";
 import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useTimezoneOptions } from "@panteon/web/hooks/use-timezone-options";
+import { useTimezoneOptions } from "@panteon/web/hooks/localization/use-timezone-options";
 import { getCountryOptions, getLanguageOptions } from "@panteon/web/lib/localization-options";
 import { useMemo } from "react";
 

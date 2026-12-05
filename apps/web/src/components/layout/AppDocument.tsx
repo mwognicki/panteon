@@ -2,7 +2,7 @@ import { ChakraProvider } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react";
 import { LocalizationProvider } from "@panteon/web/components/shared/LocalizationProvider";
 import { ToastProvider } from "@panteon/web/components/shared/ToastProvider";
-import { useUserLocalization } from "@panteon/web/hooks/use-user-localization";
+import { useUserLocalization } from "@panteon/web/hooks/localization/use-user-localization";
 import { system } from "@panteon/web/theme";
 import { HeadContent, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
