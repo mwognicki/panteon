@@ -106,6 +106,32 @@ The connection group has no implicit defaults. Restart the gateway after changin
 its configuration. See the [Compose](../deployment/docker-compose#optional-queue-backend)
 and [Helm](../deployment/helm#optional-queue-backend) guides for deployment settings.
 
+## SMTP email
+
+Email sending is optional. Leave all six variables empty to disable it, or supply
+the complete group. Missing or invalid settings disable sending without preventing
+gateway startup; invalid settings produce a warning naming the affected fields.
+Configuration comes only from the environment and takes effect after restart.
+
+| Variable | Meaning |
+|---|---|
+| `SMTP_HOST` | SMTP server hostname |
+| `SMTP_PORT` | TCP port, from `1` to `65535`; usually `587` for STARTTLS or `465` for implicit TLS |
+| `SMTP_USERNAME` | Provider-issued SMTP username |
+| `SMTP_PASSWORD` | Provider-issued SMTP password; leading/trailing whitespace is trimmed, with no maximum length or truncation |
+| `SMTP_SECURE` | Exactly `true` for TLS from connection start, or `false` to use STARTTLS when supported |
+| `SMTP_FROM` | Default sender address, optionally including a display name such as `Panteon <sender@example.com>` |
+
+Long provider-generated passwords, including Brevo SMTP keys, are supported.
+Use the provider's SMTP credentials rather than its account password when the
+provider supplies separate credentials.
+
+Every email includes the English footer “Sent by Panteon.” regardless of the
+recipient's language. If SMTP is not configured or a connection cannot be used,
+the gateway stores the email in Postgres, including its footer, instead of
+discarding it. Stored emails are not automatically resent. Recipient and message
+rejections remain send errors; they are not classified as missing connectivity.
+
 ## Bootstrap user
 
 Used once, to create the first administrator account on a fresh deployment. See [Bootstrap](./users).

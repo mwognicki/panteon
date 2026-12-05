@@ -1,0 +1,58 @@
+---
+title: SMTP email
+---
+
+# SMTP email
+
+`SmtpModule` exports `SmtpService` from gateway infrastructure. It uses Nodemailer's
+SMTP transport and loads its configuration through `@nestjs/config`.
+See [SMTP configuration](../../gateway/configuration#smtp-email) for environment
+variables and operator-visible behavior.
+
+## Sending
+
+Import `SmtpModule` into a consumer module and inject `SmtpService`.
+`sendMail` accepts recipients, subject, optional text/HTML bodies, and an optional
+sender override. The configured sender is used when the message omits one.
+
+```ts
+const isSent = await smtpService.sendMail({
+  to: "recipient@example.com",
+  subject: "Notification",
+  text: "Your update is ready.",
+});
+```
+
+The result is `true` when the SMTP server accepts the message and `false` only
+after the undeliverable record commits. Acceptance does not guarantee delivery to
+the recipient's inbox. With multiple recipients, Nodemailer can accept some and
+reject others; acceptance by at least one recipient counts as a successful send.
+Inspecting per-recipient delivery results is outside this service's boolean
+contract.
+
+The service appends the footer to every supplied body before sending or storing
+the message. For a complete HTML document, it inserts the footer before the
+closing body tag. Footer wording is isolated in `getFooter()` so its source can
+change without changing sending or persistence.
+
+## Undeliverable storage
+
+`UndeliverableEmailEntity` maps to `undeliverable_emails`. It retains the sender
+when available, recipient list, subject, final text/HTML bodies, reason, and the
+shared base entity's UUID and timestamps. It contains no SMTP credentials.
+
+Missing configuration is recorded as `SMTP_NOT_CONFIGURED`. Nodemailer
+authentication, connection, DNS, socket, timeout, and TLS errors are recorded by
+their error code. Other errors, including SMTP recipient/message rejections,
+propagate to the caller. A persistence failure also propagates; the service never
+reports an unsaved message as stored.
+
+The module forks MikroORM's root entity manager without resolving the ambient
+request context, then writes in that fork's transaction. SMTP network activity
+runs outside the database transaction. An undeliverable record remains committed
+even if the caller's transaction later rolls back. The module does not replay
+stored emails or integrate with health probes.
+
+The transaction-ownership regression test uses `PANTEON_TEST_DATABASE_URL` and
+creates and removes its own temporary schema. Without that variable, it is
+skipped. Point it at a disposable Postgres database with schema-creation rights.

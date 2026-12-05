@@ -73,6 +73,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
+| `src/infrastructure/smtp/` | Optional SMTP sending and undeliverable-email storage; owns its forked MikroORM transaction independently of request transactions |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
