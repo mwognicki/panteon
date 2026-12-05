@@ -113,6 +113,10 @@ the complete group. Missing or invalid settings disable sending without preventi
 gateway startup; invalid settings produce a warning naming the affected fields.
 Configuration comes only from the environment and takes effect after restart.
 
+When configured, the gateway checks SMTP connectivity in the background at
+startup without sending a test email or delaying startup. An unsuccessful check
+produces a warning; later send attempts can still connect normally.
+
 | Variable | Meaning |
 |---|---|
 | `SMTP_HOST` | SMTP server hostname |

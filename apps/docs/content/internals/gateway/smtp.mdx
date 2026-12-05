@@ -35,6 +35,20 @@ the message. For a complete HTML document, it inserts the footer before the
 closing body tag. Footer wording is isolated in `getFooter()` so its source can
 change without changing sending or persistence.
 
+## Connectivity
+
+`checkConnectivity()` uses Nodemailer's `verify()` to check connection setup and
+authentication without sending an email. It returns `false` when SMTP is disabled
+or verification fails, and `true` when verification succeeds. Failures are logged
+without provider error details or credentials.
+
+The module starts this check from `onModuleInit()` without returning its promise,
+so Nest does not await SMTP before completing startup. Verification uses the
+transport's five-second DNS, connection-setup, and greeting timeouts, plus its
+ten-second socket inactivity timeout. Its result is diagnostic and never gates
+`sendMail()`: a pending or failed check cannot disable later attempts to send.
+Health probes do not invoke this check.
+
 ## Undeliverable storage
 
 `UndeliverableEmailEntity` maps to `undeliverable_emails`. It retains the sender

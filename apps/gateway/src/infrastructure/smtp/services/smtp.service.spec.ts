@@ -1,9 +1,10 @@
 import type { EntityManager, MikroORM } from "@mikro-orm/core";
+import { Logger } from "@nestjs/common";
 import { UndeliverableEmailEntity } from "@panteon/gateway/infrastructure/smtp/entities/undeliverable-email.entity";
 import { SmtpService } from "@panteon/gateway/infrastructure/smtp/services/smtp.service";
 import type { ISmtpConfig } from "@panteon/gateway/infrastructure/smtp/types/smtp.types";
 import nodemailer from "nodemailer";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
 
@@ -20,6 +21,7 @@ const CONFIG: ISmtpConfig = {
 
 describe("SmtpService", () => {
   const sendMail = vi.fn();
+  const verify = vi.fn();
   const create = vi.fn();
   const transactional = vi.fn(async (run: (em: EntityManager) => Promise<void>) => {
     await run({ create } as unknown as EntityManager);
@@ -30,12 +32,47 @@ describe("SmtpService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     sendMail.mockReset().mockResolvedValue({});
+    verify.mockReset().mockResolvedValue(true);
+    vi.spyOn(Logger.prototype, "log").mockImplementation(() => {});
+    vi.spyOn(Logger.prototype, "warn").mockImplementation(() => {});
     transactional.mockImplementation(async (run) => {
       await run({ create } as unknown as EntityManager);
     });
     vi.mocked(nodemailer.createTransport).mockReturnValue({
       sendMail,
+      verify,
     } as unknown as ReturnType<typeof nodemailer.createTransport>);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("allows startup and sending to proceed while connection verification is pending", async () => {
+    verify.mockReturnValue(new Promise<boolean>(() => {}));
+    const service = new SmtpService(CONFIG, orm);
+
+    expect(service.onModuleInit()).toBeUndefined();
+    expect(verify).toHaveBeenCalledOnce();
+    expect(
+      await service.sendMail({ subject: "Hello", text: "Hello", to: "recipient@example.com" }),
+    ).toBe(true);
+  });
+
+  it("handles a failed background check without disabling later send attempts", async () => {
+    verify.mockRejectedValue(new Error("SMTP unavailable"));
+    const service = new SmtpService(CONFIG, orm);
+
+    service.onModuleInit();
+    await Promise.resolve();
+
+    expect(Logger.prototype.warn).toHaveBeenCalledWith(
+      "SMTP connection unavailable; sending will retry on demand.",
+    );
+    expect(
+      await service.sendMail({ subject: "Hello", text: "Hello", to: "recipient@example.com" }),
+    ).toBe(true);
+    expect(transactional).not.toHaveBeenCalled();
   });
 
   it("adds the English footer to both bodies without changing the caller's message", async () => {
@@ -79,6 +116,7 @@ describe("SmtpService", () => {
 
   it("stores the final message in its own transaction when SMTP is not configured", async () => {
     const service = new SmtpService({}, orm);
+    service.onModuleInit();
 
     expect(
       await service.sendMail({ subject: "Hello", text: "Hello", to: "recipient@example.com" }),
@@ -95,6 +133,7 @@ describe("SmtpService", () => {
     expect(fork).toHaveBeenCalledWith({ disableContextResolution: true });
     expect(transactional).toHaveBeenCalledOnce();
     expect(sendMail).not.toHaveBeenCalled();
+    expect(verify).not.toHaveBeenCalled();
   });
 
   it.each(["ECONNECTION", "EAUTH"])(
