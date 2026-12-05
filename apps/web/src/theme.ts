@@ -185,7 +185,7 @@ export const system = createSystem(
           secondary: {
             solid: { value: "{colors.app.secondary}" },
             contrast: { value: "#ffffff" },
-            fg: { value: "{colors.app.ink}" },
+            fg: { value: "{colors.app.secondary}" },
             subtle: { value: "{colors.app.secondaryTint}" },
             muted: { value: "#dce4e9" },
             emphasized: { value: "#c2cfd7" },
