@@ -37,6 +37,19 @@ The receive timeout is not a wall-clock deadline for the entire subprocess.
 Sources: [receive documentation](https://github.com/AsamK/signal-cli/blob/v0.14.10/man/signal-cli.1.adoc#receive)
 and [ReceiveCommand](https://github.com/AsamK/signal-cli/blob/v0.14.10/src/main/java/org/asamk/signal/commands/ReceiveCommand.java).
 
+## Account locks
+
+In 0.14.10, `SignalAccount.openFileChannel` tries to lock the account file.
+When `waitForLock` is true and another process owns it, it falls back to
+`FileChannel.lock()`, which can block until that owner releases it. The lock
+is retained with the account object and released by `close()`.
+
+The bounded receive timeout does not cover this account-opening phase.
+Cross-process coordination requirements for Gateway and cron are documented
+in the [Signal internals](../../apps/docs/content/internals/gateway/signal.mdx#concurrency-and-account-locking).
+
+Source: [SignalAccount](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/SignalAccount.java).
+
 ## Receiving and diagnostics
 
 `receive` sends protocol delivery receipts by default. `--send-read-receipts`

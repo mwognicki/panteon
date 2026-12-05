@@ -24,6 +24,8 @@ helm.sh/chart: {{ printf "%s-%s" .root.Chart.Name .root.Chart.Version | quote }}
 {{- define "panteon.postgresPort" -}}5432{{- end -}}
 {{- define "panteon.queuePort" -}}6379{{- end -}}
 {{- define "panteon.queueDataVolume" -}}queuedata{{- end -}}
+{{- define "panteon.signalDataVolume" -}}signaldata{{- end -}}
+{{- define "panteon.signalDataDir" -}}/var/lib/signal-cli{{- end -}}
 
 {{- define "panteon.image" -}}
 {{- printf "%s:%s" .repository .tag -}}
@@ -43,6 +45,10 @@ helm.sh/chart: {{ printf "%s-%s" .root.Chart.Name .root.Chart.Version | quote }}
 
 {{- define "panteon.queueClaimName" -}}
 {{- default (include "panteon.name" (dict "root" . "component" (include "panteon.queueDataVolume" .))) .Values.queue.persistence.existingClaim -}}
+{{- end -}}
+
+{{- define "panteon.signalClaimName" -}}
+{{- default (include "panteon.name" (dict "root" . "component" (include "panteon.signalDataVolume" .))) .Values.gateway.signal.persistence.existingClaim -}}
 {{- end -}}
 
 {{- define "panteon.queuePasswordEnv" -}}

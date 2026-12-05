@@ -47,12 +47,18 @@ services:
     restart: unless-stopped
     environment:
       <<: *gateway-environment
+      SIGNAL_CLI_PATH: ${SIGNAL_CLI_PATH:-/usr/local/bin/signal-cli}
+      SIGNAL_DATA_DIR: &signal-data-dir /var/lib/signal-cli
       QUEUE_HOST: ${QUEUE_HOST:-}
       QUEUE_PORT: ${QUEUE_PORT:-}
       QUEUE_USERNAME: ${QUEUE_USERNAME:-}
       QUEUE_PASSWORD: ${QUEUE_PASSWORD:-}
       QUEUE_DATABASE: ${QUEUE_DATABASE:-}
       QUEUE_TLS: ${QUEUE_TLS:-}
+    volumes:
+      - type: volume
+        source: signaldata
+        target: *signal-data-dir
     depends_on:
       postgres:
         condition: service_healthy
@@ -109,3 +115,4 @@ services:
 volumes:
   pgdata:
   queuedata:
+  signaldata:

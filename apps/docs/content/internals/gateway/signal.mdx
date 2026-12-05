@@ -4,10 +4,15 @@ title: Signal client packaging
 
 # Signal client packaging
 
-The Gateway Linux AMD64 image includes the upstream native `signal-cli`
+The Gateway Linux AMD64 image can include the upstream native `signal-cli`
 executable at `/usr/local/bin/signal-cli`. It runs as the image's `node` user
 and does not require a JRE. The container still starts the Gateway through
 `node dist/main.js`.
+
+The `INCLUDE_SIGNAL` build argument defaults to `true`. Build with
+`--build-arg INCLUDE_SIGNAL=false` to omit the executable, its source-image stage,
+and Signal-specific runtime packages. Both image variants prepare the account
+directory for the non-root user and retain the same Gateway startup command.
 
 ## Image contents
 
@@ -22,9 +27,57 @@ Keep that directory writable and allow executable mappings; a `noexec` mount
 can prevent the cryptographic library from loading despite a successful
 version command.
 
-The image includes the GPLv3 license text at
+Signal-enabled images include the GPLv3 license text at
 `/usr/local/share/doc/signal-cli/LICENSE`. Source is maintained in the
 [upstream repository](https://github.com/AsamK/signal-cli).
+
+## Settings and account storage
+
+`SignalModule` owns a singleton `signal_settings` PostgreSQL row. Migration seeds
+its `is_enabled` flag to false, and a check constraint restricts the primary key
+to the entity's fixed identity. Status reads report that persisted preference
+independently of executable availability; finding or losing the CLI does not
+change the preference.
+
+`SignalService` checks whether the configured CLI path names an executable file.
+Missing files and permission failures report unavailable without preventing
+Gateway startup. Account secrets remain in signal-cli's data directory rather
+than in the settings row or users' recipient identifiers. See
+[configuration](../../gateway/configuration#signal-client) for the path settings
+and the deployment guides for persistent-volume management.
+
+Account sustain and its randomized scheduling belong to shell scripts and cron
+in the Docker runtime. The NestJS module does not own that scheduler.
+
+## Concurrency and account locking
+
+Treat the persisted Signal client as a single-writer resource. signal-cli
+0.14.10 opens the account file with a Java file lock and retains that lock until
+the account is closed. A competing command can print
+`Config file is in use by another instance, waiting…` and block while the first
+process owns the account. Its implementation uses a blocking lock acquisition
+without an application deadline. See
+[SignalAccount.openFileChannel and close](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/SignalAccount.java).
+
+Gateway commands and shell/cron maintenance must share one cross-process
+serialization boundary for the account directory. Sending, registration,
+verification, client diagnostics, and scheduled receiving belong to that same
+boundary. A NestJS mutex cannot coordinate with a separate cron process, and
+SQLite transactions alone do not protect the rest of signal-cli's account
+files. Keep the Gateway deployment at one replica with Recreate updates; do
+not attach the same account data to independent Gateway deployments.
+
+Bound both time spent waiting for access and the complete CLI subprocess
+lifetime. The receive command's `--timeout` limits receiving, not account-lock
+waiting or total startup time. Keep serialization ownership until the child
+has exited, including after cancellation or timeout. Do not delete account or
+lock files to bypass a live owner, and do not start an independent daemon
+against the same account directory.
+
+The persisted sending preference and executable-availability probe do not open
+the account and can be read concurrently. Opt-out does not suspend account
+maintenance or remove the need for serialization. Incoming application content
+remains ignored during protocol receiving.
 
 ## Upgrading the client
 

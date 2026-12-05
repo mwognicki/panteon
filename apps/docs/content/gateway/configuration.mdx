@@ -139,6 +139,25 @@ the gateway stores the email in Postgres, including its footer, instead of
 discarding it. Stored emails are not automatically resent. Recipient and message
 rejections remain send errors; they are not classified as missing connectivity.
 
+## Signal client
+
+Signal sending has a gateway-wide preference, initially disabled, stored with
+the application database. The image can be built with or without signal-cli.
+A missing or non-executable client leaves Gateway running and makes Signal
+capabilities unavailable without clearing the stored preference or account data.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `SIGNAL_CLI_PATH` | Absolute path to the signal-cli executable | `/usr/local/bin/signal-cli` |
+| `SIGNAL_DATA_DIR` | Absolute path to the client's account data directory | `/var/lib/signal-cli` |
+
+For local development, choose a writable account directory. Compose and Helm own
+the account mount at `/var/lib/signal-cli`; keep that path when using those
+deployments. The account directory contains credentials and cryptographic keys
+and needs a protected persistent volume, independently of user recipient
+identifiers. The [Compose](../deployment/docker-compose#persistent-data-and-removal) and
+[Helm](../deployment/helm#storage-updates-and-removal) guides describe its storage.
+
 ## Bootstrap user
 
 Used once, to create the first administrator account on a fresh deployment. See [Bootstrap](./users).

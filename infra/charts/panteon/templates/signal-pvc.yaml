@@ -1,0 +1,18 @@
+{{- if not .Values.gateway.signal.persistence.existingClaim }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "panteon.signalClaimName" . | quote }}
+  labels:
+    {{- include "panteon.labels" (dict "root" . "component" "gateway") | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- if ne .Values.gateway.signal.persistence.storageClass nil }}
+  storageClassName: {{ .Values.gateway.signal.persistence.storageClass | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.gateway.signal.persistence.size | quote }}
+{{- end }}
