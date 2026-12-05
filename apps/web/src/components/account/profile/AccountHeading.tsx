@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { SidebarSignOutDialog } from "@panteon/web/components/layout/sidebar/SidebarSignOutDialog";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
 import { useAccountHeading } from "@panteon/web/hooks/use-account-heading";
+import { useGravatar } from "@panteon/web/hooks/use-gravatar";
 import { LuLogOut } from "react-icons/lu";
 
 interface IAccountHeadingProps {
@@ -22,12 +23,14 @@ export function AccountHeading({
     isSigningOut,
   );
   const name = [profile.firstname, profile.lastname].filter(Boolean).join(" ");
+  const image = useGravatar(profile.email);
 
   return (
     <>
       <HStack gap="app.itemGap">
-        <Avatar.Root colorPalette="purple" size="lg">
+        <Avatar.Root colorPalette="purple" size={name ? "2xl" : "xl"}>
           <Avatar.Fallback name={name || profile.email} />
+          <Avatar.Image src={image} alt={name || profile.email} referrerPolicy="no-referrer" />
         </Avatar.Root>
         <Stack gap="app.compactGap" minW="0" flex="1">
           <Heading as="h1" size="2xl" letterSpacing="tight" overflowWrap="anywhere">

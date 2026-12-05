@@ -43,7 +43,7 @@ export function SidebarUserMenu({
             disabled={isSigningOut}
           >
             <SidebarItemIcon>
-              <SidebarAvatar name={name || user?.email} />
+              <SidebarAvatar name={name || user?.email} email={user?.email} />
             </SidebarItemIcon>
             {!isCollapsed && (
               <>

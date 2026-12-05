@@ -114,7 +114,7 @@ msgstr "Ctrl + Enter"
 msgid "Current password"
 msgstr "Obecne hasło"
 
-#: src/components/account/localization/PreferenceSelect.tsx:291
+#: src/components/account/localization/PreferenceSelect.tsx:298
 msgid "Detect"
 msgstr "Wykryj"
 
@@ -309,7 +309,7 @@ msgstr "Zaloguj się"
 msgid "Sign in to your Panteon workspace."
 msgstr "Zaloguj się do swojej przestrzeni roboczej Panteon."
 
-#: src/components/account/profile/AccountHeading.tsx:54
+#: src/components/account/profile/AccountHeading.tsx:57
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:64
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:103
 msgid "Sign out"
@@ -332,7 +332,7 @@ msgid "Signing in…"
 msgstr "Logowanie…"
 
 #: src/components/account/email/EmailForm.tsx:85
-#: src/components/account/profile/AccountHeading.tsx:51
+#: src/components/account/profile/AccountHeading.tsx:54
 #: src/components/layout/sidebar/SidebarUserMenu.tsx:103
 msgid "Signing out…"
 msgstr "Wylogowywanie…"
