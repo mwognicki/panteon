@@ -20,6 +20,6 @@ export class LanguagesService {
   // @llm Replace only this lookup when a translation provider is available;
   // keep its asynchronous contract and two-letter language codes.
   private async loadAvailableLanguages(): Promise<readonly string[]> {
-    return Promise.resolve(["en"]);
+    return Promise.resolve(["en", "pl"]);
   }
 }

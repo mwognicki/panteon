@@ -68,6 +68,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/main.ts` | HTTP bootstrap with configured CORS and port binding |
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
+| `src/app/countries/` | Public `availableCountries` GraphQL query with validated sorting input, country objects, and the library-backed ISO 3166-1 alpha-2 catalog |
 | `src/app/languages/` | Public `availableLanguages` GraphQL query with validated sorting input, language objects, and translation-language catalog |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |

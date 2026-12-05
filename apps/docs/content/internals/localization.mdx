@@ -10,6 +10,23 @@ The web and mobile applications use [Lingui](https://lingui.dev) with English
 (`en`) as their source and active language. Each app owns its configuration in
 `lingui.config.ts` and its message catalog in `src/locales/en/messages.po`.
 
+## Gateway catalogs
+
+Gateway exposes public `availableLanguages` and `availableCountries` GraphQL
+queries. Both return objects with an `iso2` code, sorted in ascending code order
+by default. Their optional `getAvailableLanguagesInput` and
+`getAvailableCountriesInput` arguments accept `order: ASC` or `order: DESC`.
+
+`LanguagesService` owns the application-language catalog used by user language
+resolution. Frontend message catalogs remain app-owned and must be supplied
+separately for a language to have translated UI messages.
+
+The country catalog uses the alpha-2 codes supplied by `i18n-iso-countries`,
+independently of translation availability. Country-code normalization accepts
+assigned two-letter codes case-insensitively and returns uppercase codes;
+three-letter codes, numeric codes, combined locales, and surrounding whitespace
+are rejected.
+
 ## Runtime and builds
 
 The web root route and mobile client entry each initialize a Lingui instance

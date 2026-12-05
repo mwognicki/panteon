@@ -1,6 +1,7 @@
 import { MikroOrmModule } from "@mikro-orm/nestjs";
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { LanguagesModule } from "@panteon/gateway/app/languages/languages.module";
 import usersConfig from "@panteon/gateway/app/users/config/users.config";
 import { UsersCommands } from "@panteon/gateway/app/users/cqrs/users.commands";
 import { UsersQueries } from "@panteon/gateway/app/users/cqrs/users.queries";
@@ -9,7 +10,11 @@ import { UsersResolvers } from "@panteon/gateway/app/users/graphql/users.resolve
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 
 @Module({
-  imports: [MikroOrmModule.forFeature([UserEntity]), ConfigModule.forFeature(usersConfig)],
+  imports: [
+    MikroOrmModule.forFeature([UserEntity]),
+    ConfigModule.forFeature(usersConfig),
+    LanguagesModule,
+  ],
   providers: [UsersService, ...UsersCommands, ...UsersQueries, ...UsersResolvers],
   exports: [UsersService],
 })

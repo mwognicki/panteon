@@ -2,10 +2,12 @@ import { EntityRepository, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { LanguagesService } from "@panteon/gateway/app/languages/services/languages.service";
+import { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
-import { firstDefined, itemOr } from "@panteon/gateway/shared/utils/chain.utils";
+import { firstDefined } from "@panteon/gateway/shared/utils/chain.utils";
 import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
 import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
@@ -23,6 +25,7 @@ export class UsersService {
     private readonly configService: ConfigService,
     @InjectRepository(UserEntity)
     private readonly usersRepository: EntityRepository<UserEntity>,
+    private readonly languagesService: LanguagesService,
   ) {}
 
   // @llm This runs outside any request context at application bootstrap, so it cannot
@@ -108,27 +111,16 @@ export class UsersService {
     return this.usersRepository.findOne(where);
   }
 
-  // @llm Mock only the lookup data. Keep this asynchronous boundary so an external
-  // provider can replace the placeholder without changing resolution or its callers.
-  getAvailableLanguages(): Promise<readonly [string, ...string[]]> {
-    return Promise.resolve([DEFAULT_LOCALE]);
-  }
-
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
-    const available = await this.getAvailableLanguages();
-    if (available.length !== 1) {
-      throw new Error("Language resolution currently requires exactly one available language");
-    }
-
-    const { lang: defLang = DEFAULT_LANGUAGE, region: defRegion = DEFAULT_REGION } = splitLocale(
-      available[0],
-    );
+    const available = await this.languagesService.getAvailableLanguages(LanguageSortOrder.ASC);
     const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
     const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
 
-    const requestedLang = firstDefined([prefLang, browserLang, defLang]);
-    const resolvedLang = itemOr(requestedLang.toLowerCase(), [defLang.toLowerCase()]);
-    const resolvedRegion = firstDefined([prefRegion, browserRegion, defRegion]);
+    const requestedLang = firstDefined([prefLang, browserLang, DEFAULT_LANGUAGE]).toLowerCase();
+    const resolvedLang = available.some(({ iso2 }) => iso2 === requestedLang)
+      ? requestedLang
+      : DEFAULT_LANGUAGE;
+    const resolvedRegion = firstDefined([prefRegion, browserRegion, DEFAULT_REGION]);
 
     return {
       ...language,

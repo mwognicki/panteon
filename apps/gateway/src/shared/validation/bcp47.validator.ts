@@ -1,4 +1,5 @@
-import { isISO6391, isISO31661Alpha2, ValidateBy } from "class-validator";
+import { normalizeCountryCode } from "@panteon/gateway/shared/utils/country-code.utils";
+import { isISO6391, ValidateBy } from "class-validator";
 
 export function isBcp47(value: unknown): boolean {
   if (typeof value !== "string") return false;
@@ -7,7 +8,7 @@ export function isBcp47(value: unknown): boolean {
     match !== null &&
     match[0] === value &&
     isISO6391(match[1]?.toLowerCase()) &&
-    (!match[2] || isISO31661Alpha2(match[2].toUpperCase()))
+    (!match[2] || normalizeCountryCode(match[2]) !== undefined)
   );
 }
 
