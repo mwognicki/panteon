@@ -10,7 +10,7 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { useAccountMutations } from "./use-account";
+import { useAccountMutations } from "./use-account-crud";
 
 const { navigate, invalidate, createToast } = vi.hoisted(() => ({
   navigate: vi.fn().mockResolvedValue(undefined),

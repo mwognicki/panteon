@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Heading, Skeleton, Stack, Tabs } from "@chakra-ui/react";
+import { Box, Button, Heading, Skeleton, Stack, Tabs } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
@@ -6,68 +6,44 @@ import { AccountHeading } from "@panteon/web/components/account/profile/AccountH
 import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
 import { SignalForm } from "@panteon/web/components/account/signal/SignalForm";
 import { TimezoneForm } from "@panteon/web/components/account/timezone/TimezoneForm";
-import type {
-  TUpdateUserEmailInput,
-  TUpdateUserInput,
-  TUpdateUserPasswordInput,
-  TUpdateUserTimezoneInput,
-} from "@panteon/web/generated/graphql";
-import { useAccountMutations } from "@panteon/web/hooks/use-account";
-import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
-import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
+import { FormAlert } from "@panteon/web/components/shared/FormAlert";
+import { useAccountView } from "@panteon/web/hooks/use-account-view";
 import { LuRefreshCw } from "react-icons/lu";
 import { SiSignal } from "react-icons/si";
 
 export function AccountView() {
   const { t } = useLingui();
-  const user = useCurrentUser();
-  const { timezone: browserTimezone } = useBrowserEnvironment();
   const {
-    profile: updateProfile,
-    email: updateEmail,
-    password: updatePassword,
-    timezone: updateTimezone,
-    signal: updateSignal,
+    user,
+    browserTimezone,
+    updateProfile,
+    updateEmail,
+    updatePassword,
+    updateTimezone,
+    updateSignal,
     saveSignal,
     signOut,
-  } = useAccountMutations();
-
-  async function saveProfile(input: TUpdateUserInput) {
-    await updateProfile.mutateAsync({ input });
-  }
-
-  async function saveEmail(input: TUpdateUserEmailInput) {
-    await updateEmail.mutateAsync({ input });
-  }
-
-  async function savePassword(input: TUpdateUserPasswordInput) {
-    await updatePassword.mutateAsync({ input });
-  }
-
-  async function saveTimezone(input: TUpdateUserTimezoneInput) {
-    await updateTimezone.mutateAsync({ input });
-  }
-
-  function finishSignOut() {
-    signOut.mutate();
-  }
-
-  function retry() {
-    void user.refetch();
-  }
+    saveProfile,
+    saveEmail,
+    savePassword,
+    saveTimezone,
+    finishSignOut,
+    retry,
+  } = useAccountView();
 
   if (user.isPending) return <Skeleton height="64" borderRadius="2xl" />;
   const loadError = user.isError && (
-    <Alert.Root status="error" borderRadius="xl">
-      <Alert.Indicator />
-      <Alert.Content>
-        <Trans>We couldn’t load your account. Please try again.</Trans>
-      </Alert.Content>
-      <Button variant="outline" size="sm" onClick={retry}>
-        <LuRefreshCw />
-        <Trans>Retry</Trans>
-      </Button>
-    </Alert.Root>
+    <FormAlert
+      borderRadius="xl"
+      actions={
+        <Button variant="outline" size="sm" onClick={retry}>
+          <LuRefreshCw />
+          <Trans>Retry</Trans>
+        </Button>
+      }
+    >
+      <Trans>We couldn’t load your account. Please try again.</Trans>
+    </FormAlert>
   );
   if (!user.data) return loadError;
 
@@ -82,12 +58,9 @@ export function AccountView() {
       />
       {loadError}
       {signOut.isError && !updateEmail.isSuccess && (
-        <Alert.Root status="error" borderRadius="lg">
-          <Alert.Indicator />
-          <Alert.Content>
-            <Trans>We couldn’t sign you out. Please try again.</Trans>
-          </Alert.Content>
-        </Alert.Root>
+        <FormAlert>
+          <Trans>We couldn’t sign you out. Please try again.</Trans>
+        </FormAlert>
       )}
       <Tabs.Root defaultValue="general" lazyMount={false} unmountOnExit={false}>
         <Tabs.List

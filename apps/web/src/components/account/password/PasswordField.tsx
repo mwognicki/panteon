@@ -1,8 +1,8 @@
 import { Field, IconButton, Input, InputGroup } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
 import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
-import type { ChangeEvent, ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { usePasswordField } from "@panteon/web/hooks/use-password-field";
+import type { ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 
@@ -28,21 +28,7 @@ export function PasswordField({
   children,
 }: Readonly<IPasswordFieldProps>) {
   const { t } = useLingui();
-  const [isVisible, setVisible] = useState(false);
-  const hasValue = value.length > 0;
-
-  useEffect(() => {
-    if (!value) setVisible(false);
-  }, [value]);
-
-  function toggle() {
-    setVisible((visible) => !visible);
-  }
-
-  async function change(event: ChangeEvent<HTMLInputElement>) {
-    if (!event.target.value) setVisible(false);
-    await registration.onChange(event);
-  }
+  const { isVisible, hasValue, toggle, change } = usePasswordField(value, registration);
 
   return (
     <Field.Root required invalid={Boolean(error)}>

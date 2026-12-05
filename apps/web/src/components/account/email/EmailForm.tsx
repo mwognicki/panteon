@@ -1,11 +1,10 @@
-import { Alert, Button, Field, Flex, Input, Stack, Text } from "@chakra-ui/react";
+import { Button, Field, Flex, Input, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
+import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TUpdateUserEmailInput } from "@panteon/web/generated/graphql";
+import { useEmailForm } from "@panteon/web/hooks/use-email-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
-import { useHydrated } from "@tanstack/react-router";
-import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
 
 import { EmailChangeDialog } from "./EmailChangeDialog";
 
@@ -21,62 +20,25 @@ export interface IEmailFormProps {
   signOutError?: string;
 }
 
-export function EmailForm({
-  email,
-  onSubmit,
-  onSignOut,
-  isPending,
-  isDisabled,
-  isSaved,
-  isSigningOut,
-  error,
-  signOutError,
-}: Readonly<IEmailFormProps>) {
+export function EmailForm(props: Readonly<IEmailFormProps>) {
+  const { onSignOut, isPending, isSaved, isSigningOut, error, signOutError } = props;
   const { t } = useLingui();
-  const isHydrated = useHydrated();
-  const [pendingEmail, setPendingEmail] = useState<string>();
-  const [isConfirming, setConfirming] = useState(false);
   const {
-    control,
     register,
-    handleSubmit,
-    formState: { isSubmitting, dirtyFields },
-  } = useForm<TUpdateUserEmailInput>({
-    values: { email },
-    resetOptions: { keepDirtyValues: true },
-    shouldUseNativeValidation: true,
-  });
-  const value = useWatch({ control, name: "email" });
-  const isChanged = Object.keys(dirtyFields).length > 0 && value.trim() !== email;
-  const isBusy = isPending || isSubmitting || isConfirming;
-  const isInactive = !isHydrated || isBusy || isDisabled || isSaved || pendingEmail !== undefined;
-
-  function submit(input: TUpdateUserEmailInput) {
-    if (isInactive || input.email.trim() === email) return;
-    setPendingEmail(input.email.trim());
-  }
-
-  function cancelEmailChange() {
-    if (!isPending && !isConfirming) setPendingEmail(undefined);
-  }
-
-  async function confirmEmailChange() {
-    if (!pendingEmail || isPending || isConfirming || isSaved || isDisabled) return;
-    const confirmedEmail = pendingEmail;
-    setPendingEmail(undefined);
-    setConfirming(true);
-    try {
-      await onSubmit({ email: confirmedEmail });
-    } catch {
-      // Mutation errors are supplied by the parent; keep the address for retry.
-    } finally {
-      setConfirming(false);
-    }
-  }
+    isHydrated,
+    isBusy,
+    isInactive,
+    isChanged,
+    pendingEmail,
+    isConfirming,
+    cancelEmailChange,
+    confirmEmailChange,
+    submit,
+  } = useEmailForm(props);
 
   return (
     <>
-      <form method="post" onSubmit={handleSubmit(submit)} onKeyDown={handleFormSubmitShortcut}>
+      <form method="post" onSubmit={submit} onKeyDown={handleFormSubmitShortcut}>
         <Stack gap="app.controlGap">
           <Text color="app.muted" fontSize="sm">
             <Trans>After changing your email address, sign in again with the new address.</Trans>
@@ -105,26 +67,12 @@ export function EmailForm({
               </Flex>
             )}
           </Stack>
-          {error && !isSaved && (
-            <Alert.Root status="error" borderRadius="lg" role="alert">
-              <Alert.Indicator />
-              <Alert.Content>{error}</Alert.Content>
-            </Alert.Root>
-          )}
+          {error && !isSaved && <FormAlert>{error}</FormAlert>}
           {isSaved && (
-            <Alert.Root
-              status={signOutError ? "warning" : "success"}
-              borderRadius="lg"
-              role="status"
-            >
-              <Alert.Indicator />
-              <Alert.Content>
-                <Trans>
-                  Your email address has been saved. Sign in again with the new address.
-                </Trans>
-                {signOutError && <Text mt="app.headingGap">{signOutError}</Text>}
-              </Alert.Content>
-            </Alert.Root>
+            <FormAlert status={signOutError ? "warning" : "success"} role="status">
+              <Trans>Your email address has been saved. Sign in again with the new address.</Trans>
+              {signOutError && <Text mt="app.headingGap">{signOutError}</Text>}
+            </FormAlert>
           )}
           {isSaved && (
             <Button

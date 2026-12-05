@@ -100,6 +100,10 @@ The account view composes separate React Hook Form forms for profile names,
 email, password, time zone, and Signal identifier. Background `me` refreshes update pristine values
 while preserving dirty fields; a refresh failure keeps the forms mounted with
 the last known user data.
+Account components delegate state, validation, and interaction handlers to their
+corresponding hooks under `src/hooks/`. `use-account-view.ts` connects the view
+to current-user data and the operations in `use-account-crud.ts`. `FormAlert`
+owns the shared rendering of account form errors and status messages.
 Profile submissions omit unchanged names and send `null` to clear a name.
 `useAccountMutations` refreshes `me` after successful profile, time-zone, and Signal
 mutations. Time-zone submissions skip unchanged values and send `null` for

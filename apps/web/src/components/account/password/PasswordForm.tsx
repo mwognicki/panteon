@@ -1,11 +1,10 @@
-import { Alert, Field, Flex, SimpleGrid, Stack } from "@chakra-ui/react";
+import { Field, Flex, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AccountSaveButton } from "@panteon/web/components/account/AccountSaveButton";
+import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
+import { usePasswordForm } from "@panteon/web/hooks/use-password-form";
 import { handleFormSubmitShortcut } from "@panteon/web/lib/form-submit-shortcut";
-import { isPasswordStrongEnough } from "@panteon/web/lib/password-validation";
-import { useHydrated } from "@tanstack/react-router";
-import { useForm, useWatch } from "react-hook-form";
 
 import { PasswordField } from "./PasswordField";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
@@ -17,49 +16,23 @@ export interface IPasswordFormProps {
   error?: string;
 }
 
-export function PasswordForm({
-  onSubmit,
-  isPending,
-  isDisabled,
-  error,
-}: Readonly<IPasswordFormProps>) {
+export function PasswordForm(props: Readonly<IPasswordFormProps>) {
+  const { error } = props;
   const { t } = useLingui();
-  const isHydrated = useHydrated();
   const {
-    control,
     register,
-    getValues,
-    handleSubmit,
-    reset,
-    formState: { isSubmitting, errors },
-  } = useForm<TUpdateUserPasswordInput>({
-    defaultValues: { currentPassword: "", newPassword: "", newPasswordConfirmation: "" },
-  });
-  const values = useWatch({ control });
-  const isBusy = isPending || isSubmitting;
-  const isInactive = !isHydrated || isBusy || isDisabled;
-  const isComplete = Boolean(
-    values.currentPassword && values.newPassword && values.newPasswordConfirmation,
-  );
-
-  async function submit(input: TUpdateUserPasswordInput) {
-    if (isInactive) return;
-    try {
-      await onSubmit(input);
-    } catch {
-      // The parent displays mutation errors.
-    } finally {
-      reset();
-    }
-  }
+    values,
+    errors,
+    isBusy,
+    isInactive,
+    isComplete,
+    validateNewPassword,
+    validatePasswordConfirmation,
+    submit,
+  } = usePasswordForm(props);
 
   return (
-    <form
-      method="post"
-      noValidate
-      onSubmit={handleSubmit(submit)}
-      onKeyDown={handleFormSubmitShortcut}
-    >
+    <form method="post" noValidate onSubmit={submit} onKeyDown={handleFormSubmitShortcut}>
       <Stack gap="app.controlGap">
         <PasswordField
           label={t`Current password`}
@@ -76,9 +49,7 @@ export function PasswordForm({
             value={values.newPassword ?? ""}
             registration={register("newPassword", {
               required: t`Enter a new password.`,
-              validate: (value) =>
-                isPasswordStrongEnough(value) ||
-                t`Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol.`,
+              validate: validateNewPassword,
               deps: ["newPasswordConfirmation"],
             })}
             autoComplete="new-password"
@@ -99,18 +70,13 @@ export function PasswordForm({
             value={values.newPasswordConfirmation ?? ""}
             registration={register("newPasswordConfirmation", {
               required: t`Confirm your new password.`,
-              validate: (value) => value === getValues("newPassword") || t`Passwords do not match.`,
+              validate: validatePasswordConfirmation,
             })}
             autoComplete="new-password"
             isDisabled={isInactive}
           />
         </SimpleGrid>
-        {error && (
-          <Alert.Root status="error" borderRadius="lg" role="alert">
-            <Alert.Indicator />
-            <Alert.Content>{error}</Alert.Content>
-          </Alert.Root>
-        )}
+        {error && <FormAlert>{error}</FormAlert>}
         <Flex justify="flex-end">
           <AccountSaveButton
             label={t`Update password`}

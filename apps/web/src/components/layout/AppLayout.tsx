@@ -1,6 +1,7 @@
-import { Alert, Box, Container, Flex } from "@chakra-ui/react";
+import { Box, Container, Flex } from "@chakra-ui/react";
 import { Trans } from "@lingui/react/macro";
 import { AppSidebar } from "@panteon/web/components/layout/sidebar/AppSidebar";
+import { FormAlert } from "@panteon/web/components/shared/FormAlert";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { rememberAuthentication } from "@panteon/web/lib/browser-login-history";
@@ -30,12 +31,9 @@ export function AppLayout() {
           px={{ base: "app.pageInline", md: "app.pageInlineWide" }}
         >
           {logout.isError && (
-            <Alert.Root status="error" mb="app.cardInsetCompact" borderRadius="lg">
-              <Alert.Indicator />
-              <Alert.Content>
-                <Trans>We couldn’t sign you out. Please try again.</Trans>
-              </Alert.Content>
-            </Alert.Root>
+            <FormAlert mb="app.cardInsetCompact">
+              <Trans>We couldn’t sign you out. Please try again.</Trans>
+            </FormAlert>
           )}
           <Outlet />
         </Container>
