@@ -28,10 +28,12 @@ export function LoginView() {
           <Trans>Sign in to your Panteon workspace.</Trans>
         </Text>
       </Stack>
-      <Stack gap="app.helperGap">
-        <LoginForm onSubmit={login.mutateAsync} isPending={login.isPending} error={error} />
-        {isHelpVisible && <LoginHelp />}
-      </Stack>
+      <LoginForm
+        onSubmit={login.mutateAsync}
+        isPending={login.isPending}
+        error={error}
+        passwordHelp={<LoginHelp isBootstrapHelpVisible={isHelpVisible} />}
+      />
     </Stack>
   );
 }

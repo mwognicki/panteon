@@ -7,13 +7,12 @@ import {
   IconButton,
   Input,
   InputGroup,
-  Link,
   Stack,
 } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { TLoginWithPasswordMutationVariables } from "@panteon/web/generated/graphql";
 import { useHydrated } from "@tanstack/react-router";
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, ReactNode } from "react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { LuArrowRight, LuEye, LuEyeOff, LuLockKeyhole, LuMail } from "react-icons/lu";
@@ -22,9 +21,10 @@ export interface ILoginFormProps {
   onSubmit: (input: TLoginWithPasswordMutationVariables["input"]) => Promise<void>;
   isPending: boolean;
   error?: string;
+  passwordHelp?: ReactNode;
 }
 
-export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormProps>) {
+export function LoginForm({ onSubmit, isPending, error, passwordHelp }: Readonly<ILoginFormProps>) {
   const { t } = useLingui();
   const isHydrated = useHydrated();
   const [showPassword, setShowPassword] = useState(false);
@@ -84,9 +84,7 @@ export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormPro
             <Field.Label>
               <Trans>Password</Trans>
             </Field.Label>
-            <Link as="button" type="button" fontSize="xs" fontWeight="normal">
-              <Trans>Reset password</Trans>
-            </Link>
+            {passwordHelp}
           </HStack>
           <InputGroup
             startElement={<LuLockKeyhole />}

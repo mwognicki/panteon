@@ -28,6 +28,10 @@ msgstr "ACI UUID"
 msgid "After changing your email address, sign in again with the new address."
 msgstr "Po zmianie adresu e-mail zaloguj się ponownie, używając nowego adresu."
 
+#: src/components/login/LoginHelp.tsx:73
+msgid "An operator with access to the Gateway container can replace a forgotten password. Open a shell inside that container and run:"
+msgstr "Operator z dostępem do kontenera bramy może zastąpić zapomniane hasło nowym. Otwórz powłokę w tym kontenerze i uruchom:"
+
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Are you sure you want to sign out of your workspace?"
 msgstr "Czy na pewno chcesz wylogować się ze swojej przestrzeni roboczej?"
@@ -78,7 +82,7 @@ msgstr "Wyczyść identyfikator Signal"
 msgid "Clear time zone"
 msgstr "Wyczyść strefę czasową"
 
-#: src/components/login/LoginHelp.tsx:61
+#: src/components/login/LoginHelp.tsx:115
 msgid "Close sign-in help"
 msgstr "Zamknij pomoc dotyczącą logowania"
 
@@ -138,6 +142,10 @@ msgstr "Zamknij powiadomienie"
 msgid "Documentation"
 msgstr "Dokumentacja"
 
+#: src/components/login/LoginHelp.tsx:99
+msgid "Each run generates a random 24-character password, regardless of the initial password configuration, and prints it to the operator’s terminal after saving it. Store it securely, then sign in with your current email address and the new password. Your account data is preserved."
+msgstr "Każde uruchomienie generuje losowe hasło o długości 24 znaków, niezależnie od konfiguracji hasła początkowego, i wyświetla je w terminalu operatora po zapisaniu. Zachowaj je w bezpiecznym miejscu, a następnie zaloguj się, używając aktualnego adresu e-mail i nowego hasła. Dane konta zostają zachowane."
+
 #: src/components/account/AccountView.tsx:117
 #: src/components/account/email/EmailForm.tsx:49
 #: src/components/login/LoginForm.tsx:68
@@ -161,7 +169,7 @@ msgstr "Wprowadź obecne hasło."
 msgid "Enter your email address."
 msgstr "Wprowadź adres e-mail."
 
-#: src/components/login/LoginForm.tsx:111
+#: src/components/login/LoginForm.tsx:109
 msgid "Enter your password."
 msgstr "Wprowadź hasło."
 
@@ -173,7 +181,7 @@ msgstr "Rozwiń pasek boczny"
 msgid "Fair"
 msgstr "Średnie"
 
-#: src/components/login/LoginHelp.tsx:36
+#: src/components/login/LoginHelp.tsx:45
 msgid "Find your sign-in details"
 msgstr "Znajdź dane logowania"
 
@@ -185,6 +193,14 @@ msgstr "Dokończ wylogowanie"
 msgid "First name"
 msgstr "Imię"
 
+#: src/components/login/LoginHelp.tsx:91
+msgid "For Kubernetes, replace the namespace and deployment name with your own:"
+msgstr "W Kubernetes zastąp przestrzeń nazw i nazwę wdrożenia własnymi wartościami:"
+
+#: src/components/login/LoginHelp.tsx:82
+msgid "From a Docker host, replace <0>GATEWAY_CONTAINER</0> with the Gateway container’s name:"
+msgstr "Na hoście Dockera zastąp <0>GATEWAY_CONTAINER</0> nazwą kontenera bramy:"
+
 #: src/components/account/AccountView.tsx:80
 msgid "General"
 msgstr "Ogólne"
@@ -194,7 +210,7 @@ msgid "GitHub repository"
 msgstr "Repozytorium GitHub"
 
 #: src/components/account/password/PasswordField.tsx:44
-#: src/components/login/LoginForm.tsx:100
+#: src/components/login/LoginForm.tsx:98
 msgid "Hide password"
 msgstr "Ukryj hasło"
 
@@ -267,7 +283,12 @@ msgstr "Hasła nie są identyczne."
 msgid "Phone number"
 msgstr "Numer telefonu"
 
-#: src/components/login/LoginForm.tsx:88
+#: src/components/login/LoginHelp.tsx:47
+#: src/components/login/LoginHelp.tsx:68
+msgid "Recover your password"
+msgstr "Odzyskaj dostęp do konta"
+
+#: src/components/login/LoginHelp.tsx:16
 msgid "Reset password"
 msgstr "Zresetuj hasło"
 
@@ -305,11 +326,11 @@ msgid "Security"
 msgstr "Bezpieczeństwo"
 
 #: src/components/account/password/PasswordField.tsx:44
-#: src/components/login/LoginForm.tsx:100
+#: src/components/login/LoginForm.tsx:98
 msgid "Show password"
 msgstr "Pokaż hasło"
 
-#: src/components/login/LoginForm.tsx:142
+#: src/components/login/LoginForm.tsx:140
 msgid "Sign in"
 msgstr "Zaloguj się"
 
@@ -343,7 +364,7 @@ msgstr "Identyfikator Signal"
 msgid "Signal username"
 msgstr "Nazwa użytkownika Signal"
 
-#: src/components/login/LoginForm.tsx:140
+#: src/components/login/LoginForm.tsx:138
 msgid "Signing in…"
 msgstr "Logowanie…"
 
@@ -392,7 +413,7 @@ msgstr "Użyj co najmniej 8 znaków, w tym wielkich i małych liter, cyfry oraz 
 msgid "Use no more than 128 characters."
 msgstr "Użyj maksymalnie 128 znaków."
 
-#: src/components/login/LoginHelp.tsx:46
+#: src/components/login/LoginHelp.tsx:61
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
 msgstr "Użyj hasła ustawionego w <0>USERS_DEFAULT_PASSWORD</0>. Jeśli go nie ustawiono, wygenerowane hasło zapisano w logach kontenera bramy podczas tworzenia użytkownika głównego."
 
@@ -461,10 +482,6 @@ msgstr "Słabe"
 msgid "Welcome back"
 msgstr "Witaj ponownie"
 
-#: src/components/login/LoginHelp.tsx:20
-msgid "Where do I find my sign-in details?"
-msgstr "Gdzie znajdę dane logowania?"
-
 #: src/components/login/LoginForm.tsx:75
 msgid "you@example.com"
 msgstr "uzytkownik@example.com"
@@ -490,7 +507,7 @@ msgstr "Kraj został zaktualizowany."
 msgid "Your email address has been saved. Sign in again with the new address."
 msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego adresu."
 
-#: src/components/login/LoginHelp.tsx:40
+#: src/components/login/LoginHelp.tsx:55
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
 msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji bramy. Domyślna wartość to <1>admin@panteon.local</1>."
 

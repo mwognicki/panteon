@@ -29,7 +29,7 @@ describe("resetPrimaryPassword", () => {
 
     expect(console.log).toHaveBeenCalledWith("New primary user password: generated-password");
     expect(close.mock.invocationCallOrder[0]).toBeLessThan(
-      vi.mocked(console.log).mock.invocationCallOrder[0],
+      vi.mocked(console.log).mock.invocationCallOrder[0]!,
     );
   });
 
