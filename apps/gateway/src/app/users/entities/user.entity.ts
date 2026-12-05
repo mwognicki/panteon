@@ -31,6 +31,9 @@ export class UserEntity extends BaseEntity {
   @Embedded(() => UserLanguageEmbeddable, { nullable: true })
   language?: UserLanguageEmbeddable;
 
+  @Property({ nullable: true, length: 2 })
+  country?: string;
+
   @Property({ nullable: true })
   timezone?: string;
 

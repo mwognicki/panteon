@@ -61,7 +61,7 @@ export function EmailChangeDialog({
               <Button
                 ref={cancelRef}
                 type="button"
-                colorPalette="purple"
+                colorPalette="brand"
                 disabled={isPending}
                 onClick={onCancel}
               >

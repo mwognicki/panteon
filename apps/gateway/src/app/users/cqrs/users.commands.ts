@@ -1,6 +1,6 @@
 import { UpdateUserHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user";
 import { UpdateUserEmailHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-email";
-import { UpdateUserLanguageHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-language";
+import { UpdateUserLocalizationHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-localization";
 import { UpdateUserPasswordHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-password";
 import { UpdateUserSignalAppIdentifierHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-signal-app-identifier";
 import { UpdateUserTimezoneHandler } from "@panteon/gateway/app/users/cqrs/commands/update-user-timezone";
@@ -8,7 +8,7 @@ import { UpdateUserTimezoneHandler } from "@panteon/gateway/app/users/cqrs/comma
 export const UsersCommands = [
   UpdateUserPasswordHandler,
   UpdateUserEmailHandler,
-  UpdateUserLanguageHandler,
+  UpdateUserLocalizationHandler,
   UpdateUserSignalAppIdentifierHandler,
   UpdateUserTimezoneHandler,
   UpdateUserHandler,

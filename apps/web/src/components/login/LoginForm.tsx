@@ -128,11 +128,11 @@ export function LoginForm({ onSubmit, isPending, error }: Readonly<ILoginFormPro
         <Button
           type="submit"
           size="lg"
-          colorPalette="purple"
+          colorPalette="brand"
           bgGradient="to-b"
           gradientFrom="app.accentHighlight"
           gradientTo="app.accent"
-          _hover={{ gradientFrom: "app.accent", gradientTo: "app.accentDeep" }}
+          _hover={{ gradientFrom: "app.accent", gradientTo: "app.accent" }}
           borderRadius="lg"
           mt="app.compactGap"
           disabled={!isHydrated || isBusy}

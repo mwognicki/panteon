@@ -22,6 +22,13 @@ export type TUpdateUserInput = {
   lastname?: string | null | undefined;
 };
 
+export type TUpdateUserLocalizationInput = {
+  /** ISO 3166-1 alpha-2 country code. Null clears the stored value. */
+  country?: string | null | undefined;
+  /** Language settings. Null clears both browser and preferred language. */
+  language?: TUserLanguageInput | null | undefined;
+};
+
 export type TUpdateUserPasswordInput = {
   currentPassword: string;
   newPassword: string;
@@ -35,6 +42,18 @@ export type TUpdateUserSignalAppIdentifierInput = {
 export type TUpdateUserTimezoneInput = {
   timezone?: string | null | undefined;
 };
+
+export type TUserLanguageInput = {
+  /** Browser-reported ISO 639-1 language code. Null clears the stored value. */
+  browser?: string | null | undefined;
+  /** Preferred ISO 639-1 language code. Null clears the stored value. */
+  preferred?: string | null | undefined;
+};
+
+export type TAvailableLanguagesQueryVariables = TExact<{ [key: string]: never; }>;
+
+
+export type TAvailableLanguagesQuery = { availableLanguages: Array<{ iso2: string }> };
 
 export type THealthQueryVariables = TExact<{ [key: string]: never; }>;
 
@@ -51,7 +70,7 @@ export type TLoginWithPasswordMutation = { loginWithPassword: { accessToken: str
 export type TMeQueryVariables = TExact<{ [key: string]: never; }>;
 
 
-export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null, timezone: string | null, signalAppIdentifier: string | null } };
+export type TMeQuery = { me: { id: string, createdAt: string, updatedAt: string, email: string, isPrimary: boolean, firstname: string | null, lastname: string | null, country: string, timezone: string | null, signalAppIdentifier: string | null, language: { app: string, browser: string | null, preferred: string | null } } };
 
 export type TRefreshAccessTokenMutationVariables = TExact<{
   input: TRefreshAccessTokenInput;
@@ -66,6 +85,13 @@ export type TUpdateUserEmailMutationVariables = TExact<{
 
 
 export type TUpdateUserEmailMutation = { updateUserEmail: boolean };
+
+export type TUpdateUserLocalizationMutationVariables = TExact<{
+  input: TUpdateUserLocalizationInput;
+}>;
+
+
+export type TUpdateUserLocalizationMutation = { updateUserLocalization: boolean };
 
 export type TUpdateUserPasswordMutationVariables = TExact<{
   input: TUpdateUserPasswordInput;
@@ -114,6 +140,13 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
+export const AvailableLanguagesDocument = new TypedDocumentString(`
+    query AvailableLanguages {
+  availableLanguages {
+    iso2
+  }
+}
+    `) as unknown as TypedDocumentString<TAvailableLanguagesQuery, TAvailableLanguagesQueryVariables>;
 export const HealthDocument = new TypedDocumentString(`
     query Health {
   health {
@@ -141,6 +174,12 @@ export const MeDocument = new TypedDocumentString(`
     isPrimary
     firstname
     lastname
+    country
+    language {
+      app
+      browser
+      preferred
+    }
     timezone
     signalAppIdentifier
   }
@@ -161,6 +200,11 @@ export const UpdateUserEmailDocument = new TypedDocumentString(`
   updateUserEmail(updateUserEmailInput: $input)
 }
     `) as unknown as TypedDocumentString<TUpdateUserEmailMutation, TUpdateUserEmailMutationVariables>;
+export const UpdateUserLocalizationDocument = new TypedDocumentString(`
+    mutation UpdateUserLocalization($input: UpdateUserLocalizationInput!) {
+  updateUserLocalization(updateUserLocalizationInput: $input)
+}
+    `) as unknown as TypedDocumentString<TUpdateUserLocalizationMutation, TUpdateUserLocalizationMutationVariables>;
 export const UpdateUserPasswordDocument = new TypedDocumentString(`
     mutation UpdateUserPassword($input: UpdateUserPasswordInput!) {
   updateUserPassword(updateUserPasswordInput: $input)

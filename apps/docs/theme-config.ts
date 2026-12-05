@@ -2,15 +2,17 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
 
 const themeConfig = {
-  image: 'img/panteon-logo.jpg',
+  image: 'img/panteon-logo.png',
   colorMode: {
-    respectPrefersColorScheme: true,
+    defaultMode: 'light',
+    disableSwitch: true,
+    respectPrefersColorScheme: false,
   },
   navbar: {
     title: 'Panteon',
     logo: {
       alt: 'Panteon logo',
-      src: 'img/panteon-logo.jpg',
+      src: 'img/panteon-logo.png',
     },
     items: [
       {

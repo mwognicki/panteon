@@ -1,8 +1,6 @@
 import { ChakraProvider } from "@chakra-ui/react";
-import { setupI18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
 import type { ICountdownButtonProps } from "@panteon/web/components/shared/CountdownButton";
-import { messages } from "@panteon/web/locales/en/messages.po";
+import { LocalizationProvider } from "@panteon/web/components/shared/LocalizationProvider";
 import { system } from "@panteon/web/theme";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,18 +15,22 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function renderButton(props: ICountdownButtonProps) {
-  const i18n = setupI18n({ locale: "en", messages: { en: messages } });
+function renderButton(props: ICountdownButtonProps, country = "US") {
   return render(
-    <I18nProvider i18n={i18n}>
+    <LocalizationProvider language="en" country={country}>
       <ChakraProvider value={system}>
         <CountdownButton {...props}>Cancel</CountdownButton>
       </ChakraProvider>
-    </I18nProvider>,
+    </LocalizationProvider>,
   );
 }
 
 describe("CountdownButton", () => {
+  it("formats the visible countdown using country while retaining the English action", () => {
+    renderButton({ onTimeout: vi.fn() }, "NP");
+    expect(screen.getByRole("button", { name: /Cancel/ })).toBeDefined();
+    expect(screen.getByText("(५)")).toBeDefined();
+  });
   it("counts down and invokes the timeout action once at five seconds", () => {
     const onTimeout = vi.fn();
     renderButton({ onTimeout });

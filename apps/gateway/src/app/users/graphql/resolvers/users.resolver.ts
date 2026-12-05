@@ -2,13 +2,13 @@ import { CommandBus } from "@nestjs/cqrs";
 import { Args, Mutation, Resolver } from "@nestjs/graphql";
 import { UpdateUser } from "@panteon/gateway/app/users/cqrs/commands/update-user";
 import { UpdateUserEmail } from "@panteon/gateway/app/users/cqrs/commands/update-user-email";
-import { UpdateUserLanguage } from "@panteon/gateway/app/users/cqrs/commands/update-user-language";
+import { UpdateUserLocalization } from "@panteon/gateway/app/users/cqrs/commands/update-user-localization";
 import { UpdateUserPassword } from "@panteon/gateway/app/users/cqrs/commands/update-user-password";
 import { UpdateUserSignalAppIdentifier } from "@panteon/gateway/app/users/cqrs/commands/update-user-signal-app-identifier";
 import { UpdateUserTimezone } from "@panteon/gateway/app/users/cqrs/commands/update-user-timezone";
 import { UpdateUserInput } from "@panteon/gateway/app/users/graphql/inputs/update-user.input";
 import { UpdateUserEmailInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-email.input";
-import { UpdateUserLanguageInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-language.input";
+import { UpdateUserLocalizationInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-localization.input";
 import { UpdateUserPasswordInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-password.input";
 import { UpdateUserSignalAppIdentifierInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-signal-app-identifier.input";
 import { UpdateUserTimezoneInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-timezone.input";
@@ -43,13 +43,13 @@ export class UsersResolver {
   }
 
   @Mutation(() => Boolean)
-  async updateUserLanguage(
-    @Args(`updateUserLanguageInput`, {
-      type: () => UpdateUserLanguageInput,
+  async updateUserLocalization(
+    @Args("updateUserLocalizationInput", {
+      type: () => UpdateUserLocalizationInput,
     })
-    dto: UpdateUserLanguageInput,
+    dto: UpdateUserLocalizationInput,
   ) {
-    return this.commandBus.execute(new UpdateUserLanguage(dto));
+    return this.commandBus.execute(new UpdateUserLocalization(dto));
   }
 
   @Mutation(() => Boolean)

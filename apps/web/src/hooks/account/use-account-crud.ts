@@ -5,12 +5,11 @@ import {
   UpdateUserEmailDocument,
   UpdateUserPasswordDocument,
   UpdateUserSignalAppIdentifierDocument,
-  UpdateUserTimezoneDocument,
 } from "@panteon/web/generated/graphql";
 import type { TMeQuery, TUpdateUserSignalAppIdentifierInput } from "@panteon/web/generated/graphql";
-import { useLogout } from "@panteon/web/hooks/use-authentication";
-import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
-import { useToaster } from "@panteon/web/hooks/use-toaster";
+import { useLogout } from "@panteon/web/hooks/authentication/use-authentication";
+import { useGraphqlMutation } from "@panteon/web/hooks/shared/use-graphql";
+import { useToaster } from "@panteon/web/hooks/shared/use-toaster";
 import { GraphqlError } from "@panteon/web/lib/graphql-error";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { useQueryClient } from "@tanstack/react-query";
@@ -82,25 +81,6 @@ export function useAccountMutations() {
     },
   );
 
-  const timezone = useGraphqlMutation(
-    { query: UpdateUserTimezoneDocument },
-    {
-      onError,
-      onSuccess: async ({ updateUserTimezone }) => {
-        if (!updateUserTimezone)
-          throw new GraphqlError("Time zone update rejected", { kind: "protocol" });
-        toaster.create({
-          type: "success",
-          title: t`Your time zone has been updated.`,
-          closable: true,
-        });
-        await queryClient.invalidateQueries({
-          queryKey: graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
-        });
-      },
-    },
-  );
-
   const signal = useGraphqlMutation(
     { query: UpdateUserSignalAppIdentifierDocument },
     {
@@ -130,5 +110,5 @@ export function useAccountMutations() {
     return state.data?.me.signalAppIdentifier;
   }
 
-  return { profile, email, password, timezone, signal, saveSignal, signOut };
+  return { profile, email, password, signal, saveSignal, signOut };
 }

@@ -33,6 +33,7 @@ export function SidebarNavigation({
         isCollapsed={isCollapsed}
         isSigningOut={isSigningOut}
         onSignOut={onSignOut}
+        onNavigate={onNavigate}
         user={user}
       />
     </Stack>

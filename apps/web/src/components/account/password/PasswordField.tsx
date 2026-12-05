@@ -1,7 +1,7 @@
 import { Field, IconButton, Input, InputGroup } from "@chakra-ui/react";
 import { useLingui } from "@lingui/react/macro";
 import type { TUpdateUserPasswordInput } from "@panteon/web/generated/graphql";
-import { usePasswordField } from "@panteon/web/hooks/use-password-field";
+import { usePasswordField } from "@panteon/web/hooks/shared/use-password-field";
 import type { ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { LuEye, LuEyeOff } from "react-icons/lu";

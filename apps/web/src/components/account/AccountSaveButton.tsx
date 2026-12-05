@@ -1,6 +1,6 @@
 import { Button, Icon, Kbd } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useAccountSaveButton } from "@panteon/web/hooks/use-account-save-button";
+import { useAccountSaveButton } from "@panteon/web/hooks/account/use-account-save-button";
 import { LuCheck } from "react-icons/lu";
 
 interface IAccountSaveButtonProps {

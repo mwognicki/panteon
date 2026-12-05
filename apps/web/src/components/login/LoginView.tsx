@@ -2,8 +2,8 @@ import { Heading, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { LoginForm } from "@panteon/web/components/login/LoginForm";
 import { LoginHelp } from "@panteon/web/components/login/LoginHelp";
-import { useLogin } from "@panteon/web/hooks/use-authentication";
-import { useLoginHelp } from "@panteon/web/hooks/use-login-help";
+import { useLogin } from "@panteon/web/hooks/authentication/use-authentication";
+import { useLoginHelp } from "@panteon/web/hooks/authentication/use-login-help";
 import { AuthenticationError } from "@panteon/web/lib/authentication-error";
 
 export function LoginView() {

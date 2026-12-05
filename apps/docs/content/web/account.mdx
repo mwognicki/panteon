@@ -29,19 +29,38 @@ the account heading and sidebar. Successful saves show a notification at the
 bottom right. Dismiss it with its close button, or it closes automatically after
 five seconds. Reloading the page keeps your session while it remains valid.
 
+Your account heading and sidebar avatar use the Gravatar image associated with
+your email address. If no image is available or it cannot load, they show your
+initials. The heading avatar is larger when both your name and email are shown.
+
 Use the separate **Email address** form to change your sign-in address. Review
 the proposed address in the confirmation dialog before saving; **Cancel** keeps
 your current address and draft. Saving a new address signs you out; sign in again with that address and your existing
 password. If the address was saved but signing out fails, select **Finish signing
 out** to retry ending the session without submitting the email change again.
 
-At the bottom of **General**, use **Localization** to edit your **Time zone**.
-Open the field to search the scrollable list of time zones, then select one.
-The picker displays spaces in place of underscores. Select **Detect** beside the
-search field to use your browser’s current time zone. Use the **X** button on the
-main field to clear it. These actions change the draft; select **Save** to persist
-it. If browser detection is unavailable, you can still choose from the list.
-Background refreshes and failed saves preserve unfinished edits.
+At the bottom of **General**, **Localization** contains **Language**, **Country**,
+and **Time zone**. Each selection saves immediately; these settings have no Save
+button. A spinner over a darkened background indicates a pending update. A
+failed update leaves the saved value in place so you can select the option again
+to retry. Basic information and email changes still require explicit saving.
+
+**Language** offers the supported application translations, each written in its
+own language. **Country** controls number and date formatting independently of
+the language. Its searchable list shows country names, flags, and two-letter ISO
+codes. Antarctica and Svalbard and Jan Mayen are excluded. The selected field
+shows the country name and flag. Search **Time zone** by its name; the picker
+displays spaces in place of underscores and shows the current UTC offset beside
+each zone, including in the selected field. Opening either searchable list scrolls
+to its selected value.
+
+Select **Detect** beside a search field to apply the browser's country or time
+zone immediately. When detection is available, a locate icon on the main field
+also applies it without opening the picker. Country detection uses an explicit country in the browser's
+language preferences; a language without a country does not imply one. When
+detection is unavailable, hover or focus the disabled Detect control for a hint,
+or select a value manually. Use the **eraser** button on the time-zone field to
+clear that setting immediately. Country selection never changes your time zone.
 
 In the **Security** tab, under **Password**, enter your current password, a new
 password, and its confirmation, then select **Save**. Use at least 8 characters
@@ -54,13 +73,15 @@ the new password the next time you sign in.
 
 Under **Messaging**, use the **Signal** card to save your Signal identifier.
 Gateway accepts a phone number, Signal username, ACI UUID, or Signal contact
-link. Select **Save** to submit it. The saved value reflects Gateway's
+link. Examples of each format appear below the input, including a UUID and a
+`signal.me` contact link. Select **Save** to submit it. The saved value reflects Gateway's
 normalization, including removal of surrounding whitespace. Use the **X** button
 or leave the field blank, then save to remove the identifier. Failed saves and
 background refreshes preserve unfinished edits. This setting stores the
 identifier; Signal messaging integration is separate.
 
-The left sidebar contains **Account** and your user menu. Collapse it to an icon
+The left sidebar contains **Account** and your user menu. The user menu has an
+**Account settings** link followed by a separator and **Sign out**. Collapse it to an icon
 rail when you need more space, then select the logo to expand it again. The user
 menu shows your avatar and identification when expanded, or just your avatar when
 collapsed. On small screens, the sidebar starts collapsed and stays visible.

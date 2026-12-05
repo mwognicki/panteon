@@ -22,8 +22,15 @@ export class UserObjectResolver {
   }
 
   @ResolveField(() => UserLanguageObject, { nullable: false })
-  language(@Parent() user: UserEntity): Promise<UserLanguageObject> {
+  async language(@Parent() user: UserEntity): Promise<UserLanguageObject> {
     return this.usersService.resolveLanguage(user.language);
+  }
+
+  @ResolveField(() => String, {
+    description: "ISO 3166-1 alpha-2 country code for regional formatting.",
+  })
+  country(@Parent() user: UserEntity): string {
+    return this.usersService.resolveCountry(user.country);
   }
 
   private mapToUserObject(user: UserEntity): UserObject {

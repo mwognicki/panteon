@@ -1,0 +1,519 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-05 15:26+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pl\n"
+
+#: src/components/shared/CountdownButton.tsx:59
+msgid "({secondsRemaining})"
+msgstr "({secondsRemaining})"
+
+#: src/components/layout/sidebar/SidebarNavigation.tsx:26
+msgid "Account"
+msgstr "Konto"
+
+#: src/components/account/AccountView.tsx:70
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:89
+msgid "Account settings"
+msgstr "Ustawienia konta"
+
+#: src/components/account/signal/SignalForm.tsx:83
+msgid "ACI UUID"
+msgstr "ACI UUID"
+
+#: src/components/account/email/EmailForm.tsx:44
+msgid "After changing your email address, sign in again with the new address."
+msgstr "Po zmianie adresu e-mail zaloguj się ponownie, używając nowego adresu."
+
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
+msgid "Are you sure you want to sign out of your workspace?"
+msgstr "Czy na pewno chcesz wylogować się ze swojej przestrzeni roboczej?"
+
+#: src/components/account/AccountView.tsx:93
+msgid "Basic information"
+msgstr "Podstawowe informacje"
+
+#: src/components/account/email/EmailChangeDialog.tsx:68
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:55
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/components/account/email/EmailChangeDialog.tsx:71
+#: src/components/account/email/EmailForm.tsx:63
+msgid "Change email address"
+msgstr "Zmień adres e-mail"
+
+#: src/components/account/email/EmailChangeDialog.tsx:46
+msgid "Change email address?"
+msgstr "Zmienić adres e-mail?"
+
+#: src/components/account/email/EmailChangeDialog.tsx:51
+msgid "Change your email address to <0>{email}</0>? You’ll be signed out and need to sign in again with the new address."
+msgstr "Zmienić adres e-mail na <0>{email}</0>? Nastąpi wylogowanie. Zaloguj się ponownie, używając nowego adresu."
+
+#: src/components/shared/RouteFailure.tsx:22
+msgid "Check your connection and make sure the Gateway is running."
+msgstr "Sprawdź połączenie i upewnij się, że brama działa."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:124
+msgid "Choose a time zone or clear the field to remove it."
+msgstr "Wybierz strefę czasową lub wyczyść pole, aby ją usunąć."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:107
+msgid "Choose the country used for number and date formatting."
+msgstr "Wybierz kraj, którego ustawienia będą używane do formatowania liczb i dat."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:96
+msgid "Choose the language used by the application."
+msgstr "Wybierz język aplikacji."
+
+#: src/components/account/signal/SignalForm.tsx:49
+msgid "Clear Signal identifier"
+msgstr "Wyczyść identyfikator Signal"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:127
+msgid "Clear time zone"
+msgstr "Wyczyść strefę czasową"
+
+#: src/components/login/LoginHelp.tsx:61
+msgid "Close sign-in help"
+msgstr "Zamknij pomoc dotyczącą logowania"
+
+#: src/components/layout/sidebar/SidebarHeader.tsx:15
+msgid "Collapse sidebar"
+msgstr "Zwiń pasek boczny"
+
+#: src/components/layout/sidebar/AppSidebar.tsx:78
+msgid "Collapse sidebar overlay"
+msgstr "Zwiń nakładkę paska bocznego"
+
+#: src/components/account/AccountSaveButton.tsx:36
+msgid "Command + Enter"
+msgstr "Command + Enter"
+
+#: src/components/account/password/PasswordForm.tsx:68
+msgid "Confirm new password"
+msgstr "Potwierdź nowe hasło"
+
+#: src/components/account/password/PasswordForm.tsx:72
+msgid "Confirm your new password."
+msgstr "Potwierdź nowe hasło."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:106
+msgid "Country"
+msgstr "Kraj"
+
+#: src/components/account/AccountSaveButton.tsx:37
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/components/account/AccountSaveButton.tsx:36
+msgid "Ctrl + Enter"
+msgstr "Ctrl + Enter"
+
+#: src/components/account/password/PasswordForm.tsx:38
+msgid "Current password"
+msgstr "Obecne hasło"
+
+#: src/components/account/localization/PreferenceSelect.tsx:298
+msgid "Detect"
+msgstr "Wykryj"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:119
+msgid "Detect browser country"
+msgstr "Wykryj kraj przeglądarki"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:135
+msgid "Detect browser time zone"
+msgstr "Wykryj strefę czasową przeglądarki"
+
+#: src/components/shared/ToastProvider.tsx:33
+msgid "Dismiss notification"
+msgstr "Zamknij powiadomienie"
+
+#: src/components/layout/GuestLayout.tsx:15
+msgid "Documentation"
+msgstr "Dokumentacja"
+
+#: src/components/account/AccountView.tsx:117
+#: src/components/account/email/EmailForm.tsx:49
+#: src/components/login/LoginForm.tsx:68
+msgid "Email address"
+msgstr "Adres e-mail"
+
+#: src/components/account/password/PasswordForm.tsx:51
+msgid "Enter a new password."
+msgstr "Wprowadź nowe hasło."
+
+#: src/components/account/AccountView.tsx:253
+msgid "Enter a valid phone number, Signal username, ACI UUID, or Signal contact link."
+msgstr "Wprowadź prawidłowy numer telefonu, nazwę użytkownika Signal, identyfikator ACI UUID lub link kontaktowy Signal."
+
+#: src/components/account/password/PasswordForm.tsx:40
+msgid "Enter your current password."
+msgstr "Wprowadź obecne hasło."
+
+#: src/components/account/email/EmailForm.tsx:52
+#: src/components/login/LoginForm.tsx:72
+msgid "Enter your email address."
+msgstr "Wprowadź adres e-mail."
+
+#: src/components/login/LoginForm.tsx:111
+msgid "Enter your password."
+msgstr "Wprowadź hasło."
+
+#: src/components/layout/sidebar/SidebarHeader.tsx:15
+msgid "Expand sidebar"
+msgstr "Rozwiń pasek boczny"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:14
+msgid "Fair"
+msgstr "Średnie"
+
+#: src/components/login/LoginHelp.tsx:36
+msgid "Find your sign-in details"
+msgstr "Znajdź dane logowania"
+
+#: src/components/account/email/EmailForm.tsx:87
+msgid "Finish signing out"
+msgstr "Dokończ wylogowanie"
+
+#: src/components/account/profile/ProfileForm.tsx:29
+msgid "First name"
+msgstr "Imię"
+
+#: src/components/account/AccountView.tsx:80
+msgid "General"
+msgstr "Ogólne"
+
+#: src/components/layout/GuestLayout.tsx:14
+msgid "GitHub repository"
+msgstr "Repozytorium GitHub"
+
+#: src/components/account/password/PasswordField.tsx:44
+#: src/components/login/LoginForm.tsx:100
+msgid "Hide password"
+msgstr "Ukryj hasło"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:95
+msgid "Language"
+msgstr "Język"
+
+#: src/components/account/profile/ProfileForm.tsx:48
+msgid "Last name"
+msgstr "Nazwisko"
+
+#: src/components/account/AccountView.tsx:146
+msgid "Localization"
+msgstr "Ustawienia regionalne"
+
+#: src/components/layout/sidebar/SidebarNavigation.tsx:23
+msgid "Main navigation"
+msgstr "Nawigacja główna"
+
+#: src/components/account/AccountView.tsx:86
+msgid "Messaging"
+msgstr "Komunikacja"
+
+#: src/components/account/password/PasswordForm.tsx:47
+msgid "New password"
+msgstr "Nowe hasło"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:109
+msgid "No countries found."
+msgstr "Nie znaleziono krajów."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:97
+msgid "No languages found."
+msgstr "Nie znaleziono języków."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:126
+msgid "No time zones found."
+msgstr "Nie znaleziono stref czasowych."
+
+#: src/components/shared/RouteFailure.tsx:19
+msgid "Oops! The workspace is gone."
+msgstr "Ups! Ta przestrzeń robocza nie istnieje."
+
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:41
+msgid "Open user menu"
+msgstr "Otwórz menu użytkownika"
+
+#: src/components/shared/RoutePending.tsx:10
+msgid "Opening your workspace…"
+msgstr "Otwieranie przestrzeni roboczej…"
+
+#: src/components/account/AccountView.tsx:199
+#: src/components/login/LoginForm.tsx:85
+msgid "Password"
+msgstr "Hasło"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:24
+msgid "Password requirements not met."
+msgstr "Hasło nie spełnia wymagań."
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:23
+msgid "Password strength"
+msgstr "Siła hasła"
+
+#: src/hooks/account/use-password-form.ts:47
+msgid "Passwords do not match."
+msgstr "Hasła nie są identyczne."
+
+#: src/components/account/signal/SignalForm.tsx:77
+msgid "Phone number"
+msgstr "Numer telefonu"
+
+#: src/components/login/LoginForm.tsx:88
+msgid "Reset password"
+msgstr "Zresetuj hasło"
+
+#: src/components/account/AccountView.tsx:43
+#: src/components/account/localization/LocalizationPreferences.tsx:87
+msgid "Retry"
+msgstr "Ponów"
+
+#: src/components/account/AccountSaveButton.tsx:34
+msgid "Save"
+msgstr "Zapisz"
+
+#: src/components/account/profile/ProfileForm.tsx:68
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+#: src/components/account/signal/SignalForm.tsx:100
+msgid "Save Signal identifier"
+msgstr "Zapisz identyfikator Signal"
+
+#: src/components/account/localization/LocalizationSavingDialog.tsx:25
+msgid "Saving localization settings…"
+msgstr "Zapisywanie ustawień regionalnych…"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:108
+msgid "Search countries"
+msgstr "Szukaj krajów"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:125
+msgid "Search time zones"
+msgstr "Szukaj stref czasowych"
+
+#: src/components/account/AccountView.tsx:83
+msgid "Security"
+msgstr "Bezpieczeństwo"
+
+#: src/components/account/password/PasswordField.tsx:44
+#: src/components/login/LoginForm.tsx:100
+msgid "Show password"
+msgstr "Pokaż hasło"
+
+#: src/components/login/LoginForm.tsx:142
+msgid "Sign in"
+msgstr "Zaloguj się"
+
+#: src/components/login/LoginView.tsx:28
+msgid "Sign in to your Panteon workspace."
+msgstr "Zaloguj się do swojej przestrzeni roboczej Panteon."
+
+#: src/components/account/profile/AccountHeading.tsx:57
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:64
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:103
+msgid "Sign out"
+msgstr "Wyloguj się"
+
+#: src/components/layout/sidebar/SidebarSignOutDialog.tsx:45
+msgid "Sign out?"
+msgstr "Wylogować się?"
+
+#: src/components/account/AccountView.tsx:233
+msgid "Signal"
+msgstr "Signal"
+
+#: src/components/account/signal/SignalForm.tsx:89
+msgid "Signal contact link"
+msgstr "Link kontaktowy Signal"
+
+#: src/components/account/signal/SignalForm.tsx:40
+msgid "Signal identifier"
+msgstr "Identyfikator Signal"
+
+#: src/components/account/signal/SignalForm.tsx:80
+msgid "Signal username"
+msgstr "Nazwa użytkownika Signal"
+
+#: src/components/login/LoginForm.tsx:140
+msgid "Signing in…"
+msgstr "Logowanie…"
+
+#: src/components/account/email/EmailForm.tsx:85
+#: src/components/account/profile/AccountHeading.tsx:54
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:103
+msgid "Signing out…"
+msgstr "Wylogowywanie…"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:14
+msgid "Strong"
+msgstr "Silne"
+
+#: src/components/login/LoginView.tsx:17
+msgid "The email or password is incorrect."
+msgstr "Nieprawidłowy adres e-mail lub hasło."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:123
+msgid "Time zone"
+msgstr "Strefa czasowa"
+
+#: src/components/shared/RouteFailure.tsx:27
+msgid "Try again"
+msgstr "Spróbuj ponownie"
+
+#: src/components/account/password/PasswordForm.tsx:82
+msgid "Update password"
+msgstr "Zmień hasło"
+
+#: src/components/account/signal/SignalForm.tsx:71
+msgid "Use a phone number, Signal username, ACI UUID, or Signal contact link."
+msgstr "Użyj numeru telefonu, nazwy użytkownika Signal, identyfikatora ACI UUID lub linku kontaktowego Signal."
+
+#: src/components/account/profile/ProfileForm.tsx:35
+#: src/components/account/profile/ProfileForm.tsx:54
+msgid "Use at least 3 characters or leave this blank."
+msgstr "Użyj co najmniej 3 znaków lub pozostaw to pole puste."
+
+#: src/components/account/password/PasswordForm.tsx:61
+#: src/hooks/account/use-password-form.ts:42
+msgid "Use at least 8 characters with uppercase and lowercase letters, a number, and a symbol."
+msgstr "Użyj co najmniej 8 znaków, w tym wielkich i małych liter, cyfry oraz symbolu."
+
+#: src/components/account/profile/ProfileForm.tsx:37
+#: src/components/account/profile/ProfileForm.tsx:56
+msgid "Use no more than 128 characters."
+msgstr "Użyj maksymalnie 128 znaków."
+
+#: src/components/login/LoginHelp.tsx:46
+msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
+msgstr "Użyj hasła ustawionego w <0>USERS_DEFAULT_PASSWORD</0>. Jeśli go nie ustawiono, wygenerowane hasło zapisano w logach kontenera bramy podczas tworzenia użytkownika głównego."
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:14
+msgid "Very strong"
+msgstr "Bardzo silne"
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:14
+msgid "Very weak"
+msgstr "Bardzo słabe"
+
+#: src/components/account/AccountView.tsx:136
+msgid "We couldn’t change your email address. Please try again."
+msgstr "Nie udało się zmienić adresu e-mail. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:140
+msgid "We couldn’t finish signing out. Please try again."
+msgstr "Nie udało się dokończyć wylogowania. Spróbuj ponownie."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:91
+msgid "We couldn’t load the available languages. Please try again."
+msgstr "Nie udało się wczytać dostępnych języków. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:47
+msgid "We couldn’t load your account. Please try again."
+msgstr "Nie udało się wczytać konta. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:189
+msgid "We couldn’t save your country. Please try again."
+msgstr "Nie udało się zapisać kraju. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:184
+msgid "We couldn’t save your language. Please try again."
+msgstr "Nie udało się zapisać języka. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:110
+msgid "We couldn’t save your profile. Please try again."
+msgstr "Nie udało się zapisać profilu. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:254
+msgid "We couldn’t save your Signal identifier. Please try again."
+msgstr "Nie udało się zapisać identyfikatora Signal. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:159
+msgid "We couldn’t save your time zone. Please try again."
+msgstr "Nie udało się zapisać strefy czasowej. Spróbuj ponownie."
+
+#: src/components/login/LoginView.tsx:18
+msgid "We couldn’t sign you in. Please try again."
+msgstr "Nie udało się zalogować. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:65
+#: src/components/layout/AppLayout.tsx:37
+msgid "We couldn’t sign you out. Please try again."
+msgstr "Nie udało się wylogować. Spróbuj ponownie."
+
+#: src/components/account/AccountView.tsx:215
+msgid "We couldn’t update your password. Please try again."
+msgstr "Nie udało się zmienić hasła. Spróbuj ponownie."
+
+#: src/components/account/password/PasswordStrengthMeter.tsx:14
+msgid "Weak"
+msgstr "Słabe"
+
+#: src/components/login/LoginView.tsx:25
+msgid "Welcome back"
+msgstr "Witaj ponownie"
+
+#: src/components/login/LoginHelp.tsx:20
+msgid "Where do I find my sign-in details?"
+msgstr "Gdzie znajdę dane logowania?"
+
+#: src/components/login/LoginForm.tsx:75
+msgid "you@example.com"
+msgstr "uzytkownik@example.com"
+
+#: src/components/layout/sidebar/SidebarUserMenu.tsx:24
+msgid "Your account"
+msgstr "Twoje konto"
+
+#: src/components/account/localization/LocalizationPreferences.tsx:120
+msgid "Your browser’s country is unavailable."
+msgstr "Kraj przeglądarki jest niedostępny."
+
+#: src/components/account/localization/LocalizationPreferences.tsx:136
+msgid "Your browser’s time zone is unavailable."
+msgstr "Strefa czasowa przeglądarki jest niedostępna."
+
+#: src/hooks/account/use-account-localization.ts:60
+msgid "Your country has been updated."
+msgstr "Kraj został zaktualizowany."
+
+#: src/components/account/email/EmailForm.tsx:73
+#: src/hooks/account/use-account-crud.ts:59
+msgid "Your email address has been saved. Sign in again with the new address."
+msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego adresu."
+
+#: src/components/login/LoginHelp.tsx:40
+msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
+msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji bramy. Domyślna wartość to <1>admin@panteon.local</1>."
+
+#: src/hooks/account/use-account-localization.ts:52
+msgid "Your language has been updated."
+msgstr "Język został zaktualizowany."
+
+#: src/hooks/account/use-account-crud.ts:77
+msgid "Your password has been updated."
+msgstr "Hasło zostało zmienione."
+
+#: src/hooks/account/use-account-crud.ts:42
+msgid "Your profile has been updated."
+msgstr "Profil został zaktualizowany."
+
+#: src/hooks/account/use-account-crud.ts:93
+msgid "Your Signal identifier has been updated."
+msgstr "Identyfikator Signal został zaktualizowany."
+
+#: src/components/layout/GuestLayout.tsx:100
+msgid "Your space to work with AI."
+msgstr "Twoja przestrzeń do pracy z AI."
+
+#: src/hooks/account/use-account-localization.ts:68
+msgid "Your time zone has been updated."
+msgstr "Strefa czasowa została zaktualizowana."

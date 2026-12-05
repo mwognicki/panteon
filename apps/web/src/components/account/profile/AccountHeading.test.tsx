@@ -19,6 +19,8 @@ describe("AccountHeading", () => {
         <ChakraProvider value={system}>
           <AccountHeading
             profile={{
+              country: "US",
+              language: { app: "en", browser: null, preferred: null },
               id: "profile-1",
               email: "person@example.com",
               firstname: null,

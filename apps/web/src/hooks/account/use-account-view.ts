@@ -4,18 +4,20 @@ import type {
   TUpdateUserPasswordInput,
   TUpdateUserTimezoneInput,
 } from "@panteon/web/generated/graphql";
-import { useAccountMutations } from "@panteon/web/hooks/use-account-crud";
-import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
-import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
+import { useAccountMutations } from "@panteon/web/hooks/account/use-account-crud";
+import { useAccountLocalization } from "@panteon/web/hooks/account/use-account-localization";
+import { useBrowserEnvironment } from "@panteon/web/hooks/localization/use-browser-environment";
+import { useCurrentUser } from "@panteon/web/hooks/authentication/use-current-user";
 
 export function useAccountView() {
   const user = useCurrentUser();
-  const { timezone: browserTimezone } = useBrowserEnvironment();
+  const localization = useAccountLocalization();
+  const { timezone: browserTimezone, country: browserCountry } = useBrowserEnvironment();
+  const updateTimezone = localization.timezone;
   const {
     profile: updateProfile,
     email: updateEmail,
     password: updatePassword,
-    timezone: updateTimezone,
     signal: updateSignal,
     saveSignal,
     signOut,
@@ -34,7 +36,7 @@ export function useAccountView() {
   }
 
   async function saveTimezone(input: TUpdateUserTimezoneInput) {
-    await updateTimezone.mutateAsync({ input });
+    await localization.saveTimezone(input.timezone ?? null);
   }
 
   function finishSignOut() {
@@ -47,7 +49,9 @@ export function useAccountView() {
 
   return {
     user,
+    localization,
     browserTimezone,
+    browserCountry,
     updateProfile,
     updateEmail,
     updatePassword,

@@ -7,17 +7,130 @@ title: Frontend localization
 This guide is for maintainers and contributors changing frontend source code.
 
 The web and mobile applications use [Lingui](https://lingui.dev) with English
-(`en`) as their source and active language. Each app owns its configuration in
-`lingui.config.ts` and its message catalog in `src/locales/en/messages.po`.
+(`en`) as their source language. Web supplies English and Polish (`pl`) catalogs;
+mobile uses English. Each app owns its configuration in `lingui.config.ts` and
+its message catalogs under `src/locales/`.
+
+## Gateway catalogs
+
+Gateway exposes the public `availableLanguages` GraphQL query. It returns objects
+with an `iso2` code, sorted in ascending code order by default. Its optional
+`getAvailableLanguagesInput` argument accepts `order: ASC` or `order: DESC`.
+
+`LanguagesService` owns the application-language catalog used by user language
+resolution. Frontend message catalogs remain app-owned and must be supplied
+separately for a language to have translated UI messages.
+
+Country choices are a static ISO 3166-1 alpha-2 list owned by the client. Gateway
+does not expose a country-list query. It validates submitted country codes using
+`i18n-iso-countries`, independently of translation availability. Country-code
+normalization accepts assigned two-letter codes case-insensitively and returns
+uppercase codes; three-letter codes, numeric codes, combined locales, and
+surrounding whitespace are rejected.
+
+Web country choices exclude Antarctica (`AQ`) and Svalbard and Jan Mayen (`SJ`).
+Country labels use the ISO library's English and Polish catalogs, with
+application-specific wording in `localization-options.ts`. Flags come from
+`country-flag-icons`; the ISO library remains the authority for available codes.
+
+## Gateway user preferences
+
+`User.language` exposes optional `browser` and `preferred` language codes and a
+required effective `app` code, using lowercase ISO 639-1. `User.country` is a
+single uppercase ISO 3166-1 alpha-2 code. Gateway does not store or return a
+combined language-country locale.
+
+`updateUserLocalization` accepts optional `language` and `country` fields in one
+input. `language` contains optional `browser` and `preferred` codes; `country` is
+a single code. Either setting can be changed independently or both can be set
+together. Omitted fields retain their values. Inputs normalize code casing and
+reject combined locales.
+
+`language: { preferred: null }` clears the preferred language and retains browser
+language. `language: null` clears both stored language values. `country: null`
+clears the selected country.
+
+Language resolution takes the preferred language, otherwise the browser
+language, otherwise English. If that chosen language has no entry in the
+application-language catalog, the effective language is English. An unsupported
+preferred language does not cause a second attempt using the browser language.
+
+Country is the selected code, defaulting to United States when unset. Any valid
+country can be selected, regardless of available translations. Country changes
+do not change language or time zone.
+
+## Web preference transport
+
+The web `Me` operation selects the country code and all three language fields.
+The server session and the shared current-user query carry that same projection.
+`useUpdateUserLocalization` sends the generated `UpdateUserLocalization`
+operation and refreshes the current-user query after a successful update.
+Refreshes and authentication-error handling are scoped to the identity that
+started the mutation; a late response from a previous account cannot refresh or
+invalidate the new account's session.
+
+The authenticated layout reports browser language through
+`useReportBrowserLanguage`. Detection uses the first browser preference with a
+two-letter base language, discarding script, region, and extensions. The report
+contains only `language.browser`; preferred language and country remain managed
+by their explicit inputs. Detection runs after mounting and reacts to browser
+language changes and window focus. An unavailable detection leaves the stored
+browser language intact.
+
+Reports skip an already matching value and wait for an in-flight report to
+finish before sending the latest detected language. A failed report is attempted
+again after a fresh current-user projection, rather than on each render.
+Reporting pauses during sign-out. Background reporting uses the existing
+same-origin cookie boundary and does not display account-save notifications.
+
+## Web account controls
+
+The Localization card groups language, country, and time zone. Its input-styled
+Chakra buttons open popovers; selecting an option persists that setting
+immediately, without a form submission. The language options come exclusively
+from `availableLanguages` and use native names, without search or a browser
+language option. Country and time-zone lists support search and scroll to the
+current selection on opening. Country ISO codes appear only in the list, beside
+the name and flag.
+
+Time-zone labels include their current UTC offset in both the trigger and list.
+Offsets refresh every minute and on window focus to follow daylight-saving
+changes; mutation values remain the original IANA identifiers.
+
+`useAccountLocalization` owns the catalog request and independent mutation
+lifecycles. Language selection sends only `language.preferred`; country sends
+only `country`, both through `updateUserLocalization`. Time zone uses
+`updateUserTimezone`. Successful changes refresh the shared current-user query,
+which drives translation and formatting providers. Rejected changes preserve
+the saved projection and show a field error. `LocalizationSavingDialog` owns
+the spinner overlay presentation, following the combined pending state.
+
+`useBrowserEnvironment` also exposes a transient country candidate from the
+first browser preference with an explicitly assigned ISO region. It does not
+infer a country from a bare language. The Country Detect action applies this
+candidate only when it is present in the selectable country list. Browser
+updates never automatically persist country or time zone. Missing candidates
+disable Detect and expose a hint on its wrapper. Time-zone detection and the
+eraser action also persist immediately. Other account forms retain explicit
+Save actions and their dirty-draft behavior.
 
 ## Runtime and builds
 
-The web root route and mobile client entry each initialize a Lingui instance
-inside their React tree and provide it through `I18nProvider`. The web instance
-is scoped to a render tree rather than shared across server requests. English
-messages load synchronously so server rendering and client hydration start with
-the same catalog; the mobile bundle includes its catalog for use in a native
-shell without a translation service.
+The web root route supplies the per-router QueryClient to `AppDocument`.
+`useUserLocalization` subscribes to the current-user projection and seeds an
+empty cache from the serialized session, so server rendering and client
+hydration start with the same preferences. Cached data from another identity
+cannot supply the active preferences. Anonymous pages use English and United
+States defaults.
+
+`LocalizationProvider` creates a Lingui instance per rendered app tree and loads
+the English and Polish catalogs synchronously. `language.app` selects the
+catalog and the document's `lang` attribute. A current-user refresh updates the
+providers without remounting route content or discarding unfinished edits.
+Country changes rebuild only the country formatter; language changes replace
+only the translation instance. Chakra's locale context follows the UI language
+to keep widget direction independent of the country. The mobile entry keeps its
+own bundled English catalog.
 
 Vite's Lingui plugin transforms macros and compiles imported `.po` catalogs in
 development and production. Vitest uses the same Lingui plugin for source imports.
@@ -49,6 +162,42 @@ Avoid the global Lingui singleton in server-rendered application code.
 
 Keep the product name `Panteon` unchanged in headings and document titles; localize
 the surrounding UI copy.
+
+## Format web user data
+
+Use `useCountryFormatting()` for numeric and date values displayed to the user:
+
+```tsx
+import { useCountryFormatting } from "@panteon/web/hooks/localization/use-country-formatting";
+
+function UpdatedAt({ timestamp, timeZone }: { timestamp: Date; timeZone: string }) {
+  const formatting = useCountryFormatting();
+  return <time>{formatting.date(timestamp, { timeZone, dateStyle: "medium" })}</time>;
+}
+```
+
+`number(value, options?)` and `date(value, options)` use a private formatting
+profile derived only from country. CLDR's likely country language is tried
+first, followed by territory languages in descending population order. A
+candidate must be supported by native Intl for both numbers and dates, and
+both resolved profiles must retain the selected country. Equatorial Guinea,
+for example, uses `es-GQ` regardless of the UI language. When no supported
+country profile exists, formatting explicitly uses international English
+(`en-001`), rather than the runtime's default locale. This fallback never
+changes the stored country. Available profiles follow the runtime's Intl data;
+CLDR supplies country-language selection data rather than a formatting polyfill.
+
+Do not compose a locale from the user's language and country. Do not use Lingui
+`locales` overrides for country formatting: they also change plural selection.
+Keep plural rules tied to the translated language. Preformat data values before
+interpolating them into translated messages, rather than using Lingui's number
+or date formatters, ICU numeric/date formats, or Chakra's language-based numeric
+and date components for user data. The countdown button demonstrates numeric
+interpolation with country-specific digits.
+
+Date formatting requires an explicit `timeZone`; the formatter does not infer a
+zone from country. Currency formatting likewise requires an explicit currency
+code. Formatting never updates language, country, or time-zone preferences.
 
 ## Update catalogs
 

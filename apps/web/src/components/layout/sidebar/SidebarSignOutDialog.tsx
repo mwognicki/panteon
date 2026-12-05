@@ -51,7 +51,7 @@ export function SidebarSignOutDialog({
               </Dialog.Description>
             </Dialog.Body>
             <Dialog.Footer p="app.cardInsetCompact" gap="app.inlineGap">
-              <Button ref={cancelRef} type="button" colorPalette="purple" onClick={onCancel}>
+              <Button ref={cancelRef} type="button" colorPalette="brand" onClick={onCancel}>
                 <Trans>Cancel</Trans>
               </Button>
               {isOpen && (

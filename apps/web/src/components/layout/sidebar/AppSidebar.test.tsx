@@ -1,6 +1,7 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import type { AnchorHTMLAttributes } from "react";
 import type { ISidebarNavigationProps } from "@panteon/web/components/layout/sidebar/SidebarNavigation";
 import { messages } from "@panteon/web/locales/en/messages.po";
 import { system } from "@panteon/web/theme";
@@ -21,7 +22,12 @@ vi.mock("@chakra-ui/react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@chakra-ui/react")>()),
   useBreakpointValue: () => viewport.isNarrow,
 }));
-vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ subscribe }) }));
+vi.mock("@tanstack/react-router", () => ({
+  useRouter: () => ({ subscribe }),
+  Link: ({ to, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) => (
+    <a href={to} {...props} />
+  ),
+}));
 
 vi.mock("./SidebarNavigation", () => ({
   SidebarNavigation: (props: Readonly<ISidebarNavigationProps>) => (
@@ -33,8 +39,19 @@ vi.mock("./SidebarNavigation", () => ({
   ),
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   viewport.isNarrow = false;
   subscribe.mockClear();
 });
@@ -51,6 +68,19 @@ function renderSidebar(onSignOut = vi.fn()) {
 }
 
 describe("AppSidebar", () => {
+  it("links to account settings and keeps the user-menu sign-out action behind confirmation", async () => {
+    const onSignOut = vi.fn();
+    renderSidebar(onSignOut);
+    fireEvent.click(screen.getByRole("button", { name: "Open user menu" }));
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByText("Account settings").closest("a")?.getAttribute("href")).toBe(
+      "/account",
+    );
+    expect(menu.querySelector('[role="separator"]')).not.toBeNull();
+    fireEvent.click(within(menu).getByText("Sign out"));
+    expect(await screen.findByRole("alertdialog")).toBeDefined();
+    expect(onSignOut).not.toHaveBeenCalled();
+  });
   it.each([false, true])(
     "requires confirmation for %s and keeps the session when canceled",
     async (isNarrow) => {

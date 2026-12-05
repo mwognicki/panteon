@@ -1,19 +1,22 @@
 import { Box, Button, Icon, Menu, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { IAppSidebarProps } from "@panteon/web/components/layout/sidebar/AppSidebar";
-import { LuChevronsUpDown, LuLogOut } from "react-icons/lu";
+import { Link } from "@tanstack/react-router";
+import { LuChevronsUpDown, LuLogOut, LuUserCog } from "react-icons/lu";
 
 import { SidebarAvatar } from "./SidebarAvatar";
 import { SidebarItemIcon } from "./SidebarItemIcon";
 
 export interface ISidebarUserMenuProps extends IAppSidebarProps {
   isCollapsed?: boolean;
+  onNavigate?: () => void;
 }
 
 export function SidebarUserMenu({
   isCollapsed = false,
   isSigningOut,
   onSignOut,
+  onNavigate,
   user,
 }: Readonly<ISidebarUserMenuProps>) {
   const { t } = useLingui();
@@ -40,7 +43,7 @@ export function SidebarUserMenu({
             disabled={isSigningOut}
           >
             <SidebarItemIcon>
-              <SidebarAvatar name={name || user?.email} />
+              <SidebarAvatar name={name || user?.email} email={user?.email} />
             </SidebarItemIcon>
             {!isCollapsed && (
               <>
@@ -74,6 +77,20 @@ export function SidebarUserMenu({
             borderRadius="xl"
             minW="48"
           >
+            <Menu.Item
+              asChild
+              value="account-settings"
+              fontWeight="normal"
+              _highlighted={{ bg: "app.sidebar.selected", color: "app.sidebar.ink" }}
+            >
+              <Link to="/account" onClick={onNavigate}>
+                <LuUserCog />
+                <Menu.ItemText>
+                  <Trans>Account settings</Trans>
+                </Menu.ItemText>
+              </Link>
+            </Menu.Item>
+            <Menu.Separator borderColor="app.border" />
             <Menu.Item
               value="sign-out"
               onSelect={onSignOut}

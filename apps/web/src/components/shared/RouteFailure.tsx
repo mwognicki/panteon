@@ -22,7 +22,7 @@ export function RouteFailure() {
             <Trans>Check your connection and make sure the Gateway is running.</Trans>
           </Text>
         </Stack>
-        <Button colorPalette="purple" variant="outline" onClick={retry}>
+        <Button colorPalette="brand" variant="outline" onClick={retry}>
           <LuRefreshCw />
           <Trans>Try again</Trans>
         </Button>

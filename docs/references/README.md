@@ -10,3 +10,5 @@ Keep one `<dependency>.md` document per non-obvious dependency finding, with rel
 - [libsodium-wrappers-sumo](libsodium-wrappers-sumo.md) — version-specific authentication failure identification.
 - [Docusaurus](docusaurus.md) — custom-title syntax for Markdown and MDX admonitions.
 - [React Hook Form](react-hook-form.md) — explicit resets inherit form-level reset options.
+- [Lingui](lingui.md) — formatting locale overrides also affect plural grammar.
+- [Native Intl](intl.md) — inferred scripts and locale lookup can discard a country region.

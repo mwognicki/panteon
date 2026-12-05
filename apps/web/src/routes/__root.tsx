@@ -1,23 +1,11 @@
-import { ChakraProvider } from "@chakra-ui/react";
-import { setupI18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
+import { AppDocument } from "@panteon/web/components/layout/AppDocument";
 import { RouteFailure } from "@panteon/web/components/shared/RouteFailure";
 import { RoutePending } from "@panteon/web/components/shared/RoutePending";
-import { ToastProvider } from "@panteon/web/components/shared/ToastProvider";
 import { loadAuthentication } from "@panteon/web/lib/load-authentication";
-import { messages } from "@panteon/web/locales/en/messages.po";
-import { system } from "@panteon/web/theme";
 import type { IRouterContext } from "@panteon/web/types/router";
 import { QueryClientProvider } from "@tanstack/react-query";
-import {
-  createRootRouteWithContext,
-  HeadContent,
-  Outlet,
-  Scripts,
-  useRouter,
-} from "@tanstack/react-router";
+import { createRootRouteWithContext, Outlet, useRouter } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useState } from "react";
 
 export const Route = createRootRouteWithContext<IRouterContext>()({
   beforeLoad: ({ context }) => loadAuthentication(context.queryClient),
@@ -28,6 +16,7 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
       { title: "Panteon" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/panteon-logo.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -47,23 +36,10 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 });
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  const [i18n] = useState(() => setupI18n({ locale: "en", messages: { en: messages } }));
   const { queryClient } = useRouter().options.context;
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <I18nProvider i18n={i18n}>
-          <ChakraProvider value={system}>
-            <ToastProvider>
-              <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-            </ToastProvider>
-          </ChakraProvider>
-        </I18nProvider>
-        <Scripts />
-      </body>
-    </html>
+    <QueryClientProvider client={queryClient}>
+      <AppDocument>{children}</AppDocument>
+    </QueryClientProvider>
   );
 }

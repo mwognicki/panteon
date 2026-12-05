@@ -50,7 +50,7 @@ type Mutation {
   refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
   updateUser(updateUserInput: UpdateUserInput!): Boolean!
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
-  updateUserLanguage(updateUserLanguageInput: UpdateUserLanguageInput!): Boolean!
+  updateUserLocalization(updateUserLocalizationInput: UpdateUserLocalizationInput!): Boolean!
   updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
   updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: UpdateUserSignalAppIdentifierInput!): Boolean!
   updateUserTimezone(updateUserTimezoneInput: UpdateUserTimezoneInput!): Boolean!
@@ -77,9 +77,12 @@ input UpdateUserInput {
   lastname: String
 }
 
-input UpdateUserLanguageInput {
-  browser: String
-  preferred: String
+input UpdateUserLocalizationInput {
+  """ISO 3166-1 alpha-2 country code. Null clears the stored value."""
+  country: String
+
+  """Language settings. Null clears both browser and preferred language."""
+  language: UserLanguageInput
 }
 
 input UpdateUserPasswordInput {
@@ -97,6 +100,8 @@ input UpdateUserTimezoneInput {
 }
 
 type User implements EntityInterface {
+  """ISO 3166-1 alpha-2 country code for regional formatting."""
+  country: String!
   createdAt: DateTime!
   email: String!
   firstname: String
@@ -110,7 +115,18 @@ type User implements EntityInterface {
 }
 
 type UserLanguage {
+  """Effective two-letter ISO 639-1 application language code."""
   app: String!
   browser: String
+  preferred: String
+}
+
+input UserLanguageInput {
+  """
+  Browser-reported ISO 639-1 language code. Null clears the stored value.
+  """
+  browser: String
+
+  """Preferred ISO 639-1 language code. Null clears the stored value."""
   preferred: String
 }
