@@ -30,7 +30,7 @@ msgstr "Po zmianie adresu e-mail zaloguj się ponownie, używając nowego adresu
 
 #: src/components/login/LoginHelp.tsx:73
 msgid "An operator with access to the Gateway container can replace a forgotten password. Open a shell inside that container and run:"
-msgstr "Operator z dostępem do kontenera bramy może zastąpić zapomniane hasło nowym. Otwórz powłokę w tym kontenerze i uruchom:"
+msgstr "Użytkownik z dostępem do backendu może zastąpić zapomniane hasło nowym. Otwórz powłokę w kontenerze backendu i uruchom:"
 
 #: src/components/layout/sidebar/SidebarSignOutDialog.tsx:50
 msgid "Are you sure you want to sign out of your workspace?"
@@ -60,7 +60,7 @@ msgstr "Zmienić adres e-mail na <0>{email}</0>? Nastąpi wylogowanie. Zaloguj s
 
 #: src/components/shared/RouteFailure.tsx:22
 msgid "Check your connection and make sure the Gateway is running."
-msgstr "Sprawdź połączenie i upewnij się, że brama działa."
+msgstr "Sprawdź połączenie i upewnij się, że backend działa."
 
 #: src/components/account/localization/LocalizationPreferences.tsx:124
 msgid "Choose a time zone or clear the field to remove it."
@@ -144,7 +144,7 @@ msgstr "Dokumentacja"
 
 #: src/components/login/LoginHelp.tsx:99
 msgid "Each run generates a random 24-character password, regardless of the initial password configuration, and prints it to the operator’s terminal after saving it. Store it securely, then sign in with your current email address and the new password. Your account data is preserved."
-msgstr "Każde uruchomienie generuje losowe hasło o długości 24 znaków, niezależnie od konfiguracji hasła początkowego, i wyświetla je w terminalu operatora po zapisaniu. Zachowaj je w bezpiecznym miejscu, a następnie zaloguj się, używając aktualnego adresu e-mail i nowego hasła. Dane konta zostają zachowane."
+msgstr "Każde uruchomienie generuje losowe hasło o długości 24 znaków, niezależnie od konfiguracji hasła początkowego, i wyświetla je w terminalu użytkownika po zapisaniu. Zachowaj je w bezpiecznym miejscu, a następnie zaloguj się, używając aktualnego adresu e-mail i nowego hasła. Dane konta zostają zachowane."
 
 #: src/components/account/AccountView.tsx:117
 #: src/components/account/email/EmailForm.tsx:49
@@ -199,7 +199,7 @@ msgstr "W Kubernetes zastąp przestrzeń nazw i nazwę wdrożenia własnymi wart
 
 #: src/components/login/LoginHelp.tsx:82
 msgid "From a Docker host, replace <0>GATEWAY_CONTAINER</0> with the Gateway container’s name:"
-msgstr "Na hoście Dockera zastąp <0>GATEWAY_CONTAINER</0> nazwą kontenera bramy:"
+msgstr "Na hoście Dockera zastąp <0>GATEWAY_CONTAINER</0> nazwą kontenera backendu:"
 
 #: src/components/account/AccountView.tsx:80
 msgid "General"
@@ -415,7 +415,7 @@ msgstr "Użyj maksymalnie 128 znaków."
 
 #: src/components/login/LoginHelp.tsx:61
 msgid "Use the password configured with <0>USERS_DEFAULT_PASSWORD</0>. If none was configured, the generated password was printed in the Gateway container’s logs when the primary user was first created."
-msgstr "Użyj hasła ustawionego w <0>USERS_DEFAULT_PASSWORD</0>. Jeśli go nie ustawiono, wygenerowane hasło zapisano w logach kontenera bramy podczas tworzenia użytkownika głównego."
+msgstr "Użyj hasła ustawionego w <0>USERS_DEFAULT_PASSWORD</0>. Jeśli go nie ustawiono, wygenerowane hasło zapisano w logach kontenera backendu podczas tworzenia użytkownika głównego."
 
 #: src/components/account/password/PasswordStrengthMeter.tsx:14
 msgid "Very strong"
@@ -509,7 +509,7 @@ msgstr "Adres e-mail został zapisany. Zaloguj się ponownie, używając nowego 
 
 #: src/components/login/LoginHelp.tsx:55
 msgid "Your initial email is set by <0>USERS_DEFAULT_EMAIL</0> in the Gateway configuration. The default is <1>admin@panteon.local</1>."
-msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji bramy. Domyślna wartość to <1>admin@panteon.local</1>."
+msgstr "Początkowy adres e-mail określa <0>USERS_DEFAULT_EMAIL</0> w konfiguracji backendu. Domyślna wartość to <1>admin@panteon.local</1>."
 
 #: src/hooks/account/use-account-localization.ts:52
 msgid "Your language has been updated."
