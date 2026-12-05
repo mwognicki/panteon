@@ -4,6 +4,7 @@ import { EmailForm } from "@panteon/web/components/account/email/EmailForm";
 import { PasswordForm } from "@panteon/web/components/account/password/PasswordForm";
 import { AccountHeading } from "@panteon/web/components/account/profile/AccountHeading";
 import { ProfileForm } from "@panteon/web/components/account/profile/ProfileForm";
+import { SignalForm } from "@panteon/web/components/account/signal/SignalForm";
 import { TimezoneForm } from "@panteon/web/components/account/timezone/TimezoneForm";
 import type {
   TUpdateUserEmailInput,
@@ -15,6 +16,7 @@ import { useAccountMutations } from "@panteon/web/hooks/use-account";
 import { useBrowserEnvironment } from "@panteon/web/hooks/use-browser-environment";
 import { useCurrentUser } from "@panteon/web/hooks/use-current-user";
 import { LuRefreshCw } from "react-icons/lu";
+import { SiSignal } from "react-icons/si";
 
 export function AccountView() {
   const { t } = useLingui();
@@ -25,6 +27,8 @@ export function AccountView() {
     email: updateEmail,
     password: updatePassword,
     timezone: updateTimezone,
+    signal: updateSignal,
+    saveSignal,
     signOut,
   } = useAccountMutations();
 
@@ -102,7 +106,7 @@ export function AccountView() {
           <Tabs.Trigger value="security">
             <Trans>Security</Trans>
           </Tabs.Trigger>
-          <Tabs.Trigger value="messaging" disabled>
+          <Tabs.Trigger value="messaging">
             <Trans>Messaging</Trans>
           </Tabs.Trigger>
         </Tabs.List>
@@ -121,6 +125,7 @@ export function AccountView() {
                   updateEmail.isSuccess ||
                   updatePassword.isPending ||
                   updateTimezone.isPending ||
+                  updateSignal.isPending ||
                   signOut.isPending
                 }
                 error={
@@ -143,6 +148,7 @@ export function AccountView() {
                   updateProfile.isPending ||
                   updatePassword.isPending ||
                   updateTimezone.isPending ||
+                  updateSignal.isPending ||
                   signOut.isPending
                 }
                 isSaved={updateEmail.isSuccess}
@@ -171,6 +177,7 @@ export function AccountView() {
                   updateEmail.isPending ||
                   updateEmail.isSuccess ||
                   updatePassword.isPending ||
+                  updateSignal.isPending ||
                   signOut.isPending
                 }
                 error={
@@ -195,11 +202,50 @@ export function AccountView() {
                 updateEmail.isPending ||
                 updateEmail.isSuccess ||
                 updateTimezone.isPending ||
+                updateSignal.isPending ||
                 signOut.isPending
               }
               error={
                 updatePassword.isError
                   ? t`We couldn’t update your password. Please try again.`
+                  : undefined
+              }
+            />
+          </Box>
+        </Tabs.Content>
+        <Tabs.Content value="messaging" px="0" pt="app.cardGap" pb="0">
+          <Box layerStyle="contentCard">
+            <Heading
+              as="h2"
+              size="md"
+              mb="app.contentGap"
+              fontWeight="bold"
+              display="flex"
+              alignItems="center"
+              gap="app.helperGap"
+            >
+              <SiSignal aria-hidden="true" />
+              <Trans>Signal</Trans>
+            </Heading>
+            <SignalForm
+              signalAppIdentifier={profile.signalAppIdentifier}
+              onSubmit={saveSignal}
+              isPending={updateSignal.isPending}
+              isDisabled={
+                updateProfile.isPending ||
+                updateEmail.isPending ||
+                updateEmail.isSuccess ||
+                updatePassword.isPending ||
+                updateTimezone.isPending ||
+                signOut.isPending
+              }
+              error={
+                updateSignal.isError
+                  ? updateSignal.error.errors.some(
+                      (error) => error.extensions?.code === "VALIDATION_ERROR",
+                    )
+                    ? t`Enter a valid phone number, Signal username, ACI UUID, or Signal contact link.`
+                    : t`We couldn’t save your Signal identifier. Please try again.`
                   : undefined
               }
             />

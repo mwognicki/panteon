@@ -112,7 +112,7 @@ describe("TimezoneForm", () => {
     fireEvent.change(await screen.findByRole("textbox", { name: "Search time zones" }), {
       target: { value: "London" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Europe/London", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Europe/London" }));
     refresh({ timezone: "UTC" });
     expect(input.value).toBe("Europe/London");
     fireEvent.click(screen.getByRole("button", { name: "Save time zone" }));
@@ -144,7 +144,7 @@ describe("TimezoneForm", () => {
     ).toBe(true);
     expect(screen.getByLabelText<HTMLInputElement>("Time zone").disabled).toBe(false);
     expect(screen.getByRole("status").textContent).toBe("Your browser’s time zone is unavailable.");
-    fireEvent.click(screen.getByRole("button", { name: "UTC", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "UTC" }));
     await waitFor(() =>
       expect(screen.getByLabelText<HTMLInputElement>("Time zone").value).toBe("UTC"),
     );
@@ -158,7 +158,7 @@ describe("TimezoneForm", () => {
     const search = await screen.findByRole("textbox", { name: "Search time zones" });
     fireEvent.change(search, { target: { value: "New York" } });
     expect(input.value).toBe("Europe/Warsaw");
-    fireEvent.click(screen.getByRole("button", { name: "America/New York", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "America/New York" }));
     await waitFor(() => expect(input.value).toBe("America/New York"));
     fireEvent.click(screen.getByRole("button", { name: "Save time zone" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ timezone: "America/New_York" }));

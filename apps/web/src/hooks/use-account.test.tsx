@@ -2,9 +2,10 @@ import type { ToastOptions } from "@chakra-ui/react";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { MeDocument } from "@panteon/web/generated/graphql";
+import type { TMeQuery } from "@panteon/web/generated/graphql";
 import { graphqlQueryOptions } from "@panteon/web/lib/graphql-options";
 import { messages } from "@panteon/web/locales/en/messages.po";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, QueryObserver } from "@tanstack/react-query";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -18,6 +19,18 @@ const { navigate, invalidate, createToast } = vi.hoisted(() => ({
 }));
 vi.mock("@tanstack/react-router", () => ({ useRouter: () => ({ navigate, invalidate }) }));
 vi.mock("@panteon/web/hooks/use-toaster", () => ({ useToaster: () => ({ create: createToast }) }));
+
+const USER: TMeQuery["me"] = {
+  createdAt: "2026-12-01T00:00:00Z",
+  email: "person@example.com",
+  firstname: "Ada",
+  id: "profile-1",
+  isPrimary: true,
+  lastname: null,
+  signalAppIdentifier: "old.01",
+  timezone: "UTC",
+  updatedAt: "2026-12-01T00:00:00Z",
+};
 
 afterEach(() => {
   cleanup();
@@ -147,7 +160,7 @@ describe("useAccountMutations", () => {
       vi.stubGlobal("fetch", fetch);
       const { result, client } = renderMutations();
       const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
-      client.setQueryData(key, { me: { timezone: "UTC" } });
+      client.setQueryData(key, { me: USER });
       client.setQueryData(["unrelated"], "unchanged");
 
       await act(async () => {
@@ -183,7 +196,7 @@ describe("useAccountMutations", () => {
       );
       const { result, client } = renderMutations();
       const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
-      client.setQueryData(key, { me: { timezone: "UTC" } });
+      client.setQueryData(key, { me: USER });
 
       await act(async () => {
         await expect(
@@ -194,4 +207,96 @@ describe("useAccountMutations", () => {
       expect(createToast).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    { submitted: " ALICE.01 ", saved: "alice.01" },
+    { submitted: " HTTPS://SIGNAL.ME/#EU/AbCd ", saved: "https://signal.me/#EU/AbCd" },
+    { submitted: null, saved: null },
+  ])(
+    "returns the refreshed Signal value $saved after saving $submitted",
+    async ({ submitted, saved }) => {
+      const fetch = vi
+        .fn<typeof globalThis.fetch>()
+        .mockResolvedValueOnce(Response.json({ data: { updateUserSignalAppIdentifier: true } }))
+        .mockResolvedValueOnce(
+          Response.json({ data: { me: { ...USER, signalAppIdentifier: saved } } }),
+        );
+      vi.stubGlobal("fetch", fetch);
+      const { result, client } = renderMutations();
+      const options = graphqlQueryOptions(["me"], { query: MeDocument });
+      client.setQueryData(options.queryKey, { me: USER });
+      const observer = new QueryObserver(client, { ...options, staleTime: Infinity, retry: false });
+      const unsubscribe = observer.subscribe(() => {});
+      try {
+        await act(async () => {
+          expect(await result.current.saveSignal({ signalAppIdentifier: submitted })).toBe(saved);
+        });
+        expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toMatchObject({
+          variables: { input: { signalAppIdentifier: submitted } },
+        });
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(client.getQueryData(options.queryKey)?.me.signalAppIdentifier).toBe(saved);
+        expect(createToast).toHaveBeenCalledWith({
+          type: "success",
+          title: "Your Signal identifier has been updated.",
+          closable: true,
+        });
+        expect(navigate).not.toHaveBeenCalled();
+      } finally {
+        unsubscribe();
+      }
+    },
+  );
+
+  it.each(["request failure", "validation failure", "rejected update"])(
+    "keeps the existing projection and does not announce a Signal save on %s",
+    async (failure) => {
+      const response =
+        failure === "request failure"
+          ? new Response(null, { status: 503 })
+          : failure === "validation failure"
+            ? Response.json({
+                errors: [
+                  { message: "Input validation failed.", extensions: { code: "VALIDATION_ERROR" } },
+                ],
+              })
+            : Response.json({ data: { updateUserSignalAppIdentifier: false } });
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+      const { result, client } = renderMutations();
+      const key = graphqlQueryOptions(["me"], { query: MeDocument }).queryKey;
+      client.setQueryData(key, { me: USER });
+      await act(async () => {
+        await expect(result.current.saveSignal({ signalAppIdentifier: "draft" })).rejects.toThrow();
+      });
+      expect(client.getQueryState(key)?.isInvalidated).toBe(false);
+      expect(client.getQueryData(key)?.me.signalAppIdentifier).toBe("old.01");
+      expect(createToast).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not return a stale Signal identifier when a successful save cannot refresh me", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ data: { updateUserSignalAppIdentifier: true } }))
+        .mockResolvedValueOnce(new Response(null, { status: 503 })),
+    );
+    const { result, client } = renderMutations();
+    const options = graphqlQueryOptions(["me"], { query: MeDocument });
+    client.setQueryData(options.queryKey, { me: USER });
+    const observer = new QueryObserver(client, { ...options, staleTime: Infinity, retry: false });
+    const unsubscribe = observer.subscribe(() => {});
+    try {
+      await act(async () => {
+        expect(
+          await result.current.saveSignal({ signalAppIdentifier: " ALICE.01 " }),
+        ).toBeUndefined();
+      });
+      expect(result.current.signal.isSuccess).toBe(true);
+      expect(client.getQueryState(options.queryKey)?.status).toBe("error");
+    } finally {
+      unsubscribe();
+    }
+  });
 });

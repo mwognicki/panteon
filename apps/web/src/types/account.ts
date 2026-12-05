@@ -6,3 +6,7 @@ export interface IProfileFormValues {
 export interface ITimezoneFormValues {
   timezone: string;
 }
+
+export interface ISignalFormValues {
+  signalAppIdentifier: string;
+}
