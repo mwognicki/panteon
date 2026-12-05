@@ -4,13 +4,10 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { LanguagesService } from "@panteon/gateway/app/languages/services/languages.service";
 import { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
-import type { UserCountryEmbeddable } from "@panteon/gateway/app/users/embeddables/user-country.embeddable";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import type {
-  IUpdateUserCountry,
-  IUpdateUserLanguage,
-  IUserCountry,
+  IUpdateUserLocalization,
   IUserLanguage,
 } from "@panteon/gateway/app/users/users.types";
 import { firstDefined } from "@panteon/gateway/shared/utils/chain.utils";
@@ -126,23 +123,20 @@ export class UsersService {
     };
   }
 
-  resolveCountry(country?: UserCountryEmbeddable): IUserCountry {
-    return {
-      ...country,
-      app: firstDefined([country?.preferred, country?.browser, DEFAULT_COUNTRY]),
-    };
+  resolveCountry(country?: string): string {
+    return country ?? DEFAULT_COUNTRY;
   }
 
   update(user: UserEntity, payload: Partial<Pick<UserEntity, "firstname" | "lastname">>) {
     this.usersRepository.assign(user, payload);
   }
 
-  updateLanguage(user: UserEntity, language: IUpdateUserLanguage) {
-    this.usersRepository.assign(user, { language: nullMap(language, user.language ?? {}) });
-  }
-
-  updateCountry(user: UserEntity, country: IUpdateUserCountry) {
-    this.usersRepository.assign(user, { country: nullMap(country, user.country ?? {}) });
+  updateLocalization(user: UserEntity, input: IUpdateUserLocalization) {
+    this.usersRepository.assign(user, {
+      country: nullOr(input.country, user.country),
+      language:
+        input.language === null ? undefined : nullMap(input.language ?? {}, user.language ?? {}),
+    });
   }
 
   updateTimezone(user: UserEntity, timezone?: string | null) {

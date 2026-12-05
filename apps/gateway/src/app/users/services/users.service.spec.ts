@@ -5,8 +5,7 @@ import { PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { ConfigService } from "@nestjs/config";
 import { LanguagesService } from "@panteon/gateway/app/languages/services/languages.service";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
-import { UpdateUserCountryInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-country.input";
-import { UpdateUserLanguageInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-language.input";
+import { UpdateUserLocalizationInput } from "@panteon/gateway/app/users/graphql/inputs/update-user-localization.input";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import { plainToInstance } from "class-transformer";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -26,7 +25,7 @@ describe("UsersService preference resolution", () => {
 
   it("resolves absent language and country independently to English and US", async () => {
     expect(await service.resolveLanguage()).toEqual({ app: "en" });
-    expect(service.resolveCountry()).toEqual({ app: "US" });
+    expect(service.resolveCountry()).toBe("US");
   });
 
   it("resolves preferred Polish while preserving its language-only inputs", async () => {
@@ -66,24 +65,10 @@ describe("UsersService preference resolution", () => {
     expect((await service.resolveLanguage({ preferred: "pl" })).app).toBe("en");
   });
 
-  it("propagates a language-catalog failure without affecting country resolution", async () => {
+  it("propagates a language-catalog lookup failure", async () => {
     const error = new Error("Language catalog unavailable");
     vi.spyOn(languages, "getAvailableLanguages").mockRejectedValue(error);
     await expect(service.resolveLanguage({ preferred: "pl" })).rejects.toBe(error);
-    expect(service.resolveCountry({ preferred: "GQ", browser: "US" }).app).toBe("GQ");
-  });
-
-  it("keeps a preferred country independent of translation availability", async () => {
-    expect(service.resolveCountry({ preferred: "GQ", browser: "PL" })).toEqual({
-      app: "GQ",
-      browser: "PL",
-      preferred: "GQ",
-    });
-    expect((await service.resolveLanguage({ preferred: "pl" })).app).toBe("pl");
-  });
-
-  it("uses the browser country when no country is preferred", () => {
-    expect(service.resolveCountry({ browser: "GQ" }).app).toBe("GQ");
   });
 });
 
@@ -109,50 +94,73 @@ describe("UsersService preference updates", () => {
     const repository = orm.em.fork().getRepository(UserEntity);
     service = new UsersService(new ConfigService(), repository, new LanguagesService());
     user = repository.create({
-      country: { browser: "PL", preferred: "GQ" },
+      country: "GQ",
       email: "preferences@example.com",
       language: { browser: "pl", preferred: "en" },
       password: "unused-test-hash",
     });
   });
 
-  it("changes language without changing browser language or either country value", () => {
-    service.updateLanguage(user, { preferred: "pl" });
+  it("changes language without changing browser language or country", () => {
+    service.updateLocalization(user, { language: { preferred: "pl" } });
     expect(user.language).toMatchObject({ browser: "pl", preferred: "pl" });
-    expect(user.country).toMatchObject({ browser: "PL", preferred: "GQ" });
+    expect(user.country).toBe("GQ");
   });
 
-  it("changes country without changing browser country or either language value", () => {
-    service.updateCountry(user, { preferred: "US" });
-    expect(user.country).toMatchObject({ browser: "PL", preferred: "US" });
+  it("changes country without changing either language value", () => {
+    service.updateLocalization(user, { country: "US" });
+    expect(user.country).toBe("US");
     expect(user.language).toMatchObject({ browser: "pl", preferred: "en" });
   });
 
   it("preserves both preferences when their input fields are omitted", () => {
-    service.updateLanguage(user, plainToInstance(UpdateUserLanguageInput, {}));
-    service.updateCountry(user, plainToInstance(UpdateUserCountryInput, {}));
+    service.updateLocalization(user, plainToInstance(UpdateUserLocalizationInput, {}));
     expect(user.language).toMatchObject({ browser: "pl", preferred: "en" });
-    expect(user.country).toMatchObject({ browser: "PL", preferred: "GQ" });
+    expect(user.country).toBe("GQ");
   });
 
   it("clears preferred language with explicit null and returns to browser language", async () => {
-    service.updateLanguage(user, plainToInstance(UpdateUserLanguageInput, { preferred: null }));
+    service.updateLocalization(
+      user,
+      plainToInstance(UpdateUserLocalizationInput, { language: { preferred: null } }),
+    );
     expect(user.language?.preferred).toBeUndefined();
     expect((await service.resolveLanguage(user.language)).app).toBe("pl");
-    expect(user.country?.preferred).toBe("GQ");
+    expect(user.country).toBe("GQ");
   });
 
-  it("clears preferred country with explicit null and returns to browser country", () => {
-    service.updateCountry(user, plainToInstance(UpdateUserCountryInput, { preferred: null }));
-    expect(user.country?.preferred).toBeUndefined();
-    expect(service.resolveCountry(user.country).app).toBe("PL");
+  it("clears country with explicit null without changing language", () => {
+    service.updateLocalization(
+      user,
+      plainToInstance(UpdateUserLocalizationInput, { country: null }),
+    );
+    expect(user.country).toBeUndefined();
+    expect(service.resolveCountry(user.country)).toBe("US");
     expect(user.language?.preferred).toBe("en");
   });
 
-  it("clears browser values without removing explicit preferences", () => {
-    service.updateLanguage(user, plainToInstance(UpdateUserLanguageInput, { browser: null }));
-    service.updateCountry(user, plainToInstance(UpdateUserCountryInput, { browser: null }));
+  it("clears browser language without changing the preferred language or country", () => {
+    service.updateLocalization(
+      user,
+      plainToInstance(UpdateUserLocalizationInput, { language: { browser: null } }),
+    );
     expect(user.language).toMatchObject({ browser: undefined, preferred: "en" });
-    expect(user.country).toMatchObject({ browser: undefined, preferred: "GQ" });
+    expect(user.country).toBe("GQ");
+  });
+
+  it("sets country and preferred language together without changing browser language", () => {
+    service.updateLocalization(user, { country: "US", language: { preferred: "pl" } });
+    expect(user.country).toBe("US");
+    expect(user.language).toMatchObject({ browser: "pl", preferred: "pl" });
+  });
+
+  it("clears the whole language setting with null while preserving country", async () => {
+    service.updateLocalization(
+      user,
+      plainToInstance(UpdateUserLocalizationInput, { language: null }),
+    );
+    expect(user.language).toBeUndefined();
+    expect((await service.resolveLanguage(user.language)).app).toBe("en");
+    expect(user.country).toBe("GQ");
   });
 });

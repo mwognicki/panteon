@@ -23,16 +23,18 @@ Operator-facing database setup is covered in [Persistence](../../gateway/persist
 
 ### Language and country preferences
 
-User language and country are separate nullable embeddables, with two-character
-`browser` and `preferred` columns for each. The preference migration splits
-legacy combined values, preserving their browser/preferred provenance and
-leaving missing components unset. Language codes become lowercase and country
-codes become uppercase.
+User language has nullable two-character `browser` and `preferred` columns.
+Country is a single nullable two-character column. The preference migration
+splits legacy combined values, preserving browser/preferred language provenance.
+It selects the preferred locale's country when present, otherwise the browser
+locale's country, and leaves country unset when both omit it. Language codes
+become lowercase and the selected country becomes uppercase.
 
-Rollback reconstructs canonical legacy values. The old schema cannot represent
-a country-only preference: if a browser or preferred country has no language at
-the same level, rollback refuses the conversion before changing data. Set or
-clear those preferences explicitly before reverting that migration.
+Rollback attaches the selected country to each present legacy language value.
+It preserves the effective country rather than the original country provenance.
+The old schema cannot represent a country without any language, so rollback
+refuses that conversion before changing data. Set a language or clear country
+explicitly before reverting that migration.
 
 The migration regression test uses `PANTEON_TEST_DATABASE_URL` and is skipped
 when it is unset. Run it against a disposable PostgreSQL database:

@@ -3,7 +3,6 @@ import { Parent, Query, ResolveField, Resolver } from "@nestjs/graphql";
 import { GetMe } from "@panteon/gateway/app/users/cqrs/queries/get-me";
 import type { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
 import { UserObject } from "@panteon/gateway/app/users/graphql/objects/user.object";
-import { UserCountryObject } from "@panteon/gateway/app/users/graphql/objects/user-country.object";
 import { UserLanguageObject } from "@panteon/gateway/app/users/graphql/objects/user-language.object";
 import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import { AuthUser } from "@panteon/gateway/infrastructure/auth/decorators/auth-user";
@@ -27,8 +26,10 @@ export class UserObjectResolver {
     return this.usersService.resolveLanguage(user.language);
   }
 
-  @ResolveField(() => UserCountryObject, { nullable: false })
-  country(@Parent() user: UserEntity): UserCountryObject {
+  @ResolveField(() => String, {
+    description: "ISO 3166-1 alpha-2 country code for regional formatting.",
+  })
+  country(@Parent() user: UserEntity): string {
     return this.usersService.resolveCountry(user.country);
   }
 

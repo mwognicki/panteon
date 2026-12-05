@@ -1,10 +1,10 @@
 import { Field, InputType } from "@nestjs/graphql";
-import type { IUpdateUserLanguageDto } from "@panteon/gateway/app/users/cqrs/commands/update-user-language";
+import type { IUpdateUserLanguage } from "@panteon/gateway/app/users/users.types";
 import { Transform } from "class-transformer";
 import { IsISO6391, IsOptional } from "class-validator";
 
 @InputType()
-export class UpdateUserLanguageInput implements IUpdateUserLanguageDto {
+export class UserLanguageInput implements IUpdateUserLanguage {
   @Field(() => String, {
     nullable: true,
     description: "Browser-reported ISO 639-1 language code. Null clears the stored value.",

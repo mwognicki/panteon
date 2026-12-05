@@ -46,7 +46,8 @@ describe.skipIf(!DATABASE_URL)("separate user preference migration", () => {
         (1, null, null),
         (2, 'EN_pl', 'pl'),
         (3, 'fr', 'en-GQ'),
-        (4, 'en_US', 'PL_gq')`);
+        (4, 'en_US', 'PL_gq'),
+        (5, 'pl', 'en')`);
       await run(up, down);
       await up.execute(`drop schema "${schema}" cascade`);
     });
@@ -62,65 +63,86 @@ describe.skipIf(!DATABASE_URL)("separate user preference migration", () => {
     }
   }
 
-  it("preserves each legacy component and its browser or preferred provenance", async () => {
+  it("preserves language provenance and selects one country with the existing region precedence", async () => {
     await withLegacyUsers(async (up) => {
       await apply(up, "up");
       expect(await up.execute(`select * from "users" order by "id"`)).toEqual([
         {
-          country_browser: null,
-          country_preferred: null,
+          country: null,
           id: 1,
           language_browser: null,
           language_preferred: null,
         },
         {
-          country_browser: "PL",
-          country_preferred: null,
+          country: "PL",
           id: 2,
           language_browser: "en",
           language_preferred: "pl",
         },
         {
-          country_browser: null,
-          country_preferred: "GQ",
+          country: "GQ",
           id: 3,
           language_browser: "fr",
           language_preferred: "en",
         },
         {
-          country_browser: "US",
-          country_preferred: "GQ",
+          country: "GQ",
           id: 4,
           language_browser: "en",
           language_preferred: "pl",
+        },
+        {
+          country: null,
+          id: 5,
+          language_browser: "pl",
+          language_preferred: "en",
         },
       ]);
     });
   });
 
-  it("restores canonical legacy values on rollback without filling absent countries", async () => {
+  it("restores legacy languages with the selected country without inventing a missing country", async () => {
     await withLegacyUsers(async (up, down) => {
       await apply(up, "up");
       await apply(down, "down");
       expect(await down.execute(`select * from "users" order by "id"`)).toEqual([
         { id: 1, language_browser: null, language_preferred: null },
-        { id: 2, language_browser: "en-PL", language_preferred: "pl" },
-        { id: 3, language_browser: "fr", language_preferred: "en-GQ" },
-        { id: 4, language_browser: "en-US", language_preferred: "pl-GQ" },
+        { id: 2, language_browser: "en-PL", language_preferred: "pl-PL" },
+        { id: 3, language_browser: "fr-GQ", language_preferred: "en-GQ" },
+        { id: 4, language_browser: "en-GQ", language_preferred: "pl-GQ" },
+        { id: 5, language_browser: "pl", language_preferred: "en" },
       ]);
     });
   });
 
-  it.each(["browser", "preferred"] as const)(
-    "refuses rollback when a %s country has no matching language",
-    async (level) => {
-      await expect(
-        withLegacyUsers(async (up, down) => {
-          await apply(up, "up");
-          await up.execute(`update "users" set "language_${level}" = null where "id" = 4`);
-          await apply(down, "down");
-        }),
-      ).rejects.toThrow("a country has no language at the same preference level");
+  it.each([
+    { cleared: "browser", remaining: "language_preferred", expected: "pl-GQ" },
+    { cleared: "preferred", remaining: "language_browser", expected: "en-GQ" },
+  ])(
+    "retains country on rollback when $cleared language is absent",
+    async ({ cleared, remaining, expected }) => {
+      await withLegacyUsers(async (up, down) => {
+        await apply(up, "up");
+        await up.execute(`update "users" set "language_${cleared}" = null where "id" = 4`);
+        await apply(down, "down");
+        const [row] = await down.execute(`select * from "users" where "id" = 4`);
+        expect(row).toMatchObject({
+          [remaining]: expected,
+          [`language_${cleared}`]: null,
+        });
+      });
     },
   );
+
+  it("refuses rollback when country has no language at either level", async () => {
+    await expect(
+      withLegacyUsers(async (up, down) => {
+        await apply(up, "up");
+        await up.execute(
+          `update "users" set "language_browser" = null, "language_preferred" = null where "id" = 4`,
+        );
+        await apply(down, "down");
+      }),
+    ).rejects.toThrow("a country has no language");
+  });
 });

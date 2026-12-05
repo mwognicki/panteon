@@ -12,42 +12,46 @@ The web and mobile applications use [Lingui](https://lingui.dev) with English
 
 ## Gateway catalogs
 
-Gateway exposes public `availableLanguages` and `availableCountries` GraphQL
-queries. Both return objects with an `iso2` code, sorted in ascending code order
-by default. Their optional `getAvailableLanguagesInput` and
-`getAvailableCountriesInput` arguments accept `order: ASC` or `order: DESC`.
+Gateway exposes the public `availableLanguages` GraphQL query. It returns objects
+with an `iso2` code, sorted in ascending code order by default. Its optional
+`getAvailableLanguagesInput` argument accepts `order: ASC` or `order: DESC`.
 
 `LanguagesService` owns the application-language catalog used by user language
 resolution. Frontend message catalogs remain app-owned and must be supplied
 separately for a language to have translated UI messages.
 
-The country catalog uses the alpha-2 codes supplied by `i18n-iso-countries`,
-independently of translation availability. Country-code normalization accepts
-assigned two-letter codes case-insensitively and returns uppercase codes;
-three-letter codes, numeric codes, combined locales, and surrounding whitespace
-are rejected.
+Country choices are a static ISO 3166-1 alpha-2 list owned by the client. Gateway
+does not expose a country-list query. It validates submitted country codes using
+`i18n-iso-countries`, independently of translation availability. Country-code
+normalization accepts assigned two-letter codes case-insensitively and returns
+uppercase codes; three-letter codes, numeric codes, combined locales, and
+surrounding whitespace are rejected.
 
 ## Gateway user preferences
 
-`User.language` and `User.country` are independent objects. Each exposes optional
-`browser` and `preferred` codes and a required effective `app` code. Language
-codes use lowercase ISO 639-1; country codes use uppercase ISO 3166-1 alpha-2.
-Gateway does not store or return a combined language-country locale.
+`User.language` exposes optional `browser` and `preferred` language codes and a
+required effective `app` code, using lowercase ISO 639-1. `User.country` is a
+single uppercase ISO 3166-1 alpha-2 code. Gateway does not store or return a
+combined language-country locale.
 
-`updateUserLanguage` accepts language codes only. `updateUserCountry` accepts
-country codes only. Each mutation changes its own setting; omitted fields retain
-their values and explicit `null` clears a field. Inputs normalize code casing
-and reject combined locales.
+`updateUserLocalization` accepts optional `language` and `country` fields in one
+input. `language` contains optional `browser` and `preferred` codes; `country` is
+a single code. Either setting can be changed independently or both can be set
+together. Omitted fields retain their values. Inputs normalize code casing and
+reject combined locales.
+
+`language: { preferred: null }` clears the preferred language and retains browser
+language. `language: null` clears both stored language values. `country: null`
+clears the selected country.
 
 Language resolution takes the preferred language, otherwise the browser
 language, otherwise English. If that chosen language has no entry in the
 application-language catalog, the effective language is English. An unsupported
 preferred language does not cause a second attempt using the browser language.
 
-Country resolution independently takes the preferred country, otherwise the
-browser country, otherwise United States. Any country in the country catalog
-can be selected, regardless of available translations. Country changes do not
-change language or time zone.
+Country is the selected code, defaulting to United States when unset. Any valid
+country can be selected, regardless of available translations. Country changes
+do not change language or time zone.
 
 ## Runtime and builds
 

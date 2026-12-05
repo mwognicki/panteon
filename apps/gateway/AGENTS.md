@@ -21,7 +21,7 @@ For operations with DTOs, keep the DTO interface, `Operation<Dto>` subclass,
 and handler together in `cqrs/commands/<operation>.ts` or
 `cqrs/queries/<operation>.ts`. GraphQL input classes implement the operation's
 DTO interface and validate their fields with `class-validator`. See
-`src/app/users/cqrs/commands/update-user-language.ts` and its GraphQL input.
+`src/app/users/cqrs/commands/update-user-localization.ts` and its GraphQL input.
 
 ## Naming Conventions
 
@@ -68,7 +68,6 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/main.ts` | HTTP bootstrap with configured CORS and port binding |
 | `src/main.module.ts` | Root composition and GraphQL configuration |
 | `src/app/app.module.ts` | Domain module container |
-| `src/app/countries/` | Public `availableCountries` GraphQL query with validated sorting input, country objects, and the library-backed ISO 3166-1 alpha-2 catalog |
 | `src/app/languages/` | Public `availableLanguages` GraphQL query with validated sorting input, language objects, and translation-language catalog |
 | `src/app/users/` | User account queries and mutations, including independently stored language and country preferences |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |

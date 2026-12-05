@@ -10,17 +10,6 @@ type BuildInfo {
   version: String!
 }
 
-type Country {
-  """Two-letter ISO 3166-1 alpha-2 country code."""
-  iso2: String!
-}
-
-"""Ascending or descending sort direction."""
-enum CountrySortOrder {
-  ASC
-  DESC
-}
-
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
@@ -30,10 +19,6 @@ interface EntityInterface {
   createdAt: DateTime!
   id: ID!
   updatedAt: DateTime!
-}
-
-input GetAvailableCountriesInput {
-  order: CountrySortOrder
 }
 
 input GetAvailableLanguagesInput {
@@ -64,18 +49,14 @@ type Mutation {
   loginWithPassword(loginWithPasswordInput: LoginWithPasswordInput!): AuthenticationTokens!
   refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
   updateUser(updateUserInput: UpdateUserInput!): Boolean!
-  updateUserCountry(updateUserCountryInput: UpdateUserCountryInput!): Boolean!
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
-  updateUserLanguage(updateUserLanguageInput: UpdateUserLanguageInput!): Boolean!
+  updateUserLocalization(updateUserLocalizationInput: UpdateUserLocalizationInput!): Boolean!
   updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
   updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: UpdateUserSignalAppIdentifierInput!): Boolean!
   updateUserTimezone(updateUserTimezoneInput: UpdateUserTimezoneInput!): Boolean!
 }
 
 type Query {
-  """Available countries."""
-  availableCountries(getAvailableCountriesInput: GetAvailableCountriesInput): [Country!]!
-
   """Available translation languages."""
   availableLanguages(getAvailableLanguagesInput: GetAvailableLanguagesInput): [Language!]!
   buildInfo: BuildInfo!
@@ -87,18 +68,6 @@ input RefreshAccessTokenInput {
   refreshToken: String!
 }
 
-input UpdateUserCountryInput {
-  """
-  Browser-reported ISO 3166-1 alpha-2 country code. Null clears the stored value.
-  """
-  browser: String
-
-  """
-  Preferred ISO 3166-1 alpha-2 country code. Null clears the stored value.
-  """
-  preferred: String
-}
-
 input UpdateUserEmailInput {
   email: String!
 }
@@ -108,14 +77,12 @@ input UpdateUserInput {
   lastname: String
 }
 
-input UpdateUserLanguageInput {
-  """
-  Browser-reported ISO 639-1 language code. Null clears the stored value.
-  """
-  browser: String
+input UpdateUserLocalizationInput {
+  """ISO 3166-1 alpha-2 country code. Null clears the stored value."""
+  country: String
 
-  """Preferred ISO 639-1 language code. Null clears the stored value."""
-  preferred: String
+  """Language settings. Null clears both browser and preferred language."""
+  language: UserLanguageInput
 }
 
 input UpdateUserPasswordInput {
@@ -133,7 +100,8 @@ input UpdateUserTimezoneInput {
 }
 
 type User implements EntityInterface {
-  country: UserCountry!
+  """ISO 3166-1 alpha-2 country code for regional formatting."""
+  country: String!
   createdAt: DateTime!
   email: String!
   firstname: String
@@ -146,16 +114,19 @@ type User implements EntityInterface {
   updatedAt: DateTime!
 }
 
-type UserCountry {
-  """Effective ISO 3166-1 alpha-2 country code for regional formatting."""
+type UserLanguage {
+  """Effective two-letter ISO 639-1 application language code."""
   app: String!
   browser: String
   preferred: String
 }
 
-type UserLanguage {
-  """Effective two-letter ISO 639-1 application language code."""
-  app: String!
+input UserLanguageInput {
+  """
+  Browser-reported ISO 639-1 language code. Null clears the stored value.
+  """
   browser: String
+
+  """Preferred ISO 639-1 language code. Null clears the stored value."""
   preferred: String
 }
