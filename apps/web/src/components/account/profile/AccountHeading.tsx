@@ -2,7 +2,7 @@ import { Avatar, Button, Heading, HStack, Stack, Text } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { SidebarSignOutDialog } from "@panteon/web/components/layout/sidebar/SidebarSignOutDialog";
 import type { TMeQuery } from "@panteon/web/generated/graphql";
-import { useState } from "react";
+import { useAccountHeading } from "@panteon/web/hooks/use-account-heading";
 import { LuLogOut } from "react-icons/lu";
 
 interface IAccountHeadingProps {
@@ -17,22 +17,11 @@ export function AccountHeading({
   isSigningOut,
 }: Readonly<IAccountHeadingProps>) {
   const { t } = useLingui();
-  const [isConfirmationOpen, setConfirmationOpen] = useState(false);
+  const { isConfirmationOpen, requestSignOut, cancelSignOut, confirmSignOut } = useAccountHeading(
+    onSignOut,
+    isSigningOut,
+  );
   const name = [profile.firstname, profile.lastname].filter(Boolean).join(" ");
-
-  function requestSignOut() {
-    setConfirmationOpen(true);
-  }
-
-  function cancelSignOut() {
-    setConfirmationOpen(false);
-  }
-
-  function confirmSignOut() {
-    if (isSigningOut) return;
-    setConfirmationOpen(false);
-    onSignOut();
-  }
 
   return (
     <>

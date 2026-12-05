@@ -1,6 +1,6 @@
 import { Button, Icon, Kbd } from "@chakra-ui/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
+import { useAccountSaveButton } from "@panteon/web/hooks/use-account-save-button";
 import { LuCheck } from "react-icons/lu";
 
 interface IAccountSaveButtonProps {
@@ -15,11 +15,7 @@ export function AccountSaveButton({
   isPending,
 }: Readonly<IAccountSaveButtonProps>) {
   const { t } = useLingui();
-  const [isApple, setApple] = useState<boolean>();
-
-  useEffect(() => {
-    setApple(/Mac|iPhone|iPad|iPod/.test(navigator.platform));
-  }, []);
+  const isApple = useAccountSaveButton();
 
   return (
     <Button

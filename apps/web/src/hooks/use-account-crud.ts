@@ -4,7 +4,10 @@ import {
   UpdateUserDocument,
   UpdateUserEmailDocument,
   UpdateUserPasswordDocument,
+  UpdateUserSignalAppIdentifierDocument,
+  UpdateUserTimezoneDocument,
 } from "@panteon/web/generated/graphql";
+import type { TMeQuery, TUpdateUserSignalAppIdentifierInput } from "@panteon/web/generated/graphql";
 import { useLogout } from "@panteon/web/hooks/use-authentication";
 import { useGraphqlMutation } from "@panteon/web/hooks/use-graphql";
 import { useToaster } from "@panteon/web/hooks/use-toaster";
@@ -79,5 +82,53 @@ export function useAccountMutations() {
     },
   );
 
-  return { profile, email, password, signOut };
+  const timezone = useGraphqlMutation(
+    { query: UpdateUserTimezoneDocument },
+    {
+      onError,
+      onSuccess: async ({ updateUserTimezone }) => {
+        if (!updateUserTimezone)
+          throw new GraphqlError("Time zone update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your time zone has been updated.`,
+          closable: true,
+        });
+        await queryClient.invalidateQueries({
+          queryKey: graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
+        });
+      },
+    },
+  );
+
+  const signal = useGraphqlMutation(
+    { query: UpdateUserSignalAppIdentifierDocument },
+    {
+      onError,
+      onSuccess: async ({ updateUserSignalAppIdentifier }) => {
+        if (!updateUserSignalAppIdentifier)
+          throw new GraphqlError("Signal identifier update rejected", { kind: "protocol" });
+        toaster.create({
+          type: "success",
+          title: t`Your Signal identifier has been updated.`,
+          closable: true,
+        });
+        await queryClient.invalidateQueries({
+          queryKey: graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
+        });
+      },
+    },
+  );
+
+  async function saveSignal(input: TUpdateUserSignalAppIdentifierInput) {
+    await signal.mutateAsync({ input });
+    const state = queryClient.getQueryState<TMeQuery>(
+      graphqlQueryOptions(["me"], { query: MeDocument }).queryKey,
+    );
+    // Only replace the draft with Gateway's normalized value after a successful refresh.
+    if (state?.status !== "success" || state.isInvalidated) return undefined;
+    return state.data?.me.signalAppIdentifier;
+  }
+
+  return { profile, email, password, timezone, signal, saveSignal, signOut };
 }

@@ -96,12 +96,28 @@ logout and later browser sessions. It stores no user details or credentials.
 
 ## Account editing
 
-The account view composes separate React Hook Form forms for profile names and
-email. Background `me` refreshes update pristine values while preserving dirty
-fields; a refresh failure keeps the forms mounted with the last known user data.
+The account view composes separate React Hook Form forms for profile names,
+email, password, time zone, and Signal identifier. Background `me` refreshes update pristine values
+while preserving dirty fields; a refresh failure keeps the forms mounted with
+the last known user data.
+Account components delegate state, validation, and interaction handlers to their
+corresponding hooks under `src/hooks/`. `use-account-view.ts` connects the view
+to current-user data and the operations in `use-account-crud.ts`. `FormAlert`
+owns the shared rendering of account form errors and status messages.
 Profile submissions omit unchanged names and send `null` to clear a name.
-`useAccountMutations` refreshes `me` after a successful profile mutation so the
-account heading and sidebar use the saved identity.
+`useAccountMutations` refreshes `me` after successful profile, time-zone, and Signal
+mutations. Time-zone submissions skip unchanged values and send `null` for
+explicit clearing. The form receives the browser candidate from
+`useBrowserEnvironment` through the account view.
+The picker displays underscores as spaces while preserving original IANA
+identifiers in form state and mutation inputs.
+
+Signal input validation and normalization remain in Gateway. `saveSignal`
+returns the normalized identifier only when the refreshed `me` query succeeded;
+the form uses it as the clean saved value. If that refresh fails after a
+successful mutation, the form retains the submitted value until a later
+projection refresh. Validation and request failures keep the draft available
+for correction or retry.
 
 Email changes use the existing `UpdateUserEmail` operation. Success starts the
 logout hook without refreshing `me` with the invalidated credentials. The email
