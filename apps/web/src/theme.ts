@@ -10,6 +10,13 @@ export const system = createSystem(
     },
     theme: {
       layerStyles: {
+        logoFrame: {
+          value: {
+            bgImage: "linear-gradient(145deg, #2e536b 0%, #152d48 50%, #0c1c31 100%)",
+            borderRadius: "xl",
+            p: "1",
+          },
+        },
         guestBackdrop: {
           value: {
             bgImage:

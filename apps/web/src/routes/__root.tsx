@@ -16,6 +16,7 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
       { title: "Panteon" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/panteon-logo.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

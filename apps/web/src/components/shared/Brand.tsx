@@ -6,8 +6,8 @@ export function Brand({
 }: Readonly<{ compact?: boolean; iconSlotSize?: string }>) {
   return (
     <HStack gap="app.inlineGap" userSelect="none">
-      <Center boxSize={iconSlotSize} flexShrink="0">
-        <Image src="/panteon-logo.jpg" alt="" boxSize="11" borderRadius="xl" draggable={false} />
+      <Center boxSize={iconSlotSize} flexShrink="0" layerStyle="logoFrame">
+        <Image src="/panteon-logo.png" alt="" boxSize="full" objectFit="contain" draggable={false} />
       </Center>
       {compact ? (
         <VisuallyHidden>Panteon</VisuallyHidden>
