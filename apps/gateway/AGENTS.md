@@ -70,6 +70,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/app/app.module.ts` | Domain module container |
 | `src/app/countries/` | Public `availableCountries` GraphQL query with validated sorting input, country objects, and the library-backed ISO 3166-1 alpha-2 catalog |
 | `src/app/languages/` | Public `availableLanguages` GraphQL query with validated sorting input, language objects, and translation-language catalog |
+| `src/app/users/` | User account queries and mutations, including independently stored language and country preferences |
 | `src/infrastructure/infrastructure.module.ts` | Infrastructure module container |
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |

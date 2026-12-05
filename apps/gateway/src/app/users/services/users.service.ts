@@ -4,18 +4,21 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { LanguagesService } from "@panteon/gateway/app/languages/services/languages.service";
 import { LanguageSortOrder } from "@panteon/gateway/app/languages/types/language-sort-order.enum";
+import type { UserCountryEmbeddable } from "@panteon/gateway/app/users/embeddables/user-country.embeddable";
 import type { UserLanguageEmbeddable } from "@panteon/gateway/app/users/embeddables/user-language.embeddable";
 import { UserEntity } from "@panteon/gateway/app/users/entities/user.entity";
-import type { IUpdateUserLanguage, IUserLanguage } from "@panteon/gateway/app/users/users.types";
+import type {
+  IUpdateUserCountry,
+  IUpdateUserLanguage,
+  IUserCountry,
+  IUserLanguage,
+} from "@panteon/gateway/app/users/users.types";
 import { firstDefined } from "@panteon/gateway/shared/utils/chain.utils";
-import { joinLocale, splitLocale } from "@panteon/gateway/shared/utils/locale.utils";
-import { nullOr } from "@panteon/gateway/shared/utils/null.utils";
+import { nullMap, nullOr } from "@panteon/gateway/shared/utils/null.utils";
 import { StringUtils } from "@panteon/gateway/shared/utils/string.utils";
 
-const DEFAULT_LOCALE = "en-US";
-const DEFAULT_LOCALE_PARTS = splitLocale(DEFAULT_LOCALE);
-const DEFAULT_LANGUAGE = firstDefined([DEFAULT_LOCALE_PARTS.lang]);
-const DEFAULT_REGION = firstDefined([DEFAULT_LOCALE_PARTS.region]);
+const DEFAULT_LANGUAGE = "en";
+const DEFAULT_COUNTRY = "US";
 
 @Injectable()
 export class UsersService {
@@ -113,18 +116,20 @@ export class UsersService {
 
   async resolveLanguage(language?: UserLanguageEmbeddable): Promise<IUserLanguage> {
     const available = await this.languagesService.getAvailableLanguages(LanguageSortOrder.ASC);
-    const { lang: prefLang, region: prefRegion } = splitLocale(language?.preferred);
-    const { lang: browserLang, region: browserRegion } = splitLocale(language?.browser);
-
-    const requestedLang = firstDefined([prefLang, browserLang, DEFAULT_LANGUAGE]).toLowerCase();
+    const requestedLang = firstDefined([language?.preferred, language?.browser, DEFAULT_LANGUAGE]);
     const resolvedLang = available.some(({ iso2 }) => iso2 === requestedLang)
       ? requestedLang
       : DEFAULT_LANGUAGE;
-    const resolvedRegion = firstDefined([prefRegion, browserRegion, DEFAULT_REGION]);
-
     return {
       ...language,
-      app: joinLocale(resolvedLang, resolvedRegion),
+      app: resolvedLang,
+    };
+  }
+
+  resolveCountry(country?: UserCountryEmbeddable): IUserCountry {
+    return {
+      ...country,
+      app: firstDefined([country?.preferred, country?.browser, DEFAULT_COUNTRY]),
     };
   }
 
@@ -133,7 +138,11 @@ export class UsersService {
   }
 
   updateLanguage(user: UserEntity, language: IUpdateUserLanguage) {
-    this.usersRepository.assign(user, { language }, { ignoreUndefined: true });
+    this.usersRepository.assign(user, { language: nullMap(language, user.language ?? {}) });
+  }
+
+  updateCountry(user: UserEntity, country: IUpdateUserCountry) {
+    this.usersRepository.assign(user, { country: nullMap(country, user.country ?? {}) });
   }
 
   updateTimezone(user: UserEntity, timezone?: string | null) {

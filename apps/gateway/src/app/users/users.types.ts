@@ -6,6 +6,14 @@ export interface IUserLanguage {
 
 export interface IUpdateUserLanguage extends Omit<IUserLanguage, "app"> {}
 
+export interface IUserCountry {
+  browser?: string;
+  preferred?: string;
+  app: string;
+}
+
+export interface IUpdateUserCountry extends Omit<IUserCountry, "app"> {}
+
 export interface IUpdateUserPassword {
   currentPassword: string;
   newPassword: string;

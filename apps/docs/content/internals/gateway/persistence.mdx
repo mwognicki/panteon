@@ -21,6 +21,30 @@ Operator-facing database setup is covered in [Persistence](../../gateway/persist
 - Both generation commands can write a migration and rewrite the schema snapshot (`migrations/.snapshot-<db>.json`). The snapshot is intentionally gitignored; the generated migrations are the durable record.
 - Migrations run in transactions; the table `mikro_orm_migrations` tracks what has been applied.
 
+### Language and country preferences
+
+User language and country are separate nullable embeddables, with two-character
+`browser` and `preferred` columns for each. The preference migration splits
+legacy combined values, preserving their browser/preferred provenance and
+leaving missing components unset. Language codes become lowercase and country
+codes become uppercase.
+
+Rollback reconstructs canonical legacy values. The old schema cannot represent
+a country-only preference: if a browser or preferred country has no language at
+the same level, rollback refuses the conversion before changing data. Set or
+clear those preferences explicitly before reverting that migration.
+
+The migration regression test uses `PANTEON_TEST_DATABASE_URL` and is skipped
+when it is unset. Run it against a disposable PostgreSQL database:
+
+```sh
+pnpm --filter @panteon/gateway test test/user-preferences-migration.spec.ts
+```
+
+The connection must permit temporary schema creation. Each test uses an isolated
+schema inside a transaction and removes it on success or rolls it back on
+failure.
+
 ## Base entity
 
 All entities extend an internal base providing a UUID primary key, plus `created_at` / `updated_at` timestamps maintained by the ORM.

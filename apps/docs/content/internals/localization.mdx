@@ -27,6 +27,28 @@ assigned two-letter codes case-insensitively and returns uppercase codes;
 three-letter codes, numeric codes, combined locales, and surrounding whitespace
 are rejected.
 
+## Gateway user preferences
+
+`User.language` and `User.country` are independent objects. Each exposes optional
+`browser` and `preferred` codes and a required effective `app` code. Language
+codes use lowercase ISO 639-1; country codes use uppercase ISO 3166-1 alpha-2.
+Gateway does not store or return a combined language-country locale.
+
+`updateUserLanguage` accepts language codes only. `updateUserCountry` accepts
+country codes only. Each mutation changes its own setting; omitted fields retain
+their values and explicit `null` clears a field. Inputs normalize code casing
+and reject combined locales.
+
+Language resolution takes the preferred language, otherwise the browser
+language, otherwise English. If that chosen language has no entry in the
+application-language catalog, the effective language is English. An unsupported
+preferred language does not cause a second attempt using the browser language.
+
+Country resolution independently takes the preferred country, otherwise the
+browser country, otherwise United States. Any country in the country catalog
+can be selected, regardless of available translations. Country changes do not
+change language or time zone.
+
 ## Runtime and builds
 
 The web root route and mobile client entry each initialize a Lingui instance
