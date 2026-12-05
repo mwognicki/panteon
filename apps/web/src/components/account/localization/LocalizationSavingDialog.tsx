@@ -11,7 +11,7 @@ export function LocalizationSavingDialog({ isOpen }: Readonly<{ isOpen: boolean 
       closeOnEscape={false}
     >
       <Portal>
-        <Dialog.Backdrop bg="blackAlpha.600" />
+        <Dialog.Backdrop bg="app.overlay" />
         <Dialog.Positioner>
           <Dialog.Content
             bg="transparent"
@@ -24,7 +24,7 @@ export function LocalizationSavingDialog({ isOpen }: Readonly<{ isOpen: boolean 
             <Dialog.Title srOnly>
               <Trans>Saving localization settings…</Trans>
             </Dialog.Title>
-            <Spinner size="xl" color="white" />
+            <Spinner size="xl" color="app.accent" />
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal>

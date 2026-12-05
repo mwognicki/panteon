@@ -118,7 +118,10 @@ Shared spacing roles use `app.*` spacing tokens; login and error headings reuse
 Reuse these tokens and recipes rather than repeating their values in views.
 Use only `normal`, `bold`, and `extrabold` font weights. The theme maps inherited
 component weights into this palette.
-Keep sidebar styling neutral; only its logo and user avatar use color.
+Use the shared light surfaces, gray text, orange primary palette, and desaturated
+navy secondary palette from `src/theme.ts`.
+Use the `brand` color palette for branded controls and avatars; keep semantic
+status palettes distinct. Sidebar states use the theme's `app.sidebar.*` tokens.
 Sidebar components live together under `components/layout/sidebar/`, including
 the header, controls, navigation items, icon slots, and user menu. These
 components receive data and callbacks; `AppSidebar` connects them to its Zustand

@@ -28,7 +28,7 @@ export function AccountHeading({
   return (
     <>
       <HStack gap="app.itemGap">
-        <Avatar.Root colorPalette="purple" size={name ? "2xl" : "xl"}>
+        <Avatar.Root colorPalette="brand" size={name ? "2xl" : "xl"}>
           <Avatar.Fallback name={name || profile.email} />
           <Avatar.Image src={image} alt={name || profile.email} referrerPolicy="no-referrer" />
         </Avatar.Root>

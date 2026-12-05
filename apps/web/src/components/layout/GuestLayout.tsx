@@ -22,7 +22,7 @@ export function GuestLayout({
         position="absolute"
         inset="0"
         pointerEvents="none"
-        bgImage="radial-gradient(ellipse at 15% 15%, #ededee 0%, transparent 45%), radial-gradient(ellipse at 90% 85%, #f3f2f1 0%, transparent 40%)"
+        layerStyle="guestBackdrop"
       />
       <Center
         as="main"

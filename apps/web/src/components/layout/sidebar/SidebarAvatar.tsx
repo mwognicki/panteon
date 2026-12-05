@@ -9,7 +9,7 @@ interface ISidebarAvatarProps {
 export function SidebarAvatar({ name, email }: Readonly<ISidebarAvatarProps>) {
   const image = useGravatar(email);
   return (
-    <Avatar.Root colorPalette="purple" size="sm">
+    <Avatar.Root colorPalette="brand" size="sm">
       <Avatar.Fallback name={name} />
       <Avatar.Image src={image} alt={name ?? email ?? ""} referrerPolicy="no-referrer" />
     </Avatar.Root>
