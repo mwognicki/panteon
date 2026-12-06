@@ -17,7 +17,9 @@ describe("SignalService", () => {
   it("preserves opt-in when the CLI is unavailable", async () => {
     const settings = new SignalSettingsEntity();
     settings.isEnabled = true;
-    const em = { findOneOrFail: vi.fn().mockResolvedValue(settings) } as unknown as EntityManager;
+    const em = {
+      fork: vi.fn().mockReturnValue({ findOneOrFail: vi.fn().mockResolvedValue(settings) }),
+    } as unknown as EntityManager;
     const service = new SignalService(CONFIG, em, vi.fn().mockResolvedValue(false), USERS);
 
     expect(await service.getStatus()).toEqual({ isEnabled: true, isCliAvailable: false });
@@ -26,11 +28,65 @@ describe("SignalService", () => {
 
   it("does not opt in merely because the CLI is available", async () => {
     const em = {
-      findOneOrFail: vi.fn().mockResolvedValue(new SignalSettingsEntity()),
+      fork: vi
+        .fn()
+        .mockReturnValue({ findOneOrFail: vi.fn().mockResolvedValue(new SignalSettingsEntity()) }),
     } as unknown as EntityManager;
     const service = new SignalService(CONFIG, em, vi.fn().mockResolvedValue(true), USERS);
 
     expect(await service.getStatus()).toEqual({ isEnabled: false, isCliAvailable: true });
+  });
+
+  it("reads the committed preference through a new fork on every admission check", async () => {
+    const settings = new SignalSettingsEntity();
+    const findOneOrFail = vi.fn().mockResolvedValue(settings);
+    const fork = vi.fn().mockReturnValue({ findOneOrFail });
+    const service = new SignalService(
+      CONFIG,
+      { fork } as unknown as EntityManager,
+      vi.fn().mockResolvedValue(true),
+      USERS,
+    );
+    expect((await service.getStatus()).isEnabled).toBe(false);
+    settings.isEnabled = true;
+    expect((await service.getStatus()).isEnabled).toBe(true);
+    expect(fork).toHaveBeenCalledTimes(2);
+  });
+
+  it("persists idempotent preference changes without probing the CLI or changing account setup", async () => {
+    const settings = new SignalSettingsEntity();
+    const flush = vi.fn().mockResolvedValue(undefined);
+    const em = {
+      findOneOrFail: vi.fn().mockResolvedValue(settings),
+      flush,
+    } as unknown as EntityManager;
+    const users = {
+      getById: vi.fn().mockResolvedValue({ isPrimary: true }),
+    } as unknown as UsersService;
+    const probe = vi.fn();
+    const service = new SignalService(CONFIG, em, probe, users);
+    for (const isEnabled of [true, true, false, false]) {
+      expect(await service.setEnabled("primary", isEnabled)).toBe(true);
+      expect(settings.isEnabled).toBe(isEnabled);
+    }
+    expect(flush).toHaveBeenCalledTimes(4);
+    expect(probe).not.toHaveBeenCalled();
+  });
+
+  it("denies a non-primary user's preference change before mutation or flush", async () => {
+    const settings = new SignalSettingsEntity();
+    const flush = vi.fn();
+    const em = {
+      findOneOrFail: vi.fn().mockResolvedValue(settings),
+      flush,
+    } as unknown as EntityManager;
+    const users = {
+      getById: vi.fn().mockResolvedValue({ isPrimary: false }),
+    } as unknown as UsersService;
+    const service = new SignalService(CONFIG, em, vi.fn(), users);
+    await expect(service.setEnabled("ordinary", true)).rejects.toMatchObject({ status: 403 });
+    expect(settings.isEnabled).toBe(false);
+    expect(flush).not.toHaveBeenCalled();
   });
 
   it.each([false, true])(

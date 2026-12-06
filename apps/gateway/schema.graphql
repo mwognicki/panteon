@@ -47,6 +47,16 @@ input LoginWithPasswordInput {
 
 type Mutation {
   loginWithPassword(loginWithPasswordInput: LoginWithPasswordInput!): AuthenticationTokens!
+
+  """
+  Primary user: opt in to gateway-wide sending independently of recipient setup and CLI availability.
+  """
+  optInSignal: Boolean!
+
+  """
+  Primary user: stop admitting new sends; preserve the sender account and ongoing shell maintenance.
+  """
+  optOutSignal: Boolean!
   refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
 
   """
@@ -72,6 +82,16 @@ type Query {
   buildInfo: BuildInfo!
   health: Health!
   me: User!
+
+  """
+  Primary user: read historical shell-maintenance diagnostics without running the client or contacting Signal.
+  """
+  signalDiagnostics: SignalDiagnostics!
+
+  """
+  Primary user: inspect the stored sending preference and local CLI availability without contacting Signal.
+  """
+  signalStatus: SignalStatus!
 }
 
 input RefreshAccessTokenInput {
@@ -91,6 +111,48 @@ input RegisterSignalAccountInput {
   Dedicated Gateway sender number in E.164 format, separate from user recipient identifiers.
   """
   phoneNumber: String!
+}
+
+type SignalDiagnostics {
+  """CLI/wrapper exit code from the last completed maintenance attempt."""
+  exitCode: Int
+  lastAttemptAt: DateTime
+
+  """Last successful bounded receive, not a claim of current connectivity."""
+  lastSuccessAt: DateTime
+  nextAttemptAt: DateTime
+  outcome: SignalMaintenanceOutcome
+
+  """Availability of the validated persisted maintenance snapshot."""
+  snapshotStatus: SignalSnapshotStatus!
+}
+
+enum SignalMaintenanceOutcome {
+  ACCOUNT_NOT_READY
+  BUSY
+  FAILED
+  SUCCESS
+  TIMEOUT
+  UNAVAILABLE
+}
+
+enum SignalSnapshotStatus {
+  AVAILABLE
+  INVALID
+  MISSING
+  UNREADABLE
+}
+
+type SignalStatus {
+  """
+  Whether the configured CLI path names an executable file. Does not assert registration or connectivity.
+  """
+  isCliAvailable: Boolean!
+
+  """
+  Persisted gateway-wide sending preference, independent of client availability and recipient setup.
+  """
+  isEnabled: Boolean!
 }
 
 input UpdateUserEmailInput {

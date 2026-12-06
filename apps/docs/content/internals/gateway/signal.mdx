@@ -178,6 +178,58 @@ command. Account replacement, deletion, linking, and recovery-key provisioning
 are outside these mutations. The [operator guide](../../gateway/signal) describes
 the SMS/voice, CAPTCHA, and PIN flow.
 
+## Sending controls and internal transport
+
+`OptInSignal` and `OptOutSignal` use the singleton aggregate's authorization and
+state-change method. They flush only the PostgreSQL preference through the
+request's unit of work. They do not probe the CLI, touch its files, or depend on
+recipient setup. `GetSignalStatus` and `GetSignalDiagnostics` require the primary
+user as well; the GraphQL surface exposes those reads and controls alongside
+provisioning. Snapshot and outcome enums have uppercase GraphQL names while
+the shell's versioned JSON retains its lowercase values.
+
+`SignalModule` exports `SignalOutboundService.sendMessage({ recipient, text }, signal?)`
+for internal callers. Producers resolve their intended recipient separately;
+the transport neither reads nor changes users' recipient preferences. There is
+no GraphQL send mutation, producer, queue, outbox, or automatic retry.
+Sending is an external side effect that a caller's database transaction cannot
+roll back; future producers must invoke it through their owning module's
+post-commit flow.
+
+Every send checks the committed preference and local executable availability
+through `SignalService.getStatus`, which uses a fresh entity-manager fork. This
+also supports callers outside HTTP and avoids reusing a stale identity-map
+value. An opted-out call returns `disabled` without starting a client. Admission
+occurs when this preference is read: a later opt-out does not cancel calls
+already admitted, including a call waiting for the client lock. Changes take
+effect for subsequent admission reads after the preference transaction commits.
+No database lock is held for native execution.
+
+The transport accepts one phone number, ACI UUID, bare Signal username, or
+supported `signal.me` contact link. Phone links use `#p/`; username links use
+`#eu/` and preserve their case-sensitive token. `sgnl` username links are
+converted to the CLI's `https` form. Other hosts, credentials, nonstandard ports,
+unrecognized paths/fragments, and option-shaped recipients are rejected; URLs
+are never fetched as HTTP resources. Stored URL formatting alone does not prove
+that a value identifies a usable contact.
+
+Text must be nonblank and at most 64 KiB of UTF-8 bytes, a local transport bound.
+The runner writes the exact text to a private stdin pipe and closes it; message
+content never becomes a shell command, process argument, diagnostic field, or
+application log. Incomplete stdin writes fail safely. The `send-sender` wrapper
+operation checks the same single-account identity index as verification and
+selects the sender under `client.lock`, keeping the recipient argument separate.
+It uses the same lock wait, total CLI deadline, and cancellation handling.
+
+`ISignalSendResult` returns only a safe outcome and optional numeric exit code.
+It distinguishes disabled/unavailable capabilities, invalid inputs, missing or
+conflicting account state, untrusted identities, and rate limiting from generic
+CLI failures. It does not expose raw stdout or stderr. `success` means the CLI
+completed the command; it does not prove recipient delivery. Timeout, cancellation,
+and other failures may follow a partial send, so callers must not automatically
+retry them. The transport does not bypass identity-key trust checks or trigger
+account maintenance. Native CLI protocol state remains on its protected volume.
+
 ## Upgrading the client
 
 Update the native image's version tag and digest together using the

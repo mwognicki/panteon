@@ -7,11 +7,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("node:child_process", () => ({ spawn: vi.fn() }));
 
 describe("runSignalProcess", () => {
-  let child: EventEmitter & { pid: number; stdout: EventEmitter };
+  let child: EventEmitter & {
+    pid: number;
+    stdout: EventEmitter;
+    stdin: EventEmitter & { end: ReturnType<typeof vi.fn> };
+  };
 
   beforeEach(() => {
     vi.useFakeTimers();
-    child = Object.assign(new EventEmitter(), { pid: 12345, stdout: new EventEmitter() });
+    child = Object.assign(new EventEmitter(), {
+      pid: 12345,
+      stdout: new EventEmitter(),
+      stdin: Object.assign(new EventEmitter(), { end: vi.fn() }),
+    });
     vi.mocked(spawn).mockReturnValue(child as unknown as ReturnType<typeof spawn>);
     vi.spyOn(process, "kill").mockReturnValue(true);
   });
@@ -19,6 +27,38 @@ describe("runSignalProcess", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+  });
+
+  it("writes text to stdin instead of exposing it as a CLI argument", async () => {
+    const text = "private text\n--reregister";
+    const result = runSignalProcess({
+      executable: "/runner",
+      args: ["send-sender"],
+      env: {},
+      signal: new AbortController().signal,
+      stdin: text,
+    });
+    expect(child.stdin.end).toHaveBeenCalledWith(text);
+    expect(spawn).toHaveBeenCalledWith(
+      "/runner",
+      ["send-sender"],
+      expect.objectContaining({ stdio: ["pipe", "pipe", "ignore"] }),
+    );
+    child.emit("close", 0);
+    expect((await result).outcome).toBe("success");
+  });
+
+  it("fails safely if the client closes stdin before the full message can be written", async () => {
+    const result = runSignalProcess({
+      executable: "/runner",
+      args: ["send-sender"],
+      env: {},
+      signal: new AbortController().signal,
+      stdin: "text",
+    });
+    child.stdin.emit("error", Object.assign(new Error("pipe closed"), { code: "EPIPE" }));
+    child.emit("close", 0);
+    expect(await result).toEqual({ outcome: "failed", exitCode: 0, stdout: "" });
   });
 
   it("kills the entire group on cancellation and waits for close before resolving", async () => {

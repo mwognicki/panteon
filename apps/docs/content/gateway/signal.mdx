@@ -16,6 +16,62 @@ mutations. Registration and verification work while sending is disabled and
 do not enable sending. The Gateway image must include a working Signal client;
 see [client configuration](./configuration#signal-client).
 
+## Sending preference and status
+
+Sending is initially disabled. The primary user can change the gateway-wide
+preference with these authenticated mutations:
+
+```graphql
+mutation { optInSignal }
+```
+
+```graphql
+mutation { optOutSignal }
+```
+
+Both operations are idempotent and return `true` after the requested preference
+is saved. They do not require a recipient identifier, a provisioned sender, or
+an installed CLI. They never delete account files, change user recipient
+identifiers, or suspend maintenance. Opt-out blocks newly admitted sends;
+calls admitted before the change commits may still finish.
+
+Inspect the preference and diagnostics without contacting Signal:
+
+```graphql
+query SignalModule {
+  signalStatus {
+    isEnabled
+    isCliAvailable
+  }
+  signalDiagnostics {
+    snapshotStatus
+    lastAttemptAt
+    lastSuccessAt
+    nextAttemptAt
+    outcome
+    exitCode
+  }
+}
+```
+
+These queries also require the primary user. `isEnabled` reports the persisted
+preference independently of `isCliAvailable`. An opted-in Gateway with a missing
+CLI keeps its preference and reports the CLI unavailable; it cannot send.
+Executable availability does not prove that the account is registered or
+currently connected.
+
+Diagnostics read the shell-maintenance snapshot. `snapshotStatus` is `AVAILABLE`,
+`MISSING`, `INVALID`, or `UNREADABLE`. A missing or invalid snapshot leaves its
+observation fields null. An available snapshot may also contain null fields
+before its first completed attempt. Outcome values are `SUCCESS`,
+`ACCOUNT_NOT_READY`, `BUSY`, `TIMEOUT`, `UNAVAILABLE`, and `FAILED`.
+Dates are UTC timestamps; `lastSuccessAt` is the last observed successful
+bounded receive, not an assurance of current connectivity. Historical diagnostics
+remain readable while sending is disabled or the CLI is absent.
+
+The module supplies an internal text-sending service for other Gateway code.
+This foundation does not add message triggers or a GraphQL send operation.
+
 ## Register the sender
 
 Call `registerSignalAccount` with the dedicated number in international E.164

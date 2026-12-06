@@ -20,7 +20,11 @@ export class SignalService {
   ) {}
 
   async getStatus(): Promise<ISignalStatus> {
-    const settings = await this.em.findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID);
+    // Transport callers may run outside HTTP or retain a long-lived identity map.
+    // Admission always reads the committed preference through a fresh fork.
+    const settings = await this.em
+      .fork()
+      .findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID);
     return {
       isEnabled: settings.isEnabled,
       isCliAvailable: await this.isCliAvailable(),
@@ -35,5 +39,15 @@ export class SignalService {
     const actor = await this.usersService.getById(actorId);
     const settings = await this.em.findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID);
     settings.assertCanManage(actor.isPrimary);
+  }
+
+  async setEnabled(actorId: string, isEnabled: boolean): Promise<true> {
+    const actor = await this.usersService.getById(actorId);
+    const settings = await this.em.findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID, {
+      refresh: true,
+    });
+    settings.setEnabled(isEnabled, actor.isPrimary);
+    await this.em.flush();
+    return true;
   }
 }

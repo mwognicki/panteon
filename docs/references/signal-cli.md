@@ -82,3 +82,16 @@ metadata only and leaves index creation, upgrades, and key storage to the CLI.
 Sources: [AccountsStore](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/accounts/AccountsStore.java),
 [AccountsStorage](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/accounts/AccountsStorage.java),
 and [SignalAccountFiles](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/SignalAccountFiles.java).
+
+## Send inputs
+
+`send --message-from-stdin` reads the message body from standard input. Direct
+recipient arguments accept phone numbers and bare ACI UUIDs; bare usernames
+need `u:` when used as positional recipients. The separate `--username` option
+accepts usernames and username links. Gateway uses that option for its stored
+bare usernames and `#eu/` contact links, and extracts phone numbers from `#p/`
+links before invoking the CLI. This avoids treating an arbitrary stored URL as
+a phone-number recipient or an HTTP resource.
+
+Sources: [recipient and send documentation](https://github.com/AsamK/signal-cli/blob/v0.14.10/man/signal-cli.1.adoc#send)
+and [SendCommand](https://github.com/AsamK/signal-cli/blob/v0.14.10/src/main/java/org/asamk/signal/commands/SendCommand.java).

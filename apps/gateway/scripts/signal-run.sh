@@ -12,7 +12,7 @@ flock --exclusive --wait 15 --conflict-exit-code 75 9 || exit $?
 
 # Provisioning must not create another account in a multi-account CLI store.
 # Read only the pinned CLI's identity index, never account key files.
-if [[ ${1:-} == register-sender || ${1:-} == verify-sender ]]; then
+if [[ ${1:-} == register-sender || ${1:-} == verify-sender || ${1:-} == send-sender ]]; then
   command -v jq >/dev/null || exit 127
   operation=$1
   shift
@@ -47,7 +47,11 @@ if [[ ${1:-} == register-sender || ${1:-} == verify-sender ]]; then
     set -- --account "$requested" register "$@"
   else
     if [[ -z "$account" ]]; then exit 77; fi
-    set -- --account "$account" verify "$@"
+    if [[ "$operation" == verify-sender ]]; then
+      set -- --account "$account" verify "$@"
+    else
+      set -- --account "$account" send "$@"
+    fi
   fi
 fi
 

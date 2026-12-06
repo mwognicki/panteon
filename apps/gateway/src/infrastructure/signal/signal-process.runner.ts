@@ -19,7 +19,7 @@ export const runSignalProcess: TSignalProcessRunner = async (request: ISignalPro
     const child = spawn(request.executable, [...request.args], {
       env: request.env,
       detached: true,
-      stdio: ["ignore", "pipe", "ignore"],
+      stdio: ["pipe", "pipe", "ignore"],
     });
     let output = Buffer.alloc(0);
     let forcedOutcome: TSignalCliOutcome | undefined;
@@ -62,6 +62,10 @@ export const runSignalProcess: TSignalProcessRunner = async (request: ISignalPro
         stdout: outcome === "success" ? output.toString("utf8") : "",
       });
     });
+    // EPIPE can occur when a rejected/cancelled client exits before consuming
+    // input. Treat incomplete input as failure and still await child closure.
+    child.stdin.on("error", () => stop("failed"));
+    child.stdin.end(request.stdin);
   });
 };
 

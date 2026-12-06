@@ -20,7 +20,11 @@ export class SignalCliService implements OnModuleDestroy {
 
   // Internal adapter only. Application operations own their argument allowlists
   // and sending-preference checks; maintenance deliberately bypasses opt-in.
-  async execute(args: readonly string[], signal?: AbortSignal): Promise<ISignalCliResult> {
+  async execute(
+    args: readonly string[],
+    signal?: AbortSignal,
+    stdin?: string,
+  ): Promise<ISignalCliResult> {
     if (this.isShuttingDown) return { outcome: "cancelled", stdout: "" };
     const controller = new AbortController();
     const cancel = () => controller.abort();
@@ -35,6 +39,7 @@ export class SignalCliService implements OnModuleDestroy {
         SIGNAL_DATA_DIR: this.config.dataDir,
       },
       signal: controller.signal,
+      stdin,
     });
     this.active.set(controller, operation);
     try {

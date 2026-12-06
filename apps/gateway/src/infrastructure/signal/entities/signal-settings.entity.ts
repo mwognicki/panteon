@@ -22,4 +22,9 @@ export class SignalSettingsEntity extends BaseEntity {
       );
     }
   }
+
+  setEnabled(isEnabled: boolean, isPrimary: boolean): void {
+    this.assertCanManage(isPrimary);
+    this.isEnabled = isEnabled;
+  }
 }

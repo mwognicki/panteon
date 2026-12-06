@@ -4,6 +4,10 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { ConfigType } from "@nestjs/config";
 import signalConfig from "@panteon/gateway/infrastructure/signal/config/signal.config";
 import { SIGNAL_SNAPSHOT_READER } from "@panteon/gateway/infrastructure/signal/signal-snapshot.reader";
+import {
+  SignalMaintenanceOutcome,
+  SignalSnapshotStatus,
+} from "@panteon/gateway/infrastructure/signal/types/signal-diagnostics.enum";
 import type {
   ISignalDiagnostics,
   TSignalSnapshotReader,
@@ -16,9 +20,7 @@ const SNAPSHOT = z.object({
   lastAttemptAt: TIMESTAMP.nullable(),
   lastSuccessAt: TIMESTAMP.nullable(),
   nextAttemptAt: TIMESTAMP,
-  outcome: z
-    .enum(["success", "account_not_ready", "busy", "timeout", "unavailable", "failed"])
-    .nullable(),
+  outcome: z.enum(SignalMaintenanceOutcome).nullable(),
   exitCode: z.number().int().min(0).max(255).nullable(),
 });
 
@@ -35,12 +37,14 @@ export class SignalDiagnosticsService {
       raw = await this.readSnapshot(join(this.config.dataDir, ".panteon", "maintenance.json"));
     } catch (error) {
       const isMissing = error instanceof Error && "code" in error && error.code === "ENOENT";
-      return emptyDiagnostics(isMissing ? "missing" : "unreadable");
+      return {
+        snapshotStatus: isMissing ? SignalSnapshotStatus.MISSING : SignalSnapshotStatus.UNREADABLE,
+      };
     }
     try {
       const snapshot = SNAPSHOT.parse(JSON.parse(raw));
       return {
-        snapshotStatus: "available",
+        snapshotStatus: SignalSnapshotStatus.AVAILABLE,
         lastAttemptAt: asDate(snapshot.lastAttemptAt),
         lastSuccessAt: asDate(snapshot.lastSuccessAt),
         nextAttemptAt: asDate(snapshot.nextAttemptAt),
@@ -48,19 +52,11 @@ export class SignalDiagnosticsService {
         exitCode: snapshot.exitCode ?? undefined,
       };
     } catch {
-      return emptyDiagnostics("invalid");
+      return { snapshotStatus: SignalSnapshotStatus.INVALID };
     }
   }
 }
 
 function asDate(seconds: number | null): Date | undefined {
   return seconds === null ? undefined : new Date(seconds * 1000);
-}
-
-function emptyDiagnostics(
-  snapshotStatus: ISignalDiagnostics["snapshotStatus"],
-): ISignalDiagnostics {
-  return {
-    snapshotStatus,
-  };
 }

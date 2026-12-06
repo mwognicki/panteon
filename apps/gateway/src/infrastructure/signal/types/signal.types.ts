@@ -1,3 +1,8 @@
+import type {
+  SignalMaintenanceOutcome,
+  SignalSnapshotStatus,
+} from "@panteon/gateway/infrastructure/signal/types/signal-diagnostics.enum";
+
 export interface ISignalStatus {
   isEnabled: boolean;
   isCliAvailable: boolean;
@@ -19,19 +24,17 @@ export interface ISignalProcessRequest {
   args: readonly string[];
   env: NodeJS.ProcessEnv;
   signal: AbortSignal;
+  stdin?: string;
 }
 
 export type TSignalProcessRunner = (request: ISignalProcessRequest) => Promise<ISignalCliResult>;
 
-export type TSignalMaintenanceOutcome =
-  "success" | "account_not_ready" | "busy" | "timeout" | "unavailable" | "failed";
-
 export interface ISignalDiagnostics {
-  snapshotStatus: "available" | "missing" | "invalid" | "unreadable";
+  snapshotStatus: SignalSnapshotStatus;
   lastAttemptAt?: Date;
   lastSuccessAt?: Date;
   nextAttemptAt?: Date;
-  outcome?: TSignalMaintenanceOutcome;
+  outcome?: SignalMaintenanceOutcome;
   exitCode?: number;
 }
 
