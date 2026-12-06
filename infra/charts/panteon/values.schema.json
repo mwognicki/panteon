@@ -103,12 +103,19 @@
                 "QUEUE_USERNAME",
                 "QUEUE_PASSWORD",
                 "QUEUE_DATABASE",
-                "QUEUE_TLS"
+                "QUEUE_TLS",
+                "SIGNAL_DATA_DIR"
               ]
             }
           },
           "additionalProperties": {
             "type": "string"
+          },
+          "properties": {
+            "SIGNAL_CLI_PATH": {
+              "type": "string",
+              "pattern": "^/"
+            }
           }
         },
         "resources": {
@@ -178,6 +185,40 @@
               }
             }
           ]
+        },
+        "signal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "persistence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "existingClaim": {
+                  "type": "string",
+                  "maxLength": 253,
+                  "pattern": "^$|^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$"
+                },
+                "size": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "storageClass": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "existingClaim",
+                "size"
+              ]
+            }
+          },
+          "required": [
+            "persistence"
+          ]
         }
       },
       "required": [
@@ -185,7 +226,8 @@
         "imagePullPolicy",
         "environment",
         "resources",
-        "ingress"
+        "ingress",
+        "signal"
       ]
     },
     "web": {

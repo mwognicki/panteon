@@ -234,6 +234,13 @@ append-only persistence with an fsync every second and a `noeviction` memory
 policy. A host failure can lose roughly the last second of writes. Include this
 volume in your backup policy if its contents need to be recoverable.
 
+Gateway mounts the dedicated `signaldata` volume at `/var/lib/signal-cli`.
+It holds the sender account's credentials, cryptographic keys, and local state.
+The volume is attached when using an image without signal-cli as well, so
+switching image variants or changing the sending preference preserves the
+account. Protect backups of this volume as credentials. Stop Gateway while
+making a filesystem copy so its processes cannot change the account files.
+
 Stop and remove the containers while keeping data volumes:
 
 ```sh
@@ -242,6 +249,6 @@ docker compose down
 
 With the `queue` profile enabled, `down` also removes the backend container.
 `docker compose down --volumes` deletes the named data volumes, including
-`queuedata`; stop any backend container left running under a disabled profile
-before removing its volume. Database backup policy belongs to your deployment's
+`queuedata` and `signaldata`; stop any backend container left running under a
+disabled profile before removing its volume. Database backup policy belongs to your deployment's
 database administration.

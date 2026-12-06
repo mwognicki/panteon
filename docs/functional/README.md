@@ -19,6 +19,7 @@ Panteon supports its maintainer's personal and professional work through AI agen
 | [Calendar reminders](calendar-reminders.md) | Scheduled reminders and their delivery |
 | [Agent experience](agent-experience.md) | Chat, history, plugins, tools and MCP, provider and prompt configuration, memory, and additional communication channels |
 | [Application access](application-access.md) | Gateway, hybrid iPhone client, Android and desktop portability, and deployment flexibility |
+| [Gateway notifications](gateway-notifications.md) | Dedicated outbound Signal sender, gateway-wide opt-in/out, and client observations |
 
 The experience is deliberately scoped to the maintainer's needs. Additional user flows and capabilities require explicit product decisions.
 
@@ -31,4 +32,4 @@ The experience is deliberately scoped to the maintainer's needs. Additional user
 | Mobile application | The user's iPhone interface to Panteon |
 | MCP service | A connected service exposing capabilities to agents through MCP |
 
-Add links here when focused functional specifications are written. Keep technical contracts in the [technical specifications](../technical/README.md), decision rationale in ADRs, and deployment procedures in operations.
+Add links here when focused functional specifications are written. Keep technical contracts in the [technical specifications](../technical/README.md), decision rationale in ADRs, and deployment procedures in the [documentation application](../../apps/docs/content/intro.mdx).

@@ -17,6 +17,9 @@ spec:
         {{- include "panteon.labels" (dict "root" . "component" "gateway") | nindent 8 }}
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
       {{- include "panteon.imagePullSecrets" . | nindent 6 }}
       initContainers:
         - name: database-ready
@@ -50,6 +53,9 @@ spec:
           env:
             {{- include "panteon.gatewayEnv" . | nindent 12 }}
             {{- include "panteon.queueClientEnv" . | nindent 12 }}
+          volumeMounts:
+            - name: {{ include "panteon.signalDataVolume" . | quote }}
+              mountPath: {{ include "panteon.signalDataDir" . | quote }}
           securityContext:
             {{- include "panteon.containerSecurityContext" . | nindent 12 }}
             {{- include "panteon.appSecurityContext" . | nindent 12 }}
@@ -74,3 +80,7 @@ spec:
             periodSeconds: 15
           resources:
             {{- toYaml .Values.gateway.resources | nindent 12 }}
+      volumes:
+        - name: {{ include "panteon.signalDataVolume" . | quote }}
+          persistentVolumeClaim:
+            claimName: {{ include "panteon.signalClaimName" . | quote }}

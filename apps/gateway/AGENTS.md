@@ -74,6 +74,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/infrastructure/smtp/` | Global SMTP service with lazy transport, on-demand connectivity checks, and undeliverable-email storage in its own forked MikroORM transaction |
+| `src/infrastructure/signal-app/` | [Signal guidance](src/infrastructure/signal-app/AGENTS.md): gateway-wide CQRS/GraphQL controls and diagnostics, sender provisioning, and serialized internal outbound transport |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
@@ -89,6 +90,17 @@ already on `main`.
 ## Container runtime
 
 The Dockerfile packages compiled application code, production dependencies, and compiled migrations. Run migrations explicitly with `node dist/migrate.js` before application startup. See [workflow guidance](../../.github/workflows/AGENTS.md) for build orchestration and publishing ownership.
+
+The Linux AMD64 image also packages the upstream native `signal-cli` executable.
+Its upstream OCI image tag and immutable digest are pinned in the Dockerfile. See the
+[Signal client internals](../docs/content/internals/gateway/signal.mdx) for
+packaging and upgrade guidance, and the [dependency reference](../../docs/references/signal-cli.md)
+for version-specific integration details.
+
+Signal-enabled images start cron alongside the normal `node dist/main.js`
+command. Account maintenance and its randomized schedule live in
+`scripts/signal-maintain.sh`; other image commands bypass cron. NestJS owns no
+maintenance scheduler. All account access shares `scripts/signal-run.sh`.
 
 `src/reset-primary-password.ts` is the operator recovery entry point. The image
 ships `/app/reset-password.sh` to invoke it; the users service owns the

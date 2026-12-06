@@ -14,6 +14,11 @@ start gateway followed by web only after migrations succeed. Required-service
 failures block subsequent steps; optional backend pull/start failures do not.
 Redis has no Gateway startup dependency.
 
+`signaldata` is Gateway's dedicated Signal account volume, mounted at
+`/var/lib/signal-cli`. Keep it attached independently of the image's optional
+signal-cli executable and the gateway-wide sending preference. The migration
+service does not mount it.
+
 Run `docker compose config --quiet` from `docker-compose/` with the required environment
 configured. Validate runtime changes in an isolated Docker Compose project and volume;
 never reuse an operator's database for temporary runtime checks. Do not ship test
@@ -33,6 +38,11 @@ MikroORM owns migration tracking. Do not add migration replay tests.
 The chart retains its managed credentials Secrets and data PVCs on uninstall.
 Secret lookup must preserve credentials across upgrades. Values
 accept an existing Secret or PVC when the operator owns those resources.
+
+Gateway's Signal claim is a retained, single-writer PVC configured through
+`gateway.signal.persistence`, independent of runtime opt-in and CLI inclusion.
+Only the Gateway container mounts it. Its pod filesystem group supports the
+non-root Gateway user; preserve the one-replica/Recreate contract.
 
 The queue uses a separate retained Secret and PVC. Its connection settings go only
 to the Gateway container, with optional password references; database readiness

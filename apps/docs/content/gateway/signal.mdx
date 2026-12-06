@@ -1,0 +1,61 @@
+---
+sidebar_position: 6
+title: Signal sender account
+---
+
+# Signal sender account
+
+The Gateway uses a dedicated Signal account for outbound communication. This is
+separate from each user's [Signal recipient identifier](./signal-app-identifier).
+Use a phone number reserved for the Gateway and able to receive SMS or voice
+verification. Registering a number already used by another primary Signal
+installation can disrupt that installation.
+
+The primary Panteon user manages the sender and the gateway-wide sending
+preference. Sending is initially disabled. Registering or verifying the sender
+does not enable sending, and recipient identifiers do not change this preference.
+
+## Sender setup
+
+The Gateway needs a working Signal client to register, verify, or send messages;
+see [client configuration](./configuration#signal-client). The dedicated phone
+number must be in international format, including its country code.
+
+Registration normally requests an SMS verification code. Signal may require a
+CAPTCHA, a wait before voice verification, or the account's registration-lock PIN.
+If a CAPTCHA is required, obtain a fresh token from
+[Signal's registration CAPTCHA page](https://signalcaptchas.org/registration/generate.html).
+Verification completes setup for the sender already recorded on the Gateway.
+Registration and verification remain available while sending is disabled.
+The [contributor API reference](../internals/gateway/signal#graphql-management-api)
+describes the authenticated operations currently available for these steps.
+
+## Sending and account persistence
+
+Enabling or disabling sending applies to the whole Gateway. It does not depend on
+whether users have saved recipient identifiers or whether the sender is ready.
+Disabling prevents newly admitted sends; a send already admitted may still finish.
+The current foundation adds no automatic message triggers.
+
+Changing this preference never deletes the sender's credentials, changes user
+recipient identifiers, or stops account maintenance. Account data remains on its
+retained volume across restarts. An image without the Signal client preserves
+the preference and existing account data, but cannot provision or send.
+
+Maintenance continues while sending is disabled and ignores incoming application
+content. Its last successful contact is a historical observation, not a guarantee
+of current connectivity. Missing or unreadable diagnostics do not prevent
+Gateway startup.
+
+## Registration failures and retries
+
+Registration can create local state before verification succeeds. An error or
+timeout does not undo that state. Retry only for the same sender; a different
+number or inconsistent account storage is rejected while preserving existing
+files. The Gateway does not replace, delete, or force re-registration of an
+account through these controls.
+
+The Gateway does not automatically retry provisioning. After a timeout, inspect
+the sender's status before retrying because the operation may have taken effect.
+CAPTCHA tokens, verification codes, and PINs are transient inputs and are not
+stored in Gateway settings or maintenance diagnostics.

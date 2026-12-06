@@ -17,7 +17,7 @@ availability.
 - Kubernetes 1.27 or newer, Helm 3, and a configured `kubectl` context.
 - Access to the application container registry. Published application images use
   `linux/amd64`; use compatible nodes or supply images built for your nodes.
-- A persistent-storage provisioner for the database PVC.
+- A persistent-storage provisioner for the database and Signal account PVCs.
 - For optional Tailscale exposure, an existing Tailscale Kubernetes Operator and
   the prerequisites in the [upstream ingress documentation](https://tailscale.com/docs/kubernetes-operator/ingress).
   The chart does not install or configure the operator.
@@ -245,6 +245,16 @@ an fsync every second and a `noeviction` memory policy. Include its data in your
 backup policy; a host failure can lose roughly the last second of writes. Use
 separate storage and a deliberate data migration when switching backend engines.
 
+Gateway's Signal account uses a separate retained ReadWriteOnce claim at
+`/var/lib/signal-cli`. Configure it with `gateway.signal.persistence.size`,
+`gateway.signal.persistence.storageClass`, and
+`gateway.signal.persistence.existingClaim`. It stays attached independently of
+the sending preference and whether the selected Gateway image includes
+signal-cli. Existing claims must be writable by UID/GID 1000. Keep Gateway at
+one replica; the chart uses Recreate to avoid overlapping account writers.
+The volume contains account credentials and cryptographic keys. Protect its
+backups and stop Gateway while making a filesystem copy.
+
 To update, rerun the installation command with the selected chart `--version`
 and updated application image tags. The gateway init container applies pending
 MikroORM migrations. A Helm rollback does not reverse database migrations.
@@ -255,8 +265,9 @@ Uninstall the application resources:
 helm uninstall panteon --namespace panteon
 ```
 
-The chart retains its managed database PVC and credentials Secret on uninstall,
-along with the optional backend's PVC and password Secret when deployed.
+The chart retains its managed database and Signal PVCs and credentials Secret on
+uninstall, along with the optional backend's PVC and password Secret when
+deployed.
 Deleting the namespace also removes those resources. Existing operator-managed
 claims and Secrets remain operator-managed.
 

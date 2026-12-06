@@ -22,6 +22,14 @@ gateway:
   imagePullPolicy: IfNotPresent
   # Additional non-secret gateway environment settings, such as CORS_ALLOWED_ORIGINS.
   environment: {}
+  signal:
+    persistence:
+      # Reuse an existing PVC instead of creating a retained Signal account claim.
+      existingClaim: ""
+      # Capacity of the single-writer Signal account volume.
+      size: 1Gi
+      # null uses the cluster default; a string selects a class; "" disables provisioning.
+      storageClass: null
   # Gateway and migration-container resource requests/limits.
   resources:
     requests:

@@ -25,6 +25,13 @@ For example, `pnpm turbo run build --filter=@panteon/gateway` exercises the gate
 
 Run `node --test scripts/affected-apps.test.ts` when changing selection rules. Keep the lightweight detection job present even when downstream tests or publishing are skipped.
 
+Gateway checks provide a disposable PostgreSQL service through
+`PANTEON_TEST_DATABASE_URL` for transaction/migration integration tests and run
+the Signal shell suites with fake clients. The workflow owns their Linux tool
+requirements; tests do not contact Signal or an operator database.
+The [Gateway task configuration](../../apps/gateway/turbo.json) declares the test
+database URL and runs service-backed tests without caching their results.
+
 Rejewski checks run inside the official Playwright image with local headless
 Chromium and WebKit. Keep its image version aligned with the package's installed
 Playwright version. The package test command builds both module formats before
