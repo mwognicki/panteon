@@ -1,10 +1,14 @@
 import { MikroOrmModule } from "@mikro-orm/nestjs";
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { UsersModule } from "@panteon/gateway/app/users/users.module";
 import signalConfig from "@panteon/gateway/infrastructure/signal/config/signal.config";
+import { SignalCommands } from "@panteon/gateway/infrastructure/signal/cqrs/signal.commands";
 import { SignalSettingsEntity } from "@panteon/gateway/infrastructure/signal/entities/signal-settings.entity";
+import { SignalResolver } from "@panteon/gateway/infrastructure/signal/graphql/resolvers/signal.resolver";
 import { SignalCliService } from "@panteon/gateway/infrastructure/signal/services/signal-cli.service";
 import { SignalDiagnosticsService } from "@panteon/gateway/infrastructure/signal/services/signal-diagnostics.service";
+import { SignalProvisioningService } from "@panteon/gateway/infrastructure/signal/services/signal-provisioning.service";
 import { SignalService } from "@panteon/gateway/infrastructure/signal/services/signal.service";
 import {
   probeSignalCli,
@@ -23,11 +27,15 @@ import {
   imports: [
     ConfigModule.forFeature(signalConfig),
     MikroOrmModule.forFeature([SignalSettingsEntity]),
+    UsersModule,
   ],
   providers: [
     SignalService,
     SignalCliService,
     SignalDiagnosticsService,
+    SignalProvisioningService,
+    SignalResolver,
+    ...SignalCommands,
     { provide: SIGNAL_CLI_PROBE, useValue: probeSignalCli },
     { provide: SIGNAL_PROCESS_RUNNER, useValue: runSignalProcess },
     { provide: SIGNAL_SNAPSHOT_READER, useValue: readSignalSnapshot },

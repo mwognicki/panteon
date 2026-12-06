@@ -48,12 +48,22 @@ input LoginWithPasswordInput {
 type Mutation {
   loginWithPassword(loginWithPasswordInput: LoginWithPasswordInput!): AuthenticationTokens!
   refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
+
+  """
+  Primary user: register or retry registration of the dedicated Gateway sender. Does not enable sending.
+  """
+  registerSignalAccount(registerSignalAccountInput: RegisterSignalAccountInput!): Boolean!
   updateUser(updateUserInput: UpdateUserInput!): Boolean!
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
   updateUserLocalization(updateUserLocalizationInput: UpdateUserLocalizationInput!): Boolean!
   updateUserPassword(updateUserPasswordInput: UpdateUserPasswordInput!): Boolean!
   updateUserSignalAppIdentifier(updateUserSignalAppIdentifierInput: UpdateUserSignalAppIdentifierInput!): Boolean!
   updateUserTimezone(updateUserTimezoneInput: UpdateUserTimezoneInput!): Boolean!
+
+  """
+  Primary user: verify the persisted Gateway sender using its SMS/voice code. Does not enable sending.
+  """
+  verifySignalAccount(verifySignalAccountInput: VerifySignalAccountInput!): Boolean!
 }
 
 type Query {
@@ -66,6 +76,21 @@ type Query {
 
 input RefreshAccessTokenInput {
   refreshToken: String!
+}
+
+input RegisterSignalAccountInput {
+  """Registration CAPTCHA token obtained from Signal, if required."""
+  captchaToken: String
+
+  """
+  Request voice verification instead of SMS; Signal requires an earlier SMS attempt.
+  """
+  isVoice: Boolean
+
+  """
+  Dedicated Gateway sender number in E.164 format, separate from user recipient identifiers.
+  """
+  phoneNumber: String!
 }
 
 input UpdateUserEmailInput {
@@ -129,4 +154,14 @@ input UserLanguageInput {
 
   """Preferred ISO 639-1 language code. Null clears the stored value."""
   preferred: String
+}
+
+input VerifySignalAccountInput {
+  """Existing Signal registration-lock PIN, if required."""
+  pin: String
+
+  """
+  Six-digit SMS/voice code; a single hyphen between the two groups of three digits is accepted.
+  """
+  verificationCode: String!
 }

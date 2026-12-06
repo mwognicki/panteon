@@ -1,6 +1,7 @@
 import { EntityManager } from "@mikro-orm/postgresql";
 import { Inject, Injectable } from "@nestjs/common";
 import type { ConfigType } from "@nestjs/config";
+import { UsersService } from "@panteon/gateway/app/users/services/users.service";
 import signalConfig from "@panteon/gateway/infrastructure/signal/config/signal.config";
 import { SignalSettingsEntity } from "@panteon/gateway/infrastructure/signal/entities/signal-settings.entity";
 import { SIGNAL_CLI_PROBE } from "@panteon/gateway/infrastructure/signal/signal-cli.probe";
@@ -15,6 +16,7 @@ export class SignalService {
     @Inject(signalConfig.KEY) private readonly config: ConfigType<typeof signalConfig>,
     private readonly em: EntityManager,
     @Inject(SIGNAL_CLI_PROBE) private readonly probeCli: TSignalCliProbe,
+    private readonly usersService: UsersService,
   ) {}
 
   async getStatus(): Promise<ISignalStatus> {
@@ -27,5 +29,11 @@ export class SignalService {
 
   async isCliAvailable(): Promise<boolean> {
     return this.probeCli(this.config.cliPath);
+  }
+
+  async assertCanManage(actorId: string): Promise<void> {
+    const actor = await this.usersService.getById(actorId);
+    const settings = await this.em.findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID);
+    settings.assertCanManage(actor.isPrimary);
   }
 }

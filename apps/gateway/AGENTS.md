@@ -74,7 +74,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/infrastructure/smtp/` | Global SMTP service with lazy transport, on-demand connectivity checks, and undeliverable-email storage in its own forked MikroORM transaction |
-| `src/infrastructure/signal/` | [Signal guidance](src/infrastructure/signal/AGENTS.md): singleton sending preference, serialized CLI operations, and persisted maintenance diagnostics |
+| `src/infrastructure/signal/` | [Signal guidance](src/infrastructure/signal/AGENTS.md): singleton sending preference, sender provisioning via CQRS/GraphQL, serialized CLI operations, and persisted maintenance diagnostics |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config

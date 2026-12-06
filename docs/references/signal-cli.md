@@ -62,3 +62,23 @@ result does not establish current server connectivity.
 Sources: [receive flags](https://github.com/AsamK/signal-cli/blob/v0.14.10/man/signal-cli.1.adoc#receive),
 [regular receiving requirement](https://github.com/AsamK/signal-cli/blob/v0.14.10/README.md#usage),
 and [ListAccountsCommand](https://github.com/AsamK/signal-cli/blob/v0.14.10/src/main/java/org/asamk/signal/commands/ListAccountsCommand.java).
+
+## Local account identity index
+
+The pinned CLI stores its account identity index at `data/accounts.json`
+under the configured directory. The current schema version is 2, with an
+`accounts` array containing `path`, `environment`, `number`, and `uuid` metadata.
+`SignalAccountFiles.initRegistrationManager` adds the account identity to this
+index before creating its local account and executing the registration command.
+Failed or interrupted registration can therefore leave a persisted identity
+that must be reused by subsequent attempts.
+
+Gateway's provisioning preflight checks this index under its shared wrapper
+lock instead of using `listAccounts` as an empty-store check. The latter builds
+account managers and can omit unregistered or unloadable accounts; it is not an
+authoritative test for absence of local account state. The wrapper reads identity
+metadata only and leaves index creation, upgrades, and key storage to the CLI.
+
+Sources: [AccountsStore](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/accounts/AccountsStore.java),
+[AccountsStorage](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/accounts/AccountsStorage.java),
+and [SignalAccountFiles](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/SignalAccountFiles.java).

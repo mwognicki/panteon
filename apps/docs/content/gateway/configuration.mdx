@@ -154,7 +154,7 @@ capabilities unavailable without clearing the stored preference or account data.
 
 For local development, choose a writable account directory and point
 `SIGNAL_RUNNER_PATH` at `apps/gateway/scripts/signal-run.sh` using an absolute
-path. The wrapper requires Linux `flock` and GNU `timeout`. Scheduled account
+path. The wrapper requires Linux `flock`, `jq`, and GNU coreutils. Scheduled account
 maintenance runs in the Docker runtime; starting NestJS directly does not start
 cron. Compose and Helm own
 the account mount at `/var/lib/signal-cli`; keep that path when using those

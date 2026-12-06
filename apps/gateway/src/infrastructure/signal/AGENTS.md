@@ -15,6 +15,17 @@ settings table directly.
   Constructors do not create accounts, inspect account secrets, or run the CLI.
 - Account files belong to signal-cli on the retained account volume, separately
   from PostgreSQL settings and users' recipient identifiers.
+- Provisioning uses the primary user's authenticated identity and the aggregate's
+  `assertCanManage` policy. Registration and verification do not enable sending
+  and remain usable while sending is disabled.
+- `SignalProvisioningService` builds the permitted register/verify arguments;
+  `register-sender` and `verify-sender` wrapper operations check the CLI-owned
+  version-2 `data/accounts.json` identity index under the shared lock. They must
+  reject a different sender, multiple accounts, unsupported/corrupt indexes, and
+  orphaned files rather than replacing or deleting account data.
+- Never expose arbitrary CLI arguments, `--reregister`, account deletion, or raw
+  subprocess output through GraphQL. CAPTCHA tokens, codes, and PINs are transient
+  inputs; do not log or persist them in application diagnostics.
 - Account sustain and randomized scheduling belong to image-runtime shell scripts
   and cron. Do not introduce a NestJS maintenance scheduler.
 - All CLI operations go through `SignalCliService` and `scripts/signal-run.sh`.

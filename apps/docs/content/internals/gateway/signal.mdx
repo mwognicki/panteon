@@ -137,6 +137,47 @@ the account and can be read concurrently. Opt-out does not suspend account
 maintenance or remove the need for serialization. Incoming application content
 remains ignored during protocol receiving.
 
+## Sender provisioning
+
+`registerSignalAccount` and `verifySignalAccount` delegate through CQRS to
+`SignalProvisioningService`. The service loads the acting user through
+`UsersService` and applies `SignalSettingsEntity.assertCanManage`; only the
+primary user can manage the sender. Resolver authentication is also required.
+Provisioning does not read or mutate recipient identifiers and does not change
+`isEnabled`. Input validation applies to direct CQRS calls as well as GraphQL.
+
+The service passes only supported registration/verification arguments to the
+wrapper. CAPTCHA and PIN option values use the `--option=value` form so leading
+hyphens cannot become extra CLI flags. Verification codes are normalized by
+removing the permitted middle hyphen. The service discards successful raw CLI
+output and maps known exit codes to safe exceptions; unexpected failures retain
+the shared GraphQL formatter's internal-error masking. It does not infer a
+precise CAPTCHA/PIN challenge from generic CLI exit code 1.
+
+The wrapper's `register-sender` and `verify-sender` operations read the CLI-owned
+`data/accounts.json` identity index while holding `client.lock`. This is a
+version-specific integration with the pinned client. Only a version-2 index
+with zero accounts or one live-environment phone-number account is accepted;
+oversized, unsupported, corrupt, or ambiguous indexes fail closed. No account
+credential/key file is parsed or changed by the wrapper. Unindexed data files
+also prevent creating another account. The wrapper never repairs or deletes an
+index and must not be used alongside uncoordinated native CLI invocations.
+
+Registration can initialize an empty store or retry the same sender; a different
+number returns wrapper exit 76. Verification derives its number from the one
+persisted index entry and returns exit 77 when no sender exists. The lock spans
+both this preflight and native execution, so concurrent registration requests
+cannot both observe an empty store. signal-cli writes its own index entry before
+attempting registration, retaining that identity even when a network challenge
+fails. No parallel application account registry is maintained in PostgreSQL.
+
+The request's PostgreSQL transaction cannot roll back native client effects.
+Provisioning therefore leaves CLI-owned partial state intact, exposes uncertain
+timeouts without automatic retries, and never resets an account after a failed
+command. Account replacement, deletion, linking, and recovery-key provisioning
+are outside these mutations. The [operator guide](../../gateway/signal) describes
+the SMS/voice, CAPTCHA, and PIN flow.
+
 ## Upgrading the client
 
 Update the native image's version tag and digest together using the
@@ -150,7 +191,7 @@ Check native-library loading as well as the version command, using an isolated
 data directory and networking disabled for packaging checks. The native build
 is experimental, so executable startup alone does not establish that its
 cryptographic library can load. Review changes to command output, exit codes,
-and runtime-library requirements before adopting a release.
+the account-index schema, and runtime-library requirements before adopting a release.
 
 Update the Supercronic release and checksum together from its official release
 assets, then verify non-root startup, command overrides, and shutdown with an
@@ -159,3 +200,6 @@ active cron job in the final Gateway image. On Linux, run
 coreutils installed to check schedule persistence, retry history, serialization,
 and content disposal with a fake client. This check needs no Signal account or
 network access.
+Run `bash apps/gateway/scripts/signal-run.test.sh` to check sender isolation,
+verification selection, and preservation of conflicting or malformed account
+indexes with a fake client.
