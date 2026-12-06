@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 const CONFIG: ConfigType<typeof signalConfig> = {
   cliPath: "/usr/local/bin/signal-cli",
   dataDir: "/var/lib/signal-cli",
+  runnerPath: "/usr/local/lib/panteon/signal-run.sh",
 };
 
 describe("SignalService", () => {

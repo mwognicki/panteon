@@ -1,6 +1,7 @@
 # Signal infrastructure
 
-`SignalModule` owns gateway-wide Signal settings and local client availability.
+`SignalModule` owns gateway-wide Signal settings, bounded CLI operations, and
+read-only access to persisted maintenance diagnostics.
 It exports `SignalService`; consumers use that service rather than reading the
 settings table directly.
 
@@ -16,5 +17,13 @@ settings table directly.
   from PostgreSQL settings and users' recipient identifiers.
 - Account sustain and randomized scheduling belong to image-runtime shell scripts
   and cron. Do not introduce a NestJS maintenance scheduler.
-- Actual CLI operations must coordinate across Gateway and cron processes; see
+- All CLI operations go through `SignalCliService` and `scripts/signal-run.sh`.
+  The wrapper holds an inherited `flock` descriptor until the native child exits,
+  with bounded lock waiting and execution. Do not invoke signal-cli directly.
+- `SignalDiagnosticsService` reads only the versioned shell-owned snapshot under
+  `.panteon/maintenance.json`; it does not open signal-cli account files or probe
+  the network. Missing or corrupt diagnostics are non-fatal.
+- Maintenance ignores the sending preference and discards incoming stdout and
+  raw stderr. Never persist message content or raw command errors as diagnostics.
+- Actual CLI operations coordinate across Gateway and cron processes; see
   [concurrency and account locking](../../../../docs/content/internals/gateway/signal.mdx#concurrency-and-account-locking).

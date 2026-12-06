@@ -1,8 +1,8 @@
 ---
-title: Signal client packaging
+title: Signal client runtime
 ---
 
-# Signal client packaging
+# Signal client runtime
 
 The Gateway Linux AMD64 image can include the upstream native `signal-cli`
 executable at `/usr/local/bin/signal-cli`. It runs as the image's `node` user
@@ -20,7 +20,10 @@ directory for the non-root user and retain the same Gateway startup command.
 [upstream native OCI image](https://github.com/AsamK/signal-cli/pkgs/container/signal-cli).
 A separate build stage supplies `/usr/bin/signal-cli`, which is copied into
 the Gateway's existing Node runtime. The runtime includes `zlib1g` and CA
-certificates.
+certificates, `jq`, `util-linux` (`flock` and `setsid`), `procps`, and `tini`.
+The non-root cron runner is [Supercronic](https://github.com/aptible/supercronic),
+pinned to release 0.2.52 and its upstream SHA-256 checksum in a download stage.
+Download tools are absent from the final runtime.
 
 The executable extracts bundled native libraries into its temporary directory.
 Keep that directory writable and allow executable mappings; a `noexec` mount
@@ -30,6 +33,7 @@ version command.
 Signal-enabled images include the GPLv3 license text at
 `/usr/local/share/doc/signal-cli/LICENSE`. Source is maintained in the
 [upstream repository](https://github.com/AsamK/signal-cli).
+The cron runner's MIT license is at `/usr/local/share/doc/supercronic/LICENSE`.
 
 ## Settings and account storage
 
@@ -46,8 +50,50 @@ than in the settings row or users' recipient identifiers. See
 [configuration](../../gateway/configuration#signal-client) for the path settings
 and the deployment guides for persistent-volume management.
 
+## Maintenance and lifecycle
+
 Account sustain and its randomized scheduling belong to shell scripts and cron
-in the Docker runtime. The NestJS module does not own that scheduler.
+in the Docker runtime. The NestJS module does not own that scheduler. Only the
+normal `node dist/main.js` command starts Supercronic; migration, password
+recovery, and operator command overrides bypass it. Images built without Signal
+retain the original Node entrypoint and do not install the cron runtime.
+
+`signal-maintain.sh` runs from cron every minute and uses a separate nonblocking
+maintenance lock to prevent overlapping ticks. It persists its next due time in
+`.panteon/maintenance.json`, so restarting the Gateway retains the schedule.
+First contact is delayed by a random 1–300 seconds; successful receives schedule
+the next attempt 4–8 hours later. Failures retry after a random 5–15 minutes.
+Random values come from `shuf`; when a due time falls within the next minute,
+the script waits the remaining seconds to avoid aligning contacts to cron ticks.
+These intervals are local operational choices, not a Signal availability SLA.
+
+Maintenance never reads PostgreSQL or the sending preference. It attempts a
+bounded `receive` even while sending is opted out, and never creates an account.
+The dedicated data directory must contain one sender account. No account,
+incomplete provisioning, or ambiguous account selection can report
+`account_not_ready`; this is an observation of CLI exit code 1, not a complete
+registration diagnosis. Receiving explicitly limits its wait to 10 seconds and
+100 messages and disables attachment, story, avatar, and sticker downloads.
+Both stdout and raw stderr are discarded. Incoming application content has no
+handler or persisted copy in Gateway diagnostics.
+
+The snapshot contains only its schema version, last attempt, retained last
+success, next attempt, safe outcome, and numeric exit code. Replacement is
+atomic within the private data directory; files use mode 600. Diagnostics reads
+validate this versioned snapshot without invoking the client. A missing,
+unreadable, or invalid snapshot yields an explicit diagnostic status and does
+not prevent Gateway startup. A successful receive is a historical observation;
+it does not assert that the client is currently connected or will remain valid.
+The image variant without Signal leaves existing diagnostics intact, so assess
+their timestamps alongside current executable availability.
+
+`tini` reaps orphaned processes. The runtime entrypoint starts Gateway and cron
+in separate sessions, and terminates both sessions when either exits or the
+container receives SIGTERM. Supercronic jobs have their own process groups;
+signalling only its parent group would miss a running maintenance job. The
+entrypoint gives shutdown eight seconds before killing remaining session
+processes. NestJS cancels and awaits its active CLI operations during shutdown.
+Interrupted maintenance leaves the previous atomic snapshot for a later tick.
 
 ## Concurrency and account locking
 
@@ -59,20 +105,32 @@ process owns the account. Its implementation uses a blocking lock acquisition
 without an application deadline. See
 [SignalAccount.openFileChannel and close](https://github.com/AsamK/signal-cli/blob/v0.14.10/lib/src/main/java/org/asamk/signal/manager/storage/SignalAccount.java).
 
-Gateway commands and shell/cron maintenance must share one cross-process
-serialization boundary for the account directory. Sending, registration,
+Gateway commands and shell/cron maintenance share `signal-run.sh` and its
+`.panteon/client.lock` advisory `flock` for the account directory. Sending, registration,
 verification, client diagnostics, and scheduled receiving belong to that same
 boundary. A NestJS mutex cannot coordinate with a separate cron process, and
 SQLite transactions alone do not protect the rest of signal-cli's account
 files. Keep the Gateway deployment at one replica with Recreate updates; do
 not attach the same account data to independent Gateway deployments.
 
-Bound both time spent waiting for access and the complete CLI subprocess
-lifetime. The receive command's `--timeout` limits receiving, not account-lock
+The wrapper allows 15 seconds to acquire the lock, then bounds the complete
+CLI execution to 60 seconds with a five-second SIGTERM-to-SIGKILL grace period.
+The receive command's `--timeout` limits receiving, not account-lock
 waiting or total startup time. Keep serialization ownership until the child
 has exited, including after cancellation or timeout. Do not delete account or
 lock files to bypass a live owner, and do not start an independent daemon
-against the same account directory.
+against the same account directory. The open lock descriptor is inherited by
+the native child, so an unexpectedly terminated caller does not unlock a live
+client. Lock files remain in place and are reused; replacing or deleting them
+would create a different inode and break coordination.
+
+`SignalCliService` invokes the wrapper with an argument array and no shell
+interpolation. Its process runner caps captured stdout at 64 KiB, discards
+stderr, applies an 85-second fallback deadline, and terminates the whole child
+process group on cancellation before awaiting process closure. It gives the
+group five seconds before SIGKILL. Wrapper exit 75 means lock contention;
+124/137 means timeout, and 126/127 means unavailable. Raw output is returned
+only for successful internal operations and is never part of diagnostics.
 
 The persisted sending preference and executable-availability probe do not open
 the account and can be read concurrently. Opt-out does not suspend account
@@ -93,3 +151,11 @@ data directory and networking disabled for packaging checks. The native build
 is experimental, so executable startup alone does not establish that its
 cryptographic library can load. Review changes to command output, exit codes,
 and runtime-library requirements before adopting a release.
+
+Update the Supercronic release and checksum together from its official release
+assets, then verify non-root startup, command overrides, and shutdown with an
+active cron job in the final Gateway image. On Linux, run
+`bash apps/gateway/scripts/signal-maintain.test.sh` with `jq`, `flock`, and GNU
+coreutils installed to check schedule persistence, retry history, serialization,
+and content disposal with a fake client. This check needs no Signal account or
+network access.

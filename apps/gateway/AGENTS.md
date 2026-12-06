@@ -74,7 +74,7 @@ See the [NestJS resolver documentation](https://docs.nestjs.com/graphql/resolver
 | `src/shared/graphql/` | Shared GraphQL interfaces, error formatting, and public error codes |
 | `src/infrastructure/val-red/` | Optional Redis-compatible connection lifecycle and bounded ping; [naming rationale](../../docs/adr/0007-val-red-naming.md) |
 | `src/infrastructure/smtp/` | Global SMTP service with lazy transport, on-demand connectivity checks, and undeliverable-email storage in its own forked MikroORM transaction |
-| `src/infrastructure/signal/` | [Signal guidance](src/infrastructure/signal/AGENTS.md): singleton sending preference and non-fatal local CLI availability |
+| `src/infrastructure/signal/` | [Signal guidance](src/infrastructure/signal/AGENTS.md): singleton sending preference, serialized CLI operations, and persisted maintenance diagnostics |
 | `src/shared/validation/` | Transport-independent validation exception factory and input issues |
 
 ## Config
@@ -96,6 +96,11 @@ Its upstream OCI image tag and immutable digest are pinned in the Dockerfile. Se
 [Signal client internals](../docs/content/internals/gateway/signal.mdx) for
 packaging and upgrade guidance, and the [dependency reference](../../docs/references/signal-cli.md)
 for version-specific integration details.
+
+Signal-enabled images start cron alongside the normal `node dist/main.js`
+command. Account maintenance and its randomized schedule live in
+`scripts/signal-maintain.sh`; other image commands bypass cron. NestJS owns no
+maintenance scheduler. All account access shares `scripts/signal-run.sh`.
 
 `src/reset-primary-password.ts` is the operator recovery entry point. The image
 ships `/app/reset-password.sh` to invoke it; the users service owns the

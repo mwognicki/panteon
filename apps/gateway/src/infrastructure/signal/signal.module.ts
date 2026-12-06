@@ -3,15 +3,35 @@ import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import signalConfig from "@panteon/gateway/infrastructure/signal/config/signal.config";
 import { SignalSettingsEntity } from "@panteon/gateway/infrastructure/signal/entities/signal-settings.entity";
+import { SignalCliService } from "@panteon/gateway/infrastructure/signal/services/signal-cli.service";
+import { SignalDiagnosticsService } from "@panteon/gateway/infrastructure/signal/services/signal-diagnostics.service";
 import { SignalService } from "@panteon/gateway/infrastructure/signal/services/signal.service";
 import {
   probeSignalCli,
   SIGNAL_CLI_PROBE,
 } from "@panteon/gateway/infrastructure/signal/signal-cli.probe";
+import {
+  runSignalProcess,
+  SIGNAL_PROCESS_RUNNER,
+} from "@panteon/gateway/infrastructure/signal/signal-process.runner";
+import {
+  readSignalSnapshot,
+  SIGNAL_SNAPSHOT_READER,
+} from "@panteon/gateway/infrastructure/signal/signal-snapshot.reader";
 
 @Module({
-  imports: [ConfigModule.forFeature(signalConfig), MikroOrmModule.forFeature([SignalSettingsEntity])],
-  providers: [SignalService, { provide: SIGNAL_CLI_PROBE, useValue: probeSignalCli }],
+  imports: [
+    ConfigModule.forFeature(signalConfig),
+    MikroOrmModule.forFeature([SignalSettingsEntity]),
+  ],
+  providers: [
+    SignalService,
+    SignalCliService,
+    SignalDiagnosticsService,
+    { provide: SIGNAL_CLI_PROBE, useValue: probeSignalCli },
+    { provide: SIGNAL_PROCESS_RUNNER, useValue: runSignalProcess },
+    { provide: SIGNAL_SNAPSHOT_READER, useValue: readSignalSnapshot },
+  ],
   exports: [SignalService],
 })
 export class SignalModule {}
