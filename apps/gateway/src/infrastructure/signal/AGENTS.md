@@ -12,9 +12,10 @@ services rather than reading the settings table or invoking the CLI directly.
 - Opt-in/out commands change only the preference, without requiring the CLI,
   sender provisioning, or user recipient setup. Status and diagnostics queries
   and all management commands require the primary user.
-- `SignalService.getStatus` reads committed settings through a fresh fork, also
-  supporting internal callers outside HTTP. A send's admission read gates that
-  call; opt-out blocks later admissions and does not cancel already admitted work.
+- `SignalService.getStatus` uses a fresh identity map and reuses an active unit-of-work
+  transaction to avoid exhausting the connection pool. Post-commit callers outside
+  HTTP read the committed preference. A send's admission read gates that call;
+  opt-out blocks later admissions and does not cancel already admitted work.
 - Missing or non-executable signal-cli is non-fatal. Signal operations must check
   availability before invoking the client; status reads remain available.
 - `config/signal.config.ts` owns executable and account-directory settings.

@@ -37,7 +37,7 @@ describe("SignalService", () => {
     expect(await service.getStatus()).toEqual({ isEnabled: false, isCliAvailable: true });
   });
 
-  it("reads the committed preference through a new fork on every admission check", async () => {
+  it("uses a fresh identity map while reusing the active transaction on every status read", async () => {
     const settings = new SignalSettingsEntity();
     const findOneOrFail = vi.fn().mockResolvedValue(settings);
     const fork = vi.fn().mockReturnValue({ findOneOrFail });

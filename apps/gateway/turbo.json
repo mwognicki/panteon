@@ -34,7 +34,9 @@
       "cache": true
     },
     "test": {
-      "dependsOn": []
+      "dependsOn": [],
+      "env": ["PANTEON_TEST_DATABASE_URL"],
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["^build"]

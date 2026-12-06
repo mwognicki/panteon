@@ -20,10 +20,11 @@ export class SignalService {
   ) {}
 
   async getStatus(): Promise<ISignalStatus> {
-    // Transport callers may run outside HTTP or retain a long-lived identity map.
-    // Admission always reads the committed preference through a fresh fork.
+    // Keep a fresh identity map without taking a second pool connection inside
+    // the request's unit of work. Post-commit transport callers have no active
+    // transaction and read the committed preference normally.
     const settings = await this.em
-      .fork()
+      .fork({ keepTransactionContext: true })
       .findOneOrFail(SignalSettingsEntity, SignalSettingsEntity.ID);
     return {
       isEnabled: settings.isEnabled,

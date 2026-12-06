@@ -197,9 +197,12 @@ roll back; future producers must invoke it through their owning module's
 post-commit flow.
 
 Every send checks the committed preference and local executable availability
-through `SignalService.getStatus`, which uses a fresh entity-manager fork. This
-also supports callers outside HTTP and avoids reusing a stale identity-map
-value. An opted-out call returns `disabled` without starting a client. Admission
+through `SignalService.getStatus`, which uses a fresh entity-manager fork and
+retains an active request's transaction context. Retaining that connection avoids
+pool starvation when concurrent status queries already hold unit-of-work
+transactions. Post-commit callers outside HTTP have no active transaction and
+read the committed preference without reusing stale identity-map values.
+An opted-out call returns `disabled` without starting a client. Admission
 occurs when this preference is read: a later opt-out does not cancel calls
 already admitted, including a call waiting for the client lock. Changes take
 effect for subsequent admission reads after the preference transaction commits.
