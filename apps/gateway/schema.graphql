@@ -47,22 +47,17 @@ input LoginWithPasswordInput {
 
 type Mutation {
   loginWithPassword(loginWithPasswordInput: LoginWithPasswordInput!): AuthenticationTokens!
-
-  """
-  Primary user: opt in to gateway-wide sending independently of recipient setup and CLI availability.
-  """
-  optInSignal: Boolean!
-
-  """
-  Primary user: stop admitting new sends; preserve the sender account and ongoing shell maintenance.
-  """
-  optOutSignal: Boolean!
   refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): AuthenticationTokens!
 
   """
   Primary user: register or retry registration of the dedicated Gateway sender. Does not enable sending.
   """
-  registerSignalAccount(registerSignalAccountInput: RegisterSignalAccountInput!): Boolean!
+  registerSignalAppAccount(registerSignalAppAccountInput: RegisterSignalAppAccountInput!): Boolean!
+
+  """
+  Primary user: set gateway-wide sending independently of recipient setup and CLI availability. Disabling preserves the sender and ongoing maintenance.
+  """
+  setSignalAppSendingEnabled(isEnabled: Boolean!): Boolean!
   updateUser(updateUserInput: UpdateUserInput!): Boolean!
   updateUserEmail(updateUserEmailInput: UpdateUserEmailInput!): Boolean!
   updateUserLocalization(updateUserLocalizationInput: UpdateUserLocalizationInput!): Boolean!
@@ -73,7 +68,7 @@ type Mutation {
   """
   Primary user: verify the persisted Gateway sender using its SMS/voice code. Does not enable sending.
   """
-  verifySignalAccount(verifySignalAccountInput: VerifySignalAccountInput!): Boolean!
+  verifySignalAppAccount(verifySignalAppAccountInput: VerifySignalAppAccountInput!): Boolean!
 }
 
 type Query {
@@ -84,21 +79,16 @@ type Query {
   me: User!
 
   """
-  Primary user: read historical shell-maintenance diagnostics without running the client or contacting Signal.
+  Primary user: inspect the stored sending preference, local CLI availability, and historical maintenance diagnostics without contacting Signal.
   """
-  signalDiagnostics: SignalDiagnostics!
-
-  """
-  Primary user: inspect the stored sending preference and local CLI availability without contacting Signal.
-  """
-  signalStatus: SignalStatus!
+  signalApp: SignalApp!
 }
 
 input RefreshAccessTokenInput {
   refreshToken: String!
 }
 
-input RegisterSignalAccountInput {
+input RegisterSignalAppAccountInput {
   """Registration CAPTCHA token obtained from Signal, if required."""
   captchaToken: String
 
@@ -113,37 +103,10 @@ input RegisterSignalAccountInput {
   phoneNumber: String!
 }
 
-type SignalDiagnostics {
+type SignalApp {
   """CLI/wrapper exit code from the last completed maintenance attempt."""
   exitCode: Int
-  lastAttemptAt: DateTime
 
-  """Last successful bounded receive, not a claim of current connectivity."""
-  lastSuccessAt: DateTime
-  nextAttemptAt: DateTime
-  outcome: SignalMaintenanceOutcome
-
-  """Availability of the validated persisted maintenance snapshot."""
-  snapshotStatus: SignalSnapshotStatus!
-}
-
-enum SignalMaintenanceOutcome {
-  ACCOUNT_NOT_READY
-  BUSY
-  FAILED
-  SUCCESS
-  TIMEOUT
-  UNAVAILABLE
-}
-
-enum SignalSnapshotStatus {
-  AVAILABLE
-  INVALID
-  MISSING
-  UNREADABLE
-}
-
-type SignalStatus {
   """
   Whether the configured CLI path names an executable file. Does not assert registration or connectivity.
   """
@@ -153,6 +116,31 @@ type SignalStatus {
   Persisted gateway-wide sending preference, independent of client availability and recipient setup.
   """
   isEnabled: Boolean!
+  lastAttemptAt: DateTime
+
+  """Last successful bounded receive, not a claim of current connectivity."""
+  lastSuccessAt: DateTime
+  maintenanceOutcome: SignalAppMaintenanceOutcome
+  nextAttemptAt: DateTime
+
+  """Availability of the validated persisted maintenance snapshot."""
+  snapshotStatus: SignalAppSnapshotStatus!
+}
+
+enum SignalAppMaintenanceOutcome {
+  ACCOUNT_NOT_READY
+  BUSY
+  FAILED
+  SUCCESS
+  TIMEOUT
+  UNAVAILABLE
+}
+
+enum SignalAppSnapshotStatus {
+  AVAILABLE
+  INVALID
+  MISSING
+  UNREADABLE
 }
 
 input UpdateUserEmailInput {
@@ -218,7 +206,7 @@ input UserLanguageInput {
   preferred: String
 }
 
-input VerifySignalAccountInput {
+input VerifySignalAppAccountInput {
   """Existing Signal registration-lock PIN, if required."""
   pin: String
 

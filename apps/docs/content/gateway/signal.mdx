@@ -6,149 +6,56 @@ title: Signal sender account
 # Signal sender account
 
 The Gateway uses a dedicated Signal account for outbound communication. This is
-separate from each user's [SignalApp recipient identifier](./signal-app-identifier).
+separate from each user's [Signal recipient identifier](./signal-app-identifier).
 Use a phone number reserved for the Gateway and able to receive SMS or voice
 verification. Registering a number already used by another primary Signal
 installation can disrupt that installation.
 
-The primary Panteon user manages the sender through authenticated GraphQL
-mutations. Registration and verification work while sending is disabled and
-do not enable sending. The Gateway image must include a working Signal client;
-see [client configuration](./configuration#signal-client).
+The primary Panteon user manages the sender and the gateway-wide sending
+preference. Sending is initially disabled. Registering or verifying the sender
+does not enable sending, and recipient identifiers do not change this preference.
 
-## Sending preference and status
+## Sender setup
 
-Sending is initially disabled. The primary user can change the gateway-wide
-preference with these authenticated mutations:
+The Gateway needs a working Signal client to register, verify, or send messages;
+see [client configuration](./configuration#signal-client). The dedicated phone
+number must be in international format, including its country code.
 
-```graphql
-mutation { optInSignal }
-```
+Registration normally requests an SMS verification code. Signal may require a
+CAPTCHA, a wait before voice verification, or the account's registration-lock PIN.
+If a CAPTCHA is required, obtain a fresh token from
+[Signal's registration CAPTCHA page](https://signalcaptchas.org/registration/generate.html).
+Verification completes setup for the sender already recorded on the Gateway.
+Registration and verification remain available while sending is disabled.
+The [contributor API reference](../internals/gateway/signal#graphql-management-api)
+describes the authenticated operations currently available for these steps.
 
-```graphql
-mutation { optOutSignal }
-```
+## Sending and account persistence
 
-Both operations are idempotent and return `true` after the requested preference
-is saved. They do not require a recipient identifier, a provisioned sender, or
-an installed CLI. They never delete account files, change user recipient
-identifiers, or suspend maintenance. Opt-out blocks newly admitted sends;
-calls admitted before the change commits may still finish.
+Enabling or disabling sending applies to the whole Gateway. It does not depend on
+whether users have saved recipient identifiers or whether the sender is ready.
+Disabling prevents newly admitted sends; a send already admitted may still finish.
+The current foundation adds no automatic message triggers.
 
-Inspect the preference and diagnostics without contacting Signal:
+Changing this preference never deletes the sender's credentials, changes user
+recipient identifiers, or stops account maintenance. Account data remains on its
+retained volume across restarts. An image without the Signal client preserves
+the preference and existing account data, but cannot provision or send.
 
-```graphql
-query SignalModule {
-  signalStatus {
-    isEnabled
-    isCliAvailable
-  }
-  signalDiagnostics {
-    snapshotStatus
-    lastAttemptAt
-    lastSuccessAt
-    nextAttemptAt
-    outcome
-    exitCode
-  }
-}
-```
+Maintenance continues while sending is disabled and ignores incoming application
+content. Its last successful contact is a historical observation, not a guarantee
+of current connectivity. Missing or unreadable diagnostics do not prevent
+Gateway startup.
 
-These queries also require the primary user. `isEnabled` reports the persisted
-preference independently of `isCliAvailable`. An opted-in Gateway with a missing
-CLI keeps its preference and reports the CLI unavailable; it cannot send.
-Executable availability does not prove that the account is registered or
-currently connected.
+## Registration failures and retries
 
-Diagnostics read the shell-maintenance snapshot. `snapshotStatus` is `AVAILABLE`,
-`MISSING`, `INVALID`, or `UNREADABLE`. A missing or invalid snapshot leaves its
-observation fields null. An available snapshot may also contain null fields
-before its first completed attempt. Outcome values are `SUCCESS`,
-`ACCOUNT_NOT_READY`, `BUSY`, `TIMEOUT`, `UNAVAILABLE`, and `FAILED`.
-Dates are UTC timestamps; `lastSuccessAt` is the last observed successful
-bounded receive, not an assurance of current connectivity. Historical diagnostics
-remain readable while sending is disabled or the CLI is absent.
+Registration can create local state before verification succeeds. An error or
+timeout does not undo that state. Retry only for the same sender; a different
+number or inconsistent account storage is rejected while preserving existing
+files. The Gateway does not replace, delete, or force re-registration of an
+account through these controls.
 
-The module supplies an internal text-sending service for other Gateway code.
-This foundation does not add message triggers or a GraphQL send operation.
-
-## Register the sender
-
-Call `registerSignalAccount` with the dedicated number in international E.164
-format. This is a format check; Signal validates whether it can register the
-number. Supply the primary user's bearer access token with the request.
-
-```graphql
-mutation RegisterSignalSender($input: RegisterSignalAccountInput!) {
-  registerSignalAccount(registerSignalAccountInput: $input)
-}
-```
-
-Example variables, with a placeholder number to replace with your own:
-
-```json
-{
-  "input": {
-    "phoneNumber": "+12025550123"
-  }
-}
-```
-
-The default verification method is SMS. If Signal requires a CAPTCHA, obtain a
-fresh token from [Signal's registration CAPTCHA page](https://signalcaptchas.org/registration/generate.html).
-After solving it, copy the “Open Signal” link and pass it as `captchaToken` with
-the same number. The CLI's error codes cannot reliably distinguish every
-CAPTCHA, number, or account error, so a registration rejection uses a general
-message without exposing raw client errors.
-
-For voice verification, retry registration with `isVoice: true`. Signal requires
-an earlier SMS attempt and a wait before voice verification is available; it
-may also impose rate limits. The Gateway does not automatically retry provisioning.
-
-A `true` result means the CLI completed the registration command. Signal can
-reactivate an existing local account without a new SMS challenge, so this result
-does not always mean a new code was sent.
-
-## Verify the persisted sender
-
-Call `verifySignalAccount` with the received six-digit code. Both `123456` and
-`123-456` are accepted. If Signal requires the account's registration-lock PIN,
-include `pin` in the input.
-
-```graphql
-mutation VerifySignalSender($input: VerifySignalAccountInput!) {
-  verifySignalAccount(verifySignalAccountInput: $input)
-}
-```
-
-```json
-{
-  "input": {
-    "verificationCode": "123456"
-  }
-}
-```
-
-Verification uses the one account already recorded in the client's persistent
-storage; it does not accept a replacement number. CAPTCHA tokens, verification
-codes, and PINs are passed to the client for this operation and are not stored in
-Gateway settings or diagnostics.
-
-## Persistence and retries
-
-The sender's credentials and identity remain on the retained account volume.
-Registration can create local state before network verification succeeds;
-an error or timeout does not roll that state back. Retry only for the same
-sender. A different number, multiple existing accounts, or inconsistent storage
-returns a conflict and leaves existing files intact. These operations do not
-replace, delete, or force re-registration of an account.
-
-Lock contention returns a conflict. Rate limiting returns `TOO_MANY_REQUESTS`;
-other registration or verification rejections return `BAD_USER_INPUT`. A timeout
-has an uncertain outcome: check the client before retrying instead of assuming
-the operation had no effect. Unexpected or unavailable-client failures follow
-the Gateway's masked internal-error response policy.
-
-Account maintenance continues independently of the sending preference and
-ignores incoming application content. A maintenance snapshot is a historical
-observation and can lag a provisioning operation until the next scheduled contact.
+The Gateway does not automatically retry provisioning. After a timeout, inspect
+the sender's status before retrying because the operation may have taken effect.
+CAPTCHA tokens, verification codes, and PINs are transient inputs and are not
+stored in Gateway settings or maintenance diagnostics.

@@ -37,13 +37,13 @@ The cron runner's MIT license is at `/usr/local/share/doc/supercronic/LICENSE`.
 
 ## Settings and account storage
 
-`SignalModule` owns a singleton `signal_settings` PostgreSQL row. Migration seeds
+`SignalAppModule` owns a singleton `signal_settings` PostgreSQL row. Migration seeds
 its `is_enabled` flag to false, and a check constraint restricts the primary key
 to the entity's fixed identity. Status reads report that persisted preference
 independently of executable availability; finding or losing the CLI does not
 change the preference.
 
-`SignalService` checks whether the configured CLI path names an executable file.
+`SignalAppCliService` checks whether the configured CLI path names an executable file.
 Missing files and permission failures report unavailable without preventing
 Gateway startup. Account secrets remain in signal-cli's data directory rather
 than in the settings row or users' recipient identifiers. See
@@ -124,7 +124,7 @@ the native child, so an unexpectedly terminated caller does not unlock a live
 client. Lock files remain in place and are reused; replacing or deleting them
 would create a different inode and break coordination.
 
-`SignalCliService` invokes the wrapper with an argument array and no shell
+`SignalAppCliService` invokes the wrapper with an argument array and no shell
 interpolation. Its process runner caps captured stdout at 64 KiB, discards
 stderr, applies an 85-second fallback deadline, and terminates the whole child
 process group on cancellation before awaiting process closure. It gives the
@@ -139,9 +139,9 @@ remains ignored during protocol receiving.
 
 ## Sender provisioning
 
-`registerSignalAccount` and `verifySignalAccount` delegate through CQRS to
-`SignalProvisioningService`. The service loads the acting user through
-`UsersService` and applies `SignalSettingsEntity.assertCanManage`; only the
+`registerSignalAppAccount` and `verifySignalAppAccount` delegate through CQRS to
+`SignalAppService`. Its `assertCanManageSignalApp` method loads the acting user
+through `UsersService` without querying settings or account storage; only the
 primary user can manage the sender. Resolver authentication is also required.
 Provisioning does not read or mutate recipient identifiers and does not change
 `isEnabled`. Input validation applies to direct CQRS calls as well as GraphQL.
@@ -175,20 +175,32 @@ The request's PostgreSQL transaction cannot roll back native client effects.
 Provisioning therefore leaves CLI-owned partial state intact, exposes uncertain
 timeouts without automatic retries, and never resets an account after a failed
 command. Account replacement, deletion, linking, and recovery-key provisioning
-are outside these mutations. The [operator guide](../../gateway/signal) describes
-the SMS/voice, CAPTCHA, and PIN flow.
+are outside these mutations. The GraphQL examples below describe the SMS/voice, CAPTCHA, and PIN inputs.
 
 ## Sending controls and internal transport
 
-`OptInSignal` and `OptOutSignal` use the singleton aggregate's authorization and
-state-change method. They flush only the PostgreSQL preference through the
-request's unit of work. They do not probe the CLI, touch its files, or depend on
-recipient setup. `GetSignalStatus` and `GetSignalDiagnostics` require the primary
-user as well; the GraphQL surface exposes those reads and controls alongside
-provisioning. Snapshot and outcome enums have uppercase GraphQL names while
-the shell's versioned JSON retains its lowercase values.
+`SetSignalAppSendingEnabled` handles both opt-in and opt-out through one boolean.
+`SignalAppService` authorizes the actor and updates only the singleton preference;
+the request's unit of work flushes and commits it. The persistence entity contains
+no authorization or state-change methods. The operation does not probe the CLI,
+touch its files, or depend on recipient setup.
 
-`SignalModule` exports `SignalOutboundService.sendMessage({ recipient, text }, signal?)`
+`GetSignalApp` returns the preference, local executable availability, and persisted
+maintenance diagnostics together. It requires the primary user. The GraphQL
+surface exposes one `signalApp` query; `maintenanceOutcome` names the maintenance
+observation explicitly. Snapshot and outcome enums have uppercase GraphQL names
+while the shell's version-1 JSON retains lowercase values and its `outcome` key.
+This mapping preserves existing snapshots. The settings table, fixed singleton
+UUID, environment variables, and retained account directory also keep their
+existing names across application-code renames.
+
+Application operations live together in `SignalAppService`. `SignalAppCliService`
+owns process execution, executable availability, and bounded maintenance-snapshot
+reads. Resolver registration uses the module's `SignalAppResolvers` collection,
+matching other Gateway modules. Related contracts share `types/signal-app.types.ts`;
+recipient mapping lives under `utils/` and account-input validation under `validation/`.
+
+`SignalAppModule` exports `SignalAppService.sendMessage({ recipient, text }, signal?)`
 for internal callers. Producers resolve their intended recipient separately;
 the transport neither reads nor changes users' recipient preferences. There is
 no GraphQL send mutation, producer, queue, outbox, or automatic retry.
@@ -196,8 +208,8 @@ Sending is an external side effect that a caller's database transaction cannot
 roll back; future producers must invoke it through their owning module's
 post-commit flow.
 
-Every send checks the committed preference and local executable availability
-through `SignalService.getStatus`, which uses a fresh entity-manager fork and
+Every send checks the preference through `SignalAppService` and local executable
+availability through `SignalAppCliService`. The settings read uses a fresh entity-manager fork and
 retains an active request's transaction context. Retaining that connection avoids
 pool starvation when concurrent status queries already hold unit-of-work
 transactions. Post-commit callers outside HTTP have no active transaction and
@@ -224,7 +236,7 @@ operation checks the same single-account identity index as verification and
 selects the sender under `client.lock`, keeping the recipient argument separate.
 It uses the same lock wait, total CLI deadline, and cancellation handling.
 
-`ISignalSendResult` returns only a safe outcome and optional numeric exit code.
+`ISignalAppSendResult` returns only a safe outcome and optional numeric exit code.
 It distinguishes disabled/unavailable capabilities, invalid inputs, missing or
 conflicting account state, untrusted identities, and rate limiting from generic
 CLI failures. It does not expose raw stdout or stderr. `success` means the CLI
@@ -232,6 +244,136 @@ completed the command; it does not prove recipient delivery. Timeout, cancellati
 and other failures may follow a partial send, so callers must not automatically
 retry them. The transport does not bypass identity-key trust checks or trigger
 account maintenance. Native CLI protocol state remains on its protected volume.
+
+## GraphQL management API
+
+### Sending preference and status
+
+Supply the primary user's bearer access token with each operation. Set
+`isEnabled` to `true` to opt in or `false` to opt out. The command is idempotent
+and returns `true` when the preference change succeeds within the unit of work.
+
+```graphql
+mutation SetSignalAppSending($isEnabled: Boolean!) {
+  setSignalAppSendingEnabled(isEnabled: $isEnabled)
+}
+```
+
+Read status and diagnostics together without contacting Signal:
+
+```graphql
+query SignalAppStatus {
+  signalApp {
+    isEnabled
+    isCliAvailable
+    snapshotStatus
+    lastAttemptAt
+    lastSuccessAt
+    nextAttemptAt
+    maintenanceOutcome
+    exitCode
+  }
+}
+```
+
+This query also requires the primary user. `isEnabled` reports the persisted
+preference independently of `isCliAvailable`. An opted-in Gateway with a missing
+CLI keeps its preference and reports the CLI unavailable; it cannot send.
+Executable availability does not prove that the account is registered or
+currently connected.
+
+Diagnostics read the shell-maintenance snapshot. `snapshotStatus` is `AVAILABLE`,
+`MISSING`, `INVALID`, or `UNREADABLE`. A missing or invalid snapshot leaves its
+observation fields null. An available snapshot may also contain null fields
+before its first completed attempt. Outcome values are `SUCCESS`,
+`ACCOUNT_NOT_READY`, `BUSY`, `TIMEOUT`, `UNAVAILABLE`, and `FAILED`.
+Dates are UTC timestamps; `lastSuccessAt` is the last observed successful
+bounded receive, not an assurance of current connectivity. Historical diagnostics
+remain readable while sending is disabled or the CLI is absent.
+
+The module supplies an internal text-sending service for other Gateway code.
+This foundation does not add message triggers or a GraphQL send operation.
+
+### Register the sender
+
+Call `registerSignalAppAccount` with the dedicated number in international E.164
+format. This is a format check; Signal validates whether it can register the
+number. Supply the primary user's bearer access token with the request.
+
+```graphql
+mutation RegisterSignalAppSender($input: RegisterSignalAppAccountInput!) {
+  registerSignalAppAccount(registerSignalAppAccountInput: $input)
+}
+```
+
+Example variables, with a placeholder number to replace with your own:
+
+```json
+{
+  "input": {
+    "phoneNumber": "+12025550123"
+  }
+}
+```
+
+The default verification method is SMS. If Signal requires a CAPTCHA, obtain a
+fresh token from [Signal's registration CAPTCHA page](https://signalcaptchas.org/registration/generate.html).
+After solving it, copy the “Open Signal” link and pass it as `captchaToken` with
+the same number. The CLI's error codes cannot reliably distinguish every
+CAPTCHA, number, or account error, so a registration rejection uses a general
+message without exposing raw client errors.
+
+For voice verification, retry registration with `isVoice: true`. Signal requires
+an earlier SMS attempt and a wait before voice verification is available; it
+may also impose rate limits. The Gateway does not automatically retry provisioning.
+
+A `true` result means the CLI completed the registration command. Signal can
+reactivate an existing local account without a new SMS challenge, so this result
+does not always mean a new code was sent.
+
+### Verify the persisted sender
+
+Call `verifySignalAppAccount` with the received six-digit code. Both `123456` and
+`123-456` are accepted. If Signal requires the account's registration-lock PIN,
+include `pin` in the input.
+
+```graphql
+mutation VerifySignalAppSender($input: VerifySignalAppAccountInput!) {
+  verifySignalAppAccount(verifySignalAppAccountInput: $input)
+}
+```
+
+```json
+{
+  "input": {
+    "verificationCode": "123456"
+  }
+}
+```
+
+Verification uses the one account already recorded in the client's persistent
+storage; it does not accept a replacement number. CAPTCHA tokens, verification
+codes, and PINs are passed to the client for this operation and are not stored in
+Gateway settings or diagnostics.
+
+### Persistence and retries
+
+The sender's credentials and identity remain on the retained account volume.
+Registration can create local state before network verification succeeds;
+an error or timeout does not roll that state back. Retry only for the same
+sender. A different number, multiple existing accounts, or inconsistent storage
+returns a conflict and leaves existing files intact. These operations do not
+replace, delete, or force re-registration of an account.
+
+Lock contention returns a conflict. Rate limiting returns `TOO_MANY_REQUESTS`;
+other registration or verification rejections return `BAD_USER_INPUT`. A timeout
+has an uncertain outcome: check the client before retrying instead of assuming
+the operation had no effect. Unexpected or unavailable-client failures follow
+the Gateway's masked internal-error response policy.
+
+Account maintenance continues independently of the sending preference and
+ignores incoming application content. A maintenance snapshot is a historical
+observation and can lag a provisioning operation until the next scheduled contact.
 
 ## Upgrading the client
 
